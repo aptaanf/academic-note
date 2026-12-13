@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "pertemuan": 6,
+    "subbab": 5,
+    "judul": "Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31",
+    "heading_ref": "[[#5. Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31]]"
+  },
+  "questions": [
+    {
+      "id": "p06s05q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": "LKP P6 Bagian B",
+      "stem": "Pada matriks A[m × n] yang memenuhi kondisi keterurutan penuh A[i][n] ≤ A[i+1][1] (Skenario 3), bagaimanakah rumus pemetaan dari indeks virtual 1D 'mid' (antara 0 hingga mn - 1) ke koordinat baris r dan kolom c?",
+      "options": [
+        {
+          "text": "Koordinat baris r = mid mod m dan koordinat kolom c = ⌊mid / n⌋.",
+          "correct": false,
+          "misconception": "Terbalik menukar operasi modulo dan pembagian bulat serta salah menggunakan m."
+        },
+        {
+          "text": "Koordinat baris r = ⌊mid / n⌋ dan koordinat kolom c = mid mod n.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Koordinat baris r = mid / (m + n) dan koordinat kolom c = mid * (m - n).",
+          "correct": false,
+          "misconception": "Formula matematis tidak masuk akal."
+        },
+        {
+          "text": "Koordinat baris r = ⌊mid / m⌋ dan koordinat kolom c = mid mod m.",
+          "correct": false,
+          "misconception": "Salah membagi dengan m (jumlah baris) alih-alih n (jumlah kolom/panjang baris)."
+        }
+      ],
+      "explanation": "Karena setiap baris memuat n elemen, baris ke-r dapat dihitung dengan pembagian bulat r = ⌊mid / n⌋, dan posisi kolom di dalam baris tersebut adalah sisa baginya c = mid mod n (lihat [[#5. Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31]]).",
+      "ref": "[[#5. Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31]]",
+      "verified": true
+    },
+    {
+      "id": "p06s05q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P6 Bagian B",
+      "stem": "Variasi LKP P6: Berapakah kelas kompleksitas waktu optimal untuk mencari elemen pada matriks m × n yang memenuhi kondisi keterurutan penuh A[i][n] ≤ A[i+1][1]?",
+      "options": [
+        {
+          "text": "Kompleksitas waktunya adalah Θ(m + n) menggunakan penelusuran diagonal Saddleback Search.",
+          "correct": false,
+          "misconception": "m+n adalah kompleksitas Skenario 2, pada Skenario 3 kita bisa mencapai logaritmik."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(m log n) dengan menjalankan Binary Search pada setiap baris.",
+          "correct": false,
+          "misconception": "m log n adalah pendekatan sub-optimal."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(log(mn)) dengan menjalankan Binary Search virtual pada rentang 1D [0, mn - 1].",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(1) karena seluruh elemen matriks otomatis terpetakan ke tabel hash CPU.",
+          "correct": false,
+          "misconception": "Pencarian perbandingan tidak berwaktu O(1)."
+        }
+      ],
+      "explanation": "Karena seluruh matriks terurut secara kontinu dari awal hingga akhir, matriks dapat diperlakukan sebagai array virtual 1D berukuran N = mn. Binary Search pada rentang ini hanya membutuhkan waktu log₂(mn) = Θ(log(mn)) = Θ(log m + log n) (lihat [[#5. Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31]]).",
+      "ref": "[[#5. Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31]]",
+      "verified": true
+    },
+    {
+      "id": "p06s05q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": "LKP P6 Bagian B",
+      "stem": "Mengapa strategi melakukan Binary Search terpisah pada setiap baris (satu per satu dari baris 0 hingga m-1) merupakan pendekatan sub-optimal untuk matriks Skenario 3?",
+      "options": [
+        {
+          "text": "Karena kompiler akan menghentikan eksekusi program jika Binary Search dipanggil lebih dari satu kali berturut-turut.",
+          "correct": false,
+          "misconception": "Tidak ada pembatasan jumlah pemanggilan fungsi di compiler."
+        },
+        {
+          "text": "Karena pencarian biner pada baris terpisah memicu konflik pengalamatan memori cache pada prosesor multi-core.",
+          "correct": false,
+          "misconception": "Bukan masalah hardware cache."
+        },
+        {
+          "text": "Karena pendekatan tersebut tidak dapat menemukan elemen target jika elemen berada pada baris ganjil.",
+          "correct": false,
+          "misconception": "Pendekatan tersebut tetap benar secara semantik, hanya saja tidak optimal."
+        },
+        {
+          "text": "Karena pendekatan tersebut membutuhkan waktu Θ(m log n), yang jauh lebih lambat daripada Binary Search virtual berwaktu Θ(log(mn)).",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Menjalankan binary search di setiap baris membuang informasi keterurutan antar-baris (A[i][n] ≤ A[i+1][1]) sehingga membutuhkan m * log n = Θ(m log n) langkah. Sebaliknya, Binary Search virtual mengeksploitasi keterurutan penuh sehingga selesai dalam log(mn) = log m + log n langkah (lihat [[#5. Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31]]).",
+      "ref": "[[#5. Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31]]",
+      "verified": true
+    },
+    {
+      "id": "p06s05q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P6 Bagian B",
+      "stem": "Variasi LKP P6: Diberikan matriks terurut penuh berukuran m = 4 baris dan n = 5 kolom (total 20 elemen, indeks baris 0..3 dan kolom 0..4). Jika indeks virtual pencarian adalah mid = 13, berada pada indeks baris berapakah elemen tersebut?",
+      "answer": "2",
+      "accepted": [
+        "2",
+        "dua"
+      ],
+      "explanation": "r = ⌊mid / n⌋ = ⌊13 / 5⌋ = 2 (baris indeks ke-2). Kolomnya adalah c = 13 mod 5 = 3.",
+      "ref": "[[#5. Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31]]",
+      "verified": true
+    },
+    {
+      "id": "p06s05q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": "LKP P6 Bagian B",
+      "stem": "Tuliskan kelas kompleksitas Big-Theta dari Binary Search virtual pada matriks bujursangkar n × n terurut penuh dinyatakan dalam suku n!",
+      "answer": "Θ(log n)",
+      "accepted": [
+        "Θ(log n)",
+        "O(log n)",
+        "theta(log n)",
+        "n",
+        "Θ(logn)",
+        "O(logn)",
+        "theta(logn)",
+        "log n",
+        "logn"
+      ],
+      "explanation": "Total elemen matriks bujursangkar adalah n * n = n². Kompleksitas pencarian biner pada n² elemen adalah log₂(n²) = 2 log₂ n = Θ(log n) (lihat [[#5. Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31]]).",
+      "ref": "[[#5. Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31]]",
+      "verified": true
+    }
+  ]
+}

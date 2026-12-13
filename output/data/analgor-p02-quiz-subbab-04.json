@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "pertemuan": 2,
+    "subbab": 4,
+    "judul": "Arsitektur Teoretis Pembuktian: Lemma, Teorema, dan Korolari",
+    "heading_ref": "[[#4. Arsitektur Teoretis Pembuktian: Lemma, Teorema, dan Korolari]]"
+  },
+  "questions": [
+    {
+      "id": "p02s04q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah distingsi hierarkis yang paling tepat antara istilah Teorema, Lemma, dan Korolari dalam struktur penalaran matematika komputasi?",
+      "options": [
+        {
+          "text": "Lemma adalah pernyataan utama yang paling penting, Teorema adalah dugaan sementara tanpa bukti, dan Korolari adalah sanggahan logis atas bukti.",
+          "correct": false,
+          "misconception": "Susunan dan definisi terbalik: Lemma adalah klaim pembantu, Teorema adalah klaim utama."
+        },
+        {
+          "text": "Ketiga istilah tersebut identik secara mutlak dan hanya dibedakan oleh preferensi gaya bahasa penulis buku teks komputasi.",
+          "correct": false,
+          "misconception": "Ketiganya memiliki peran hierarkis yang tegas dalam arsitektur pembuktian formal."
+        },
+        {
+          "text": "Teorema adalah klaim utama yang bernilai signifikan, Lemma adalah proposisi pembantu perantara, dan Korolari adalah konsekuensi wajar yang langsung mengikuti teorema.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Teorema hanya berlaku untuk algoritme iteratif, Lemma hanya berlaku untuk rekursi, dan Korolari khusus digunakan untuk algoritme graf.",
+          "correct": false,
+          "misconception": "Membatasi jenis istilah matematika pada kategori algoritme spesifik."
+        }
+      ],
+      "explanation": "Teorema adalah proposisi utama, lemma adalah proposisi pembantu, dan korolari adalah akibat wajar yang diturunkan langsung dari teorema (lihat [[#4. Arsitektur Teoretis Pembuktian: Lemma, Teorema, dan Korolari]]).",
+      "ref": "[[#4. Arsitektur Teoretis Pembuktian: Lemma, Teorema, dan Korolari]]",
+      "verified": true
+    },
+    {
+      "id": "p02s04q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Variasi dominansi LKP P2: Diberikan Lemma yang menyatakan bahwa fungsi T(n) = 500n + 50n log₁₀ n + 100n^{1,5} memiliki suku dominan berpangkat pecahan. Manakah suku yang terbukti mendominasi laju pertumbuhan fungsi tersebut saat n -> ∞?",
+      "options": [
+        {
+          "text": "Suku dominan adalah 100n^{1,5} yang setara dengan kelas O(n√n)",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Suku dominan adalah 50n log₁₀ n yang setara dengan kelas O(n log n)",
+          "correct": false,
+          "misconception": "Pertumbuhan √n secara asimtotik selalu mengalahkan logaritma log n saat n -> ∞."
+        },
+        {
+          "text": "Suku dominan adalah 500n karena memiliki koefisien pengali konstan terbesar",
+          "correct": false,
+          "misconception": "Besarnya konstanta tidak menentukan dominansi asimtotik dibandingkan pangkat variabel."
+        },
+        {
+          "text": "Suku dominan adalah gabungan 500n + 50n log₁₀ n karena keduanya berderajat linier",
+          "correct": false,
+          "misconception": "Hanya ada satu suku tunggal yang paling mendominasi saat n -> ∞."
+        }
+      ],
+      "explanation": "n^{1,5} = n√n bertumbuh lebih cepat daripada n log n dan n, sehingga suku dominannya adalah 100n^{1,5} (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s04q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Jika sebuah Teorema berhasil membuktikan bahwa algoritme pengurutan berbasis pembandingan memiliki batas bawah teoretis Ω(n log n), kesimpulan logis apakah yang secara langsung menjadi Korolari dari teorema tersebut?",
+      "options": [
+        {
+          "text": "Seluruh algoritme pengurutan di dunia otomatis tidak dapat dijalankan pada komputer dengan memori RAM kurang dari n log n byte.",
+          "correct": false,
+          "misconception": "Mencampuradukkan batas operasi teoretis dengan kebutuhan fisik RAM."
+        },
+        {
+          "text": "Tidak ada satu pun algoritme pengurutan berbasis pembandingan yang mampu mencapai kompleksitas kasus terburuk O(n) secara universal.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Algoritme Quick Sort otomatis menjadi algoritme yang salah karena rata-rata kinerjanya menyamai batas bawah tersebut.",
+          "correct": false,
+          "misconception": "Quick Sort justru memenuhi batas bawah teoretis tersebut."
+        },
+        {
+          "text": "Kompleksitas waktu terbaik algoritme pengurutan berbasis pembandingan pasti bernilai Ω(n²) pada setiap konfigurasi data masukan.",
+          "correct": false,
+          "misconception": "Batas bawah Ω(n log n) berlaku pada worst-case perbandingan, best-case bisa O(n)."
+        }
+      ],
+      "explanation": "Sebagai akibat wajar (korolari), mustahil ada comparison sort yang memiliki worst-case O(n) karena batas bawahnya adalah Ω(n log n) (lihat [[#4. Arsitektur Teoretis Pembuktian: Lemma, Teorema, dan Korolari]]).",
+      "ref": "[[#4. Arsitektur Teoretis Pembuktian: Lemma, Teorema, dan Korolari]]",
+      "verified": true
+    },
+    {
+      "id": "p02s04q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Berdasarkan analisis suku dominan LKP P2 pada ekspresi T(n) = 500n + 100n^{1,5} + 50n log₁₀ n, berapakah nilai eksponen pangkat p tertinggi dari n (di mana suku dominan adalah c·n^p)?",
+      "answer": "1.5",
+      "accepted": [
+        "1.5",
+        "1,5",
+        "3/2"
+      ],
+      "explanation": "Suku dominan adalah 100n^{1,5} sehingga eksponen pangkat p adalah 1,5 (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s04q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Proposisi pembantu berukuran kecil yang dibuktikan terlebih dahulu untuk memudahkan pembuktian suatu teorema utama disebut ...",
+      "answer": "lemma",
+      "accepted": [
+        "lemma",
+        "lemah"
+      ],
+      "explanation": "Lemma adalah proposisi pembantu yang mendahului pembuktian teorema utama (lihat [[#4. Arsitektur Teoretis Pembuktian: Lemma, Teorema, dan Korolari]]).",
+      "ref": "[[#4. Arsitektur Teoretis Pembuktian: Lemma, Teorema, dan Korolari]]",
+      "verified": true
+    }
+  ]
+}

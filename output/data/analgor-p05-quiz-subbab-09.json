@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "pertemuan": 5,
+    "subbab": 9,
+    "judul": "Batasan & Syarat Keberlakuan Teorema Master",
+    "heading_ref": "[[#9. Batasan & Syarat Keberlakuan Teorema Master]]"
+  },
+  "questions": [
+    {
+      "id": "p05s09q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah relasi rekurens di bawah ini yang TIDAK DAPAT diselesaikan menggunakan Teorema Master karena tidak memenuhi struktur fraksional Divide-and-Conquer?",
+      "options": [
+        {
+          "text": "T(n) = 3T(n/2) + n² yang membagi ukuran masalah komputasi menjadi separuh bagian secara berimbang.",
+          "correct": false,
+          "misconception": "Relasi ini divide-and-conquer valid."
+        },
+        {
+          "text": "T(n) = 4T(n/4) + n log n dengan pembagian empat submasalah simetris berukuran n/4.",
+          "correct": false,
+          "misconception": "Relasi ini divide-and-conquer valid."
+        },
+        {
+          "text": "T(n) = 8T(n/2) + n³ yang memiliki faktor pembagian ukuran submasalah bilangan genap.",
+          "correct": false,
+          "misconception": "Relasi ini divide-and-conquer valid."
+        },
+        {
+          "text": "T(n) = T(n - 1) + n karena ukuran submasalah berkurang secara aritmetika (Decrease-by-Constant).",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Teorema Master hanya berlaku untuk relasi divide-and-conquer dengan pembagian fraksional n/b (b > 1). Relasi T(n) = T(n - 1) + n adalah tipe decrease-by-constant (pengurangan n - 1), sehingga berada di luar jangkauan Teorema Master (lihat [[#9.1 Kapan Teorema Master TIDAK DAPAT Diterapkan?]]).",
+      "ref": "[[#9.1 Kapan Teorema Master TIDAK DAPAT Diterapkan?]]",
+      "verified": true
+    },
+    {
+      "id": "p05s09q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian B no.1",
+      "stem": "Variasi LKP P5: Mengapa relasi rekurens T(n) = 2T(n/2) + n / log n tidak dapat diselesaikan menggunakan ketiga kasus standar Teorema Master?",
+      "options": [
+        {
+          "text": "Karena nilai pembagi b = 2 bertentangan secara langsung dengan kaidah aritmetika floating-point pada arsitektur register prosesor sistem.",
+          "correct": false,
+          "misconception": "Nilai b = 2 sepenuhnya valid."
+        },
+        {
+          "text": "Karena f(n) = n / log n berada di celah non-polinomial (gap): lebih kecil dari n, tetapi tidak lebih kecil secara polinomial (faktor n^ε).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena pembagian dengan log n menyebabkan eksekusi program berhenti abnormal akibat potensi pembagian dengan nol sistem.",
+          "correct": false,
+          "misconception": "Untuk n >= 2, log n > 0 sehingga tidak ada pembagian dengan nol."
+        },
+        {
+          "text": "Karena jumlah cabang a = 2 mewajibkan fungsi penggabungan bertumbuh secara kuadratik eksak pada setiap levelnya.",
+          "correct": false,
+          "misconception": "Tidak ada syarat bahwa a=2 mewajibkan f(n) kuadratik."
+        }
+      ],
+      "explanation": "Di sini n^(log₂ 2) = n. Rasio antara n dan f(n) adalah n / (n / log n) = log n. Karena log n bertumbuh lebih lambat dari n^ε untuk sembarang ε > 0, relasi ini jatuh tepat di antara Kasus 1 dan Kasus 2 (asymptotic gap), sehingga ketiga kasus standar Teorema Master gagal diterapkan (lihat [[#9.2 Fenomena Gap Non-Polinomial Antara Kasus]]).",
+      "ref": "[[#9.2 Fenomena Gap Non-Polinomial Antara Kasus]]",
+      "verified": true
+    },
+    {
+      "id": "p05s09q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Tinjau relasi T(n) = T(n/2) + 2ⁿ. Mengapa seorang analis dilarang langsung menyimpulkan kompleksitasnya tanpa memeriksa kondisi keteraturan?",
+      "options": [
+        {
+          "text": "Meskipun 2ⁿ lebih besar dari n^0, analis wajib memverifikasi keteraturan a f(n/b) ≤ c f(n) untuk membuktikan deret geometri konvergen.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena fungsi eksponensial 2ⁿ selalu memicu galat kompilasi syntax error pada perangkat lunak pengujian kode program sistem komputer.",
+          "correct": false,
+          "misconception": "2^n adalah fungsi matematis murni."
+        },
+        {
+          "text": "Karena parameter a = 1 membatalkan seluruh operasi logaritma pada perhitungan nilai kritis pohon komputasi rekursif prosesor.",
+          "correct": false,
+          "misconception": "a = 1 menghasilkan log_2 1 = 0, yang sepenuhnya valid."
+        },
+        {
+          "text": "Karena Teorema Master melarang penggunaan fungsi eksponensial dalam bentuk apa pun secara mutlak pada seluruh analisis algoritme.",
+          "correct": false,
+          "misconception": "Fungsi f(n) boleh eksponensial asalkan memenuhi kondisi keteraturan."
+        }
+      ],
+      "explanation": "Kondisi keteraturan Kasus 3 (a f(n/b) ≤ c f(n)) adalah syarat mutlak yang tidak boleh diabaikan. Untuk T(n) = T(n/2) + 2ⁿ, kita periksa: 1 · 2^(n/2) ≤ c · 2ⁿ ⟺ 2^(-n/2) ≤ c, yang terpenuhi untuk c = 1/2 dan n ≥ 2. Maka solusi Θ(2ⁿ) sahih (lihat [[#9.3 Kegagalan Kondisi Keteraturan (Regularity Condition Failure)]]).",
+      "ref": "[[#9.3 Kegagalan Kondisi Keteraturan (Regularity Condition Failure)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s09q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian B no.1",
+      "stem": "Variasi LKP P5: Mengapa relasi rekurens T(n) = 2ⁿ T(n/2) + n! gagal diselesaikan menggunakan Teorema Master? Karena koefisien cabang a = 2ⁿ bukan berupa nilai...?",
+      "answer": "Konstanta",
+      "accepted": [
+        "Konstanta",
+        "Nilai konstan",
+        "Konstan",
+        "Bilangan tetap",
+        "Constant"
+      ],
+      "explanation": "Teorema Master mewajibkan parameter cabang a berupa konstanta tetap (a ≥ 1). Pada relasi ini a = 2ⁿ adalah fungsi dari n, sehingga melanggar syarat baku Teorema Master.",
+      "ref": "[[#9.1 Kapan Teorema Master TIDAK DAPAT Diterapkan?]]",
+      "verified": true
+    },
+    {
+      "id": "p05s09q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Sebutkan nama metode atau teorema generalisasi tingkat lanjut yang diajarkan pada bab ini untuk menyelesaikan relasi pembagian asimetris seperti T(n) = T(n/3) + T(2n/3) + cn di mana Teorema Master gagal!",
+      "answer": "Teorema Akra-Bazzi",
+      "accepted": [
+        "Teorema Akra-Bazzi",
+        "Akra-Bazzi",
+        "Akra Bazzi",
+        "Metode Akra-Bazzi",
+        "Metode Akra Bazzi",
+        "Akra-Bazzi method"
+      ],
+      "explanation": "Metode Akra-Bazzi (1998) adalah generalisasi dari Teorema Master yang mampu menyelesaikan relasi rekursif dengan ukuran submasalah asimetris (berbeda-beda) dan biaya penggabungan arbitrary (lihat [[#9.4 Pengantar Solusi Alternatif: Akra-Bazzi Method]]).",
+      "ref": "[[#9.4 Pengantar Solusi Alternatif: Akra-Bazzi Method]]",
+      "verified": true
+    }
+  ]
+}

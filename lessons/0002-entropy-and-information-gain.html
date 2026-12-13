@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelajaran 02: Teori Informasi Shannon, Entropi, & Information Gain</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- KaTeX Local & Fast Math Rendering -->
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/render-math.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="lesson-tag">Pelajaran 02 / Seri Learning From Observations</div>
+      <h1>Teori Informasi Shannon, Entropi, & Information Gain</h1>
+      <div class="subtitle">Kuantifikasi matematis ketidakpastian dan heuristik seleksi atribut pembuat pohon keputusan</div>
+    </header>
+
+    <main>
+      <div class="epigraph">
+        "Information is the resolution of uncertainty."
+        <span class="epigraph-author">— Claude E. Shannon, <em>The Mathematical Theory of Communication (1948)</em></span>
+      </div>
+
+      <h2>1. Mengapa Kita Butuh Teori Informasi?</h2>
+      <p>
+        Bayangkan kamu memiliki tabel data dengan puluhan atribut (misalnya: Suhu, Cuaca, Kelembaban, Angin). Ketika kamu ingin membangun pohon keputusan, timbul pertanyaan kritis: <strong>atribut mana yang harus diletakkan paling atas sebagai simpul akar (root)?</strong>
+      </p>
+      <p>
+        Jika kita memilih atribut secara acak, pohon yang terbentuk akan bercabang tak beraturan, memiliki kedalaman sangat besar, dan menghasilkan aturan yang rumit (*violating Ockham's Razor*). Kita membutuhkan ukuran kuantitatif formal untuk mengukur seberapa efektif suatu atribut dalam <em>memurnikan</em> data target. Ukuran tersebut adalah <strong>Entropi</strong> dan <strong>Information Gain</strong>.
+      </p>
+
+      <h2>2. Hakikat Informasi & Definisi Entropi Shannon</h2>
+      <p>
+        Dalam teori informasi, <strong>informasi</strong> didefinisikan sebagai penurunan derajat ketidakpastian. Satu unit informasi dasar ($1\text{ bit}$) setara dengan jawaban atas sebuah pertanyaan dengan dua kemungkinan status biner yang berpeluang seimbang ($50\% : 50\%$).
+      </p>
+      <p>
+        <strong>Entropi</strong> pada sebuah simpul data $t$ mengukur derajat keanekaragaman, ketidakhomogenan, atau ketidakmurnian (*impurity*) distribusi kelas pada simpul tersebut:
+      </p>
+
+      <div class="math-block">
+        $$\text{Entropy}(t) = -\sum_{j=1}^{c} p(j \mid t) \log_2 p(j \mid t)$$
+        <div class="math-legend">
+          <strong>Keterangan Variabel:</strong><br>
+          • $c$: Jumlah kelas target (misal $c = 2$ untuk Ya/Tidak).<br>
+          • $p(j \mid t)$: Proporsi sampel berlabel kelas $j$ pada simpul $t$.<br>
+          • Konvensi: $\lim_{p \to 0} p \log_2 p = 0$. Jika $p = 0$, maka $0 \log_2 0 = 0$.
+        </div>
+      </div>
+
+      <h2>3. Perilaku Kurva Entropi Biner</h2>
+      <p>
+        Untuk klasifikasi 2 kelas (positif dengan proporsi $p$, negatif dengan proporsi $1-p$), rumusnya menyederhanakan diri menjadi:
+      </p>
+      <div class="math-block">
+        $$\text{Entropy}(S) = -p \log_2 p - (1-p) \log_2 (1-p)$$
+      </div>
+
+      <div class="diagram-container">
+        <img src="../attachments/ai-p12-id3-entropy-curve-06.png" alt="Kurva Entropi Biner">
+        <div class="diagram-caption">Gambar 2.1: Kurva entropi biner berbentuk simetris, mencapai puncak di $p=0.5$ ($1.0\text{ bit}$) dan nol di $p=0$ serta $p=1$.</div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Dua Kondisi Ekstrem yang Wajib Dihafal:</div>
+        <ul>
+          <li><strong>Entropi Minimum ($0.0\text{ bit}$):</strong> Tercapai saat seluruh data berasal dari satu kelas yang sama (homogen murni). Kepastian absolut, tidak ada lagi keraguan.</li>
+          <li><strong>Entropi Maksimum ($\log_2 c\text{ bit}$):</strong> Tercapai saat data terdistribusi secara seimbang merata ke seluruh kelas. Untuk 2 kelas, nilai maksimumnya adalah $\log_2 2 = 1.0\text{ bit}$. Untuk 4 kelas, nilai maksimumnya adalah $\log_2 4 = 2.0\text{ bit}$.</li>
+        </ul>
+      </div>
+
+      <h2>4. Contoh Komputasi Numerik Entropi (Bedah Detail Langkah demi Langkah)</h2>
+      <p>
+        Banyak mahasiswa merasa bingung dari mana angka-angka desimal entropi diperoleh. Mari kita bedah perhitungan pada himpunan beranggotakan $6$ data dengan mengurutkannya dari yang <strong>paling mudah dipahami</strong> hingga perhitungan pecahan detailnya.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">Dasar Perhitungan: Apa itu $\log_2$ dan Cara Menghitungnya di Kalkulator</div>
+        <p>
+          $\log_2(x)$ artinya: <em>"2 dipangkatkan berapa supaya hasilnya sama dengan $x$?"</em><br>
+          Karena nilai probabilitas $p$ selalu berupa pecahan di antara $0$ dan $1$, maka $\log_2(p)$ selalu bernilai <strong>negatif</strong>. Tanda minus di depan rumus ($\text{Entropy} = -\sum p \log_2 p$) sengaja dipasang agar hasil akhirnya menjadi <strong>positif</strong>.
+        </p>
+        <p>
+          <strong>Trik Kalkulator Ujian:</strong> Jika kalkulatormu hanya memiliki tombol $\ln$ atau $\log_{10}$, gunakan konversi:
+          $$\log_2(x) = \frac{\ln(x)}{\ln(2)} \quad \text{dengan } \ln(2) \approx 0.69315$$
+        </p>
+      </div>
+
+      <h3>A. Mulai dari yang Paling Mudah: Kasus 4 — Komposisi $(3, 3)$ (Seimbang Maksimal)</h3>
+      <p>
+        Dari $6$ data: terdapat $3$ data positif ($C_1$) dan $3$ data negatif ($C_2$).
+      </p>
+      <ul>
+        <li>Peluang kelas 1: $P(C_1) = \frac{3}{6} = 0.5$</li>
+        <li>Peluang kelas 2: $P(C_2) = \frac{3}{6} = 0.5$</li>
+      </ul>
+      <p>Langkah kalkulasi:</p>
+      <ol>
+        <li>Cari nilai $\log_2(0.5)$: Karena $0.5 = 2^{-1}$, maka $\log_2(0.5) = \mathbf{-1}$.</li>
+        <li>Kalikan dengan probabilitasnya: $p \times \log_2(p) = 0.5 \times (-1) = \mathbf{-0.5}$.</li>
+        <li>Kerjakan untuk kedua kelas lalu jumlahkan: $(-0.5) + (-0.5) = -1.0$.</li>
+        <li>Kalikan tanda minus di depan rumus:
+          $$\text{Entropy} = -(-1.0) = \mathbf{1.00\text{ bit}}$$
+        </li>
+      </ol>
+      <p><em>Artinya: Sistem berada pada ketidakpastian maksimal (peluang 50:50 / bingung total).</em></p>
+
+      <h3>B. Kasus 1 — Komposisi $(0, 6)$ atau $(6, 0)$ (Murni Mutlak)</h3>
+      <p>
+        Dari $6$ data: seluruh data berasal dari satu kelas saja ($P(C_1) = 0/6 = 0$ dan $P(C_2) = 6/6 = 1$).
+      </p>
+      <ul>
+        <li>Untuk kelas dengan $P=1$: $\log_2(1) = 0$ (karena $2^0 = 1$), sehingga $1 \times \log_2(1) = 1 \times 0 = 0$.</li>
+        <li>Untuk kelas dengan $P=0$: Mengikuti konvensi limit kalkulus $\lim_{p \to 0^+} p \log_2 p = 0$, nilainya adalah $0$.</li>
+        <li>Total Entropi:
+          $$\text{Entropy} = -(0 + 0) = \mathbf{0.00\text{ bit}}$$
+        </li>
+      </ul>
+      <p><em>Artinya: Kepastian mutlak, tidak ada keraguan sama sekali.</em></p>
+
+      <h3>C. Kasus 2 — Komposisi $(1, 5)$ (Dari Mana Dapat Angka $0.431$ dan $0.219$?)</h3>
+      <p>
+        Dari $6$ data: terdapat $1$ data kelas pertama dan $5$ data kelas kedua.
+      </p>
+      <ul>
+        <li>$P(C_1) = \frac{1}{6} \approx \mathbf{0.1667}$</li>
+        <li>$P(C_2) = \frac{5}{6} \approx \mathbf{0.8333}$</li>
+      </ul>
+      <p>Mari kita hitung kedua sukunya secara terpisah:</p>
+      <ol>
+        <li><strong>Suku Pertama (Kelas 1):</strong>
+          $$\log_2(1/6) = \frac{\ln(0.1667)}{\ln(2)} \approx \frac{-1.7917}{0.6931} \approx -2.585$$
+          $$-\left(\frac{1}{6} \times \log_2\frac{1}{6}\right) = -(0.1667 \times -2.585) = \mathbf{+0.431}$$
+        </li>
+        <li><strong>Suku Kedua (Kelas 2):</strong>
+          $$\log_2(5/6) = \frac{\ln(0.8333)}{\ln(2)} \approx \frac{-0.1823}{0.6931} \approx -0.263$$
+          $$-\left(\frac{5}{6} \times \log_2\frac{5}{6}\right) = -(0.8333 \times -0.263) = \mathbf{+0.219}$$
+        </li>
+        <li><strong>Total Penjumlahan Entropi:</strong>
+          $$\text{Entropy} = 0.431 + 0.219 = \mathbf{0.65\text{ bit}}$$
+        </li>
+      </ol>
+
+      <h3>D. Kasus 3 — Komposisi $(2, 4)$ (Dari Mana Dapat Angka $0.528$ dan $0.390$?)</h3>
+      <p>
+        Dari $6$ data: terdapat $2$ data kelas pertama dan $4$ data kelas kedua.
+      </p>
+      <ul>
+        <li>$P(C_1) = \frac{2}{6} = \frac{1}{3} \approx \mathbf{0.3333}$</li>
+        <li>$P(C_2) = \frac{4}{6} = \frac{2}{3} \approx \mathbf{0.6667}$</li>
+      </ul>
+      <ol>
+        <li><strong>Suku Pertama:</strong> $\log_2(1/3) \approx -1.585 \implies -(1/3 \times -1.585) = \mathbf{+0.528}$</li>
+        <li><strong>Suku Kedua:</strong> $\log_2(2/3) \approx -0.585 \implies -(2/3 \times -0.585) = \mathbf{+0.390}$</li>
+        <li><strong>Total Penjumlahan:</strong>
+          $$\text{Entropy} = 0.528 + 0.390 = \mathbf{0.918\text{ bit}} \approx \mathbf{0.92\text{ bit}}$$
+        </li>
+      </ol>
+
+      <div class="callout">
+        <div class="callout-title">Rangkuman Pola Intuisi Entropi:</div>
+        <ul>
+          <li><strong>$(6, 0)$ Murni Sempurna:</strong> $\text{Entropy} = \mathbf{0.00\text{ bit}}$ (Tebakan 100% pasti).</li>
+          <li><strong>$(5, 1)$ Cukup Homogen:</strong> $\text{Entropy} = \mathbf{0.65\text{ bit}}$ (Cukup yakin, sedikit ragu).</li>
+          <li><strong>$(4, 2)$ Mulai Campur:</strong> $\text{Entropy} = \mathbf{0.92\text{ bit}}$ (Makin ragu-ragu).</li>
+          <li><strong>$(3, 3)$ Acak Sempurna:</strong> $\text{Entropy} = \mathbf{1.00\text{ bit}}$ (Ketidakpastian puncak 50:50).</li>
+        </ul>
+        <p><strong>Aturan Emas:</strong> Semakin homogen (seragam) data suatu simpul, entropinya semakin mendekati <strong>0</strong>. Semakin heterogen (campur aduk) datanya, entropinya semakin mendekati <strong>1</strong>.</p>
+      </div>
+
+      <h2>5. Mekanisme Information Gain (Perolehan Informasi)</h2>
+      <p>
+        Bagaimana cara memilih atribut terbaik? Algoritma ID3 menghitung <strong>Information Gain</strong>: selisih antara entropi simpul sebelum dipecah dengan rata-rata tertimbang entropi subset cabang anak setelah dipecah:
+      </p>
+
+      <div class="math-block">
+        $$\text{Gain}(S, A) = \text{Entropy}(S) - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} \text{Entropy}(S_v)$$
+        <div class="math-legend">
+          <strong>Keterangan:</strong><br>
+          • $\text{Entropy}(S)$: Ketidakmurnian simpul induk saat ini.<br>
+          • $\sum_{v} \frac{|S_v|}{|S|} \text{Entropy}(S_v)$: <strong>Entropi Ekspektasi (Expected Entropy / Remains)</strong>.<br>
+          • Atribut dengan <strong>Gain tertinggi</strong> adalah atribut yang paling banyak memangkas ketidakpastian, sehingga dipilih sebagai simpul pemecah!
+        </div>
+      </div>
+
+      <!-- Interactive Quiz Section -->
+      <div class="quiz-widget" id="quiz-block-1">
+        <span class="quiz-badge">Kuis Pemahaman #1</span>
+        <div class="quiz-question">
+          Jika suatu simpul data klasifikasi memiliki 4 kelas target yang terdistribusi secara seimbang sempurna, berapakah nilai entropi Shannon pada simpul tersebut?
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="checkQuiz(1, 'A')">A. Nilai sebesar 0.00 bit</button>
+          <button class="quiz-option" onclick="checkQuiz(1, 'B')">B. Nilai sebesar 1.00 bit</button>
+          <button class="quiz-option" onclick="checkQuiz(1, 'C')">C. Nilai sebesar 2.00 bit</button>
+          <button class="quiz-option" onclick="checkQuiz(1, 'D')">D. Nilai sebesar 4.00 bit</button>
+        </div>
+        <div class="quiz-feedback" id="feedback-1"></div>
+      </div>
+
+      <div class="quiz-widget" id="quiz-block-2">
+        <span class="quiz-badge">Kuis Pemahaman #2</span>
+        <div class="quiz-question">
+          Manakah pernyataan yang paling tepat mengenai hubungan antara homogenitas data pada sebuah simpul dan nilai entropi Shannon?
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="checkQuiz(2, 'A')">A. Homogenitas tinggi berakibat entropi mendekati satu</button>
+          <button class="quiz-option" onclick="checkQuiz(2, 'B')">B. Homogenitas tinggi berakibat entropi mendekati nol</button>
+          <button class="quiz-option" onclick="checkQuiz(2, 'C')">C. Heterogenitas tinggi berakibat nilai perolehan nol</button>
+          <button class="quiz-option" onclick="checkQuiz(2, 'D')">D. Heterogenitas rendah berakibat kurva menjadi datar</button>
+        </div>
+        <div class="quiz-feedback" id="feedback-2"></div>
+      </div>
+
+      <h2>6. Rekomendasi Bacaan Primer & Langkah Berikutnya</h2>
+      <p>
+        Pelajari lebih lanjut penurunan matematis Shannon dalam makalah klasiknya: <em>A Mathematical Theory of Communication (1948)</em> dan makalah pendirian ID3 oleh J. Ross Quinlan (1986).
+      </p>
+      <div class="callout">
+        <div class="callout-title">Langkah Pembelajaran Selanjutnya</div>
+        <p>Pada <strong>Pelajaran 03</strong>, kita akan mempraktikkan langsung seluruh teori ini untuk membangun pohon keputusan lengkap dari awal hingga akhir pada dataset klasik cuaca (14 sampel) dan dataset tugas hipertensi!</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="nav-buttons">
+        <a href="0001-learning-agents-and-inductive-bias.html" class="btn">← Pelajaran 01</a>
+        <a href="../reference/0002-entropy-and-information-gain-cheatsheet.html" class="btn">Lembar Referensi 02</a>
+      </div>
+      <div>Target: Persiapan Ujian KOM321 (Semester 5)</div>
+    </footer>
+  </div>
+
+  <script>
+    const explanations = {
+      1: {
+        correct: 'C',
+        text: 'Tepat sekali! Untuk c = 4 kelas yang seimbang merata (masing-masing p = 0.25), Entropy = log2(4) = 2.00 bit. Artinya, dibutuhkan rata-rata 2 pertanyaan biner untuk mengetahui kelas target.',
+        wrong: 'Kurang tepat. Ingat rumus nilai maksimum entropi: Entropy_max = log2(c). Karena c = 4, maka log2(4) = 2.00 bit.'
+      },
+      2: {
+        correct: 'B',
+        text: 'Tepat sekali! Semakin homogen data (mayoritas sampel berasal dari satu kelas), semakin rendah ketidakpastiannya, sehingga entropi mendekati 0.0 bit.',
+        wrong: 'Kurang tepat. Entropi mengukur ketidakmurnian (impurity). Jadi simpul yang sangat homogen memiliki ketidakmurnian rendah, yang berarti nilai entropinya mendekati nol.'
+      }
+    };
+
+    function checkQuiz(qNum, selected) {
+      const block = document.getElementById('quiz-block-' + qNum);
+      const feedback = document.getElementById('feedback-' + qNum);
+      const buttons = block.querySelectorAll('.quiz-option');
+      const data = explanations[qNum];
+
+      buttons.forEach(btn => {
+        btn.classList.remove('selected-correct', 'selected-wrong');
+        btn.disabled = true;
+      });
+
+      if (selected === data.correct) {
+        event.target.classList.add('selected-correct');
+        feedback.className = 'quiz-feedback show correct';
+        feedback.innerHTML = '<strong>Jawaban Benar!</strong> ' + data.text;
+      } else {
+        event.target.classList.add('selected-wrong');
+        feedback.className = 'quiz-feedback show wrong';
+        feedback.innerHTML = '<strong>Jawaban Belum Tepat.</strong> ' + data.wrong;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluasi Akhir Bab: Soal Analisis Essay Komprehensif First-Order Logic</title>
+<style>
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --border-color: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0284c7;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  body { background-color: var(--bg-color); color: var(--text-primary); padding: 18px; line-height: 1.6; font-size: 14px; }
+  .essay-card { max-width: 860px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3); }
+  .header { padding: 20px 24px; background: rgba(30, 41, 59, 0.9); border-bottom: 1px solid var(--border-color); }
+  .header h2 { font-size: 17px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .header p { font-size: 13px; color: var(--text-secondary); }
+  .content { padding: 24px; }
+  .essay-item { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--border-color); }
+  .essay-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .q-badge { display: inline-block; background: #0369a1; color: #e0f2fe; padding: 3px 10px; border-radius: 4px; font-weight: 600; font-size: 12px; margin-bottom: 10px; }
+  .q-title { font-size: 15px; font-weight: 600; color: #f1f5f9; margin-bottom: 10px; }
+  .q-desc { font-size: 13.5px; color: #cbd5e1; margin-bottom: 14px; background: #0f172a; padding: 12px 16px; border-radius: 8px; border-left: 4px solid var(--accent); }
+  .q-desc code { color: #38bdf8; font-family: monospace; background: #1e293b; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+  textarea { width: 100%; min-height: 150px; background: #0f172a; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; color: var(--text-primary); font-size: 13.5px; line-height: 1.5; resize: vertical; margin-bottom: 12px; }
+  textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
+  .btn-rubric { padding: 9px 18px; background: #334155; border: 1px solid #475569; color: var(--accent); border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-rubric:hover { background: #475569; color: #f8fafc; }
+  .rubric-box { margin-top: 14px; background: #0b1329; border: 1px solid #1e3a8a; border-radius: 8px; padding: 16px; display: none; }
+  .rubric-box.show { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+  .rubric-box h4 { font-size: 13.5px; color: #60a5fa; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .checklist { margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+  .check-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #e2e8f0; }
+  .check-item input { margin-top: 3px; accent-color: var(--accent); }
+  .model-ans { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #334155; font-size: 13px; color: #cbd5e1; }
+  .model-ans strong { color: #38bdf8; }
+  .model-ans pre { background: #0f172a; padding: 10px; border-radius: 6px; overflow-x: auto; margin: 8px 0; color: #93c5fd; font-family: monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="essay-card">
+  <div class="header">
+    <h2>📝 Evaluasi Analisis Komprehensif: First-Order Logic (FOL)</h2>
+    <p>Selesaikan 2 soal essay analitis mendalam berikut. Setelah mengetikkan argumen Anda, buka rubrik penilaian resmi untuk mengevaluasi kualitas penalaran logis Anda.</p>
+  </div>
+  <div class="content">
+    
+    <!-- SOAL 1 -->
+    <div class="essay-item">
+      <span class="q-badge">Soal Analisis 1</span>
+      <div class="q-title">Dekonstruksi Teori Model atas Jebakan Sintaksis Kuantor: Universal-Konjungsi vs Eksistensial-Implikasi</div>
+      <div class="q-desc">
+        Dalam rekayasa pengetahuan berbasis logika predikat, pemula sering melakukan dua kesalahan fatal:<br>
+        (1) Memasangkan kuantor universal (<code>∀</code>) dengan konjungsi (<code>∧</code>): <code>∀x (Mahasiswa(x) ∧ Genius(x))</code>.<br>
+        (2) Memasangkan kuantor eksistensial (<code>∃</code>) dengan implikasi (<code>⇒</code>): <code>∃x (Mahasiswa(x) ⇒ Genius(x))</code>.<br><br>
+        <strong>Tugas Analisis:</strong> Bedah secara matematis dan semantik menggunakan Teori Model (interpretasi domain objek <code>D</code> dan fungsi pemetaan nilai kebenaran). Buktikan mengapa formulasi (1) menghasilkan pernyataan yang terlalu restriktif/hampir pasti salah, dan buktikan mengapa formulasi (2) menghasilkan fenomena kebenaran hampa (<em>vacuous truth</em>) yang menjadikannya tidak bermakna sebagai representasi pengetahuan!
+      </div>
+      <textarea id="essay-ans-1" placeholder="Tuliskan dekonstruksi teoritis Anda di sini (jelaskan analisis himpunan model, anteseden False, dan dampak ontologisnya)..."></textarea>
+      <button class="btn-rubric" onclick="toggleRubric(1)">
+        <span>👁️</span> Buka Rubrik Penilaian & Model Solusi Resmi
+      </button>
+      
+      <div class="rubric-box" id="rubric-1">
+        <h4>📋 Checklist Evaluasi Diri (Rubrik Analitis):</h4>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox"> Menjelaskan bahwa <code>∀x (P(x) ∧ Q(x))</code> mengharuskan <em>setiap elemen di seluruh domain semesta D</em> memenuhi P(x) sekaligus Q(x).</label>
+          <label class="check-item"><input type="checkbox"> Mengidentifikasi bahwa keberadaan 1 objek saja di alam semesta yang bukan mahasiswa (misal: seekor kucing/batu) langsung menggagalkan seluruh kalimat universal.</label>
+          <label class="check-item"><input type="checkbox"> Menjelaskan tabel kebenaran implikasi <code>False ⇒ Apapun ≡ True</code> pada kasus <code>∃x (P(x) ⇒ Q(x))</code>.</label>
+          <label class="check-item"><input type="checkbox"> Menguraikan konsep <em>Vacuous Truth</em>: klausa eksistensial terpuaskan secara trivial oleh objek apa pun di luar subjek yang dituju.</label>
+        </div>
+        <div class="model-ans">
+          <strong>Sintesis Jawaban Model:</strong>
+          <p>1. <strong>Analisis Universal-Konjungsi (<code>∀x (M(x) ∧ G(x))</code>):</strong> Berdasarkan semantik FOL, kalimat terkuantifikasi universal bernilai True pada model <code>M</code> jika dan hanya jika untuk <em>setiap elemen d ∈ D</em>, pemetaan <code>(M(d) ∧ G(d)) = True</code>. Konjungsi hanya bernilai True jika kedua konjun bernilai True. Akibatnya, kalimat ini menuntut bahwa setiap entitas di alam semesta (termasuk mobil, planet, dan hewan) adalah mahasiswa dan sekaligus genius. Keberadaan satu objek non-mahasiswa di domain semesta langsung membuat kalimat bernilai False.</p>
+          <p>2. <strong>Analisis Eksistensial-Implikasi (<code>∃x (M(x) ⇒ G(x))</code>):</strong> Kalimat eksistensial bernilai True jika ada <em>setidaknya satu elemen d ∈ D</em> yang membuat <code>(M(d) ⇒ G(d)) = True</code>. Berdasarkan semantik implikasi material, <code>False ⇒ Q ≡ True</code>. Maka, jika terdapat objek <code>c</code> di mana <code>M(c) = False</code> (misalnya c adalah sebuah kursi), implikasi <code>M(c) ⇒ G(c)</code> menjadi <code>False ⇒ G(c)</code> yang secara otomatis bernilai True! Jadi, kalimat eksistensial ini bernilai True secara hampa (<em>vacuously true</em>) tanpa membuktikan apapun mengenai mahasiswa yang genius.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOAL 2 -->
+    <div class="essay-item">
+      <span class="q-badge">Soal Analisis 2</span>
+      <div class="q-title">Rekayasa Pengetahuan Terstruktur pada Domain Kinship & Mekanisme Eliminasi Kuantor (Skolemization)</div>
+      <div class="q-desc">
+        Dalam domain genealogi keluarga (<em>Kinship Domain</em>), agen cerdas harus mampu merepresentasikan hubungan kekerabatan tidak langsung dan melakukan penalaran otomatis.<br><br>
+        <strong>Tugas Analisis:</strong><br>
+        (a) Tuliskan definisi formal dalam First-Order Logic untuk relasi <code>Sepupu(x, y)</code> menggunakan predikat dasar <code>Orangtua(p, c)</code> dan <code>Saudara(s1, s2)</code>. Pastikan Anda menyertakan batasan non-refleksifitas bahwa seseorang bukan saudara dari dirinya sendiri (<code>ox ≠ oy</code> atau <code>x ≠ y</code>).<br>
+        (b) Uraikan bagaimana algoritma inferensi deduktif mentranslasikan kalimat terkuantifikasi eksistensial pada definisi perantara tersebut menjadi bentuk bebas kuantor melalui teknik <strong>Skolemization (Fungsi Skolem)</strong> dan jelaskan perbedaannya dengan <strong>Universal Instantiation</strong>!
+      </div>
+      <textarea id="essay-ans-2" placeholder="Tuliskan formula FOL lengkap untuk relasi Sepupu(x, y) dan dekonstruksi mekanisme Skolemization vs Universal Instantiation di sini..."></textarea>
+      <button class="btn-rubric" onclick="toggleRubric(2)">
+        <span>👁️</span> Buka Rubrik Penilaian & Model Solusi Resmi
+      </button>
+      
+      <div class="rubric-box" id="rubric-2">
+        <h4>📋 Checklist Evaluasi Diri (Rubrik Analitis):</h4>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox"> Menuliskan formula <code>Sepupu(x, y)</code> dengan mengikat orangtua masing-masing menggunakan kuantor eksistensial <code>∃ ox, oy</code>.</label>
+          <label class="check-item"><input type="checkbox"> Menyertakan syarat bahwa orangtua saling bersaudara <code>Saudara(ox, oy)</code> dan batasan non-identitas <code>ox ≠ oy</code> serta <code>x ≠ y</code>.</label>
+          <label class="check-item"><input type="checkbox"> Menjelaskan bahwa Universal Instantiation menggantikan variabel ∀ dengan sembarang ground term yang sudah ada di domain.</label>
+          <label class="check-item"><input type="checkbox"> Menjelaskan bahwa Skolemization menggantikan ∃ dengan simbol fungsi/konstanta unik baru yang bergantung pada variabel universal yang melingkupinya.</label>
+        </div>
+        <div class="model-ans">
+          <strong>Sintesis Jawaban Model:</strong>
+          <pre>∀x, y (Sepupu(x, y) ⇔ (x ≠ y ∧ ∃ox, oy (Orangtua(ox, x) ∧ Orangtua(oy, y) ∧ Saudara(ox, oy) ∧ ox ≠ oy)))</pre>
+          <p>1. <strong>Dekonstruksi Relasi Kinship:</strong> Dua individu x dan y adalah sepupu jika x bukan y, x memiliki orangtua ox, y memiliki orangtua oy, di mana ox dan oy adalah dua individu berbeda yang bersaudara kandung.</p>
+          <p>2. <strong>Skolemization vs Universal Instantiation:</strong></p>
+          <p>- <strong>Universal Instantiation (UI):</strong> Dari <code>∀v α</code>, kita dapat menyimpulkan <code>SUBST({v/g}, α)</code> untuk <em>sembarang</em> ground term <code>g</code>. Ini adalah operasi penurunan deduktif murni tanpa memperkenalkan entitas baru.</p>
+          <p>- <strong>Skolemization:</strong> Menghilangkan kuantor ∃ dalam bentuk normal konjungtif (CNF). Karena variabel eksistensial ox dan oy berada di bawah cakupan kuantor universal ∀x, y, keberadaan orangtua tersebut bergantung pada anak. Oleh karena itu, kita tidak dapat menggantinya dengan konstanta statis, melainkan dengan <strong>Fungsi Skolem</strong>: <code>ox = FatherOf(x)</code> atau <code>Parent1(x)</code>. Fungsi Skolem menghasilkan simbol unik baru yang merepresentasikan keberadaan objek tanpa harus mengetahui nama eksplisitnya.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function toggleRubric(id) {
+    const box = document.getElementById(`rubric-${id}`);
+    box.classList.toggle('show');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluasi Komprehensif Akhir Bab: Penelusuran Terbimbing (Informed Search)</title>
+<style>
+:root {
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #252538;
+  --bg-card: #2a2b3d;
+  --text-main: #cdd6f4;
+  --text-muted: #a6adc8;
+  --accent: #89b4fa;
+  --success: #a6e3a1;
+  --danger: #f38ba8;
+  --warning: #f9e2af;
+  --border: #45475a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { background-color: var(--bg-primary); color: var(--text-main); padding: 20px; line-height: 1.6; font-size: 14px; }
+.container { max-width: 800px; margin: 0 auto; }
+header { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.badge { font-size: 12px; background: #313244; color: var(--accent); padding: 4px 10px; border-radius: 6px; font-weight: 700; display: inline-block; margin-bottom: 8px; }
+h1 { font-size: 1.4rem; color: #fff; margin-bottom: 6px; }
+p.subtitle { color: var(--text-muted); font-size: 0.92rem; }
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.q-title { font-weight: 700; color: var(--warning); font-size: 0.95rem; margin-bottom: 8px; }
+.q-text { font-size: 1rem; color: #fff; margin-bottom: 14px; white-space: pre-line; }
+.essay-area {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+.essay-area:focus { border-color: var(--accent); outline: none; }
+.action-btn {
+  padding: 10px 18px;
+  background: #585b70;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.action-btn:hover { background: #6c7086; }
+.rubric-box {
+  display: none;
+  background: var(--bg-secondary);
+  border-left: 4px solid var(--warning);
+  padding: 16px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 14px;
+}
+.rubric-title { font-weight: 700; color: var(--warning); margin-bottom: 8px; font-size: 0.95rem; }
+.rubric-list { margin-left: 20px; font-size: 0.92rem; }
+.rubric-list li { margin-bottom: 6px; }
+.rubric-exp { margin-top: 10px; font-size: 0.9rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">KOM321 &bull; Evaluasi Komprehensif Kuliah 04</div>
+    <h1>Uji Kompetensi Akhir Bab: 2 Soal Analisis Essay</h1>
+    <p class="subtitle">Sintesis analitis mendalam: Dekonstruksi Kegagalan Greedy, Formulasi f(n) = g(n) + h(n), Syarat Admisibilitas & Konsistensi, serta Geometri Kontur Pencarian.</p>
+  </header>
+  <div id="essay-cards"></div>
+</div>
+<script>
+const essays = [{"title": "Dekonstruksi Kegagalan Greedy Search dan Keunggulan Unifikasi A*: Analisis Kasus Peta Romania dan Kontur Pencarian", "q": "Jelaskan mengapa algoritma Greedy Best-First Search, meskipun tampak intuitif dan cepat menuju tujuan, tidak menjamin kelengkapan maupun optimalitas. Gunakan studi kasus rute Peta Romania (Arad menuju Bucharest) untuk menunjukkan bagaimana Greedy tertipu oleh nilai heuristik lokal. Selanjutnya, jelaskan bagaimana A* Search menyelesaikan kelemahan tersebut melalui formulasi f(n) = g(n) + h(n), dan bandingkan bentuk geometris kontur pencarian antara UCS, Greedy, dan A*.", "rubrik": ["Analisis mekanisme Greedy Search: murni memprioritaskan forward cost f(n) = h(n) tanpa memedulikan akumulasi backward cost g(n).", "Dekonstruksi studi kasus Romania: Greedy memilih Arad -> Sibiu -> Fagaras -> Bucharest (jarak 450 km) karena h(Fagaras)=178 < h(Rimnicu Vilcea)=193, mengabaikan fakta bahwa rute via Rimnicu Vilcea dan Pitesti memiliki total jarak aktual 418 km (lebih pendek 32 km).", "Formulasi unifikasi A*: f(n) = g(n) + h(n) mengimbangi ambisi menuju tujuan h(n) dengan realitas biaya yang telah dihabiskan g(n).", "Komparasi kontur geometris: UCS menyebar melingkar simetris (radial), Greedy menukik tajam ke arah tujuan tapi rentan tersesat di jalan buntu, sedangkan A* mengembang elips terarah menuju tujuan sambil tetap mempertahankan proteksi optimalitas."], "exp": "Greedy Best-First Search gagal mencapai optimalitas karena ia bersikap 'rabun dekat' (myopic), hanya mengevaluasi estimasi jarak tersisa h(n) tanpa menghitung beban biaya riil g(n) yang telah dikeluarkan. Pada peta Romania, rute Arad ke Bucharest via Fagaras tampak memikat bagi Greedy karena h(Fagaras)=178 lebih kecil daripada h(Rimnicu Vilcea)=193. Akibatnya, Greedy mengabaikan jalur Rimnicu Vilcea-Pitesti yang sebenarnya 32 km lebih pendek secara total (418 km vs 450 km). A* Search menyelesaikan dilema ini dengan menyatukan backward cost g(n) dan forward estimate h(n) ke dalam f(n) = g(n) + h(n). Secara geometris, UCS menghasilkan kontur lingkaran konsentris simetris yang memboroskan komputasi ke segala arah, Greedy menghasilkan lintasan sempit agresif yang rentan terjebak jalan buntu, sedangkan A* menghasilkan kontur elips yang berorientasi langsung ke simpul tujuan (goal-directed) namun tetap melebar secukupnya untuk memastikan bahwa tidak ada alternatif jalur yang lebih murah terlewatkan."}, {"title": "Admissibility vs Inadmissibility: Mengapa Heuristik Optimistis Menjamin Solusi Optimal dan Kapan Konsistensi Dibutuhkan", "q": "Optimalitas A* sangat bergantung pada sifat fungsi heuristiknya. Jelaskan perbedaan mendasar antara heuristik admisibel (optimistis) dan inadmisibel (pesimistis). Buktikan mengapa heuristik pesimistis dapat merusak optimalitas A*, dan jelaskan mengapa algoritma A* mutlak tidak boleh berhenti ketika simpul tujuan pertama kali dimasukkan ke antrean (enqueue). Terakhir, jelaskan kapan syarat konsistensi (consistency / monotonicity) wajib dipenuhi pada pencarian graf (Graph Search).", "rubrik": ["Definisi matematis admisibilitas: 0 <= h(n) <= h*(n), di mana estimasi tidak pernah melebih-lebihkan biaya riil sebenarnya (bersifat optimistis).", "Analisis kegagalan akibat heuristik pesimistis: jika h(n) > h*(n), nilai f(n) pada simpul jalur optimal akan membengkak secara semu, memerangkapnya di dalam fringe sehingga A* memilih simpul tujuan suboptimal yang memiliki nilai f tampak lebih rendah.", "Rasionalisasi syarat penghentian (termination condition): pembuktian mengapa berhenti saat enqueue adalah kesalahan fatal (tujuan suboptimal dapat di-enqueue lebih awal sebelum jalur optimal selesai diperluas); A* wajib berhenti hanya saat goal di-dequeue / di-pop.", "Syarat konsistensi untuk Graph Search: ketaksamaan segitiga h(n) <= c(n, a, n') + h(n') menjamin f(n) non-decreasing, memastikan simpul yang sudah masuk explored set tidak pernah perlu dibuka kembali (no re-opening)."], "exp": "Heuristik admisibel adalah estimasi yang optimistis (h(n) <= h*(n)), artinya biaya aktual ke tujuan selalu minimal sebesar h(n). Jika heuristik bersifat pesimistis / inadmisibel (h(n) > h*(n)), estimasi biaya pada jalur optimal menjadi terlalu mahal. Akibatnya, simpul jalur terbaik tersebut 'terperangkap' di dasar antrean fringe, sementara simpul tujuan suboptimal yang kebetulan memiliki estimasi lebih rendah terpilih dan dieksekusi lebih dulu, merusak optimalitas. Terkait syarat terminasi, simpul tujuan dapat masuk ke antrean (enqueue) melalui jalur yang mahal sebelum jalur murah selesai diekspansi. Menghentikan pencarian saat enqueue akan mengunci solusi suboptimal tersebut. Oleh karena itu, A* hanya boleh berhenti saat simpul tujuan di-pop (dequeue), karena pada saat itu nilai f(Goal) dijamin merupakan biaya terkecil di seluruh fringe. Terakhir, pada Graph Search di mana simpul yang sudah dikunjungi dicatat di Explored Set, syarat admisibilitas saja belum cukup; heuristik harus konsisten (memenuhi triangle inequality: h(n) <= c + h(n')). Konsistensi menjamin bahwa nilai f(n) tidak pernah menurun sepanjang lintasan, sehingga ketika suatu keadaan pertama kali di-pop, jalur yang ditemukannya dijamin merupakan jalur terpendek optimal, menghilangkan kebutuhan komputasi mahal untuk membuka ulang (re-opening) simpul di Explored Set."}];
+const container = document.getElementById('essay-cards');
+essays.forEach((item, idx) => {
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  const rubricHtml = item.rubric.map(r => `<li>${r}</li>`).join('');
+  card.innerHTML = `
+    <div class="q-title">Soal Essay #${idx+1}: ${item.title}</div>
+    <div class="q-text">${item.q}</div>
+    <textarea class="essay-area" placeholder="Tuliskan rancangan argumentasi analitis Anda di sini..."></textarea>
+    <button class="action-btn" onclick="toggleRubric(${idx})">Buka Rubrik Kunci & Sintesis Resmi</button>
+    <div class="rubric-box" id="rubric-${idx}">
+      <div class="rubric-title">Poin Kunci Penilaian (Rubrik Akademis):</div>
+      <ul class="rubric-list">${rubricHtml}</ul>
+      <div class="rubric-exp"><strong>Sintesis Jawaban:</strong> ${item.exp}</div>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+function toggleRubric(idx) {
+  const b = document.getElementById(`rubric-${idx}`);
+  b.style.display = (b.style.display === 'block') ? 'none' : 'block';
+}
+</script>
+</body>
+</html>

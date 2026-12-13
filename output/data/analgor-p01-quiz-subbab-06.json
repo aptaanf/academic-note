@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "pertemuan": 1,
+    "subbab": 6,
+    "judul": "Suplemen Landasan Matematika Komputasi Lanjutan",
+    "heading_ref": "[[#6. Suplemen Landasan Matematika Komputasi Lanjutan]]"
+  },
+  "questions": [
+    {
+      "id": "p01s06q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa fungsi logaritma biner log₂ n secara alami muncul dalam analisis algoritme pencarian biner dan paradigma divide and conquer?",
+      "options": [
+        {
+          "text": "Karena seluruh komputer modern beroperasi menggunakan arsitektur bilangan desimal basis sepuluh yang otomatis dikonversi oleh compiler sistem.",
+          "correct": false,
+          "misconception": "Keliru: komputer beroperasi pada biner (basis 2), bukan desimal basis 10."
+        },
+        {
+          "text": "Karena fungsi logaritma merupakan kebalikan dari fungsi faktorial sehingga membatasi jumlah variabel lokal pada memori stack rekursif.",
+          "correct": false,
+          "misconception": "Miskonsepsi: kebalikan logaritma adalah fungsi eksponensial, bukan faktorial."
+        },
+        {
+          "text": "Karena operasi logaritma selalu dieksekusi dalam nol siklus waktu prosesor oleh unit aritmetika floating point mikroprosesor perangkat keras.",
+          "correct": false,
+          "misconception": "Klaim fiktif bahwa operasi logaritma tidak memakan waktu komputasi fisik."
+        },
+        {
+          "text": "Karena setiap tahapan eksekusi secara berulang membagi ruang pencarian atau ukuran masalah menjadi separuh bagian berukuran n/2 hingga tersisa basis 1.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Logaritma basis 2 muncul saat ukuran masalah berulang kali dibagi dua n -> n/2 -> n/4 ... hingga bernilai 1 dalam log₂ n langkah (lihat [[#6. Suplemen Landasan Matematika Komputasi Lanjutan]]).",
+      "ref": "[[#6. Suplemen Landasan Matematika Komputasi Lanjutan]]",
+      "verified": true
+    },
+    {
+      "id": "p01s06q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.3a",
+      "stem": "Variasi pohon kombinatorial LKP P1: Jika sebuah pohon ruang pencarian biner memiliki percabangan b = 2 dan kedalaman d = 4 (di mana akar berada pada kedalaman 0), berapakah jumlah total seluruh simpul (node) dalam pohon tersebut?",
+      "options": [
+        {
+          "text": "Tepat 31 simpul pohon komputasi",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Tepat 16 simpul pohon komputasi",
+          "correct": false,
+          "misconception": "Hanya menghitung simpul daun pada kedalaman terbawah (2⁴ = 16) dan melupakan simpul internal."
+        },
+        {
+          "text": "Tepat 63 simpul pohon komputasi",
+          "correct": false,
+          "misconception": "Kesalahan rumus deret geometri (menggunakan 2⁶ - 1 alih-alih 2⁵ - 1)."
+        },
+        {
+          "text": "Tepat 30 simpul pohon komputasi",
+          "correct": false,
+          "misconception": "Lupa menambahkan simpul akar pada tingkat 0 saat menjumlahkan deret biner."
+        }
+      ],
+      "explanation": "Total simpul pohon biner hingga kedalaman d=4 adalah Σ 2^i dari i=0 sampai 4 = 2^5 - 1 = 32 - 1 = 31 simpul (lihat [[#8.3 Soal 3: Pohon Keputusan Kombinatorial dan Analisis Percabangan]]).",
+      "ref": "[[#8.3 Soal 3: Pohon Keputusan Kombinatorial dan Analisis Percabangan]]",
+      "verified": true
+    },
+    {
+      "id": "p01s06q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Berdasarkan aproksimasi asimtotik dan sifat logaritma, manakah justifikasi matematis yang paling tepat mengapa fungsi log(n!) memiliki kelas kompleksitas Θ(n log n)?",
+      "options": [
+        {
+          "text": "Karena n! selalu identik dengan n pangkat n sehingga fungsi logaritma langsung menurunkan eksponen n menjadi konstanta pengali tunggal.",
+          "correct": false,
+          "misconception": "Miskonsepsi fatal: menganggap n! bernilai sama persis dengan n^n."
+        },
+        {
+          "text": "Karena deret faktorial selalu disederhanakan oleh compiler menjadi perkalian matriks identitas yang berukuran tetap n kali n pada memori.",
+          "correct": false,
+          "misconception": "Mencampuradukkan aljabar matriks fiktif dengan penurunan asimtotik faktorial."
+        },
+        {
+          "text": "Karena log(n!) = Σ log(i) dibatasi atas oleh n log(n) dan dibatasi bawah oleh penjumlahan separuh suku terakhir (n/2) log(n/2) yang bernilai Ω(n log n).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena batas bawah fungsi faktorial adalah konstan nol sehingga kelas asimtotiknya hanya ditentukan oleh fungsi batas atas n log n.",
+          "correct": false,
+          "misconception": "Mengabaikan pembuktian batas bawah (Omega) yang esensial untuk notasi Theta."
+        }
+      ],
+      "explanation": "Berdasarkan sifat Stirling atau batas deret: (n/2) log(n/2) <= log(n!) <= n log n, yang membuktikan bahwa log(n!) = Θ(n log n) (lihat [[#6. Suplemen Landasan Matematika Komputasi Lanjutan]]).",
+      "ref": "[[#6. Suplemen Landasan Matematika Komputasi Lanjutan]]",
+      "verified": true
+    },
+    {
+      "id": "p01s06q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.3a",
+      "stem": "Variasi pohon keputusan LKP P1: Suatu pohon memiliki faktor percabangan b = 3 dan kedalaman d = 3 (akar pada kedalaman 0). Berapakah jumlah total seluruh simpul (node) dalam pohon tersebut?",
+      "answer": "40",
+      "accepted": [
+        "40",
+        "40 simpul",
+        "40 node"
+      ],
+      "explanation": "Total simpul adalah (3^(3+1) - 1) / (3 - 1) = (81 - 1) / 2 = 80 / 2 = 40 simpul (lihat [[#8.3 Soal 3: Pohon Keputusan Kombinatorial dan Analisis Percabangan]]).",
+      "ref": "[[#8.3 Soal 3: Pohon Keputusan Kombinatorial dan Analisis Percabangan]]",
+      "verified": true
+    },
+    {
+      "id": "p01s06q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Berapakah nilai eksak dari logaritma biner basis dua log₂(512)?",
+      "answer": "9",
+      "accepted": [
+        "9",
+        "9.0"
+      ],
+      "explanation": "Karena 2^9 = 512, maka nilai log₂(512) = 9 (lihat [[#6. Suplemen Landasan Matematika Komputasi Lanjutan]]).",
+      "ref": "[[#6. Suplemen Landasan Matematika Komputasi Lanjutan]]",
+      "verified": true
+    }
+  ]
+}

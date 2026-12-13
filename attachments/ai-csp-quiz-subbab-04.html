@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Interaktif Subbab 4: Penyaringan dan Propagasi Kendala: Forward Checking dan AC-3</title>
+<style>
+:root {
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #252538;
+  --bg-card: #2a2b3d;
+  --text-main: #cdd6f4;
+  --text-muted: #a6adc8;
+  --accent: #89b4fa;
+  --success: #a6e3a1;
+  --danger: #f38ba8;
+  --warning: #f9e2af;
+  --border: #45475a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { background-color: var(--bg-primary); color: var(--text-main); padding: 16px; line-height: 1.5; font-size: 14px; }
+.quiz-container { max-width: 720px; margin: 0 auto; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+header { padding: 16px 20px; border-bottom: 1px solid var(--border); background: #181825; display: flex; justify-content: space-between; align-items: center; }
+.badge { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; background: #313244; color: var(--accent); padding: 4px 8px; border-radius: 6px; font-weight: 700; }
+.score-box { font-weight: 700; color: var(--accent); font-size: 14px; background: #313244; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border); }
+.tabs { display: flex; border-bottom: 1px solid var(--border); background: #181825; }
+.tab-btn { flex: 1; padding: 12px; background: transparent; border: none; color: var(--text-muted); font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; font-size: 13px; }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--bg-secondary); }
+.tab-content { display: none; padding: 20px; }
+.tab-content.active { display: block; }
+.q-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 14px; }
+.q-num { font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.q-text { font-size: 13.5px; color: #fff; margin-bottom: 12px; font-weight: 500; }
+.btn-group { display: flex; gap: 10px; }
+.tf-btn { flex: 1; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border); background: #313244; color: #fff; font-weight: 600; cursor: pointer; transition: all 0.2s; font-size: 13px; }
+.tf-btn:hover:not(:disabled) { border-color: var(--accent); background: #45475a; }
+.tf-btn.selected-correct { background: rgba(166, 227, 161, 0.2) !important; border-color: var(--success) !important; color: var(--success) !important; }
+.tf-btn.selected-wrong { background: rgba(243, 139, 168, 0.2) !important; border-color: var(--danger) !important; color: var(--danger) !important; }
+.input-row { display: flex; gap: 8px; }
+.sa-input { flex: 1; padding: 8px 12px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; color: #fff; font-size: 13px; }
+.sa-input:focus { border-color: var(--accent); outline: none; }
+.submit-btn { padding: 8px 16px; background: var(--accent); color: #11111b; font-weight: 700; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.submit-btn:hover:not(:disabled) { opacity: 0.9; }
+.feedback-box { margin-top: 10px; padding: 10px; border-radius: 6px; font-size: 12.5px; display: none; }
+.feedback-box.correct { background: rgba(166, 227, 161, 0.15); border: 1px solid var(--success); color: var(--success); }
+.feedback-box.wrong { background: rgba(243, 139, 168, 0.15); border: 1px solid var(--danger); color: var(--danger); }
+.exp-text { margin-top: 6px; color: var(--text-main); font-size: 12px; border-top: 1px dashed var(--border); padding-top: 6px; }
+</style>
+</head>
+<body>
+<div class="quiz-container">
+  <header>
+    <div class="badge">Subbab 4 &bull; CSP</div>
+    <div class="score-box" id="score-display">Skor: 0 / 5</div>
+  </header>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">🔘 Benar / Salah (3 Soal)</button>
+    <button class="tab-btn" onclick="switchTab(1)">✏️ Isian Singkat (2 Soal)</button>
+  </div>
+  <div class="tab-content active" id="tab-tf"></div>
+  <div class="tab-content" id="tab-sa"></div>
+</div>
+<script>
+const tfQuestions = [{"id": "tf1", "q": "Forward checking memangkas nilai-nilai dari domain variabel yang belum bertugas jika nilai tersebut berkonflik dengan variabel yang baru saja diberi nilai.", "ans": "Benar", "exp": "Forward checking melacak sisa domain legal untuk variabel yang belum bertugas dan mencoret nilai yang melanggar kendala dengan penugasan saat ini."}, {"id": "tf2", "q": "Forward checking mampu mendeteksi seluruh kegagalan masa depan secara sempurna sehingga tidak memerlukan penelusuran mundur lagi.", "ans": "Salah", "exp": "Forward checking hanya mendeteksi kegagalan langsung saat suatu domain menjadi kosong. Ia tidak mampu mendeteksi kegagalan relasi antar-variabel yang belum bertugas (misal dua tetangga yang sama-sama hanya menyisakan satu warna yang sama)."}, {"id": "tf3", "q": "Dalam aturan konsistensi busur tunggal X -> Y, nilai x dihapus dari domain kepala (head Y) jika tidak ada pasangan yang cocok di ekor (tail X).", "ans": "Salah", "exp": "Terbalik: Sesuai aturan arc consistency, nilai x dihapus dari EKOR (tail X), bukan kepala! 'Delete from the tail!' jika tidak ada y di domain Y yang memenuhi kendala."}];
+const saQuestions = [{"id": "sa1", "q": "Algoritma propagasi kendala paling populer untuk menegakkan konsistensi busur (arc consistency) pada seluruh CSP biner dinamakan algoritma ...", "ans": "AC-3 (Arc Consistency Algorithm #3)", "keywords": ["ac-3", "ac3", "ac 3"], "exp": "AC-3 mengelola antrean seluruh busur kendala dan memperbarui domain secara berantai hingga seluruh busur konsisten."}, {"id": "sa2", "q": "Jika jumlah variabel adalah n dan ukuran domain maksimum adalah d, maka batas atas kompleksitas waktu terburuk dari algoritma AC-3 adalah ordo O(...).", "ans": "O(n^2 * d^3) atau O(c * d^3)", "keywords": ["n^2 d^3", "n^2*d^3", "c d^3", "cd^3", "n^2d^3", "o(n^2 d^3)", "o(n^2*d^3)"], "exp": "Setiap busur dari c kendala biner (c <= n^2) dapat dimasukkan kembali ke antrean maksimal d kali, dan setiap pengujian memakan waktu d^2, menghasilkan O(c * d^3) = O(n^2 * d^3)."}];
+let answersState = {};
+
+function renderQuestions() {
+  const tfContainer = document.getElementById('tab-tf');
+  tfContainer.innerHTML = tfQuestions.map((q, idx) => `
+    <div class="q-card" id="card-${q.id}">
+      <div class="q-num">Soal ${idx + 1} (Benar / Salah)</div>
+      <div class="q-text">${q.q}</div>
+      <div class="btn-group">
+        <button class="tf-btn" onclick="answerTF('${q.id}', 'Benar')">Benar</button>
+        <button class="tf-btn" onclick="answerTF('${q.id}', 'Salah')">Salah</button>
+      </div>
+      <div class="feedback-box" id="fb-${q.id}">
+        <div class="fb-status" id="fb-st-${q.id}"></div>
+        <div class="exp-text"><strong>Pembahasan:</strong> ${q.exp}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const saContainer = document.getElementById('tab-sa');
+  saContainer.innerHTML = saQuestions.map((q, idx) => `
+    <div class="q-card" id="card-${q.id}">
+      <div class="q-num">Soal ${idx + 4} (Isian Singkat)</div>
+      <div class="q-text">${q.q}</div>
+      <div class="input-row">
+        <input type="text" class="sa-input" id="in-${q.id}" placeholder="Ketik kata kunci jawaban..." onkeypress="handleEnter(event, '${q.id}')">
+        <button class="submit-btn" onclick="checkSA('${q.id}')">Periksa</button>
+      </div>
+      <div class="feedback-box" id="fb-${q.id}">
+        <div class="fb-status" id="fb-st-${q.id}"></div>
+        <div class="exp-text"><strong>Kunci Jawaban:</strong> ${q.ans}<br/><strong>Pembahasan:</strong> ${q.exp}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function handleEnter(e, qid) {
+  if (e.key === 'Enter') checkSA(qid);
+}
+
+function answerTF(qid, chosen) {
+  if (answersState[qid] !== undefined) return;
+  const q = tfQuestions.find(item => item.id === qid);
+  const isCorrect = (chosen.toLowerCase() === q.ans.toLowerCase());
+  answersState[qid] = isCorrect;
+
+  const card = document.getElementById(`card-${qid}`);
+  const btns = card.querySelectorAll('.tf-btn');
+  btns.forEach(btn => {
+    btn.disabled = true;
+    if (btn.innerText.trim() === chosen) {
+      btn.className += isCorrect ? ' selected-correct' : ' selected-wrong';
+    }
+  });
+
+  const fb = document.getElementById(`fb-${qid}`);
+  const fbSt = document.getElementById(`fb-st-${qid}`);
+  fb.className = 'feedback-box ' + (isCorrect ? 'correct' : 'wrong');
+  fbSt.innerHTML = isCorrect ? '✅ <strong>Benar!</strong> Jawaban Anda tepat.' : `❌ <strong>Kurang Tepat!</strong> Jawaban seharusnya adalah <strong>${q.ans}</strong>.`;
+  fb.style.display = 'block';
+
+  updateScore();
+}
+
+function checkSA(qid) {
+  if (answersState[qid] !== undefined) return;
+  const q = saQuestions.find(item => item.id === qid);
+  const inputEl = document.getElementById(`in-${qid}`);
+  const val = inputEl.value.trim().toLowerCase();
+  if (!val) return;
+
+  const isCorrect = q.keywords.some(kw => val.includes(kw.toLowerCase()));
+  answersState[qid] = isCorrect;
+  inputEl.disabled = true;
+
+  const fb = document.getElementById(`fb-${qid}`);
+  const fbSt = document.getElementById(`fb-st-${qid}`);
+  fb.className = 'feedback-box ' + (isCorrect ? 'correct' : 'wrong');
+  fbSt.innerHTML = isCorrect ? '✅ <strong>Tepat Sekali!</strong> Pemahaman konsep Anda sangat akurat.' : '❌ <strong>Belum Tepat!</strong> Simak kunci dan pembahasan di bawah:';
+  fb.style.display = 'block';
+
+  updateScore();
+}
+
+function updateScore() {
+  let total = 0;
+  for (const k in answersState) {
+    if (answersState[k]) total++;
+  }
+  document.getElementById('score-display').innerText = `Skor: ${total} / 5`;
+}
+
+function switchTab(idx) {
+  const tabs = document.querySelectorAll('.tab-btn');
+  tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
+  document.getElementById('tab-tf').classList.toggle('active', idx === 0);
+  document.getElementById('tab-sa').classList.toggle('active', idx === 1);
+}
+
+renderQuestions();
+</script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal K8 AI: Inference (Salinan UAS AI 2021)</title>
+<style>
+:root {
+  --bg-primary: var(--obsidian-bg, #1e1e2e);
+  --bg-secondary: #252538;
+  --bg-card: #2a2a40;
+  --bg-hover: #333350;
+  --text-primary: var(--obsidian-text, #cdd6f4);
+  --text-muted: #a6adc8;
+  --accent: #89b4fa;
+  --accent-strong: #74c7ec;
+  --success: #a6e3a1;
+  --success-bg: rgba(166, 227, 161, 0.12);
+  --warning: #f9e2af;
+  --warning-bg: rgba(249, 226, 175, 0.12);
+  --danger: #f38ba8;
+  --mauve: #cba6f7;
+  --border: var(--obsidian-border, #45475a);
+  --btn-text: #11111b;
+  --code-bg: #181825;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="light"] {
+  --bg-primary: #eff1f5;
+  --bg-secondary: #e6e9ef;
+  --bg-card: #ffffff;
+  --bg-hover: #dce0e8;
+  --text-primary: #4c4f69;
+  --text-muted: #6c6f85;
+  --accent: #1e66f5;
+  --accent-strong: #209fb5;
+  --success: #40a02b;
+  --success-bg: rgba(64, 160, 43, 0.10);
+  --warning: #df8e1d;
+  --warning-bg: rgba(223, 142, 29, 0.10);
+  --danger: #d20f39;
+  --mauve: #8839ef;
+  --border: #ccd0da;
+  --btn-text: #ffffff;
+  --code-bg: #f4f6fa;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 18px;
+  line-height: 1.65;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container { max-width: 900px; margin: 0 auto; }
+
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+
+.badge {
+  display: inline-block;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge.source {
+  color: var(--mauve);
+  border-color: var(--mauve);
+}
+
+.badge.format {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+h1 { font-size: 1.35rem; margin-bottom: 4px; font-weight: 700; }
+p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+.theme-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 7px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.theme-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+
+.status-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status-left { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.status-pill {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+
+.status-pill.saved { color: var(--warning); border-color: var(--warning); background: var(--warning-bg); }
+.status-pill.opened { color: var(--success); border-color: var(--success); background: var(--success-bg); }
+
+.status-hint { font-size: 0.84rem; color: var(--text-muted); }
+
+.reset-btn {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.q-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--accent-strong);
+  border: 1px solid var(--border);
+}
+
+.q-tag.ref { color: var(--mauve); }
+
+.q-stem { font-size: 0.98rem; }
+.q-stem .section-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+.q-stem p { margin-bottom: 10px; }
+.q-stem ol {
+  margin: 8px 0 14px 22px;
+}
+.q-stem ol li { margin-bottom: 4px; }
+
+.subq-list {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.subq-list p { margin-bottom: 6px; }
+.subq-list p:last-child { margin-bottom: 0; }
+
+.workspace-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
+textarea.essay-input {
+  width: 100%;
+  min-height: 190px;
+  background: var(--code-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+textarea.essay-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.action-row {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.primary-btn:hover { opacity: 0.9; }
+
+.feedback-box {
+  display: none;
+  margin-top: 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--success);
+  border-radius: 10px;
+  padding: 18px;
+}
+.feedback-box.visible { display: block; }
+
+.fb-header {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fb-block { margin-bottom: 16px; }
+.fb-block:last-child { margin-bottom: 0; }
+.fb-block h3 {
+  font-size: 0.95rem;
+  color: var(--accent-strong);
+  margin-bottom: 8px;
+}
+.fb-block p, .fb-block li { font-size: 0.92rem; }
+.fb-block ul, .fb-block ol { margin-left: 20px; margin-top: 6px; }
+.fb-block li { margin-bottom: 5px; }
+
+pre.math-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  margin: 8px 0;
+  color: var(--text-primary);
+}
+
+table.rubric-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+table.rubric-table th, table.rubric-table td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+table.rubric-table th {
+  background: var(--bg-card);
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="badge-row">
+        <span class="badge">Kecerdasan Buatan (KOM321)</span>
+        <span class="badge">K8: Inference (PL &amp; FOL)</span>
+        <span class="badge format">1 Soal Esai</span>
+        <span class="badge source">Salinan UAS AI 2021</span>
+      </div>
+      <h1>Evaluasi Bab K8: Inference First-Order Logic</h1>
+      <p class="subtitle">Salinan langsung 1 soal esai dari arsip UAS sesuai Protokol 02 (1 Bab = 1 Soal Esai).</p>
+    </div>
+    <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">Mode Terang</button>
+  </header>
+
+  <div class="status-banner">
+    <div class="status-left">
+      <span class="status-pill" id="status-pill">Status: Belum Dijawab</span>
+      <span class="status-hint" id="status-hint">Tulis draf FOPL dan pembuktian resolusi Anda sebelum membuka kunci.</span>
+    </div>
+    <button class="reset-btn" onclick="resetEssay()">Reset Jawaban</button>
+  </div>
+
+  <article class="question-card">
+    <div class="q-meta">
+      <span class="q-tag">Soal Esai Bab K8 (Utuh Bagian A &amp; B)</span>
+      <span class="q-tag ref">Sumber: UAS AI 2021.pdf &bull; Bagian Inference FOL</span>
+    </div>
+
+    <div class="q-stem">
+      <h2 class="section-title">Inference FOL</h2>
+      <p>Diketahui kaidah pengetahuan sebagai berikut:</p>
+      <ol>
+        <li>Ani menyukai seluruh jenis makanan</li>
+        <li>Tempe dan Tahu adalah jenis makanan</li>
+        <li>Ani makan Coklat dan masih hidup</li>
+        <li>Apapun yang dimakan oleh siapa saja dan masih hidup adalah makanan</li>
+      </ol>
+      <div class="subq-list">
+        <p><strong>A.</strong> Ubah pernyataan kaidah diatas ke dalam bentuk First Order Predicate Logic (FOPL)</p>
+        <p><strong>B.</strong> Buktikan dengan menggunakan teknik inferensi Resolusi untuk menjelaskan bahwa Ani menyukai Coklat</p>
+      </div>
+    </div>
+
+    <label class="workspace-label" for="essay-draft">Draf Jawaban Esai Mandiri (FOPL, Konversi CNF, &amp; Langkah Resolusi):</label>
+    <textarea class="essay-input" id="essay-draft" placeholder="Tuliskan definisi predikat, kalimat FOPL (A), bentuk CNF + negasi goal, dan langkah resolusi hingga klausa kosong □ (B)..."></textarea>
+
+    <div class="action-row">
+      <button class="primary-btn" id="toggle-key-btn" onclick="toggleAnswerKey()">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+    </div>
+
+    <div class="feedback-box" id="feedback-box">
+      <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Rubrik Pembahasan</h2>
+
+      <div class="fb-block">
+        <h3>Bagian A &mdash; Representasi First Order Predicate Logic (FOPL)</h3>
+        <p><strong>Definisi Predikat &amp; Konstanta:</strong></p>
+        <ul>
+          <li><code>Makanan(x)</code> : <em>x</em> adalah jenis makanan</li>
+          <li><code>Suka(x, y)</code> : <em>x</em> menyukai <em>y</em></li>
+          <li><code>Makan(x, y)</code> : <em>x</em> memakan <em>y</em></li>
+          <li><code>Hidup(x)</code> : <em>x</em> masih hidup</li>
+          <li><strong>Konstanta:</strong> <code>Ani</code>, <code>Tempe</code>, <code>Tahu</code>, <code>Coklat</code></li>
+        </ul>
+        <pre class="math-block">1. ∀x (Makanan(x) ⇒ Suka(Ani, x))
+2. Makanan(Tempe) ∧ Makanan(Tahu)
+3. Makan(Ani, Coklat) ∧ Hidup(Ani)
+4. ∀x ∀y ((Makan(x, y) ∧ Hidup(x)) ⇒ Makanan(y))
+
+Target / Query (α): Suka(Ani, Coklat)</pre>
+      </div>
+
+      <div class="fb-block">
+        <h3>Bagian B &mdash; Pembuktian Menggunakan Teknik Inferensi Resolusi</h3>
+        <p><strong>Langkah 1: Konversi Basis Pengetahuan (KB) ke Bentuk CNF</strong> (eliminasi <code>⇒</code> menjadi <code>¬A ∨ B</code>, pecah konjungsi <code>∧</code> menjadi klausa terpisah, dan standardisasi nama variabel):</p>
+        <pre class="math-block">(K1)  ¬Makanan(x₁) ∨ Suka(Ani, x₁)
+(K2a) Makanan(Tempe)
+(K2b) Makanan(Tahu)
+(K3a) Makan(Ani, Coklat)
+(K3b) Hidup(Ani)
+(K4)  ¬Makan(x₂, y₂) ∨ ¬Hidup(x₂) ∨ Makanan(y₂)</pre>
+
+        <p><strong>Langkah 2: Negasikan Kalimat Tujuan (¬α) untuk Proof by Contradiction:</strong></p>
+        <pre class="math-block">(K5)  ¬Suka(Ani, Coklat)</pre>
+
+        <p><strong>Langkah 3: Resolusi Bertahap dengan Unifikasi (MGU):</strong></p>
+        <pre class="math-block">1. Resolusi (K1) &amp; (K5) dengan substitusi {x₁ / Coklat}:
+      [¬Makanan(x₁) ∨ Suka(Ani, x₁)]  +  [¬Suka(Ani, Coklat)]
+   ⇒ (K6) ¬Makanan(Coklat)
+
+2. Resolusi (K4) &amp; (K6) dengan substitusi {y₂ / Coklat}:
+      [¬Makan(x₂, y₂) ∨ ¬Hidup(x₂) ∨ Makanan(y₂)]  +  [¬Makanan(Coklat)]
+   ⇒ (K7) ¬Makan(x₂, Coklat) ∨ ¬Hidup(x₂)
+
+3. Resolusi (K3a) &amp; (K7) dengan substitusi {x₂ / Ani}:
+      [Makan(Ani, Coklat)]  +  [¬Makan(x₂, Coklat) ∨ ¬Hidup(x₂)]
+   ⇒ (K8) ¬Hidup(Ani)
+
+4. Resolusi (K3b) &amp; (K8):
+      [Hidup(Ani)]  +  [¬Hidup(Ani)]
+   ⇒ □ (Empty Clause / Kontradiksi)</pre>
+        <p><strong>Kesimpulan:</strong> Karena <code>KB ∧ ¬Suka(Ani, Coklat)</code> menghasilkan klausa kosong (<code>□</code>), maka <code>KB ∧ ¬α</code> bersifat <em>unsatisfiable</em>. Dengan demikian terbukti bahwa <strong>KB ⊨ Suka(Ani, Coklat)</strong> (Ani menyukai Coklat).</p>
+      </div>
+
+      <div class="fb-block">
+        <h3>Rubrik Penilaian Mandiri</h3>
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>Komponen Evaluasi</th>
+              <th>Bobot</th>
+              <th>Kriteria Kunci</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bagian A: Translasi ke FOPL</td>
+              <td>40%</td>
+              <td>Predikat &amp; konstanta konsisten; kuantor universal <code>∀</code> dan implikasi <code>⇒</code> tepat pada kaidah 1 dan 4.</td>
+            </tr>
+            <tr>
+              <td>Bagian B1: Konversi CNF &amp; Negasi Goal</td>
+              <td>25%</td>
+              <td>Semua implikasi diubah ke disjungsi literal (<code>K1–K4</code>), variabel distandardisasi, dan <code>¬Suka(Ani, Coklat)</code> ditambahkan.</td>
+            </tr>
+            <tr>
+              <td>Bagian B2: Resolusi &amp; Unifikasi</td>
+              <td>35%</td>
+              <td>Setiap langkah resolusi mencantumkan pasangan klausa, substitusi unifikasi (<code>{x₁/Coklat}</code>, <code>{y₂/Coklat}</code>, <code>{x₂/Ani}</code>), hingga mencapai klausa kosong <code>□</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script>
+const STORAGE_DRAFT_KEY = "k8-inference-essay-draft";
+const STORAGE_THEME_KEY = "k8-inference-soal-theme";
+let keyVisible = false;
+
+function initTheme() {
+  const saved = localStorage.getItem(STORAGE_THEME_KEY);
+  if (saved === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  if (isLight) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem(STORAGE_THEME_KEY, "dark");
+    document.getElementById("theme-toggle").textContent = "Mode Terang";
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem(STORAGE_THEME_KEY, "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function updateStatus() {
+  const draft = document.getElementById("essay-draft").value.trim();
+  const pill = document.getElementById("status-pill");
+  const hint = document.getElementById("status-hint");
+
+  pill.classList.remove("saved", "opened");
+  if (keyVisible) {
+    pill.textContent = "Status: Kunci Dibuka";
+    pill.classList.add("opened");
+    hint.textContent = "Bandingkan jawaban Anda dengan kunci terverifikasi dan rubrik di bawah.";
+  } else if (draft.length > 0) {
+    pill.textContent = "Status: Draf Tersimpan";
+    pill.classList.add("saved");
+    hint.textContent = "Draf jawaban tersimpan otomatis di browser. Buka kunci jika sudah siap.";
+  } else {
+    pill.textContent = "Status: Belum Dijawab";
+    hint.textContent = "Tulis draf FOPL dan pembuktian resolusi Anda sebelum membuka kunci.";
+  }
+}
+
+function toggleAnswerKey() {
+  keyVisible = !keyVisible;
+  const box = document.getElementById("feedback-box");
+  const btn = document.getElementById("toggle-key-btn");
+  box.classList.toggle("visible", keyVisible);
+  btn.textContent = keyVisible
+    ? "Sembunyikan Kunci & Rubrik Pembahasan"
+    : "Tampilkan Kunci & Rubrik Pembahasan";
+  updateStatus();
+}
+
+function resetEssay() {
+  document.getElementById("essay-draft").value = "";
+  localStorage.removeItem(STORAGE_DRAFT_KEY);
+  if (keyVisible) {
+    toggleAnswerKey();
+  } else {
+    updateStatus();
+  }
+}
+
+function initEssay() {
+  const textarea = document.getElementById("essay-draft");
+  const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEY);
+  if (savedDraft) {
+    textarea.value = savedDraft;
+  }
+  textarea.addEventListener("input", () => {
+    localStorage.setItem(STORAGE_DRAFT_KEY, textarea.value);
+    updateStatus();
+  });
+  updateStatus();
+}
+
+initTheme();
+initEssay();
+</script>
+</body>
+</html>

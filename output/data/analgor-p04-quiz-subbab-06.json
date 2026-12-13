@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "pertemuan": 4,
+    "subbab": 6,
+    "judul": "Gelung Bersarang dengan Batas Multivariat: Kompleksitas $\\Theta(nm)$",
+    "heading_ref": "[[#6. Gelung Bersarang dengan Batas Multivariat: Kompleksitas $\\Theta(nm)$]]"
+  },
+  "questions": [
+    {
+      "id": "p04s06q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa dalam analisis algoritme dengan masukan multivariat berukuran n × m (misalnya matriks atau citra digital), analis tidak boleh langsung mengasumsikan kompleksitasnya sebagai Θ(n²)?",
+      "options": [
+        {
+          "text": "Karena bahasa pemrograman modern seperti C dan Python selalu mewajibkan matriks dialokasikan sebagai larik satu dimensi flat.",
+          "correct": false,
+          "misconception": "Mengaitkan representasi memori linier dengan batasan matematika asimtotik multivariat."
+        },
+        {
+          "text": "Karena indeks kolom m selalu bernilai eksponensial terhadap baris n pada seluruh struktur data tabel hash memori komputer.",
+          "correct": false,
+          "misconception": "Mengasumsikan relasi eksponensial tanpa dasar pada dimensi matriks."
+        },
+        {
+          "text": "Karena perkalian dua variabel independen n dan m melanggar kaidah penulisan notasi Big-O menurut standar IEEE komputasi.",
+          "correct": false,
+          "misconception": "Notasi multivariat Big-O(nm) sepenuhnya sah dan standar dalam ilmu komputer."
+        },
+        {
+          "text": "Karena n dan m dapat bertumbuh dengan laju berbeda secara independen (misalnya m bernilai konstan atau m jauh lebih besar dari n).",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Pada masukan multivariat, n dan m adalah dua parameter independen. Jika m bernilai konstan k, kompleksitasnya menjadi Θ(n); jika m = Θ(n²), kompleksitasnya menjadi Θ(n³). Oleh karena itu, kita tidak boleh mengasumsikan n = m tanpa keterangan spesifik (lihat [[#6.1 Analisis Dimensi Masukan Berbeda: $n$ Baris vs $m$ Kolom]]).",
+      "ref": "[[#6.1 Analisis Dimensi Masukan Berbeda: $n$ Baris vs $m$ Kolom]]",
+      "verified": true
+    },
+    {
+      "id": "p04s06q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian B no.10",
+      "stem": "Variasi LKP P4: Tinjau algoritme pemfilteran citra berikut:\nfor (int i = 0; i < 2*n; i++) {\n    for (int j = 0; j < 3*m; j++) {\n        filter(i, j); // Operasi O(1)\n    }\n}\nBerapakah total frekuensi operasi 'filter(i, j)' dan kelas kompleksitas asimtotiknya?",
+      "options": [
+        {
+          "text": "T(n, m) = 6nm kali eksekusi, dengan kelas kompleksitas asimtotik Θ(nm) secara multivariat.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "T(n, m) = 5nm kali eksekusi, dengan kelas kompleksitas asimtotik Θ(n + m) berdasarkan aturan penjumlahan.",
+          "correct": false,
+          "misconception": "Menjumlahkan koefisien 2+3=5 dan menerapkan aturan ADD padahal gelung bersarang MULTIPLY."
+        },
+        {
+          "text": "T(n, m) = 6n² kali eksekusi, dengan kelas kompleksitas asimtotik Θ(n²) karena menganggap dimensi m sama dengan n.",
+          "correct": false,
+          "misconception": "Mengabaikan variabel independen m dan menyamaratakannya menjadi n."
+        },
+        {
+          "text": "T(n, m) = 6m² kali eksekusi, dengan kelas kompleksitas asimtotik Θ(m²) akibat dominasi parameter kolom citra.",
+          "correct": false,
+          "misconception": "Mengabaikan variabel independen n."
+        }
+      ],
+      "explanation": "Gelung luar berulang 2n kali dan gelung dalam berulang 3m kali secara independen. Berdasarkan aturan perkalian (MULTIPLY), total eksekusi adalah 2n * 3m = 6nm kali. Karena konstanta 6 diabaikan dalam batas ketat, kompleksitasnya adalah Θ(nm) (lihat [[#6.1 Analisis Dimensi Masukan Berbeda: $n$ Baris vs $m$ Kolom]]).",
+      "ref": "[[#6.1 Analisis Dimensi Masukan Berbeda: $n$ Baris vs $m$ Kolom]]",
+      "verified": true
+    },
+    {
+      "id": "p04s06q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Sebuah algoritme memiliki kompleksitas awal Θ(nm). Jika diketahui bahwa masukan matriks selalu memiliki relasi dimensi kolom m = Θ(n²), manakah pernyataan yang paling tepat?",
+      "options": [
+        {
+          "text": "Kompleksitas algoritme tetap mutlak ditulis Θ(nm) dan tidak boleh diubah menjadi notasi variabel tunggal dalam kondisi apa pun.",
+          "correct": false,
+          "misconception": "Jika relasi m terhadap n diketahui, kita dapat dan harus mensubstitusikannya menjadi fungsi satu variabel."
+        },
+        {
+          "text": "Kompleksitas algoritme dapat disederhanakan menjadi fungsi variabel tunggal Θ(n³) setelah mensubstitusikan m = Θ(n²).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kompleksitas algoritme berubah menjadi Θ(n² log n) karena perbedaan rasio pertambahan antar dimensi matriks.",
+          "correct": false,
+          "misconception": "Menduga munculnya faktor logaritma tanpa ada pembagian biner."
+        },
+        {
+          "text": "Kompleksitas algoritme turun menjadi linear Θ(n) karena dominasi baris membatalkan pertumbuhan kolom pada arsitektur GPU.",
+          "correct": false,
+          "misconception": "Substitusi m=n^2 meningkatkan kompleksitas, bukan menurunkannya."
+        }
+      ],
+      "explanation": "Ketika relasi antara dua variabel masukan diketahui secara definitif (misalnya m = Θ(n²)), analis dapat mensubstitusikan m ke dalam fungsi multivariat: Θ(n * m) = Θ(n * n²) = Θ(n³) (lihat [[#6.2 Transisi ke Variabel Tunggal: Kapan $\\Theta(nm) = \\Theta(n^2)$?]]).",
+      "ref": "[[#6.2 Transisi ke Variabel Tunggal: Kapan $\\Theta(nm) = \\Theta(n^2)$?]]",
+      "verified": true
+    },
+    {
+      "id": "p04s06q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian B no.10",
+      "stem": "Variasi LKP P4: Tinjau potongan kode berikut:\nint ops = 0;\nfor (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= m; j++) {\n        ops += 2;\n    }\n}\nJika diberikan n = 50 dan m = 80, berapakah nilai akhir dari variabel 'ops'?",
+      "answer": "8000",
+      "accepted": [
+        "8000",
+        "delapan ribu"
+      ],
+      "explanation": "Gelung luar berulang 50 kali dan gelung dalam berulang 80 kali. Total iterasi badan perulangan adalah 50 * 80 = 4000 kali. Karena setiap iterasi menambah ops sebesar 2, nilai akhir ops adalah 4000 * 2 = 8000.",
+      "ref": "[[#6.1 Analisis Dimensi Masukan Berbeda: $n$ Baris vs $m$ Kolom]]",
+      "verified": true
+    },
+    {
+      "id": "p04s06q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Tentukan kelas kompleksitas Big-Theta dari struktur gelung multivariat:\nfor (int i = 0; i < n; i++) {\n    for (int j = 1; j <= m; j *= 2) {\n        process(); // O(1)\n    }\n}",
+      "answer": "Θ(n log m)",
+      "accepted": [
+        "Θ(n log m)",
+        "O(n log m)",
+        "theta(n log m)",
+        "n log m",
+        "Θ(nlogm)",
+        "O(nlogm)",
+        "theta(nlogm)",
+        "nlogm"
+      ],
+      "explanation": "Gelung luar berulang n kali secara linier. Gelung dalam memperbarui j dengan perkalian j *= 2 hingga batas m sehingga berulang sebanyak ⌊log₂ m⌋ + 1 = Θ(log m) kali. Berdasarkan aturan perkalian, total kompleksitasnya adalah Θ(n log m) (lihat [[#6.1 Analisis Dimensi Masukan Berbeda: $n$ Baris vs $m$ Kolom]]).",
+      "ref": "[[#6.1 Analisis Dimensi Masukan Berbeda: $n$ Baris vs $m$ Kolom]]",
+      "verified": true
+    }
+  ]
+}

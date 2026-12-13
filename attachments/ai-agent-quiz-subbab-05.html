@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Subbab 5: Arsitektur dan Taksonomi Lima Tipe Agen Cerdas</title>
+<style>
+:root {
+  --bg-primary: var(--obsidian-bg, #1e1e2e);
+  --bg-secondary: #252538;
+  --bg-card: #2a2a40;
+  --bg-hover: #333350;
+  --text-primary: var(--obsidian-text, #cdd6f4);
+  --text-muted: #a6adc8;
+  --accent: #89b4fa;
+  --accent-hover: #b4befe;
+  --success: #a6e3a1;
+  --danger: #f38ba8;
+  --border: var(--obsidian-border, #45475a);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 16px;
+  line-height: 1.5;
+}
+.container { max-width: 820px; margin: 0 auto; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+.badge {
+  display: inline-block;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+h1 { font-size: 1.35rem; color: #fff; margin-bottom: 4px; }
+p.subtitle { color: var(--text-muted); font-size: 0.88rem; }
+.mode-tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.tab-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-btn:hover { background: var(--bg-hover); color: #fff; }
+.tab-btn.active { background: var(--accent); color: #11111b; border-color: var(--accent); }
+.mode-section { display: none; }
+.mode-section.active { display: block; }
+.score-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.score-banner h3 { font-size: 0.98rem; color: #fff; }
+.score-display { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.q-title { font-weight: 700; color: var(--accent); font-size: 0.88rem; margin-bottom: 8px; }
+.q-text { font-size: 0.98rem; color: #fff; margin-bottom: 12px; }
+.options-group { display: flex; gap: 10px; margin-bottom: 10px; }
+.option-btn {
+  flex: 1;
+  padding: 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+.option-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+.option-btn.selected-correct { background: rgba(166, 227, 161, 0.2); border-color: var(--success); color: var(--success); }
+.option-btn.selected-wrong { background: rgba(243, 139, 168, 0.2); border-color: var(--danger); color: var(--danger); }
+.input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.sa-input {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.92rem;
+  outline: none;
+}
+.sa-input:focus { border-color: var(--accent); }
+.action-btn {
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #11111b;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.feedback-box {
+  display: none;
+  background: var(--bg-secondary);
+  border-left: 4px solid var(--accent);
+  padding: 12px;
+  border-radius: 0 6px 6px 0;
+  margin-top: 10px;
+}
+.feedback-box.correct { border-left-color: var(--success); }
+.feedback-box.wrong { border-left-color: var(--danger); }
+.fb-status { font-weight: 700; margin-bottom: 4px; font-size: 0.9rem; }
+.fb-status.correct { color: var(--success); }
+.fb-status.wrong { color: var(--danger); }
+.fb-exp { font-size: 0.88rem; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">KOM321 Kecerdasan Buatan &bull; Kuliah 02</div>
+    <h1>Kuis Subbab 5: Arsitektur dan Taksonomi Lima Tipe Agen Cerdas</h1>
+    <p class="subtitle">5 Soal Interaktif (3 Benar/Salah + 2 Isian Singkat) untuk evaluasi cepat penguasaan konsep.</p>
+  </header>
+
+  <div class="mode-tabs">
+    <button class="tab-btn active" onclick="switchMode('tf')">🔘 Benar / Salah (3 Soal)</button>
+    <button class="tab-btn" onclick="switchMode('sa')">✏️ Isian Singkat (2 Soal)</button>
+  </div>
+
+  <div id="mode-tf" class="mode-section active">
+    <div class="score-banner">
+      <div>
+        <h3>Evaluasi Fakta (Benar / Salah)</h3>
+        <p style="color:var(--text-muted);font-size:0.8rem;">Pilih Benar atau Salah untuk melihat pembahasan instan.</p>
+      </div>
+      <div class="score-display" id="tf-score">Skor: 0 / 3</div>
+    </div>
+    <div id="tf-container"></div>
+  </div>
+
+  <div id="mode-sa" class="mode-section">
+    <div class="score-banner">
+      <div>
+        <h3>Terminologi Kunci (Isian Singkat)</h3>
+        <p style="color:var(--text-muted);font-size:0.8rem;">Ketik kata kunci lalu tekan Periksa.</p>
+      </div>
+      <div class="score-display" id="sa-score">Skor: 0 / 2</div>
+    </div>
+    <div id="sa-container"></div>
+  </div>
+</div>
+
+<script>
+const quizData = {"subbab_num": 5, "title": "Arsitektur dan Taksonomi Lima Tipe Agen Cerdas", "file_name": "ai-agent-quiz-subbab-05.html", "tf": [{"id": "tf1", "q": "Simple Reflex Agent bekerja berdasarkan aturan condition-action murni dan rentan mengalami perulangan tak berhingga (infinite loop) pada lingkungan partially observable.", "ans": "Benar", "exp": "Karena Simple Reflex Agent tidak memiliki memori masa lalu dan hanya mengandalkan persepsi instan, jika lingkungan tidak terobservasi penuh (unobservable states), agen dapat mengalami perceptual aliasing dan terjebak dalam loop tindakan tanpa henti."}, {"id": "tf2", "q": "Goal-Based Agent mengevaluasi keberhasilan tindakan menggunakan fungsi utilitas riil kontinu, sedangkan Utility-Based Agent hanya menggunakan tolok ukur biner tercapai/tidaknya tujuan.", "ans": "Salah", "exp": "Terbalik: Goal-Based Agent hanya menggunakan tujuan biner kasar (tercapai vs tidak tercapai); Utility-Based Agent menggunakan fungsi utilitas bernilai riil kontinu untuk membandingkan derajat kepuasan, trade-off, dan peluang keberhasilan antar state."}, {"id": "tf3", "q": "Pada arsitektur Learning Agent, komponen Critic bertugas memberikan umpan balik evaluatif kepada Learning Element berdasarkan standar kinerja eksternal (performance standard).", "ans": "Benar", "exp": "Critic mengamati input sensor dan mengevaluasi kualitas tindakan agen terhadap standar kinerja objektif, lalu mengirimkan sinyal umpan balik (feedback) ke Learning Element untuk memodifikasi komponen performa."}], "sa": [{"id": "sa1", "q": "Tipe agen yang memelihara representasi state internal untuk melacak dinamika dunia dan riwayat yang tidak teramati sensor secara langsung dinamakan ...", "ans": "Model-Based Reflex Agent (Agen Refleks Berbasis Model)", "keywords": ["model-based reflex agent", "model-based", "berbasis model", "agen berbasis model"], "exp": "Model-based agent menyimpan pengetahuan tentang bagaimana dunia berevolusi secara independen dan bagaimana tindakan agen memengaruhi dunia."}, {"id": "sa2", "q": "Komponen dalam Learning Agent yang bertanggung jawab mengusulkan tindakan eksplorasi baru untuk memicu pengalaman belajar baru yang belum pernah dialami agen disebut ...", "ans": "Problem Generator (Pembangkit Masalah)", "keywords": ["problem generator", "pembangkit masalah"], "exp": "Problem generator mendorong agen melakukan tindakan sub-optimal jangka pendek demi eksplorasi ilmiah yang dapat menghasilkan strategi superior jangka panjang."}]};
+let tfAnswered = {};
+let saAnswered = {};
+
+function switchMode(m) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.mode-section').forEach(s => s.classList.remove('active'));
+  if (m === 'tf') {
+    document.querySelectorAll('.tab-btn')[0].classList.add('active');
+    document.getElementById('mode-tf').classList.add('active');
+  } else {
+    document.querySelectorAll('.tab-btn')[1].classList.add('active');
+    document.getElementById('mode-sa').classList.add('active');
+  }
+}
+
+function renderTF() {
+  const container = document.getElementById('tf-container');
+  container.innerHTML = '';
+  quizData.tf.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.innerHTML = `
+      <div class="q-title">Soal #${idx+1} &bull; Benar / Salah</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options-group">
+        <button class="option-btn" id="btn-tf-${idx}-b" onclick="checkTF(${idx}, 'Benar')">BENAR</button>
+        <button class="option-btn" id="btn-tf-${idx}-s" onclick="checkTF(${idx}, 'Salah')">SALAH</button>
+      </div>
+      <div class="feedback-box" id="fb-tf-${idx}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkTF(idx, choice) {
+  const q = quizData.tf[idx];
+  const isCorrect = (choice.toLowerCase() === q.ans.toLowerCase());
+  tfAnswered[idx] = isCorrect ? 1 : 0;
+  const btnB = document.getElementById(`btn-tf-${idx}-b`);
+  const btnS = document.getElementById(`btn-tf-${idx}-s`);
+  btnB.className = 'option-btn';
+  btnS.className = 'option-btn';
+  if (choice === 'Benar') {
+    btnB.className = isCorrect ? 'option-btn selected-correct' : 'option-btn selected-wrong';
+  } else {
+    btnS.className = isCorrect ? 'option-btn selected-correct' : 'option-btn selected-wrong';
+  }
+  const fb = document.getElementById(`fb-tf-${idx}`);
+  fb.style.display = 'block';
+  fb.className = isCorrect ? 'feedback-box correct' : 'feedback-box wrong';
+  fb.innerHTML = `
+    <div class="fb-status ${isCorrect ? 'correct' : 'wrong'}">${isCorrect ? '✔ Jawaban Tepat!' : '✘ Belum Tepat (Kunci: ' + q.ans + ')'}</div>
+    <div class="fb-exp"><strong>Pembahasan:</strong> ${q.exp}</div>
+  `;
+  const total = Object.values(tfAnswered).reduce((a, b) => a + b, 0);
+  document.getElementById('tf-score').textContent = `Skor: ${total} / 3`;
+}
+
+function renderSA() {
+  const container = document.getElementById('sa-container');
+  container.innerHTML = '';
+  quizData.sa.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.innerHTML = `
+      <div class="q-title">Soal #${idx+1} &bull; Isian Singkat</div>
+      <div class="q-text">${q.q}</div>
+      <div class="input-row">
+        <input type="text" class="sa-input" id="in-sa-${idx}" placeholder="Ketik kata kunci..." onkeypress="if(event.key==='Enter') checkSA(${idx})">
+        <button class="action-btn" onclick="checkSA(${idx})">Periksa</button>
+      </div>
+      <div class="feedback-box" id="fb-sa-${idx}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkSA(idx) {
+  const q = quizData.sa[idx];
+  const val = document.getElementById(`in-sa-${idx}`).value.trim().toLowerCase();
+  if (!val) return;
+  const isCorrect = q.keywords.some(k => val.includes(k.toLowerCase()));
+  saAnswered[idx] = isCorrect ? 1 : 0;
+  const fb = document.getElementById(`fb-sa-${idx}`);
+  fb.style.display = 'block';
+  fb.className = isCorrect ? 'feedback-box correct' : 'feedback-box wrong';
+  fb.innerHTML = `
+    <div class="fb-status ${isCorrect ? 'correct' : 'wrong'}">${isCorrect ? '✔ Tepat Sekali!' : '✘ Belum Cocok'}</div>
+    <div class="fb-exp"><strong>Kunci Resmi:</strong> ${q.ans}<br><strong>Pembahasan:</strong> ${q.exp}</div>
+  `;
+  const total = Object.values(saAnswered).reduce((a, b) => a + b, 0);
+  document.getElementById('sa-score').textContent = `Skor: ${total} / 2`;
+}
+
+renderTF();
+renderSA();
+</script>
+</body>
+</html>

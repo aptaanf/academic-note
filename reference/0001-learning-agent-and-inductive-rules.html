@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lembar Referensi 01: Arsitektur Learning Agent & Paradigma Induksi</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- KaTeX Local & CDN Fallback for Fast Math Rendering -->
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/render-math.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="lesson-tag">Lembar Referensi Cepat #0001</div>
+      <h1>Arsitektur Learning Agent & Paradigma Induksi</h1>
+      <div class="subtitle">Intisari Teoretis Russell & Norvig — Mata Kuliah Kecerdasan Buatan (KOM321)</div>
+    </header>
+
+    <main>
+      <h2>1. Matriks 4 Komponen Learning Agent (Russell & Norvig)</h2>
+      <p>Pemisahan fungsional antara proses eksekusi harian, penilaian objektif, perbaikan model, dan eksplorasi:</p>
+      
+      <div class="callout">
+        <ul>
+          <li><strong>Critic (Kritikus):</strong> Menerima persepsi sensor dan mengevaluasinya terhadap <em>Performance Standard</em> eksternal. Menghasilkan sinyal umpan balik (<em>feedback</em>). Tidak pernah menentukan aksi.</li>
+          <li><strong>Learning Element (Elemen Pembelajar):</strong> Merancang modifikasi adaptif (<em>changes</em>) pada model pengetahuan berdasarkan sinyal umpan balik dari Critic dan <em>learning goals</em> dari Problem Generator.</li>
+          <li><strong>Performance Element (Elemen Kinerja):</strong> Komponen operasional aktif yang menerima sensor dan mengeksekusi pemilihan aksi ke efektor (proses eksploitasi harian).</li>
+          <li><strong>Problem Generator (Pembangkit Masalah):</strong> Menyarankan tindakan eksperimental (<em>exploratory experiments</em>) yang mungkin suboptimal dalam jangka pendek namun menghasilkan data/pengalaman baru jangka panjang.</li>
+        </ul>
+      </div>
+
+      <h2>2. Formalisme Pembelajaran Induktif (Inductive Inference)</h2>
+      <div class="math-block">
+        $$h(x) \approx f(x), \quad \text{diekstraksi dari } \mathcal{D}_{\text{train}} = \{(x_1, y_1), (x_2, y_2), \dots, (x_N, y_N)\}$$
+        <div class="math-legend">
+          <strong>Keterangan:</strong><br>
+          • $f$: Fungsi target alamiah sejati (nilainya tersembunyi / <em>unknown target</em>).<br>
+          • $h$: Fungsi hipotesis kandidat dari ruang hipotesis $\mathcal{H}$.<br>
+          • <em>Pure Inductive Inference:</em> Proses estimasi $h$ tanpa dibekali pengetahuan awal (<em>prior knowledge</em>).
+        </div>
+      </div>
+
+      <h2>3. Kaidah Ockham's Razor & Trade-off Curve-Fitting</h2>
+      <div class="callout">
+        <div class="callout-title">Prinsip Kesederhanaan Ockham's Razor</div>
+        <p><em>"Entia non sunt multiplicanda praeter necessitatem"</em>: Di antara seluruh hipotesis yang konsisten dengan data pelatihan, pilihlah hipotesis yang <strong>paling sederhana</strong>.</p>
+        <p><strong>Spektrum Kesalahan:</strong></p>
+        <ul>
+          <li><strong>Underfitting (Bias Tinggi):</strong> Model terlalu sederhana (misal garis linier untuk data non-linier). Gagal menangkap tren data latih maupun data baru.</li>
+          <li><strong>Optimal Fit:</strong> Model seimbang (polinomial derajat rendah). Menangkap pola umum dengan generalisasi tinggi pada data baru.</li>
+          <li><strong>Overfitting (Varians Tinggi):</strong> Model terlalu rumit (polinomial derajat tinggi / berosilasi tajam). Akurasi 100% pada data latih karena menghafal derau, namun gagal total pada data baru.</li>
+        </ul>
+      </div>
+
+      <h2>4. Taksonomi Tiga Paradigma Pembelajaran Mesin</h2>
+      <ul>
+        <li><strong>Supervised Learning:</strong> Pemetaan $x \to y$ dengan supervisi pasangan input dan label target yang diharapkan.</li>
+        <li><strong>Unsupervised Learning:</strong> Deteksi struktur, klaster alami, dan pola intrinsik tanpa adanya label target.</li>
+        <li><strong>Reinforcement Learning:</strong> Belajar berbasis siklus tindakan dan sinyal imbalan (<em>reward/penalty</em>) untuk memaksimalkan imbalan kumulatif jangka panjang.</li>
+      </ul>
+    </main>
+
+    <footer>
+      <div>Mata Kuliah: Kecerdasan Buatan (KOM321)</div>
+      <div class="nav-buttons">
+        <a href="../lessons/0001-learning-agents-and-inductive-bias.html" class="btn btn-primary">Buka Pelajaran 01 →</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal K11 AI: Decision Tree ID3 (Salinan UAS AI 2021)</title>
+<style>
+:root {
+  --bg-primary: var(--obsidian-bg, #1e1e2e);
+  --bg-secondary: #252538;
+  --bg-card: #2a2a40;
+  --bg-hover: #333350;
+  --text-primary: var(--obsidian-text, #cdd6f4);
+  --text-muted: #a6adc8;
+  --accent: #89b4fa;
+  --accent-strong: #74c7ec;
+  --success: #a6e3a1;
+  --success-bg: rgba(166, 227, 161, 0.12);
+  --warning: #f9e2af;
+  --warning-bg: rgba(249, 226, 175, 0.12);
+  --danger: #f38ba8;
+  --mauve: #cba6f7;
+  --border: var(--obsidian-border, #45475a);
+  --btn-text: #11111b;
+  --code-bg: #181825;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="light"] {
+  --bg-primary: #eff1f5;
+  --bg-secondary: #e6e9ef;
+  --bg-card: #ffffff;
+  --bg-hover: #dce0e8;
+  --text-primary: #4c4f69;
+  --text-muted: #6c6f85;
+  --accent: #1e66f5;
+  --accent-strong: #209fb5;
+  --success: #40a02b;
+  --success-bg: rgba(64, 160, 43, 0.10);
+  --warning: #df8e1d;
+  --warning-bg: rgba(223, 142, 29, 0.10);
+  --danger: #d20f39;
+  --mauve: #8839ef;
+  --border: #ccd0da;
+  --btn-text: #ffffff;
+  --code-bg: #f4f6fa;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 18px;
+  line-height: 1.65;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container { max-width: 920px; margin: 0 auto; }
+
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+
+.badge {
+  display: inline-block;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge.source { color: var(--mauve); border-color: var(--mauve); }
+.badge.format { color: var(--success); border-color: var(--success); }
+
+h1 { font-size: 1.35rem; margin-bottom: 4px; font-weight: 700; }
+p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+.theme-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 7px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.theme-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+
+.status-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status-left { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.status-pill {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+.status-pill.saved { color: var(--warning); border-color: var(--warning); background: var(--warning-bg); }
+.status-pill.opened { color: var(--success); border-color: var(--success); background: var(--success-bg); }
+
+.status-hint { font-size: 0.84rem; color: var(--text-muted); }
+
+.reset-btn {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.q-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--accent-strong);
+  border: 1px solid var(--border);
+}
+.q-tag.ref { color: var(--mauve); }
+
+.q-stem { font-size: 0.98rem; }
+.q-stem .section-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+.q-stem p { margin-bottom: 12px; }
+
+.table-wrap { overflow-x: auto; margin-bottom: 16px; }
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+table.data-table th, table.data-table td {
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  text-align: left;
+}
+table.data-table th {
+  background: var(--bg-secondary);
+  color: var(--accent);
+}
+table.data-table tr:nth-child(even) td {
+  background: rgba(127, 132, 156, 0.05);
+}
+
+.workspace-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
+textarea.essay-input {
+  width: 100%;
+  min-height: 200px;
+  background: var(--code-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+textarea.essay-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.action-row {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.primary-btn:hover { opacity: 0.9; }
+
+.feedback-box {
+  display: none;
+  margin-top: 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--success);
+  border-radius: 10px;
+  padding: 18px;
+}
+.feedback-box.visible { display: block; }
+
+.fb-header {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fb-block { margin-bottom: 16px; }
+.fb-block:last-child { margin-bottom: 0; }
+.fb-block h3 {
+  font-size: 0.95rem;
+  color: var(--accent-strong);
+  margin-bottom: 8px;
+}
+.fb-block p, .fb-block li { font-size: 0.92rem; }
+.fb-block ul, .fb-block ol { margin-left: 20px; margin-top: 6px; }
+.fb-block li { margin-bottom: 6px; }
+
+pre.math-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 8px 0;
+  color: var(--text-primary);
+}
+
+.tree-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.tree-card {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+.tree-card p.cap {
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #1e293b;
+}
+.tree-card svg { max-width: 100%; height: auto; }
+
+table.rubric-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+table.rubric-table th, table.rubric-table td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+table.rubric-table th {
+  background: var(--bg-card);
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="badge-row">
+        <span class="badge">Kecerdasan Buatan (KOM321)</span>
+        <span class="badge">K11: Learning from Observation &amp; ID3</span>
+        <span class="badge format">1 Soal Esai</span>
+        <span class="badge source">Salinan UAS AI 2021</span>
+      </div>
+      <h1>Evaluasi Bab K11: Algoritme Decision Tree ID3</h1>
+      <p class="subtitle">Salinan langsung 1 soal esai dari arsip UAS sesuai Protokol 02 (1 Bab = 1 Soal Esai).</p>
+    </div>
+    <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">Mode Terang</button>
+  </header>
+
+  <div class="status-banner">
+    <div class="status-left">
+      <span class="status-pill" id="status-pill">Status: Belum Dijawab</span>
+      <span class="status-hint" id="status-hint">Hitung Entropy, Information Gain tiap atribut, dan gambarkan pohon keputusan ID3.</span>
+    </div>
+    <button class="reset-btn" onclick="resetEssay()">Reset Jawaban</button>
+  </div>
+
+  <article class="question-card">
+    <div class="q-meta">
+      <span class="q-tag">Soal Esai Bab K11 (Utuh)</span>
+      <span class="q-tag ref">Sumber: UAS AI 2021.pdf &bull; Bagian Decision Tree &bull; Soal No. 2</span>
+    </div>
+
+    <div class="q-stem">
+      <h2 class="section-title">Decision Tree</h2>
+      <p><strong>2.</strong> Perhatikan data dibawah ini. Gunakan algoritme Decision Tree ID3 untuk mengklasifikasikan data. Gambarkan pohon keputusan yang dihasilkan!</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Color</th>
+              <th>Size</th>
+              <th>Act</th>
+              <th>Age</th>
+              <th>Inflated?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>YELLOW</td><td>SMALL</td><td>STRETCH</td><td>ADULT</td><td>T</td></tr>
+            <tr><td>YELLOW</td><td>SMALL</td><td>STRETCH</td><td>CHILD</td><td>T</td></tr>
+            <tr><td>YELLOW</td><td>SMALL</td><td>DIP</td><td>ADULT</td><td>T</td></tr>
+            <tr><td>YELLOW</td><td>SMALL</td><td>DIP</td><td>CHILD</td><td>F</td></tr>
+            <tr><td>YELLOW</td><td>SMALL</td><td>DIP</td><td>CHILD</td><td>F</td></tr>
+            <tr><td>YELLOW</td><td>LARGE</td><td>STRETCH</td><td>ADULT</td><td>T</td></tr>
+            <tr><td>YELLOW</td><td>LARGE</td><td>STRETCH</td><td>CHILD</td><td>T</td></tr>
+            <tr><td>YELLOW</td><td>LARGE</td><td>DIP</td><td>ADULT</td><td>T</td></tr>
+            <tr><td>YELLOW</td><td>LARGE</td><td>DIP</td><td>CHILD</td><td>F</td></tr>
+            <tr><td>YELLOW</td><td>LARGE</td><td>DIP</td><td>CHILD</td><td>F</td></tr>
+            <tr><td>PURPLE</td><td>SMALL</td><td>STRETCH</td><td>ADULT</td><td>T</td></tr>
+            <tr><td>PURPLE</td><td>SMALL</td><td>STRETCH</td><td>CHILD</td><td>T</td></tr>
+            <tr><td>PURPLE</td><td>SMALL</td><td>DIP</td><td>ADULT</td><td>T</td></tr>
+            <tr><td>PURPLE</td><td>SMALL</td><td>DIP</td><td>CHILD</td><td>F</td></tr>
+            <tr><td>PURPLE</td><td>SMALL</td><td>DIP</td><td>CHILD</td><td>F</td></tr>
+            <tr><td>PURPLE</td><td>LARGE</td><td>STRETCH</td><td>ADULT</td><td>T</td></tr>
+            <tr><td>PURPLE</td><td>LARGE</td><td>STRETCH</td><td>CHILD</td><td>T</td></tr>
+            <tr><td>PURPLE</td><td>LARGE</td><td>DIP</td><td>ADULT</td><td>T</td></tr>
+            <tr><td>PURPLE</td><td>LARGE</td><td>DIP</td><td>CHILD</td><td>F</td></tr>
+            <tr><td>PURPLE</td><td>LARGE</td><td>DIP</td><td>CHILD</td><td>F</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <label class="workspace-label" for="essay-draft">Draf Jawaban Esai Mandiri (Entropy Root, Information Gain, Rekursi Cabang, &amp; Pohon Keputusan):</label>
+    <textarea class="essay-input" id="essay-draft" placeholder="Tuliskan perhitungan Entropy(S), Gain(Color), Gain(Size), Gain(Act), Gain(Age), langkah cabang ke-2, dan struktur pohon keputusan ID3..."></textarea>
+
+    <div class="action-row">
+      <button class="primary-btn" id="toggle-key-btn" onclick="toggleAnswerKey()">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+    </div>
+
+    <div class="feedback-box" id="feedback-box">
+      <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Rubrik Pembahasan</h2>
+
+      <div class="fb-block">
+        <h3>Langkah 1 &mdash; Entropy Simpul Akar (S, N = 20 Data)</h3>
+        <p>Dari 20 baris data, terdapat <strong>12 kelas <code>T</code></strong> dan <strong>8 kelas <code>F</code></strong>:</p>
+        <pre class="math-block">Entropy(S) = &minus;(12/20) log2(12/20) &minus; (8/20) log2(8/20)
+           = &minus;(0,6) log2(0,6) &minus; (0,4) log2(0,4)
+           &approx; 0,442179 + 0,528771
+           = 0,970951 &approx; 0,971 bits</pre>
+      </div>
+
+      <div class="fb-block">
+        <h3>Langkah 2 &mdash; Information Gain Keempat Atribut di Root</h3>
+        <pre class="math-block">1. Atribut Color (YELLOW: 6T, 4F; PURPLE: 6T, 4F):
+   Entropy(YELLOW) = Entropy(PURPLE) = 0,971 bits
+   Gain(S, Color)  = 0,971 &minus; [(10/20)(0,971) + (10/20)(0,971)] = 0,000 bits
+
+2. Atribut Size (SMALL: 6T, 4F; LARGE: 6T, 4F):
+   Entropy(SMALL) = Entropy(LARGE) = 0,971 bits
+   Gain(S, Size)  = 0,971 &minus; [(10/20)(0,971) + (10/20)(0,971)] = 0,000 bits
+
+3. Atribut Act (STRETCH: 8T, 0F; DIP: 4T, 8F):
+   Entropy(STRETCH) = 0,000 bits (daun murni T)
+   Entropy(DIP)     = &minus;(4/12) log2(4/12) &minus; (8/12) log2(8/12) = 0,918296 &approx; 0,918 bits
+   Gain(S, Act)     = 0,970951 &minus; [(8/20)(0) + (12/20)(0,918296)]
+                    = 0,970951 &minus; 0,550978 = 0,419973 &approx; 0,420 bits
+
+4. Atribut Age (ADULT: 8T, 0F; CHILD: 4T, 8F):
+   Entropy(ADULT)   = 0,000 bits (daun murni T)
+   Entropy(CHILD)   = &minus;(4/12) log2(4/12) &minus; (8/12) log2(8/12) = 0,918296 &approx; 0,918 bits
+   Gain(S, Age)     = 0,970951 &minus; [(8/20)(0) + (12/20)(0,918296)]
+                    = 0,970951 &minus; 0,550978 = 0,419973 &approx; 0,420 bits</pre>
+        <p><strong>Hasil Pemilihan Root:</strong> Atribut <code>Act</code> dan <code>Age</code> memiliki <em>Information Gain</em> tertinggi yang sama besar (<strong>0,420 bits</strong>), sehingga salah satu dapat dipilih sebagai simpul akar (keduanya menghasilkan pohon keputusan yang ekuivalen secara logis).</p>
+      </div>
+
+      <div class="fb-block">
+        <h3>Langkah 3 &mdash; Rekursi Cabang Level 2 (12 Data Tersisa)</h3>
+        <pre class="math-block">&bull; Jika Root = Act:
+  - Cabang Act = STRETCH (8T, 0F) &rarr; Daun T (murni).
+  - Cabang Act = DIP (4T, 8F; Entropy = 0,918 bits):
+    &rsaquo; Color &amp; Size tetap menghasilkan Gain = 0,000 bits (masing-masing 2T, 4F).
+    &rsaquo; Age memecah sempurna menjadi ADULT (4T, 0F &rarr; Ent=0) dan CHILD (0T, 8F &rarr; Ent=0).
+    &rsaquo; Gain(S_DIP, Age) = 0,918 &minus; 0 = 0,918 bits (Maksimal!).
+    &rsaquo; Sehingga Act = DIP bercabang ke Age: ADULT &rarr; T, CHILD &rarr; F.
+
+&bull; Ekuivalen jika Root = Age:
+  - Cabang Age = ADULT (8T, 0F) &rarr; Daun T.
+  - Cabang Age = CHILD &rarr; bercabang ke Act: STRETCH &rarr; T, DIP &rarr; F.</pre>
+      </div>
+
+      <div class="fb-block">
+        <h3>Langkah 4 &mdash; Pohon Keputusan ID3 yang Dihasilkan</h3>
+        <div class="tree-grid">
+          <div class="tree-card">
+            <p class="cap">Opsi 1: Akar = Act (Ekuivalen)</p>
+            <svg viewBox="0 0 300 215" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+              <rect x="115" y="10" width="70" height="32" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+              <text x="150" y="31" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Act</text>
+              <line x1="130" y1="42" x2="65" y2="95" stroke="#334155" stroke-width="1.6"/>
+              <line x1="170" y1="42" x2="230" y2="95" stroke="#334155" stroke-width="1.6"/>
+              <text x="72" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">STRETCH</text>
+              <text x="220" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">DIP</text>
+
+              <rect x="35" y="95" width="60" height="30" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+              <text x="65" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">T (8)</text>
+
+              <rect x="195" y="95" width="70" height="32" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+              <text x="230" y="116" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Age</text>
+
+              <line x1="215" y1="127" x2="170" y2="172" stroke="#334155" stroke-width="1.6"/>
+              <line x1="245" y1="127" x2="275" y2="172" stroke="#334155" stroke-width="1.6"/>
+              <text x="174" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">ADULT</text>
+              <text x="275" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">CHILD</text>
+
+              <rect x="140" y="172" width="56" height="30" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+              <text x="168" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">T (4)</text>
+              <rect x="242" y="172" width="54" height="30" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+              <text x="269" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">F (8)</text>
+            </svg>
+          </div>
+          <div class="tree-card">
+            <p class="cap">Opsi 2: Akar = Age (Ekuivalen)</p>
+            <svg viewBox="0 0 300 215" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+              <rect x="115" y="10" width="70" height="32" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+              <text x="150" y="31" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Age</text>
+              <line x1="130" y1="42" x2="65" y2="95" stroke="#334155" stroke-width="1.6"/>
+              <line x1="170" y1="42" x2="230" y2="95" stroke="#334155" stroke-width="1.6"/>
+              <text x="72" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">ADULT</text>
+              <text x="220" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">CHILD</text>
+
+              <rect x="35" y="95" width="60" height="30" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+              <text x="65" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">T (8)</text>
+
+              <rect x="195" y="95" width="70" height="32" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+              <text x="230" y="116" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Act</text>
+
+              <line x1="215" y1="127" x2="170" y2="172" stroke="#334155" stroke-width="1.6"/>
+              <line x1="245" y1="127" x2="275" y2="172" stroke="#334155" stroke-width="1.6"/>
+              <text x="166" y="150" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">STRETCH</text>
+              <text x="275" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">DIP</text>
+
+              <rect x="140" y="172" width="56" height="30" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+              <text x="168" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">T (4)</text>
+              <rect x="242" y="172" width="54" height="30" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+              <text x="269" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">F (8)</text>
+            </svg>
+          </div>
+        </div>
+        <p style="margin-top:10px;"><strong>Ringkasan Aturan Keputusan:</strong> Balon mengembang (<code>Inflated? = T</code>) jika dan hanya jika <code>Act = STRETCH</code> atau <code>Age = ADULT</code>; atribut <code>Color</code> dan <code>Size</code> tidak informatif (Gain = 0) sehingga tidak muncul di pohon.</p>
+      </div>
+
+      <div class="fb-block">
+        <h3>Rubrik Penilaian Mandiri</h3>
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>Komponen Evaluasi</th>
+              <th>Bobot</th>
+              <th>Kriteria Kunci</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Entropy Awal <code>Entropy(S)</code></td>
+              <td>20%</td>
+              <td>Menghitung proporsi <code>12/20</code> (T) dan <code>8/20</code> (F) hingga memperoleh <code>0,971 bits</code>.</td>
+            </tr>
+            <tr>
+              <td>Information Gain Level 1</td>
+              <td>35%</td>
+              <td>Menghitung Gain seluruh 4 atribut (<code>Color=0</code>, <code>Size=0</code>, <code>Act=0,420</code>, <code>Age=0,420</code>) dan memilih <code>Act</code> atau <code>Age</code> sebagai root.</td>
+            </tr>
+            <tr>
+              <td>Rekursi Cabang Level 2</td>
+              <td>25%</td>
+              <td>Menunjukkan entropi cabang murni <code>0</code> dan memecah cabang tak murni dengan Gain maksimal <code>0,918 bits</code>.</td>
+            </tr>
+            <tr>
+              <td>Gambar Pohon Keputusan Final</td>
+              <td>20%</td>
+              <td>Menggambarkan simpul akar, label cabang (<code>STRETCH/DIP</code>, <code>ADULT/CHILD</code>), dan ketiga daun murni (<code>T, T, F</code>) secara tepat.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script>
+const STORAGE_DRAFT_KEY = "k11-decision-tree-essay-draft";
+const STORAGE_THEME_KEY = "k11-decision-tree-soal-theme";
+let keyVisible = false;
+
+function initTheme() {
+  const saved = localStorage.getItem(STORAGE_THEME_KEY);
+  if (saved === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  if (isLight) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem(STORAGE_THEME_KEY, "dark");
+    document.getElementById("theme-toggle").textContent = "Mode Terang";
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem(STORAGE_THEME_KEY, "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function updateStatus() {
+  const draft = document.getElementById("essay-draft").value.trim();
+  const pill = document.getElementById("status-pill");
+  const hint = document.getElementById("status-hint");
+
+  pill.classList.remove("saved", "opened");
+  if (keyVisible) {
+    pill.textContent = "Status: Kunci Dibuka";
+    pill.classList.add("opened");
+    hint.textContent = "Bandingkan perhitungan Gain dan struktur pohon ID3 Anda dengan kunci terverifikasi.";
+  } else if (draft.length > 0) {
+    pill.textContent = "Status: Draf Tersimpan";
+    pill.classList.add("saved");
+    hint.textContent = "Draf jawaban tersimpan otomatis di browser. Buka kunci jika sudah siap.";
+  } else {
+    pill.textContent = "Status: Belum Dijawab";
+    hint.textContent = "Hitung Entropy, Information Gain tiap atribut, dan gambarkan pohon keputusan ID3.";
+  }
+}
+
+function toggleAnswerKey() {
+  keyVisible = !keyVisible;
+  const box = document.getElementById("feedback-box");
+  const btn = document.getElementById("toggle-key-btn");
+  box.classList.toggle("visible", keyVisible);
+  btn.textContent = keyVisible
+    ? "Sembunyikan Kunci & Rubrik Pembahasan"
+    : "Tampilkan Kunci & Rubrik Pembahasan";
+  updateStatus();
+}
+
+function resetEssay() {
+  document.getElementById("essay-draft").value = "";
+  localStorage.removeItem(STORAGE_DRAFT_KEY);
+  if (keyVisible) {
+    toggleAnswerKey();
+  } else {
+    updateStatus();
+  }
+}
+
+function initEssay() {
+  const textarea = document.getElementById("essay-draft");
+  const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEY);
+  if (savedDraft) {
+    textarea.value = savedDraft;
+  }
+  textarea.addEventListener("input", () => {
+    localStorage.setItem(STORAGE_DRAFT_KEY, textarea.value);
+    updateStatus();
+  });
+  updateStatus();
+}
+
+initTheme();
+initEssay();
+</script>
+</body>
+</html>

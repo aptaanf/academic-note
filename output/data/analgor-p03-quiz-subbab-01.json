@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "pertemuan": 3,
+    "subbab": 1,
+    "judul": "Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)",
+    "heading_ref": "[[#1. Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)]]"
+  },
+  "questions": [
+    {
+      "id": "p03s01q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Dalam pengukuran efisiensi ruang (Space Complexity), apakah yang dimaksud dengan memori tambahan (Auxiliary Space)?",
+      "options": [
+        {
+          "text": "Total kapasitas fisik memori RAM motherboard komputer yang dibeli oleh pengguna untuk menjalankan sistem komputasi.",
+          "correct": false,
+          "misconception": "Mencampuradukkan alokasi memori algoritme dengan kapasitas perangkat keras komputer."
+        },
+        {
+          "text": "Ruang disk sekunder yang digunakan oleh sistem operasi untuk menyimpan salinan cadangan berkas log kode sumber program.",
+          "correct": false,
+          "misconception": "Auxiliary space mengukur memori kerja algoritme, bukan penyimpanan cadangan berkas."
+        },
+        {
+          "text": "Jumlah bit alamat bus mikroprosesor 64-bit yang digunakan saat mengeksekusi instruksi perulangan bersarang berulang.",
+          "correct": false,
+          "misconception": "Mengklaim arsitektur lebar bus CPU alih-alih alokasi struktur data pembantu."
+        },
+        {
+          "text": "Ruang memori ekstra sementara yang dialokasikan oleh algoritme di luar ruang penyimpanan yang ditempati oleh masukan data asli.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Auxiliary Space adalah memori sementara ekstra yang dibutuhkan algoritme di luar ruang untuk menyimpan masukan data awal (lihat [[#1. Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)]]).",
+      "ref": "[[#1. Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)]]",
+      "verified": true
+    },
+    {
+      "id": "p03s01q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.2",
+      "stem": "Variasi algoritme kubik LKP P3 Soal 2: Suatu algoritme memiliki kompleksitas kubik T(n) = c·n³. Saat memproses n = 50 data, waktu eksekusinya adalah 0,5 detik. Berapakah waktu yang dihabiskan algoritme untuk memproses n = 400 data?",
+      "options": [
+        {
+          "text": "Algoritme membutuhkan durasi tepat 32 detik",
+          "correct": false,
+          "misconception": "Hanya menghitung faktor kelipatan ukuran n (400/50 = 8) dikali 4, bukan 8³ = 512."
+        },
+        {
+          "text": "Algoritme membutuhkan durasi waktu tepat 128 detik",
+          "correct": false,
+          "misconception": "Salah menghitung pemangkatan kubik (mengira faktor skala bertambah 256 kali)."
+        },
+        {
+          "text": "Algoritme membutuhkan durasi tepat 256 detik",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Algoritme membutuhkan durasi tepat 64 detik",
+          "correct": false,
+          "misconception": "Mengira fungsi kuadratik (8² = 64) dikali 1 detik alih-alih kubik."
+        }
+      ],
+      "explanation": "Faktor skala n = 400 / 50 = 8. Karena fungsi kubik c·n³, waktu bertambah 8³ = 512 kali lipat. Waktu = 512 * 0,5 detik = 256 detik (lihat lembar kerja LKP P3 Soal 2).",
+      "ref": "[[#1. Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)]]",
+      "verified": true
+    },
+    {
+      "id": "p03s01q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Suatu algoritme in-place sorting mengklaim memiliki kompleksitas memori tambahan O(1). Namun saat diimplementasikan secara rekursif murni, penggunaan memori bertambah menjadi O(log n). Mengapa terjadi pembengkakan memori ini?",
+      "options": [
+        {
+          "text": "Karena setiap panggilan fungsi rekursif mengalokasikan stack frame baru di memori panggilan untuk menyimpan alamat kembali dan variabel lokal.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena compiler secara otomatis menduplikasi seluruh larik masukan data ke memori heap setiap kali pemanggilan rekursif terjadi.",
+          "correct": false,
+          "misconception": "Larik masukan biasanya dioperasikan lewat referensi pointer, bukan diduplikasi penuh."
+        },
+        {
+          "text": "Karena sistem operasi Windows dan Linux melarang eksekusi rekursi in-place tanpa membuat berkas swap file pada hard drive fisik.",
+          "correct": false,
+          "misconception": "Miskonsepsi batasan OS fiktif pada fungsi rekursif."
+        },
+        {
+          "text": "Karena algoritme rekursif secara otomatis mengubah tipe data integer menjadi matriks floating point berukuran log n pada memori.",
+          "correct": false,
+          "misconception": "Rekursi tidak mengubah tipe data variabel lokal program."
+        }
+      ],
+      "explanation": "Rekursi membutuhkan ruang call stack proporsional terhadap kedalaman pohon rekursi (misal log n tingkatan stack frame) (lihat [[#1. Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)]]).",
+      "ref": "[[#1. Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)]]",
+      "verified": true
+    },
+    {
+      "id": "p03s01q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.2",
+      "stem": "Berdasarkan variasi LKP P3 Soal 2, jika pemrosesan 50 data membutuhkan waktu 0,5 detik pada algoritme kubik T(n) = c·n³, berapakah detik waktu eksekusi untuk 100 data?",
+      "answer": "4",
+      "accepted": [
+        "4",
+        "4 detik",
+        "4.0",
+        "4 s"
+      ],
+      "explanation": "Ukuran n berlipat 100/50 = 2 kali. Waktu bertambah 2³ = 8 kali lipat. Waktu total = 8 * 0,5 = 4 detik (lihat lembar kerja LKP P3 Soal 2).",
+      "ref": "[[#1. Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)]]",
+      "verified": true
+    },
+    {
+      "id": "p03s01q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Algoritme yang hanya membutuhkan sejumlah memori tambahan konstan O(1) di luar larik masukan aslinya disebut algoritme ...",
+      "answer": "in-place",
+      "accepted": [
+        "in-place",
+        "inplace",
+        "in place",
+        "algoritme in-place"
+      ],
+      "explanation": "Algoritme in-place memanipulasi data langsung pada struktur aslinya dengan memori tambahan O(1) (lihat [[#1. Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)]]).",
+      "ref": "[[#1. Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)]]",
+      "verified": true
+    }
+  ]
+}

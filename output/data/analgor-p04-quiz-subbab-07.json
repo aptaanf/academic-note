@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "pertemuan": 4,
+    "subbab": 7,
+    "judul": "Pola Pembaruan Variabel Kontrol Non-Linier: Logaritmik & Eksponensial",
+    "heading_ref": "[[#7. Pola Pembaruan Variabel Kontrol Non-Linier: Logaritmik & Eksponensial]]"
+  },
+  "questions": [
+    {
+      "id": "p04s07q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa gelung dengan pembaruan multiplikatif 'i = i * 2' (dimulai dari i = 1 hingga i < n) menghasilkan kelas kompleksitas logaritmik Θ(log n)?",
+      "options": [
+        {
+          "text": "Karena pembaruan perkalian memicu pembagian floating-point otomatis pada memori register unit aritmetika prosesor.",
+          "correct": false,
+          "misconception": "Mengaitkan komputasi logaritma dengan operasi floating point hardware."
+        },
+        {
+          "text": "Karena batas atas n secara otomatis dikonversi oleh sistem operasi menjadi nilai logaritmik saat kompilasi dijalankan.",
+          "correct": false,
+          "misconception": "Batas n tidak dikonversi oleh compiler."
+        },
+        {
+          "text": "Karena nilai i pada langkah ke-k adalah 2^k, sehingga jumlah langkah k untuk mencapai batas n berbanding lurus dengan log₂ n.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena kompiler mendeteksi loop tak hingga dan memotong iterasi menggunakan algoritme pencarian biner heuristik.",
+          "correct": false,
+          "misconception": "Menganggap kompiler memotong loop tak hingga."
+        }
+      ],
+      "explanation": "Pada pembaruan i = i * 2, nilai i membentuk barisan geometri: 1, 2, 4, 8, ..., 2^k. Gelung berhenti saat 2^k >= n, yang memberikan k = ⌈log₂ n⌉ iterasi. Maka kompleksitas waktunya adalah Θ(log n) (lihat [[#7.2 Pembaruan Multiplikatif: Kompleksitas Waktu Logaritmik $\\Theta(\\log n)$]]).",
+      "ref": "[[#7.2 Pembaruan Multiplikatif: Kompleksitas Waktu Logaritmik $\\Theta(\\log n)$]]",
+      "verified": true
+    },
+    {
+      "id": "p04s07q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian A no.5",
+      "stem": "Variasi LKP P4: Tinjau potongan kode pemangkatan berulang berikut:\nint count = 0;\nfor (int i = 2; i < n; i = i * i) {\n    count++;\n}\nManakah kelas kompleksitas waktu asimtotik yang tepat untuk potongan kode di atas?",
+      "options": [
+        {
+          "text": "Kompleksitas waktunya adalah Θ(log log n) karena variabel i bertumbuh sangat cepat dengan pemangkatan ganda 2^(2^k).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(log n) karena operasi perkalian selalu menghasilkan fungsi logaritmik satu tingkat.",
+          "correct": false,
+          "misconception": "Menyamakan pemangkatan i = i*i dengan perkalian konstan i = i*2."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(√n) karena pemangkatan kuadrat berlawanan langsung dengan operasi akar kuadrat.",
+          "correct": false,
+          "misconception": "Mengacaukan arah operasi akar dan pemangkatan berulang."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(1) karena perulangan selalu berhenti setelah maksimal dua putaran untuk semua bilangan bulat.",
+          "correct": false,
+          "misconception": "Meskipun sangat cepat, perulangan tetap bertumbuh seiring pertumbuhan n."
+        }
+      ],
+      "explanation": "Pada langkah ke-k, nilai i adalah 2^(2^k). Gelung berhenti saat 2^(2^k) >= n. Dengan menerapkan logaritma dua kali, diperoleh 2^k >= log₂ n sehingga k >= log₂(log₂ n). Oleh karena itu, kompleksitasnya adalah Θ(log log n) (lihat [[#7.3 Pembaruan Eksponensial: Kompleksitas Waktu Doubly Logarithmic $\\Theta(\\log \\log n)$]]).",
+      "ref": "[[#7.3 Pembaruan Eksponensial: Kompleksitas Waktu Doubly Logarithmic $\\Theta(\\log \\log n)$]]",
+      "verified": true
+    },
+    {
+      "id": "p04s07q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Seorang mahasiswa menyimpulkan bahwa gelung 'for (int i = 1; i < n; i += 5)' memiliki kompleksitas Θ(log n) karena 'indeks melompati 5 elemen setiap putaran'. Mengapa kesimpulan tersebut keliru?",
+      "options": [
+        {
+          "text": "Karena gelung tersebut sebenarnya memiliki kompleksitas kuadratik Θ(n²) akibat lompatan indeks yang besar.",
+          "correct": false,
+          "misconception": "Lompatan +5 tidak menghasilkan kompleksitas kuadratik."
+        },
+        {
+          "text": "Karena penambahan konstan (+5) adalah deret aritmetika yang membutuhkan n/5 langkah sehingga tetap linier Θ(n).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena perulangan for dengan pertambahan lima dilarang dalam spesifikasi standar bahasa pemrograman C modern.",
+          "correct": false,
+          "misconception": "Sintaks loop i += 5 sepenuhnya valid."
+        },
+        {
+          "text": "Karena kompleksitas logaritmik hanya dapat dicapai apabila nilai awal variabel perulangan diinisialisasi dengan angka nol.",
+          "correct": false,
+          "misconception": "Inisialisasi 0 pada perkalian justru menyebabkan infinite loop."
+        }
+      ],
+      "explanation": "Lompatan penambahan (i += 5) adalah pertumbuhan aritmetika, menghasilkan jumlah langkah n/5 = Θ(n). Kompleksitas logaritmik hanya terjadi pada pertumbuhan geometris/multiplikatif di mana i dikalikan atau dibagi dengan konstanta (lihat [[#7.1 Pembaruan Aritmetika Tambah Konstanta: $i = i + 1$ vs $i = i + 2$]]).",
+      "ref": "[[#7.1 Pembaruan Aritmetika Tambah Konstanta: $i = i + 1$ vs $i = i + 2$]]",
+      "verified": true
+    },
+    {
+      "id": "p04s07q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian A no.2",
+      "stem": "Variasi LKP P4: Tinjau gelung multiplikatif berikut:\nint iter = 0;\nfor (int i = 1; i < n; i *= 4) {\n    iter++;\n}\nJika masukan yang diberikan adalah n = 1024, berapakah jumlah tepat eksekusi 'iter++'?",
+      "answer": "5",
+      "accepted": [
+        "5",
+        "lima"
+      ],
+      "explanation": "Nilai i adalah 1, 4, 16, 64, 256. Saat i = 1024, kondisi i < 1024 bernilai false sehingga gelung berhenti. Pernyataan iter++ dieksekusi tepat 5 kali.",
+      "ref": "[[#7.2 Pembaruan Multiplikatif: Kompleksitas Waktu Logaritmik $\\Theta(\\log n)$]]",
+      "verified": true
+    },
+    {
+      "id": "p04s07q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Tentukan kelas kompleksitas Big-Theta dari gelung bersarang di mana kedua tingkatannya diperbarui secara multiplikatif:\nfor (int i = 1; i <= n; i *= 2) {\n    for (int j = 1; j <= n; j *= 2) {\n        op(); // O(1)\n    }\n}",
+      "answer": "Θ(log² n)",
+      "accepted": [
+        "Θ(log² n)",
+        "Θ(log^2 n)",
+        "O(log² n)",
+        "O(log^2 n)",
+        "theta(log² n)",
+        "theta(log^2 n)",
+        "log² n",
+        "log^2 n",
+        "Θ((log n)^2)",
+        "O((log n)^2)"
+      ],
+      "explanation": "Gelung luar berulang sebanyak Θ(log n) kali dan gelung dalam berulang sebanyak Θ(log n) kali secara independen. Berdasarkan prinsip MULTIPLY, total kompleksitasnya adalah Θ(log n) * Θ(log n) = Θ(log² n) (lihat [[#7.2 Pembaruan Multiplikatif: Kompleksitas Waktu Logaritmik $\\Theta(\\log n)$]]).",
+      "ref": "[[#7.2 Pembaruan Multiplikatif: Kompleksitas Waktu Logaritmik $\\Theta(\\log n)$]]",
+      "verified": true
+    }
+  ]
+}

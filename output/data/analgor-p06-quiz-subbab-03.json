@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 6,
+    "subbab": 3,
+    "judul": "Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)",
+    "heading_ref": "[[#3. Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)]]"
+  },
+  "questions": [
+    {
+      "id": "p06s03q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa Exponential Search sangat diunggulkan saat memproses pencarian data pada aliran tak terbatas (unbounded data streams atau infinite arrays)?",
+      "options": [
+        {
+          "text": "Karena algoritme tidak memerlukan informasi batas atas ukuran larik di awal dan menemukan rentang pencarian dengan penggandaan indeks eksponensial.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena algoritme secara otomatis menyimpan seluruh elemen aliran data ke dalam memori sekunder hard disk komputer.",
+          "correct": false,
+          "misconception": "Exponential search tidak memerlukan penyimpanan ke hard disk."
+        },
+        {
+          "text": "Karena algoritme menjamin waktu konstan konstan Θ(1) untuk seluruh ukuran masukan data tanpa pengecualian.",
+          "correct": false,
+          "misconception": "Kompleksitasnya adalah log i, bukan konstan O(1)."
+        },
+        {
+          "text": "Karena algoritme hanya dapat diproses menggunakan arsitektur komputasi kuantum berkecepatan sangat tinggi.",
+          "correct": false,
+          "misconception": "Distraktor tak masuk akal."
+        }
+      ],
+      "explanation": "Binary Search standar gagal pada unbounded array karena membutuhkan indeks batas atas (high = n - 1). Exponential Search mengatasi batasan ini dengan memeriksa indeks 1, 2, 4, 8, ..., 2^k hingga A[2^k] ≥ target, lalu melakukan pencarian biner pada rentang terbatas [2^(k-1), 2^k] (lihat [[#3. Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)]]).",
+      "ref": "[[#3. Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)]]",
+      "verified": true
+    },
+    {
+      "id": "p06s03q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P6 Bagian A no.3 variation",
+      "stem": "Variasi LKP P6: Jika elemen target x berada pada indeks posisi i di dalam larik tak terbatas, berapakah kompleksitas waktu total Exponential Search untuk menemukan elemen tersebut?",
+      "options": [
+        {
+          "text": "Kompleksitas waktunya adalah Θ(i) karena algoritme harus memeriksa seluruh elemen satu demi satu hingga indeks posisi i tercapai pada sistem.",
+          "correct": false,
+          "misconception": "Lompatan eksponensial melompati sebagian besar elemen, bukan linier i."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(log i) karena fase penggandaan membutuhkan log₂ i langkah dan Binary Search berikutnya berbiaya log₂ i.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(2ⁱ) karena lompatan perulangan bertumbuh secara eksponensial pada setiap iterasi.",
+          "correct": false,
+          "misconception": "Mengacaukan indeks lompatan 2^k dengan kompleksitas waktu."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(log log i) akibat penerapan interpolasi seragam pada rentang larik.",
+          "correct": false,
+          "misconception": "Exponential search memakai binary search, bukan interpolation search."
+        }
+      ],
+      "explanation": "Fase ekspansi membutuhkan k = ⌈log₂ i⌉ langkah untuk menemukan batas atas 2^k ≥ i. Fase kedua melakukan Binary Search pada rentang berukuran 2^(k-1) = i/2 elemen yang membutuhkan log₂(i/2) = log₂ i - 1 langkah. Total kompleksitasnya adalah Θ(log i) + Θ(log i) = Θ(log i) (lihat [[#3. Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)]]).",
+      "ref": "[[#3. Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)]]",
+      "verified": true
+    },
+    {
+      "id": "p06s03q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Manakah miskonsepsi terminologi yang paling umum terjadi pada mahasiswa saat pertama kali mempelajari algoritme 'Exponential Search'?",
+      "options": [
+        {
+          "text": "Mengira algoritme tersebut hanya dapat dijalankan pada paradigma pemrograman berorientasi objek murni sistem.",
+          "correct": false,
+          "misconception": "Algoritme independen dari paradigma bahasa pemrograman."
+        },
+        {
+          "text": "Mengira bahwa array masukan harus memiliki ukuran tepat bernilai 2ⁿ elemen agar pembagian rentang tidak memicu galat.",
+          "correct": false,
+          "misconception": "Ukuran array tidak harus pangkat dua."
+        },
+        {
+          "text": "Mengira algoritme tersebut tidak membutuhkan kondisi data yang terurut menaik pada saat fase ekspansi indeks awal.",
+          "correct": false,
+          "misconception": "Array tetap wajib terurut menaik."
+        },
+        {
+          "text": "Mengira kompleksitas waktu algoritme bernilai eksponensial O(2ⁿ), padahal istilah tersebut merujuk pada laju lompatan indeks dan kompleksitasnya logaritmik.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Banyak mahasiswa mengira nama 'Exponential Search' berarti algoritme ini memiliki performa lambat berorde eksponensial O(2ⁿ). Padahal, kata 'exponential' merujuk pada lompatan indeks pencarian (1, 2, 4, 8, ...), sementara efisiensi waktunya justru sangat cepat yaitu logaritmik Θ(log i) (lihat [[#3. Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)]]).",
+      "ref": "[[#3. Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)]]",
+      "verified": true
+    },
+    {
+      "id": "p06s03q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P6 Bagian A no.3 variation",
+      "stem": "Variasi LKP P6: Jika elemen target berada pada indeks i = 35 dalam larik tak terbatas, berapa kali penggandaan indeks (mulai dari indeks 1 lalu dikalikan 2 berulang kali) yang dilakukan hingga ditemukan batas indeks yang melampaui 35?",
+      "answer": "6",
+      "accepted": [
+        "6",
+        "enam"
+      ],
+      "explanation": "Urutan indeks yang diperiksa: 1 (langkah 0), 2 (x2 ke-1), 4 (x2 ke-2), 8 (x2 ke-3), 16 (x2 ke-4), 32 (x2 ke-5), 64 (x2 ke-6). Pada indeks 64, nilai sudah melampaui 35. Total penggandaan indeks adalah 6 kali.",
+      "ref": "[[#3. Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)]]",
+      "verified": true
+    },
+    {
+      "id": "p06s03q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Sebutkan nama algoritme pencarian standar yang dipanggil pada fase kedua Exponential Search setelah batas rentang [low, high] berhasil diisolasi!",
+      "answer": "Binary Search",
+      "accepted": [
+        "Binary Search",
+        "Pencarian biner",
+        "Binary search",
+        "Biner search",
+        "Pencarian Biner"
+      ],
+      "explanation": "Setelah rentang yang memuat target ditemukan (antara 2^(k-1) dan 2^k), Exponential Search memanggil Binary Search standar pada sub-larik tersebut untuk menemukan posisi presisi target (lihat [[#3. Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)]]).",
+      "ref": "[[#3. Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)]]",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal K13 AI: Deep Learning (Salinan UAS AI 2021)</title>
+<style>
+:root {
+  --bg-primary: var(--obsidian-bg, #1e1e2e);
+  --bg-secondary: #252538;
+  --bg-card: #2a2a40;
+  --bg-hover: #333350;
+  --text-primary: var(--obsidian-text, #cdd6f4);
+  --text-muted: #a6adc8;
+  --accent: #89b4fa;
+  --accent-strong: #74c7ec;
+  --success: #a6e3a1;
+  --success-bg: rgba(166, 227, 161, 0.12);
+  --warning: #f9e2af;
+  --warning-bg: rgba(249, 226, 175, 0.12);
+  --danger: #f38ba8;
+  --mauve: #cba6f7;
+  --border: var(--obsidian-border, #45475a);
+  --btn-text: #11111b;
+  --code-bg: #181825;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="light"] {
+  --bg-primary: #eff1f5;
+  --bg-secondary: #e6e9ef;
+  --bg-card: #ffffff;
+  --bg-hover: #dce0e8;
+  --text-primary: #4c4f69;
+  --text-muted: #6c6f85;
+  --accent: #1e66f5;
+  --accent-strong: #209fb5;
+  --success: #40a02b;
+  --success-bg: rgba(64, 160, 43, 0.10);
+  --warning: #df8e1d;
+  --warning-bg: rgba(223, 142, 29, 0.10);
+  --danger: #d20f39;
+  --mauve: #8839ef;
+  --border: #ccd0da;
+  --btn-text: #ffffff;
+  --code-bg: #f4f6fa;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 18px;
+  line-height: 1.65;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container { max-width: 900px; margin: 0 auto; }
+
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+
+.badge {
+  display: inline-block;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge.source { color: var(--mauve); border-color: var(--mauve); }
+.badge.format { color: var(--success); border-color: var(--success); }
+
+h1 { font-size: 1.35rem; margin-bottom: 4px; font-weight: 700; }
+p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+.theme-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 7px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.theme-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+
+.status-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status-left { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.status-pill {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+.status-pill.saved { color: var(--warning); border-color: var(--warning); background: var(--warning-bg); }
+.status-pill.opened { color: var(--success); border-color: var(--success); background: var(--success-bg); }
+
+.status-hint { font-size: 0.84rem; color: var(--text-muted); }
+
+.reset-btn {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.q-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--accent-strong);
+  border: 1px solid var(--border);
+}
+.q-tag.ref { color: var(--mauve); }
+
+.q-stem { font-size: 0.98rem; margin-bottom: 16px; }
+.q-stem .section-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+.q-stem p { margin-bottom: 8px; }
+
+.workspace-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
+textarea.essay-input {
+  width: 100%;
+  min-height: 190px;
+  background: var(--code-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+textarea.essay-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.action-row {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.primary-btn:hover { opacity: 0.9; }
+
+.feedback-box {
+  display: none;
+  margin-top: 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--success);
+  border-radius: 10px;
+  padding: 18px;
+}
+.feedback-box.visible { display: block; }
+
+.fb-header {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fb-block { margin-bottom: 16px; }
+.fb-block:last-child { margin-bottom: 0; }
+.fb-block h3 {
+  font-size: 0.95rem;
+  color: var(--accent-strong);
+  margin-bottom: 8px;
+}
+.fb-block p, .fb-block li { font-size: 0.92rem; }
+.fb-block ul, .fb-block ol { margin-left: 20px; margin-top: 6px; }
+.fb-block li { margin-bottom: 6px; }
+
+table.comp-table, table.rubric-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+table.comp-table th, table.comp-table td,
+table.rubric-table th, table.rubric-table td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+table.comp-table th, table.rubric-table th {
+  background: var(--bg-card);
+  color: var(--accent);
+}
+
+.svg-box {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 10px;
+  text-align: center;
+  overflow-x: auto;
+}
+.svg-box svg { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="badge-row">
+        <span class="badge">Kecerdasan Buatan (KOM321)</span>
+        <span class="badge">K13: Deep Learning</span>
+        <span class="badge format">1 Soal Esai</span>
+        <span class="badge source">Salinan UAS AI 2021</span>
+      </div>
+      <h1>Evaluasi Bab K13: Perbedaan Neural Network dan Deep Learning</h1>
+      <p class="subtitle">Salinan langsung 1 soal esai dari arsip UAS sesuai Protokol 02 (1 Bab = 1 Soal Esai).</p>
+    </div>
+    <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">Mode Terang</button>
+  </header>
+
+  <div class="status-banner">
+    <div class="status-left">
+      <span class="status-pill" id="status-pill">Status: Belum Dijawab</span>
+      <span class="status-hint" id="status-hint">Bandingkan aspek arsitektur, ekstraksi fitur, data, dan komputasi sebelum membuka kunci.</span>
+    </div>
+    <button class="reset-btn" onclick="resetEssay()">Reset Jawaban</button>
+  </div>
+
+  <article class="question-card">
+    <div class="q-meta">
+      <span class="q-tag">Soal Esai Bab K13 (Utuh)</span>
+      <span class="q-tag ref">Sumber: UAS AI 2021.pdf &bull; Bagian Neural Network dan Deep Learning &bull; Soal No. 2</span>
+    </div>
+
+    <div class="q-stem">
+      <h2 class="section-title">Neural Network dan Deep Learning</h2>
+      <p><strong>2.</strong> Jelaskan apa perbedaan Neural Network dan Deep Learning</p>
+    </div>
+
+    <label class="workspace-label" for="essay-draft">Draf Jawaban Esai Mandiri:</label>
+    <textarea class="essay-input" id="essay-draft" placeholder="Jelaskan hubungan hierarki (DL ⊂ ML ⊂ AI), jumlah hidden layers, perbedaan feature extraction (handcrafted vs end-to-end hierarchical), kebutuhan data/komputasi, serta contoh arsitektur..."></textarea>
+
+    <div class="action-row">
+      <button class="primary-btn" id="toggle-key-btn" onclick="toggleAnswerKey()">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+    </div>
+
+    <div class="feedback-box" id="feedback-box">
+      <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Rubrik Pembahasan</h2>
+
+      <div class="fb-block">
+        <h3>1. Hubungan Konseptual (Hierarki)</h3>
+        <p><strong>Deep Learning (DL)</strong> merupakan sub-bidang khusus dari <strong>Artificial Neural Network (ANN)</strong> dan <em>Machine Learning</em> (<code>Deep Learning &sub; Machine Learning &sub; Artificial Intelligence</code>). Secara sederhana, setiap model <em>Deep Learning</em> adalah sebuah <em>Neural Network</em>, namun <em>Neural Network</em> tradisional/dangkal (<em>Simple Neural Network</em>) belum tentu merupakan <em>Deep Learning</em>.</p>
+      </div>
+
+      <div class="fb-block">
+        <h3>2. Matriks Perbedaan Utama Neural Network (Dangkal) vs Deep Learning</h3>
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Aspek Perbandingan</th>
+              <th>Simple / Traditional Neural Network</th>
+              <th>Deep Learning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kedalaman Arsitektur</strong></td>
+              <td>Memiliki 1 <em>hidden layer</em> (atau sangat sedikit lapisan tersembunyi).</td>
+              <td>Memiliki <strong>banyak <em>hidden layers</em></strong> (puluhan hingga ratusan lapis) sehingga mampu membentuk abstraksi bertingkat.</td>
+            </tr>
+            <tr>
+              <td><strong>Ekstraksi Fitur (<em>Feature Engineering</em>)</strong></td>
+              <td>Bergantung pada fitur rancangan manusia secara manual (<em>handcrafted features</em>) sebelum masuk ke tahap klasifikasi.</td>
+              <td>Menerapkan pembelajaran <strong><em>end-to-end</em> hierarkis</strong>: mengekstrak fitur otomatis dari tingkat rendah ke tinggi (<em>piksel &rarr; tepi &rarr; tekstur &rarr; bagian &rarr; objek</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Tipe &amp; Skala Data</strong></td>
+              <td>Cocok untuk data tabular terstruktur berukuran kecil hingga menengah.</td>
+              <td>Sangat unggul pada data tak terstruktur berdimensi tinggi (citra, audio, teks, video) dan butuh dataset besar.</td>
+            </tr>
+            <tr>
+              <td><strong>Kebutuhan Komputasi</strong></td>
+              <td>Dapat dilatih cepat pada CPU standar dengan parameter relatif sedikit.</td>
+              <td>Memerlukan daya komputasi tinggi (GPU/TPU) untuk melatih jutaan hingga miliaran parameter.</td>
+            </tr>
+            <tr>
+              <td><strong>Ragam Arsitektur</strong></td>
+              <td>Umumnya terbatas pada <em>Single-Layer Perceptron</em> atau <em>Shallow MLP</em>.</td>
+              <td>Mencakup taksonomi luas: <em>Discriminative</em> (CNN, RNN/LSTM/GRU), <em>Generative</em> (GAN, VAE, DBN), hingga <em>Hybrid</em> (DTL, DRL).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fb-block">
+        <h3>3. Ilustrasi Perbedaan Pipeline &amp; Kedalaman Lapisan</h3>
+        <div class="svg-box">
+          <svg viewBox="0 0 660 225" width="620" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+            <defs>
+              <marker id="dl-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+            </defs>
+
+            <!-- Row 1: Traditional ML / Shallow NN -->
+            <text x="16" y="24" font-size="13" font-weight="bold" fill="#1e40af">Traditional ML / Simple Neural Network (1 Hidden Layer)</text>
+            <rect x="20" y="40" width="90" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="65" y="67" text-anchor="middle" font-size="12" font-weight="bold">Input Data</text>
+            <line x1="110" y1="62" x2="148" y2="62" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+
+            <rect x="150" y="40" width="145" height="44" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+            <text x="222" y="59" text-anchor="middle" font-size="11.5" font-weight="bold">Handcrafted Features</text>
+            <text x="222" y="74" text-anchor="middle" font-size="10.5" fill="#475569">(Ekstraksi Manual)</text>
+            <line x1="295" y1="62" x2="333" y2="62" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+
+            <rect x="335" y="40" width="150" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="410" y="59" text-anchor="middle" font-size="11.5" font-weight="bold">Shallow Classifier</text>
+            <text x="410" y="74" text-anchor="middle" font-size="10.5" fill="#1e3a8a">(1 Hidden Layer)</text>
+            <line x1="485" y1="62" x2="523" y2="62" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+
+            <rect x="525" y="40" width="110" height="44" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="580" y="67" text-anchor="middle" font-size="12" font-weight="bold">Output</text>
+
+            <line x1="16" y1="106" x2="644" y2="106" stroke="#cbd5e1" stroke-dasharray="5,4" stroke-width="1.4"/>
+
+            <!-- Row 2: Deep Learning -->
+            <text x="16" y="132" font-size="13" font-weight="bold" fill="#0f766e">Deep Learning (Banyak Hidden Layers &mdash; End-to-End Learning)</text>
+            <rect x="20" y="148" width="90" height="54" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="65" y="179" text-anchor="middle" font-size="12" font-weight="bold">Input Data</text>
+            <line x1="110" y1="175" x2="142" y2="175" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+
+            <rect x="144" y="148" width="108" height="54" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+            <text x="198" y="170" text-anchor="middle" font-size="11" font-weight="bold">Low-Level</text>
+            <text x="198" y="186" text-anchor="middle" font-size="10.5">(Tepi / Garis)</text>
+            <line x1="252" y1="175" x2="274" y2="175" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+
+            <rect x="276" y="148" width="108" height="54" rx="6" fill="#99f6e4" stroke="#0d9488" stroke-width="1.5"/>
+            <text x="330" y="170" text-anchor="middle" font-size="11" font-weight="bold">Mid-Level</text>
+            <text x="330" y="186" text-anchor="middle" font-size="10.5">(Tekstur / Pola)</text>
+            <line x1="384" y1="175" x2="406" y2="175" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+
+            <rect x="408" y="148" width="108" height="54" rx="6" fill="#5eead4" stroke="#0f766e" stroke-width="1.5"/>
+            <text x="462" y="170" text-anchor="middle" font-size="11" font-weight="bold">High-Level</text>
+            <text x="462" y="186" text-anchor="middle" font-size="10.5">(Bagian + Klasif.)</text>
+            <line x1="516" y1="175" x2="540" y2="175" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+
+            <rect x="542" y="148" width="95" height="54" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="589" y="179" text-anchor="middle" font-size="12" font-weight="bold">Output</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="fb-block">
+        <h3>Rubrik Penilaian Mandiri</h3>
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>Komponen Evaluasi</th>
+              <th>Bobot</th>
+              <th>Kriteria Kunci</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hubungan Hierarki &amp; Kedalaman Lapisan</td>
+              <td>30%</td>
+              <td>Menjelaskan bahwa DL merupakan sub-bidang ANN dengan banyak <em>hidden layers</em> dibanding Simple NN yang hanya 1 <em>hidden layer</em>.</td>
+            </tr>
+            <tr>
+              <td>Perbedaan Ekstraksi Fitur</td>
+              <td>35%</td>
+              <td>Membedakan fitur manual (<em>handcrafted</em>) pada NN tradisional vs pembelajaran fitur hierarkis <em>end-to-end</em> otomatis pada DL.</td>
+            </tr>
+            <tr>
+              <td>Kebutuhan Data, Komputasi, &amp; Contoh Arsitektur</td>
+              <td>35%</td>
+              <td>Menyebutkan perbedaan skala data/komputasi (GPU) serta contoh arsitektur DL (CNN, RNN/LSTM, GAN, VAE, DRL).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script>
+const STORAGE_DRAFT_KEY = "k13-deep-learning-essay-draft";
+const STORAGE_THEME_KEY = "k13-deep-learning-soal-theme";
+let keyVisible = false;
+
+function initTheme() {
+  const saved = localStorage.getItem(STORAGE_THEME_KEY);
+  if (saved === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  if (isLight) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem(STORAGE_THEME_KEY, "dark");
+    document.getElementById("theme-toggle").textContent = "Mode Terang";
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem(STORAGE_THEME_KEY, "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function updateStatus() {
+  const draft = document.getElementById("essay-draft").value.trim();
+  const pill = document.getElementById("status-pill");
+  const hint = document.getElementById("status-hint");
+
+  pill.classList.remove("saved", "opened");
+  if (keyVisible) {
+    pill.textContent = "Status: Kunci Dibuka";
+    pill.classList.add("opened");
+    hint.textContent = "Bandingkan poin perbedaan yang Anda tulis dengan matriks kunci terverifikasi.";
+  } else if (draft.length > 0) {
+    pill.textContent = "Status: Draf Tersimpan";
+    pill.classList.add("saved");
+    hint.textContent = "Draf jawaban tersimpan otomatis di browser. Buka kunci jika sudah siap.";
+  } else {
+    pill.textContent = "Status: Belum Dijawab";
+    hint.textContent = "Bandingkan aspek arsitektur, ekstraksi fitur, data, dan komputasi sebelum membuka kunci.";
+  }
+}
+
+function toggleAnswerKey() {
+  keyVisible = !keyVisible;
+  const box = document.getElementById("feedback-box");
+  const btn = document.getElementById("toggle-key-btn");
+  box.classList.toggle("visible", keyVisible);
+  btn.textContent = keyVisible
+    ? "Sembunyikan Kunci & Rubrik Pembahasan"
+    : "Tampilkan Kunci & Rubrik Pembahasan";
+  updateStatus();
+}
+
+function resetEssay() {
+  document.getElementById("essay-draft").value = "";
+  localStorage.removeItem(STORAGE_DRAFT_KEY);
+  if (keyVisible) {
+    toggleAnswerKey();
+  } else {
+    updateStatus();
+  }
+}
+
+function initEssay() {
+  const textarea = document.getElementById("essay-draft");
+  const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEY);
+  if (savedDraft) {
+    textarea.value = savedDraft;
+  }
+  textarea.addEventListener("input", () => {
+    localStorage.setItem(STORAGE_DRAFT_KEY, textarea.value);
+    updateStatus();
+  });
+  updateStatus();
+}
+
+initTheme();
+initEssay();
+</script>
+</body>
+</html>

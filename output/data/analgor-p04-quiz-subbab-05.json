@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "pertemuan": 4,
+    "subbab": 5,
+    "judul": "Gelung Bersarang Dependen & Formulasi Deret Aritmetika (Notasi Sigma)",
+    "heading_ref": "[[#5. Gelung Bersarang Dependen & Formulasi Deret Aritmetika (Notasi Sigma)]]"
+  },
+  "questions": [
+    {
+      "id": "p04s05q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa prinsip perkalian (MULTIPLY) gagal diterapkan secara langsung pada gelung bersarang dengan pola 'for i = 1 to n' dan 'for j = 1 to i'?",
+      "options": [
+        {
+          "text": "Karena kedua gelung menggunakan variabel bertipe integer sehingga memori stack prosesor mengalami overflow pada indeks i.",
+          "correct": false,
+          "misconception": "Mengaitkan kegagalan analisis matematis dengan batas tipe data integer prosesor."
+        },
+        {
+          "text": "Karena indeks gelung luar bertambah secara eksponensial sehingga membatalkan struktur pengulangan sekuensial yang ada.",
+          "correct": false,
+          "misconception": "Indeks luar bertambah secara aritmetika +1, bukan eksponensial."
+        },
+        {
+          "text": "Karena kompiler secara otomatis mengubah gelung dependen menjadi gelung sekuensial melalui optimasi loop unrolling.",
+          "correct": false,
+          "misconception": "Optimasi loop unrolling kompiler tidak mengubah relasi matematika dasar antar-gelung."
+        },
+        {
+          "text": "Karena batas iterasi gelung dalam berubah-ubah mengikuti nilai i, sehingga total frekuensi harus dihitung dengan deret sigma ∑ i.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Aturan perkalian menuntut batas gelung dalam konstan dan independen dari variabel gelung luar. Pada gelung dependen di mana j berjalan hingga i, banyaknya iterasi gelung dalam bertambah pada setiap putaran i (1, 2, ..., n) sehingga harus diakumulasikan sebagai deret sigma (lihat [[#5.1 Gelung Bersarang Dependen: Batas Iterasi Mengikuti Variabel Luar]]).",
+      "ref": "[[#5.1 Gelung Bersarang Dependen: Batas Iterasi Mengikuti Variabel Luar]]",
+      "verified": true
+    },
+    {
+      "id": "p04s05q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian B no.4",
+      "stem": "Variasi LKP P4: Tinjau kode berikut:\nint sum = 0;\nfor (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= i; j++) {\n        sum += j;\n    }\n}\nBerapakah total frekuensi eksekusi pernyataan 'sum += j' dinyatakan secara aljabar eksak T(n)?",
+      "options": [
+        {
+          "text": "T(n) = n(n + 1)/2 = 0,5n² + 0,5n kali eksekusi instruksi dasar pada badan gelung.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "T(n) = n(n - 1)/2 = 0,5n² - 0,5n kali eksekusi instruksi dasar pada badan gelung.",
+          "correct": false,
+          "misconception": "Menggunakan batas atas n-1 alih-alih n (kesalahan off-by-one pada rumus deret)."
+        },
+        {
+          "text": "T(n) = n² kali eksekusi instruksi dasar pada badan gelung akibat perkalian langsung batas luar dan dalam.",
+          "correct": false,
+          "misconception": "Salah menerapkan prinsip MULTIPLY langsung n * n tanpa menyadari ketergantungan gelung dalam pada i."
+        },
+        {
+          "text": "T(n) = n(n + 1)(2n + 1)/6 kali eksekusi instruksi dasar pada badan gelung.",
+          "correct": false,
+          "misconception": "Menggunakan rumus jumlah kuadrat deret alih-alih deret aritmetika linier."
+        }
+      ],
+      "explanation": "Untuk setiap i dari 1 hingga n, gelung dalam berulang i kali. Total frekuensinya adalah deret aritmetika: ∑_{i=1}^n i = 1 + 2 + ... + n = n(n+1)/2 = 0,5n² + 0,5n (lihat [[#5.2 Formulasi Deret Aritmetika (Notasi Sigma)]]).",
+      "ref": "[[#5.2 Formulasi Deret Aritmetika (Notasi Sigma)]]",
+      "verified": true
+    },
+    {
+      "id": "p04s05q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Saat menghitung total frekuensi untuk gelung 'for i = 0 to n-1' dan 'for j = 0 to i-1', manakah kekeliruan off-by-one yang paling umum terjadi pada mahasiswa?",
+      "options": [
+        {
+          "text": "Mengira bahwa gelung tersebut sama sekali tidak pernah mengeksekusi badan perulangan untuk semua nilai n positif.",
+          "correct": false,
+          "misconception": "Badan loop jelas dieksekusi mulai dari i=1."
+        },
+        {
+          "text": "Menyimpulkan kompleksitas akhir menjadi Θ(n³) karena mengira deret sigma otomatis menaikkan derajat polinomial sebanyak dua.",
+          "correct": false,
+          "misconception": "Deret sigma berorde linier menghasilkan polinomial kuadratik n^2, bukan kubik n^3."
+        },
+        {
+          "text": "Menggunakan rumus n(n+1)/2 alih-alih n(n-1)/2 karena lupa bahwa batas atas deretnya adalah n-1, bukan n.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Mengasumsikan bahwa perulangan luar berhenti saat nilai i bernilai n/2 akibat pembagian bulat pada bahasa C.",
+          "correct": false,
+          "misconception": "Loop for tidak melakukan pembagian n/2."
+        }
+      ],
+      "explanation": "Pada batas i dari 0 to n-1 dengan j dari 0 to i-1, saat i=0 badan perulangan berjalan 0 kali, saat i=1 berjalan 1 kali, ..., hingga i=n-1 berjalan n-1 kali. Totalnya adalah ∑_{k=0}^{n-1} k = (n-1)n/2 = (n² - n)/2. Mahasiswa sering lupa bahwa batas atasnya adalah n-1 dan keliru memakai n(n+1)/2 (lihat [[#5.3 Analisis Variasi Batas: Eksklusi Batas & Jebakan Off-by-One]]).",
+      "ref": "[[#5.3 Analisis Variasi Batas: Eksklusi Batas & Jebakan Off-by-One]]",
+      "verified": true
+    },
+    {
+      "id": "p04s05q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian B no.4",
+      "stem": "Variasi LKP P4: Tinjau potongan kode berikut:\nint count = 0;\nfor (int i = 1; i <= n; i++) {\n    for (int j = i; j <= n; j++) {\n        count++;\n    }\n}\nJika masukan yang diberikan bernilai n = 15, berapakah nilai akhir variabel 'count'?",
+      "answer": "120",
+      "accepted": [
+        "120",
+        "seratus dua puluh"
+      ],
+      "explanation": "Saat i=1, j berjalan 1..15 (15 kali). Saat i=2, j berjalan 2..15 (14 kali). ..., Saat i=15, j berjalan 15..15 (1 kali). Total iterasi adalah 15 + 14 + ... + 1 = 15*(16)/2 = 120.",
+      "ref": "[[#5.2 Formulasi Deret Aritmetika (Notasi Sigma)]]",
+      "verified": true
+    },
+    {
+      "id": "p04s05q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Tentukan kelas kompleksitas Big-Theta dari gelung bersarang dependen dengan struktur:\nfor (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= i*i; j++) {\n        op(); // O(1)\n    }\n}",
+      "answer": "Θ(n^3)",
+      "accepted": [
+        "Θ(n^3)",
+        "Θ(n³)",
+        "O(n^3)",
+        "O(n³)",
+        "theta(n^3)",
+        "theta(n³)",
+        "n^3",
+        "n³"
+      ],
+      "explanation": "Total frekuensi eksekusi adalah ∑_{i=1}^n i² = n(n+1)(2n+1)/6 = (2n³ + 3n² + n)/6. Suku dominannya adalah n³, sehingga kompleksitasnya adalah Θ(n³) (lihat [[#5.2 Formulasi Deret Aritmetika (Notasi Sigma)]]).",
+      "ref": "[[#5.2 Formulasi Deret Aritmetika (Notasi Sigma)]]",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "pertemuan": 4,
+    "subbab": 2,
+    "judul": "Kerangka Kerja Analisis Algoritme Iteratif (Seven-Step Framework)",
+    "heading_ref": "[[#2. Kerangka Kerja Analisis Algoritme Iteratif (Seven-Step Framework)]]"
+  },
+  "questions": [
+    {
+      "id": "p04s02q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah urutan empat pertanyaan analitis inti yang wajib dijawab seorang analis sebelum menyusun fungsi T(n) pada algoritme iteratif menurut catatan kuliah?",
+      "options": [
+        {
+          "text": "Berapa baris kodenya, apakah kodenya rekursif, apakah ada pointer memori, dan berapa byte ukuran file binary hasil kompilasinya.",
+          "correct": false,
+          "misconception": "Fokus pada struktur kode fisik dan biner alih-alih parameter analitis algoritme."
+        },
+        {
+          "text": "Apa parameter ukuran masukan n, apa operasi dasarnya, apakah operasi bergantung susunan input, dan bagaimana formula sigma deretnya.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Berapa thread prosesor yang aktif, apa sistem operasinya, berapa alokasi RAM-nya, dan berapa kecepatan clock CPU pengujiannya.",
+          "correct": false,
+          "misconception": "Menggunakan parameter arsitektur mesin fisik alih-alih analisis algoritme teoritis."
+        },
+        {
+          "text": "Apakah loop memakai while atau for, apakah variabel bertipe integer, apakah ada fungsi rekursif, dan apakah array terurut menaik.",
+          "correct": false,
+          "misconception": "Fokus pada sintaks bahasa pemrograman spesifik alih-alih konsep analitis fundamental."
+        }
+      ],
+      "explanation": "Empat pertanyaan analitis inti adalah: (1) Menentukan ukuran masukan n, (2) Mengidentifikasi operasi dasar (basic operation), (3) Memeriksa apakah frekuensi bergantung pada sifat input (kasus terbaik/terburuk/rata-rata), dan (4) Menyusun deret matematika atau sigma untuk menjumlahkan frekuensi eksekusi (lihat [[#2.1 Empat Pertanyaan Inti Analisis Algoritme]]).",
+      "ref": "[[#2.1 Empat Pertanyaan Inti Analisis Algoritme]]",
+      "verified": true
+    },
+    {
+      "id": "p04s02q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian A no.4",
+      "stem": "Variasi LKP P4: Tinjau algoritme pemeriksaan bilangan prima berikut:\nfor (int i = 2; i <= sqrt(n); i++) {\n    if (n % i == 0) return false;\n}\nreturn true;\nBagaimanakah karakteristik ketergantungan operasi dasar algoritme ini terhadap susunan/nilai masukan n?",
+      "options": [
+        {
+          "text": "Frekuensi operasi dasar sama persis untuk seluruh bilangan n karena batas perulangan selalu dihitung tetap hingga akar n tanpa pengecualian.",
+          "correct": false,
+          "misconception": "Mengabaikan adanya early exit return false saat faktor pembagi ditemukan."
+        },
+        {
+          "text": "Kasus terbaik terjadi saat n adalah bilangan prima karena tidak ada operasi modulus yang menghasilkan nilai sisa bagi nol.",
+          "correct": false,
+          "misconception": "Terbalik menukar kasus terbaik dan kasus terburuk pada pengujian prima."
+        },
+        {
+          "text": "Operasi dasar bergantung pada masukan: kasus terbaik adalah Θ(1) saat n genap, dan kasus terburuk adalah Θ(√n) saat n bilangan prima.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Operasi dasar selalu membutuhkan kompleksitas waktu Θ(n) pada kasus rata-rata akibat perhitungan fungsi akar kuadrat pada kondisi loop.",
+          "correct": false,
+          "misconception": "Salah mengira kompleksitas loop akar n menjadi linear n."
+        }
+      ],
+      "explanation": "Jika n genap (misal 100), algoritme langsung berhenti pada iterasi pertama i=2 sehingga best-case Θ(1). Jika n prima, loop berjalan penuh hingga √n kali pemeriksaan sehingga worst-case Θ(√n) (lihat [[#2.2 Tujuh Langkah Terstruktur Menganalisis Algoritme Non-Rekursif]]).",
+      "ref": "[[#2.2 Tujuh Langkah Terstruktur Menganalisis Algoritme Non-Rekursif]]",
+      "verified": true
+    },
+    {
+      "id": "p04s02q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Manakah kesalahan paling fatal saat menentukan 'operasi dasar' (basic operation) dalam kerangka kerja 7 langkah analisis algoritme iteratif?",
+      "options": [
+        {
+          "text": "Memilih operasi inisialisasi di luar gelung yang hanya dieksekusi satu kali alih-alih operasi di badan gelung yang frekuensinya tumbuh seiring n.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Memilih operasi perbandingan elemen di dalam badan gelung terdalam karena operasi perbandingan tersebut berbiaya konstan Θ(1).",
+          "correct": false,
+          "misconception": "Operasi di gelung terdalam justru kandidat terbaik operasi dasar."
+        },
+        {
+          "text": "Mengabaikan instruksi pencetakan printf pada akhir program yang hanya mencetak satu nilai ringkasan hasil kalkulasi akhir.",
+          "correct": false,
+          "misconception": "Mengabaikan output tunggal di akhir program adalah tindakan yang benar, bukan kesalahan."
+        },
+        {
+          "text": "Menghitung operasi perkalian aritmetika di dalam perulangan bersarang alih-alih menghitung instruksi deklarasi tipe variabel lokal.",
+          "correct": false,
+          "misconception": "Menghitung perkalian di dalam gelung bersarang adalah langkah yang benar."
+        }
+      ],
+      "explanation": "Operasi dasar haruslah instruksi yang memberikan kontribusi terbesar terhadap total waktu eksekusi, biasanya berada pada gelung terdalam. Memilih inisialisasi di luar gelung (yang hanya dieksekusi 1 kali konstan) akan menghasilkan analisis yang sama sekali tidak menggambarkan laju pertumbuhan algoritme (lihat [[#2.2 Tujuh Langkah Terstruktur Menganalisis Algoritme Non-Rekursif]]).",
+      "ref": "[[#2.2 Tujuh Langkah Terstruktur Menganalisis Algoritme Non-Rekursif]]",
+      "verified": true
+    },
+    {
+      "id": "p04s02q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian A no.4",
+      "stem": "Variasi LKP P4: Tinjau gelung pencari pembagi berikut:\nint count = 0;\nfor (int i = 1; i <= sqrt(n); i++) {\n    count++;\n}\nJika masukan yang diberikan adalah n = 10.000, berapa kalikah instruksi 'count++' dieksekusi tepatnya?",
+      "answer": "100",
+      "accepted": [
+        "100",
+        "seratus"
+      ],
+      "explanation": "sqrt(10000) = 100. Loop berjalan dari i = 1 hingga 100 inklusif (1, 2, ..., 100), sehingga count++ dieksekusi tepat 100 kali.",
+      "ref": "[[#2.2 Tujuh Langkah Terstruktur Menganalisis Algoritme Non-Rekursif]]",
+      "verified": true
+    },
+    {
+      "id": "p04s02q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Sebutkan nama langkah ketujuh (langkah terakhir) dalam Seven-Step Framework analisis algoritme iteratif menurut catatan kuliah!",
+      "answer": "Menentukan kelas efisiensi asimtotik",
+      "accepted": [
+        "Menentukan kelas efisiensi asimtotik",
+        "Menentukan kelas efisiensi",
+        "Menyimpulkan kompleksitas asimtotik",
+        "Menentukan kelas asimtotik",
+        "Menentukan ordo pertumbuhan",
+        "Menentukan notasi asimtotik"
+      ],
+      "explanation": "Langkah ketujuh (terakhir) dalam Seven-Step Framework adalah menentukan kelas efisiensi asimtotik (Big-Theta, Big-O, atau Big-Omega) dari fungsi T(n) yang telah disederhanakan (lihat [[#2.2 Tujuh Langkah Terstruktur Menganalisis Algoritme Non-Rekursif]]).",
+      "ref": "[[#2.2 Tujuh Langkah Terstruktur Menganalisis Algoritme Non-Rekursif]]",
+      "verified": true
+    }
+  ]
+}

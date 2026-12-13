@@ -1,0 +1,38 @@
+--- Page 1 ---
+ Page 1 
+ 
+ 
+ 
+ 
+ 
+LEMBAR KERJA RESPONSI PERTEMUAN 7 
+MATA KULIAH ANALISIS ALGORITME 
+SEMESTER GANJIL 2026-2027 
+Tujuan : Setelah melaksanakan responsi minggu keempat mahasiswa dapat memahami dan menghitung 
+kompleksitas dari berbagai algoritme pengurutan 
+ 
+Waktu Penyelesaian : 120 menit (langsung dikumpulkan pada jam praktikum) 
+ 
+A. Insertion vs Merge vs Quick 
+Diberikan array A=[9, 5, 6, 3, 3, 8, 1] 
+(a) Jalankan 2 iterasi pertama Insertion Sort (tunjukkan posisi elemen kunci & array setelah 
+tiap iterasi). 
+• Sebutkan kapan Insertion bisa mencapai O(n) 
+(b) Tulis pseudocode ringkas MERGE (bagian dari Merge Sort) dan jelaskan mengapa stabil 
+• Lakukan proses merge terakhir pada array A jika dilakukan Merge Sort dari awal 
+(c) Gunakan Quick Sort dengan pivot = elemen tengah dari indeks [ℓ...r]. 
+• Tunjukkan hasil satu langkah partisi pada array A (posisi batas kiri/kanan setelah partisi). 
+ 
+B. Algoritme Pengurutan Parsial 
+(a) Anda memiliki 3 juta record transaksi berisi (timestamp, userId, amount). Urutkan 
+utama: timestamp naik, sekunder: userId naik. 
+• Pilih algoritme yang stabil dan jelaskan alasannya. 
+• Tulis orde waktu & kebutuhan ruang ekstra. 
+ 
+(b) Anda perlu menyortir Top-K (=1000) skor terbesar dari n = 20 juta angka, lalu 
+menampilkannya urut menurun. 
+• Rancang strategi yang lebih murah daripada full sort: sebutkan struktur/algoritme yang 
+dipakai dan total kompleksitasnya (dalam n dan K). 
+• Kapan full sort justru masuk akal? 
+ 
+Selamat Mengerjakan 

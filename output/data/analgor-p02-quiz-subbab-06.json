@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "pertemuan": 2,
+    "subbab": 6,
+    "judul": "Analisis Kasus Masukan: Best Case, Average Case, dan Worst Case",
+    "heading_ref": "[[#6. Analisis Kasus Masukan: Best Case, Average Case, dan Worst Case]]"
+  },
+  "questions": [
+    {
+      "id": "p02s06q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah pernyataan yang paling tepat mengenai perbedaan mendasar antara skenario kasus masukan (Worst Case) dan batas asimtotik (Big-O)?",
+      "options": [
+        {
+          "text": "Worst Case adalah jenis konfigurasi data masukan paling merugikan, sedangkan Big-O adalah batas atas matematis laju pertumbuhan yang dapat diterapkan pada sembarang skenario kasus.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Worst Case selalu menghasilkan kompleksitas kuadratik n², sedangkan Big-O secara otomatis merepresentasikan kinerja kasus rata-rata dari seluruh variasi distribusi masukan pada sistem komputasi.",
+          "correct": false,
+          "misconception": "Menganggap Worst Case selalu identik dengan kelas kuadratik dan salah menafsirkan fungsi Big-O sebagai kasus rata-rata."
+        },
+        {
+          "text": "Worst Case merupakan batas bawah matematis yang dijamin oleh perangkat keras, sedangkan Big-O hanya berlaku khusus saat algoritme diimplementasikan dalam struktur iteratif bertingkat.",
+          "correct": false,
+          "misconception": "Tertukar antara konsep batas bawah (Omega) dengan Worst Case, serta membatasi Big-O hanya pada program iteratif."
+        },
+        {
+          "text": "Worst Case mengukur runtime riil dalam stopwatch fisik pada server produksi, sedangkan Big-O memprediksi penggunaan memori sekunder disk pada pengujian skala laboratorium komputasi.",
+          "correct": false,
+          "misconception": "Mengira Worst Case adalah hasil benchmarking fisik dan Big-O terbatas pada ruang penyimpanan sekunder."
+        }
+      ],
+      "explanation": "Worst Case merujuk pada skenario konfigurasi data input yang memaksa algoritme mengeksekusi operasi dasar terbanyak, sedangkan Big-O adalah notasi batas atas laju pertumbuhan asimtotik yang dapat membatasi Best Case, Worst Case, maupun Average Case (lihat [[#6.4 Distingsi Kritis: Skenario Input (Cases) vs Batas Asimtotik (Bounds)]]).",
+      "ref": "[[#6.4 Distingsi Kritis: Skenario Input (Cases) vs Batas Asimtotik (Bounds)]]",
+      "verified": true
+    },
+    {
+      "id": "p02s06q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P2 Hal 3",
+      "stem": "Pada analisis algoritme penghitungan record transaksi yang memenuhi kriteria tertentu dari LKP P2, biaya dasar perulangan tanpa blok kondisi adalah 2,5n + 3,5. Jika kondisi percabangan IF memiliki peluang terpenuhi sebesar 40% (p = 0,4) dengan biaya eksekusi tubuh IF sebesar 1,5 satuan waktu per kejadian, berapakah formula fungsi biaya kasus rata-rata f_avg(n)?",
+      "options": [
+        {
+          "text": "f_avg(n) = 2,5n + 4,1 satuan waktu",
+          "correct": false,
+          "misconception": "Menambahkan biaya tambahan probabilitas ke konstanta perulangan dan melupakan pengalian dengan ukuran masukan n."
+        },
+        {
+          "text": "f_avg(n) = 4,0n + 3,5 satuan waktu",
+          "correct": false,
+          "misconception": "Menganggap kasus rata-rata bernilai sama dengan kasus terburuk (mengabaikan faktor probabilitas 40%)."
+        },
+        {
+          "text": "f_avg(n) = 3,1n + 3,5 satuan waktu",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "f_avg(n) = 3,5n + 3,5 satuan waktu",
+          "correct": false,
+          "misconception": "Menggunakan peluang 50% (0,75n) alih-alih menghitung peluang 40% (0,4 * 1,5 = 0,6n)."
+        }
+      ],
+      "explanation": "Kontribusi rata-rata dari tubuh percabangan IF adalah 0,4 * n * 1,5 = 0,6n. Ditambahkan ke fungsi dasar 2,5n + 3,5 menghasilkan f_avg(n) = (2,5 + 0,6)n + 3,5 = 3,1n + 3,5 (lihat [[#6.3 Analisis Komparatif Perhitungan f(n) pada Kasus Rata-Rata, Terbaik, dan Terburuk]] dan modul LKP P2 Halaman 3).",
+      "ref": "[[#6.3 Analisis Komparatif Perhitungan f(n) pada Kasus Rata-Rata, Terbaik, dan Terburuk]]",
+      "verified": true
+    },
+    {
+      "id": "p02s06q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Dalam algoritme pencarian linear (Linear Search) terhadap larik berukuran n tanpa asumsi keterurutan elemen, seorang analis mengklaim bahwa kasus rata-rata (Average Case) selalu membutuhkan tepat n/2 kali perbandingan elemen. Mengapa klaim ini berpotensi keliru jika tidak disertai asumsi distribusi yang ketat?",
+      "options": [
+        {
+          "text": "Karena kasus rata-rata selalu bernilai identik dengan kasus terbaik O(1) akibat pengacakan indeks otomatis yang dilakukan oleh sistem operasi saat program dijalankan di memori utama.",
+          "correct": false,
+          "misconception": "Mengira pengacakan memori oleh OS mengubah kelas kompleksitas linear search menjadi konstan."
+        },
+        {
+          "text": "Karena perhitungan n/2 hanya valid jika kunci pasti ada dalam larik dengan distribusi peluang seragam; jika ada peluang kunci tidak ditemukan, rata-rata perbandingan mendekati n.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena kasus rata-rata pada pencarian linear membutuhkan struktur pohon pencarian biner seimbang sehingga rumus n/2 harus diganti dengan perhitungan logaritma basis dua log₂ n secara mutlak.",
+          "correct": false,
+          "misconception": "Mencampuradukkan pencarian linear pada array biasa dengan binary search tree."
+        },
+        {
+          "text": "Karena pada mesin multicore modern dengan arsitektur 64-bit seluruh perbandingan dieksekusi serentak sehingga kasus rata-rata selalu tereduksi menjadi tepat satu satuan waktu secara universal.",
+          "correct": false,
+          "misconception": "Mengabaikan prinsip analisis bebas mesin dan salah mengira paralelisasi hardware mengubah kompleksitas teoretis sekuensial."
+        }
+      ],
+      "explanation": "Ekspektasi (n+1)/2 atau pendekatan n/2 hanya berlaku jika kunci dipastikan berada di array dengan peluang posisi yang seragam 1/n. Jika terdapat probabilitas q bahwa kunci tidak ada dalam array, maka setiap kali kunci tidak ditemukan algoritme harus memeriksa seluruh n elemen, sehingga kasus rata-rata menjadi jauh lebih besar dari n/2 (lihat [[#6.2 Studi Kasus Linear Search (Pencarian Sekuensial)]]).",
+      "ref": "[[#6.2 Studi Kasus Linear Search (Pencarian Sekuensial)]]",
+      "verified": true
+    },
+    {
+      "id": "p02s06q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P2 Hal 3",
+      "stem": "Berdasarkan model perhitungan fungsi biaya pada lembar kerja LKP P2, kasus terbaik pencarian elemen bernilai f_best(n) = 2,5n + 3,5 sedangkan kasus terburuknya bernilai f_worst(n) = 4n + 3,5. Berapakah selisih biaya waktu eksekusi f_worst(n) - f_best(n) untuk larik data dengan ukuran n = 120 record?",
+      "answer": "180",
+      "accepted": [
+        "180",
+        "180 satuan waktu",
+        "180 satuan"
+      ],
+      "explanation": "Selisih fungsi biaya adalah (4n + 3,5) - (2,5n + 3,5) = 1,5n. Untuk n = 120, selisihnya adalah 1,5 * 120 = 180 satuan waktu (lihat [[#6.3 Analisis Komparatif Perhitungan f(n) pada Kasus Rata-Rata, Terbaik, dan Terburuk]]).",
+      "ref": "[[#6.3 Analisis Komparatif Perhitungan f(n) pada Kasus Rata-Rata, Terbaik, dan Terburuk]]",
+      "verified": true
+    },
+    {
+      "id": "p02s06q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Pada algoritme Linear Search terhadap larik acak berukuran n, kelas kompleksitas asimtotik kasus terbaik (Best Case) saat elemen target kebetulan berada tepat di posisi indeks paling awal adalah ...",
+      "answer": "Θ(1)",
+      "accepted": [
+        "Θ(1)",
+        "O(1)",
+        "Theta(1)",
+        "konstan",
+        "O(1) / konstan"
+      ],
+      "explanation": "Pada kasus terbaik, elemen target ditemukan langsung pada iterasi indeks pertama i = 1, sehingga algoritme hanya melakukan 1 kali operasi perbandingan dan langsung selesai dalam waktu konstan Θ(1) tanpa memedulikan seberapa besar nilai n (lihat [[#6.2 Studi Kasus Linear Search (Pencarian Sekuensial)]]).",
+      "ref": "[[#6.2 Studi Kasus Linear Search (Pencarian Sekuensial)]]",
+      "verified": true
+    }
+  ]
+}

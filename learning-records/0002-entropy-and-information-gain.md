@@ -1,0 +1,3 @@
+# Mathematical Quantification of Uncertainty: Shannon Entropy & Information Gain
+
+Mahasiswa mempelajari formalisasi matematis ketidakhomogenan simpul data menggunakan Entropi Shannon $H(t) = -\sum p_j \log_2 p_j$ dan kriteria seleksi atribut Information Gain. Telah dibedah secara eksplisit asal-usul nilai logaritma basis 2 ($\log_2$), alasan hasil negatif pada probabilitas pecahan, serta konversi kalkulator ujian ($\ln(x)/\ln(2)$) untuk memecah suku-suku parsial seperti $0.431$ dan $0.219$. Pemahaman ini menjadi fondasi operasional mutlak untuk melakukan tracing manual pohon keputusan rekursif ID3 pada sesi berikutnya.

@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "pertemuan": 6,
+    "subbab": 1,
+    "judul": "Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat",
+    "heading_ref": "[[#1. Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat]]"
+  },
+  "questions": [
+    {
+      "id": "p06s01q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Bagaimanakah prinsip eliminasi kandidat (pruning principle) mendasari peningkatan efisiensi pada seluruh algoritme pencarian data terstruktur?",
+      "options": [
+        {
+          "text": "Algoritme secara acak menghapus separuh elemen dari memori fisik untuk mempercepat pemindaian CPU.",
+          "correct": false,
+          "misconception": "Eliminasi kandidat adalah pemangkasan ruang pencarian logis, bukan penghapusan fisik memori."
+        },
+        {
+          "text": "Algoritme mengonversi seluruh elemen data menjadi nilai hash kriptografis sebelum perulangan dimulai.",
+          "correct": false,
+          "misconception": "Pencarian berbasis perbandingan tidak mengonversi ke hash kriptografis."
+        },
+        {
+          "text": "Setiap operasi perbandingan kunci mengeksploitasi struktur data untuk memangkas fraksi ruang pencarian tanpa perlu memeriksa satu per satu.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Algoritme mendistribusikan beban eksekusi ke ribuan inti prosesor GPU secara paralel tanpa sinkronisasi.",
+          "correct": false,
+          "misconception": "Prinsip eliminasi adalah konsep matematika algoritme sekuensial, bukan paralelisasi GPU."
+        }
+      ],
+      "explanation": "Inti dari algoritme pencarian efisien (seperti Binary Search) adalah mengeksploitasi keterurutan data: satu kali perbandingan kunci mampu mengeliminasi separuh kandidat (fraksi 1/2) dari ruang pencarian tanpa harus memeriksa setiap elemen secara individual (lihat [[#1. Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat]]).",
+      "ref": "[[#1. Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat]]",
+      "verified": true
+    },
+    {
+      "id": "p06s01q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P6 Bagian A no.1",
+      "stem": "Variasi LKP P6: Pada pencarian linier sederhana terhadap array tak terurut berukuran N di mana target dipastikan ada dengan probabilitas seragam pada setiap posisi, berapakah rata-rata jumlah perbandingan kunci yang dieksekusi?",
+      "options": [
+        {
+          "text": "Rata-rata perbandingan adalah tepat N perbandingan penuh karena prosesor membaca data secara sekuensial.",
+          "correct": false,
+          "misconception": "N adalah perbandingan kasus terburuk (worst-case), bukan rata-rata."
+        },
+        {
+          "text": "Rata-rata perbandingan adalah (N + 1)/2 perbandingan, yang tetap berada dalam kelas kompleksitas Θ(N).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Rata-rata perbandingan adalah log₂ N perbandingan karena sifat simetri sebaran elemen acak.",
+          "correct": false,
+          "misconception": "Pencarian linier tak terurut tidak bisa mencapai kompleksitas logaritmik."
+        },
+        {
+          "text": "Rata-rata perbandingan adalah √N perbandingan akibat efek pembagian blok memori cache CPU.",
+          "correct": false,
+          "misconception": "Rata-rata linear search adalah (N+1)/2, bukan akar N."
+        }
+      ],
+      "explanation": "Jika elemen target berada pada posisi 1, 2, ..., N dengan probabilitas sama 1/N, rata-rata jumlah perbandingannya adalah (1/N) * ∑_{i=1}^N i = (1/N) * (N(N+1)/2) = (N + 1)/2. Karena faktor dominannya adalah N/2, kompleksitas rata-ratanya adalah Θ(N) (lihat [[#1. Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat]]).",
+      "ref": "[[#1. Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat]]",
+      "verified": true
+    },
+    {
+      "id": "p06s01q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Mengapa algoritme Binary Search TIDAK DAPAT diterapkan secara langsung pada larik data yang belum terurut (unsorted array)?",
+      "options": [
+        {
+          "text": "Karena kompiler akan menolak mengeksekusi kode program dan menghasilkan pesan galat runtime exception.",
+          "correct": false,
+          "misconception": "Kompiler tidak mengetahui apakah isi array terurut atau tidak secara semantik."
+        },
+        {
+          "text": "Karena indeks tengah mid tidak dapat dihitung menggunakan operasi pembagian integer pada array tak terurut.",
+          "correct": false,
+          "misconception": "Perhitungan indeks mid = (low + high)/2 tidak bergantung pada nilai isi array."
+        },
+        {
+          "text": "Karena memori register prosesor secara otomatis terkunci jika nilai array diakses secara non-sekuensial.",
+          "correct": false,
+          "misconception": "Akses memori array selalu O(1) di sembarang indeks pada model RAM."
+        },
+        {
+          "text": "Karena keputusan mengeliminasi separuh ruang pencarian bertumpu pada relasi keterurutan; jika tak terurut, target bisa berada di bagian yang dibuang.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Binary Search mengasumsikan bahwa jika target < A[mid], maka target mustahil berada di sebelah kanan mid. Asumsi ini hanya sah jika array terurut menaik (sifat transitif). Jika array tidak terurut, elemen target bisa saja berada di bagian yang dieliminasi, sehingga algoritme menghasilkan kesimpulan salah (lihat [[#1. Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat]]).",
+      "ref": "[[#1. Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat]]",
+      "verified": true
+    },
+    {
+      "id": "p06s01q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P6 Bagian A no.1",
+      "stem": "Variasi LKP P6: Pada algoritme pencarian linier sederhana pada array berukuran N = 500 elemen, berapakah jumlah perbandingan kunci yang dilakukan pada kasus terburuk (worst-case) saat elemen target tidak ditemukan?",
+      "answer": "500",
+      "accepted": [
+        "500",
+        "lima ratus"
+      ],
+      "explanation": "Pada kasus terburuk di mana target tidak ada di dalam array, algoritme pencarian linier harus membandingkan target dengan setiap elemen dari indeks pertama hingga indeks ke-500. Total perbandingannya tepat 500 kali.",
+      "ref": "[[#1. Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat]]",
+      "verified": true
+    },
+    {
+      "id": "p06s01q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Berdasarkan Teorema Pohon Keputusan (Decision Tree Model), berapakah batas bawah teoretis (lower bound) kompleksitas waktu terburuk untuk sembarang algoritme pencarian berbasis perbandingan pada array terurut berukuran N?",
+      "answer": "Ω(log N)",
+      "accepted": [
+        "Ω(log N)",
+        "Ω(log n)",
+        "O(log N)",
+        "O(log n)",
+        "Omega(log N)",
+        "Omega(log n)",
+        "log N",
+        "log n",
+        "Ω(logN)",
+        "Ω(logn)"
+      ],
+      "explanation": "Pohon keputusan pencarian untuk N kemungkinan hasil memiliki setidaknya N daun. Tinggi pohon biner dengan N daun minimal adalah ⌈log₂ (N + 1)⌉, sehingga batas bawah teoretisnya adalah Ω(log N) (lihat [[#1. Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat]]).",
+      "ref": "[[#1. Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat]]",
+      "verified": true
+    }
+  ]
+}

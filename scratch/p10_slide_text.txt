@@ -1,0 +1,529 @@
+=== PAGE 1 ===
+Greedy Algorithm
+Pengenalan paradigma perancangan algoritme • 100 menit
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+1
+Memilih langkah terbaik sekarang,
+tetapi apakah hasil akhirnya selalu terbaik?
+Selection rule
+Correctness
+Complexity
+Pertanyaan utama kuliah: kapan keputusan lokal dapat dijamin menghasilkan solusi optimal?
+
+
+=== PAGE 2 ===
+Capaian pembelajaran
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+2
+Menjelaskan cara kerja dan karakteristik algoritme Greedy.
+Memilih selection rule yang tepat untuk suatu masalah.
+Menguji strategi Greedy dengan counterexample.
+Menjelaskan optimalitas Greedy melalui exchange argument sederhana.
+Merancang pseudocode dan menganalisis kompleksitasnya.
+
+
+=== PAGE 3 ===
+Mengingat kembali: Dynamic Programming
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+3
+Dynamic Programming
+Greedy Algorithm
+Mendefinisikan state dan transition
+Mempertimbangkan alternatif relevan
+Menyimpan solusi subproblem
+Contoh: minimum coin change
+Menentukan pilihan lokal terbaik
+Membuat keputusan secara bertahap
+Biasanya tidak mengubah keputusan
+Perlu membuktikan pilihan aman
+DP dan Greedy sama-sama dapat memanfaatkan optimal substructure, tetapi tidak selalu punya pilihan Greedy yang aman.
+
+
+=== PAGE 4 ===
+Apakah pilihan lokal terbaik selalu optimal?
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+4
+Bayangkan kita ingin membayar sebuah nilai dengan jumlah koin sesedikit 
+mungkin.
+Aturan yang terdengar masuk akal:
+“Ambil koin terbesar yang tidak melebihi sisa nilai.”
+Diskusikan terlebih dahulu: apakah aturan ini selalu menghasilkan jumlah koin minimum?
+
+
+=== PAGE 5 ===
+Coin Change: contoh Greedy yang gagal
+Denominasi koin = {1, 3, 4}; target = 6
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+5
+Greedy
+Optimal
+4
+1
+1
+3
+3
+4 + 1 + 1 = 6
+3 koin
+3 + 3 = 6
+2 koin
+Counterexample: satu kasus yang menunjukkan bahwa aturan Greedy tertentu tidak selalu benar.
+Coin yang Dimiliki
+4
+3
+4
+3
+1
+1
+Constraint:6
+Target: Jumlah koin sedikit
+
+
+=== PAGE 6 ===
+Coin Change: contoh Greedy yang gagal
+Denominasi koin = {1, 3, 4}; target = 6
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+5
+Greedy
+4
+1
+1
+4 + 1 + 1 = 6
+3 koin
+Counterexample: satu kasus yang menunjukkan bahwa aturan Greedy tertentu tidak selalu benar.
+Coin yang Dimiliki
+4
+3
+4
+3
+1
+1
+Target:6
+6
+=
+2
++
+=
+2
++
+
+
+=== PAGE 7 ===
+Pelajaran dari Coin Change
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+6
+Greedy bukan berarti “pilih apa yang terlihat paling menguntungkan” tanpa alasan.
+Kita harus merancang selection rule yang sesuai karakteristik masalah.
+Satu counterexample cukup untuk menggugurkan klaim optimalitas universal.
+Untuk membuktikan Greedy benar, kita memerlukan argumen yang lebih kuat.
+Koin nominal tertentu dapat mendukung Greedy, tetapi sistem koin sembarang belum tentu.
+
+
+=== PAGE 8 ===
+Struktur umum algoritme Greedy
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+7
+solution = []
+while candidates remain:
+    choice = select_best(candidates)
+    if feasible(choice, solution):
+        add choice to solution
+    remove choice from candidates
+return solution
+Pertanyaan penting
+Apa definisi “best”?
+Bagaimana menjaga 
+feasibility?
+Mengapa keputusan aman?
+Pseudocode bersifat skematis; beberapa Greedy cukup satu kali sorting dan scanning.
+
+
+=== PAGE 9 ===
+Dua sifat penting
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+8
+Greedy-choice property
+Terdapat solusi optimal yang dapat diawali dengan pilihan Greedy saat ini.
+Optimal substructure
+Sesudah pilihan tersebut, sisa masalah dapat diselesaikan secara optimal.
+Optimal substructure saja tidak cukup untuk membenarkan strategi Greedy.
+
+
+=== PAGE 10 ===
+Contoh utama: Activity Selection
+Pilih sebanyak mungkin kegiatan yang tidak saling tumpang tindih
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+A
+1–3
+B
+2–5
+C
+3–5
+D
+4–7
+E
+5–8
+F
+7–9
+G
+8–10
+Kegiatan yang selesai pada t boleh diikuti kegiatan yang mulai pada t. Salah satu solusi: A, C, E, G (4 kegiatan).
+
+
+=== PAGE 11 ===
+Activity Selection: strategi apa yang tepat?
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+10
+Pilih kegiatan yang mulai paling awal?
+Pilih kegiatan dengan durasi paling pendek?
+Pilih kegiatan yang memiliki waktu selesai paling awal?
+Tugas singkat: cari counterexample untuk dua aturan pertama.
+
+
+=== PAGE 12 ===
+Strategi Greedy yang benar: earliest finish time
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+11
+1. Urutkan kegiatan berdasarkan waktu selesai meningkat.
+2. Pilih kegiatan yang selesai paling awal.
+3. Lanjutkan ke kegiatan pertama yang mulai setelah (atau tepat saat) kegiatan 
+terakhir selesai.
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+A
+1–3
+C
+3–5
+E
+5–8
+G
+8–10
+
+
+=== PAGE 13 ===
+Activity Selection: pseudocode
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+12
+activities.sort(key = finish_time)
+selected = []
+last_finish = -infinity
+for activity in activities:
+    if activity.start >= last_finish:
+        selected.append(activity)
+        last_finish = activity.finish
+return selected
+Kompleksitas
+Sorting: O(n log n)
+Scanning: O(n)
+Total waktu O(n log n); jika kegiatan sudah terurut waktu selesai, scanning cukup O(n).
+
+
+=== PAGE 14 ===
+Mengapa memilih waktu selesai paling awal?
+Intuisi sebelum pembuktian
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+13
+Kegiatan yang selesai lebih cepat meninggalkan lebih banyak ruang bagi 
+kegiatan berikutnya.
+Pilihan lain: selesai lebih lambat
+Greedy: selesai lebih awal
+Ruang waktu yang masih tersedia
+Intuisi ini membantu, tetapi pembuktian optimalitas tetap diperlukan.
+
+
+=== PAGE 15 ===
+Exchange argument — langkah pertama
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+14
+Misalkan g adalah kegiatan dengan waktu selesai paling awal.
+Ambil suatu solusi optimal O; misalkan o kegiatan pertamanya.
+Karena finish(g) ≤ finish(o), kita dapat mengganti o dengan g.
+Seluruh kegiatan sesudah o masih kompatibel dengan g.
+Jadi, ada solusi optimal yang memuat pilihan Greedy g.
+
+
+=== PAGE 16 ===
+Exchange argument — menyelesaikan pembuktian
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+15
+Setelah memilih g, buang kegiatan yang bertabrakan dengan g.
+Masalah sisa: pilih kegiatan kompatibel sebanyak mungkin.
+Masalah sisa memiliki bentuk yang sama dengan masalah asal.
+Ulangi pilihan kegiatan dengan waktu selesai paling awal.
+Dengan exchange argument + solusi optimal untuk masalah sisa, seluruh pilihan Greedy dapat dibenarkan.
+
+
+=== PAGE 17 ===
+Contoh kedua: Fractional Knapsack
+Kapasitas 50 kg; barang boleh diambil sebagian
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+16
+Barang
+Berat
+Nilai
+Nilai per kg
+A
+10 kg
+60
+6
+B
+20 kg
+100
+5
+C
+30 kg
+120
+4
+Pertanyaan: barang mana yang harus dipilih lebih dahulu?
+
+
+=== PAGE 18 ===
+Fractional Knapsack: pilih rasio terbesar
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+17
+A • 10 kg
+B • 20 kg
+C • 20 kg (2/3)
+0 kg
+50 kg
+Total nilai = 60 + 100 + 80 = 240
+Selection rule: prioritaskan barang berdasarkan nilai/berat tertinggi.
+
+
+=== PAGE 19 ===
+Mengapa aturan rasio optimal untuk fractional?
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+18
+Andaikan solusi mengambil sebagian barang dengan rasio rendah sementara barang rasio lebih 
+tinggi masih tersedia.
+Tukar sejumlah berat dari barang rasio rendah ke barang rasio tinggi.
+Berat total tidak berubah, tetapi nilai tidak menurun (dan meningkat bila rasionya berbeda).
+Dengan pertukaran berulang, diperoleh solusi yang mengisi kapasitas menurut urutan rasio 
+menurun.
+Ini contoh exchange argument lain: optimasi lokal berdasarkan rasio.
+
+
+=== PAGE 20 ===
+Fractional vs. 0/1 Knapsack
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+19
+Fractional Knapsack
+0/1 Knapsack
+Barang boleh diambil sebagian
+Pilihan rasio terbesar aman
+Greedy memberikan optimum
+Sorting: O(n log n)
+Barang harus utuh
+Aturan rasio bisa gagal
+Umumnya perlu DP / metode lain
+Contoh A=10/60, B=20/100, C=30/120
+Untuk kapasitas 50: Greedy rasio pada 0/1 memilih A+B (160), sedangkan B+C bernilai 220.
+
+
+=== PAGE 21 ===
+Analisis kompleksitas Greedy
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+20
+Komponen
+Contoh pekerjaan
+Biaya
+Pemilihan kandidat
+Sorting berdasarkan kriteria
+O(n log n)
+Feasibility
+Memeriksa kompatibilitas
+O(1) / kandidat
+Scanning
+Memproses semua kandidat
+O(n)
+Priority queue
+Ambil elemen minimum berulang
+O(log n) / operasi
+Kompleksitas total bergantung pada cara mengimplementasikan select_best dan feasible.
+
+
+=== PAGE 22 ===
+Bagaimana mengevaluasi suatu solusi Greedy?
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+21
+Tentukan objective dan batasan (feasibility).
+Usulkan selection rule lokal.
+Coba contoh kecil dan cari counterexample.
+Buktikan pilihan aman: exchange argument atau invariant.
+Tentukan struktur data dan analisis kompleksitas.
+Tidak menemukan counterexample bukan bukti bahwa Greedy benar.
+
+
+=== PAGE 23 ===
+Latihan 1 — Minimum Refueling Stops
+Mobil berangkat dengan tangki penuh, jangkauan maksimum 10 km
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+22
+Tujuan: 25 km   •   SPBU di km 6, 9, 14, 19, 22
+0
+6
+9
+14
+19
+22
+25
+Mulai
+Selesai
+Pertanyaan: di SPBU mana kita sebaiknya berhenti?
+
+
+=== PAGE 24 ===
+Latihan 1 — Temukan Greedy choice
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+23
+Bandingkan dua ide: berhenti pada SPBU terdekat atau terjauh yang masih 
+terjangkau.
+Dengan tangki penuh, pilih SPBU terjauh yang dapat dicapai.
+Ulangi sampai tujuan dapat dicapai tanpa mengisi lagi.
+Contoh: berhenti di km 9 dan km 19 → total 2 pemberhentian.
+
+
+=== PAGE 25 ===
+Latihan 1 — Pseudocode & analisis
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+24
+stops = [0] + sorted(stations) + [D]
+current = 0
+answer = 0
+while current < last_index:
+    next = current
+    while next+1 exists and
+          stops[next+1] - stops[current] <= K:
+        next += 1
+    if next == current: return impossible
+    if next == last_index: return answer
+    answer += 1
+    current = next
+Jika SPBU terurut:
+O(n) waktu
+O(1) ruang ekstra jika 
+posisi dapat diakses 
+langsung
+Jika SPBU tidak terurut, sorting menambah biaya O(n log n).
+
+
+=== PAGE 26 ===
+Latihan 2 — Minimum Cost to Connect Ropes
+Biaya menggabungkan dua tali = jumlah panjang keduanya
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+25
+Diberikan panjang tali:
+4
+3
+2
+6
+Setelah dua tali digabung, tali baru dapat digabungkan kembali.
+Bagaimana mendapatkan total biaya minimum?
+
+
+=== PAGE 27 ===
+Latihan 2 — Strategi Greedy & simulasi
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+26
+Langkah
+Gabungkan
+Biaya
+Tali tersisa
+1
+2 + 3
+5
+4, 5, 6
+2
+4 + 5
+9
+6, 9
+3
+6 + 9
+15
+15
+Total biaya minimum = 5 + 9 + 15 = 29
+Aturan Greedy: selalu gabungkan dua tali dengan panjang paling kecil.
+
+
+=== PAGE 28 ===
+Latihan 2 — Implementasi dengan min-heap
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+27
+import heapq
+def min_cost_ropes(lengths):
+    heapq.heapify(lengths)
+    total = 0
+    while len(lengths) > 1:
+        a = heapq.heappop(lengths)
+        b = heapq.heappop(lengths)
+        total += a + b
+        heapq.heappush(lengths, a + b)
+    return total
+Kompleksitas
+O(n log n)
+Heapify O(n); n−1 
+penggabungan O(log n).
+
+
+=== PAGE 29 ===
+Lima contoh, lima pesan penting
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+28
+Problem
+Selection rule / pelajaran
+Coin Change
+Koin terbesar bisa gagal
+Activity Selection
+Waktu selesai paling awal
+Fractional Knapsack
+Nilai per berat terbesar
+Refueling Stops
+SPBU terjauh yang dapat dicapai
+Connect Ropes
+Gabungkan dua panjang terkecil
+Selection rule bukan rumus universal: setiap problem memerlukan argumen optimalitas sendiri.
+
+
+=== PAGE 30 ===
+Rangkuman: bagaimana merancang Greedy?
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+29
+1. Definisikan tujuan
+2. Tentukan pilihan lokal
+3. Periksa kelayakan
+4. Cari counterexample
+5. Buktikan pilihan aman
+6. Analisis kompleksitas
+Greedy sering sederhana saat diimplementasikan, tetapi membutuhkan alasan mengapa keputusan lokal bersifat aman.
+
+
+=== PAGE 31 ===
+Diskusi penutup
+ANALISIS ALGORITME  •  GREEDY ALGORITHM
+30
+“Mengapa Greedy berhasil pada Fractional Knapsack, 
+tetapi aturan serupa gagal pada 0/1 Knapsack?”
+Tugas refleksi: untuk setiap algoritme Greedy, tuliskan selection rule, feasibility 
+condition, argumen optimalitas, dan kompleksitasnya.
+
+

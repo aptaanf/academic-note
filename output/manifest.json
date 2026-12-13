@@ -1,0 +1,411 @@
+[
+  {
+    "pertemuan": 1,
+    "title": "# **📚 Pertemuan 1: Pengenalan Analisis Algoritme & Landasan Matematika Komputasi**",
+    "count": 8,
+    "subbabs": [
+      {
+        "subbab_num": 1,
+        "heading": "## **1. Pengantar Analisis Algoritme dan Urgensi Efisiensi**",
+        "title": "Pengantar Analisis Algoritme dan Urgensi Efisiensi",
+        "ref": "[[#1. Pengantar Analisis Algoritme dan Urgensi Efisiensi]]"
+      },
+      {
+        "subbab_num": 2,
+        "heading": "## **2. Metodologi Analisis Bebas Mesin (Machine-Independent Analysis)**",
+        "title": "Metodologi Analisis Bebas Mesin (Machine-Independent Analysis)",
+        "ref": "[[#2. Metodologi Analisis Bebas Mesin (Machine-Independent Analysis)]]"
+      },
+      {
+        "subbab_num": 3,
+        "heading": "## **3. Model Waktu Eksekusi Teoretis (Cost and Frequency Model)**",
+        "title": "Model Waktu Eksekusi Teoretis (Cost and Frequency Model)",
+        "ref": "[[#3. Model Waktu Eksekusi Teoretis (Cost and Frequency Model)]]"
+      },
+      {
+        "subbab_num": 4,
+        "heading": "## **4. Enam Perangkat Matematika (The 6 Mathematical Toolboxes)**",
+        "title": "Enam Perangkat Matematika (The 6 Mathematical Toolboxes)",
+        "ref": "[[#4. Enam Perangkat Matematika (The 6 Mathematical Toolboxes)]]"
+      },
+      {
+        "subbab_num": 5,
+        "heading": "## **5. Pembuktian Kebenaran Algoritme Berbasis Loop Invariant**",
+        "title": "Pembuktian Kebenaran Algoritme Berbasis Loop Invariant",
+        "ref": "[[#5. Pembuktian Kebenaran Algoritme Berbasis Loop Invariant]]"
+      },
+      {
+        "subbab_num": 6,
+        "heading": "## **6. Suplemen Landasan Matematika Komputasi Lanjutan**",
+        "title": "Suplemen Landasan Matematika Komputasi Lanjutan",
+        "ref": "[[#6. Suplemen Landasan Matematika Komputasi Lanjutan]]"
+      },
+      {
+        "subbab_num": 7,
+        "heading": "## **7. Pemetaan Kebutuhan Analisis Algoritme ke Perangkat Matematika**",
+        "title": "Pemetaan Kebutuhan Analisis Algoritme ke Perangkat Matematika",
+        "ref": "[[#7. Pemetaan Kebutuhan Analisis Algoritme ke Perangkat Matematika]]"
+      },
+      {
+        "subbab_num": 8,
+        "heading": "## **8. Pembahasan Lengkap Lembar Kerja Responsi (LKP) Pertemuan 1**",
+        "title": "Pembahasan Lengkap Lembar Kerja Responsi (LKP) Pertemuan 1",
+        "ref": "[[#8. Pembahasan Lengkap Lembar Kerja Responsi (LKP) Pertemuan 1]]"
+      }
+    ]
+  },
+  {
+    "pertemuan": 2,
+    "title": "# **📚 Pertemuan 2: Kriteria Kebaikan Algoritma & Notasi Asimtotik**",
+    "count": 10,
+    "subbabs": [
+      {
+        "subbab_num": 1,
+        "heading": "## **1. Paradigma Kebaikan Algoritme: Dari Kebenaran Menuju Efisiensi**",
+        "title": "Paradigma Kebaikan Algoritme: Dari Kebenaran Menuju Efisiensi",
+        "ref": "[[#1. Paradigma Kebaikan Algoritme: Dari Kebenaran Menuju Efisiensi]]"
+      },
+      {
+        "subbab_num": 2,
+        "heading": "## **2. Metodologi Justifikasi Klaim: Bukti Empiris vs Penalaran Deduktif**",
+        "title": "Metodologi Justifikasi Klaim: Bukti Empiris vs Penalaran Deduktif",
+        "ref": "[[#2. Metodologi Justifikasi Klaim: Bukti Empiris vs Penalaran Deduktif]]"
+      },
+      {
+        "subbab_num": 3,
+        "heading": "## **3. Taksonomi Teknik Pembuktian Kebenaran Algoritme**",
+        "title": "Taksonomi Teknik Pembuktian Kebenaran Algoritme",
+        "ref": "[[#3. Taksonomi Teknik Pembuktian Kebenaran Algoritme]]"
+      },
+      {
+        "subbab_num": 4,
+        "heading": "## **4. Arsitektur Teoretis Pembuktian: Lemma, Teorema, dan Korolari**",
+        "title": "Arsitektur Teoretis Pembuktian: Lemma, Teorema, dan Korolari",
+        "ref": "[[#4. Arsitektur Teoretis Pembuktian: Lemma, Teorema, dan Korolari]]"
+      },
+      {
+        "subbab_num": 5,
+        "heading": "## **5. Pengukuran Efisiensi Bebas Mesin: Operasi Dasar & Ukuran Masalah**",
+        "title": "Pengukuran Efisiensi Bebas Mesin: Operasi Dasar & Ukuran Masalah",
+        "ref": "[[#5. Pengukuran Efisiensi Bebas Mesin: Operasi Dasar & Ukuran Masalah]]"
+      },
+      {
+        "subbab_num": 6,
+        "heading": "## **6. Analisis Kasus Masukan: Best Case, Average Case, dan Worst Case**",
+        "title": "Analisis Kasus Masukan: Best Case, Average Case, dan Worst Case",
+        "ref": "[[#6. Analisis Kasus Masukan: Best Case, Average Case, dan Worst Case]]"
+      },
+      {
+        "subbab_num": 7,
+        "heading": "## **7. Laju Pertumbuhan Fungsi & Landasan Analisis Asimtotik**",
+        "title": "Laju Pertumbuhan Fungsi & Landasan Analisis Asimtotik",
+        "ref": "[[#7. Laju Pertumbuhan Fungsi & Landasan Analisis Asimtotik]]"
+      },
+      {
+        "subbab_num": 8,
+        "heading": "## **8. Tiga Notasi Asimtotik Utama: Big-O, Big-Omega, dan Big-Theta**",
+        "title": "Tiga Notasi Asimtotik Utama: Big-O, Big-Omega, dan Big-Theta",
+        "ref": "[[#8. Tiga Notasi Asimtotik Utama: Big-O, Big-Omega, dan Big-Theta]]"
+      },
+      {
+        "subbab_num": 9,
+        "heading": "## **9. Pembahasan Latihan Soal & Estimasi Skalabilitas Waktu**",
+        "title": "Pembahasan Latihan Soal & Estimasi Skalabilitas Waktu",
+        "ref": "[[#9. Pembahasan Latihan Soal & Estimasi Skalabilitas Waktu]]"
+      },
+      {
+        "subbab_num": 10,
+        "heading": "## **10. Pembahasan Lengkap Lembar Kerja Responsi (LKP) Pertemuan 2**",
+        "title": "Pembahasan Lengkap Lembar Kerja Responsi (LKP) Pertemuan 2",
+        "ref": "[[#10. Pembahasan Lengkap Lembar Kerja Responsi (LKP) Pertemuan 2]]"
+      }
+    ]
+  },
+  {
+    "pertemuan": 3,
+    "title": "# **📚 Pertemuan 3: Notasi Asimtotik (Asymptotic Notation)**",
+    "count": 9,
+    "subbabs": [
+      {
+        "subbab_num": 1,
+        "heading": "## **1. Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)**",
+        "title": "Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)",
+        "ref": "[[#1. Pengukuran Efisiensi Sumber Daya: Waktu vs Ruang (Time vs Space)]]"
+      },
+      {
+        "subbab_num": 2,
+        "heading": "## **2. Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)**",
+        "title": "Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)",
+        "ref": "[[#2. Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)]]"
+      },
+      {
+        "subbab_num": 3,
+        "heading": "## **3. Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case**",
+        "title": "Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case",
+        "ref": "[[#3. Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case]]"
+      },
+      {
+        "subbab_num": 4,
+        "heading": "## **4. Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris**",
+        "title": "Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris",
+        "ref": "[[#4. Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris]]"
+      },
+      {
+        "subbab_num": 5,
+        "heading": "## **5. Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan**",
+        "title": "Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan",
+        "ref": "[[#5. Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan]]"
+      },
+      {
+        "subbab_num": 6,
+        "heading": "## **6. Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer**",
+        "title": "Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer",
+        "ref": "[[#6. Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer]]"
+      },
+      {
+        "subbab_num": 7,
+        "heading": "## **7. Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis**",
+        "title": "Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis",
+        "ref": "[[#7. Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis]]"
+      },
+      {
+        "subbab_num": 8,
+        "heading": "## **8. Dekonstruksi Formal dan Prosedur Pembuktian Tiga Notasi Asimtotik**",
+        "title": "Dekonstruksi Formal dan Prosedur Pembuktian Tiga Notasi Asimtotik",
+        "ref": "[[#8. Dekonstruksi Formal dan Prosedur Pembuktian Tiga Notasi Asimtotik]]"
+      },
+      {
+        "subbab_num": 9,
+        "heading": "## **9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa**",
+        "title": "Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa",
+        "ref": "[[#9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa]]"
+      }
+    ]
+  },
+  {
+    "pertemuan": 4,
+    "title": "# **📚 Pertemuan 4: Analisis Kompleksitas Algoritme Iteratif**",
+    "count": 9,
+    "subbabs": [
+      {
+        "subbab_num": 1,
+        "heading": "## **1. Dari Batas Asimtotik Menuju Analisis Kode Riil**",
+        "title": "Dari Batas Asimtotik Menuju Analisis Kode Riil",
+        "ref": "[[#1. Dari Batas Asimtotik Menuju Analisis Kode Riil]]"
+      },
+      {
+        "subbab_num": 2,
+        "heading": "## **2. Kerangka Kerja Analisis Algoritme Iteratif (Seven-Step Framework)**",
+        "title": "Kerangka Kerja Analisis Algoritme Iteratif (Seven-Step Framework)",
+        "ref": "[[#2. Kerangka Kerja Analisis Algoritme Iteratif (Seven-Step Framework)]]"
+      },
+      {
+        "subbab_num": 3,
+        "heading": "## **3. Analisis Struktur Gelung Tunggal (Single Loop Analysis)**",
+        "title": "Analisis Struktur Gelung Tunggal (Single Loop Analysis)",
+        "ref": "[[#3. Analisis Struktur Gelung Tunggal (Single Loop Analysis)]]"
+      },
+      {
+        "subbab_num": 4,
+        "heading": "## **4. Gelung Sekuensial vs Bersarang: Prinsip ADD vs MULTIPLY**",
+        "title": "Gelung Sekuensial vs Bersarang: Prinsip ADD vs MULTIPLY",
+        "ref": "[[#4. Gelung Sekuensial vs Bersarang: Prinsip ADD vs MULTIPLY]]"
+      },
+      {
+        "subbab_num": 5,
+        "heading": "## **5. Gelung Bersarang Dependen & Formulasi Deret Aritmetika (Notasi Sigma)**",
+        "title": "Gelung Bersarang Dependen & Formulasi Deret Aritmetika (Notasi Sigma)",
+        "ref": "[[#5. Gelung Bersarang Dependen & Formulasi Deret Aritmetika (Notasi Sigma)]]"
+      },
+      {
+        "subbab_num": 6,
+        "heading": "## **6. Gelung Bersarang dengan Batas Multivariat: Kompleksitas $\\Theta(nm)$**",
+        "title": "Gelung Bersarang dengan Batas Multivariat: Kompleksitas $\\Theta(nm)$",
+        "ref": "[[#6. Gelung Bersarang dengan Batas Multivariat: Kompleksitas $\\Theta(nm)$]]"
+      },
+      {
+        "subbab_num": 7,
+        "heading": "## **7. Pola Pembaruan Variabel Kontrol Non-Linier: Logaritmik & Eksponensial**",
+        "title": "Pola Pembaruan Variabel Kontrol Non-Linier: Logaritmik & Eksponensial",
+        "ref": "[[#7. Pola Pembaruan Variabel Kontrol Non-Linier: Logaritmik & Eksponensial]]"
+      },
+      {
+        "subbab_num": 8,
+        "heading": "## **8. Komposisi Gelung Majemuk & Program Campuran (Mixed Structures)**",
+        "title": "Komposisi Gelung Majemuk & Program Campuran (Mixed Structures)",
+        "ref": "[[#8. Komposisi Gelung Majemuk & Program Campuran (Mixed Structures)]]"
+      },
+      {
+        "subbab_num": 9,
+        "heading": "## **9. Pembahasan Latihan Komprehensif & Rekayasa Skalabilitas**",
+        "title": "Pembahasan Latihan Komprehensif & Rekayasa Skalabilitas",
+        "ref": "[[#9. Pembahasan Latihan Komprehensif & Rekayasa Skalabilitas]]"
+      }
+    ]
+  },
+  {
+    "pertemuan": 5,
+    "title": "# **📚 Pertemuan 5: Analisis Kompleksitas Algoritme Rekursif**",
+    "count": 10,
+    "subbabs": [
+      {
+        "subbab_num": 1,
+        "heading": "## **1. Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi**",
+        "title": "Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi",
+        "ref": "[[#1. Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi]]"
+      },
+      {
+        "subbab_num": 2,
+        "heading": "## **2. Tipologi Relasi Rekurens (Recurrence Relations)**",
+        "title": "Tipologi Relasi Rekurens (Recurrence Relations)",
+        "ref": "[[#2. Tipologi Relasi Rekurens (Recurrence Relations)]]"
+      },
+      {
+        "subbab_num": 3,
+        "heading": "## **3. Esensi Penyelesaian Rekurens Menuju Bentuk Tertutup (Closed-Form)**",
+        "title": "Esensi Penyelesaian Rekurens Menuju Bentuk Tertutup (Closed-Form)",
+        "ref": "[[#3. Esensi Penyelesaian Rekurens Menuju Bentuk Tertutup (Closed-Form)]]"
+      },
+      {
+        "subbab_num": 4,
+        "heading": "## **4. Metode Pohon Rekursi (Recursion Tree Method)**",
+        "title": "Metode Pohon Rekursi (Recursion Tree Method)",
+        "ref": "[[#4. Metode Pohon Rekursi (Recursion Tree Method)]]"
+      },
+      {
+        "subbab_num": 5,
+        "heading": "## **5. Metode Substitusi & Pembuktian Induksi Matematika**",
+        "title": "Metode Substitusi & Pembuktian Induksi Matematika",
+        "ref": "[[#5. Metode Substitusi & Pembuktian Induksi Matematika]]"
+      },
+      {
+        "subbab_num": 6,
+        "heading": "## **6. Asal-Muasal Matematis Teorema Master (Master Theorem)**",
+        "title": "Asal-Muasal Matematis Teorema Master (Master Theorem)",
+        "ref": "[[#6. Asal-Muasal Matematis Teorema Master (Master Theorem)]]"
+      },
+      {
+        "subbab_num": 7,
+        "heading": "## **7. Tiga Kasus Utama Teorema Master (The Three Cases)**",
+        "title": "Tiga Kasus Utama Teorema Master (The Three Cases)",
+        "ref": "[[#7. Tiga Kasus Utama Teorema Master (The Three Cases)]]"
+      },
+      {
+        "subbab_num": 8,
+        "heading": "## **8. Studi Kasus Pembuktian Tiga Kasus Teorema Master**",
+        "title": "Studi Kasus Pembuktian Tiga Kasus Teorema Master",
+        "ref": "[[#8. Studi Kasus Pembuktian Tiga Kasus Teorema Master]]"
+      },
+      {
+        "subbab_num": 9,
+        "heading": "## **9. Batasan & Syarat Keberlakuan Teorema Master**",
+        "title": "Batasan & Syarat Keberlakuan Teorema Master",
+        "ref": "[[#9. Batasan & Syarat Keberlakuan Teorema Master]]"
+      },
+      {
+        "subbab_num": 10,
+        "heading": "## **10. Pembahasan Komprehensif Latihan Soal Teorema Master**",
+        "title": "Pembahasan Komprehensif Latihan Soal Teorema Master",
+        "ref": "[[#10. Pembahasan Komprehensif Latihan Soal Teorema Master]]"
+      }
+    ]
+  },
+  {
+    "pertemuan": 6,
+    "title": "# **📚 Pertemuan 6: Algoritma Pencarian (Searching Algorithms)**",
+    "count": 6,
+    "subbabs": [
+      {
+        "subbab_num": 1,
+        "heading": "## **1. Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat**",
+        "title": "Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat",
+        "ref": "[[#1. Paradigma Masalah Pencarian & Prinsip Eliminasi Kandidat]]"
+      },
+      {
+        "subbab_num": 2,
+        "heading": "## **2. Interpolation Search: Pencarian Berbasis Distribusi Nilai**",
+        "title": "Interpolation Search: Pencarian Berbasis Distribusi Nilai",
+        "ref": "[[#2. Interpolation Search: Pencarian Berbasis Distribusi Nilai]]"
+      },
+      {
+        "subbab_num": 3,
+        "heading": "## **3. Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)**",
+        "title": "Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)",
+        "ref": "[[#3. Exponential Search: Pencarian pada Rentang Tak Terbatas (Unbounded Sequences)]]"
+      },
+      {
+        "subbab_num": 4,
+        "heading": "## **4. Pencarian dalam Ruang Dua Dimensi (Matriks 2D)**",
+        "title": "Pencarian dalam Ruang Dua Dimensi (Matriks 2D)",
+        "ref": "[[#4. Pencarian dalam Ruang Dua Dimensi (Matriks 2D)]]"
+      },
+      {
+        "subbab_num": 5,
+        "heading": "## **5. Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31**",
+        "title": "Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31",
+        "ref": "[[#5. Diskusi Lanjutan & Penyelesaian Soal Latihan Slide 31]]"
+      },
+      {
+        "subbab_num": 6,
+        "heading": "## **6. Sintesis & Framework Analisis Menyeluruh Masalah Pencarian**",
+        "title": "Sintesis & Framework Analisis Menyeluruh Masalah Pencarian",
+        "ref": "[[#6. Sintesis & Framework Analisis Menyeluruh Masalah Pencarian]]"
+      }
+    ]
+  },
+  {
+    "pertemuan": 7,
+    "title": "# **📚 Pertemuan 7: Algoritme Pengurutan (Sorting)**",
+    "count": 8,
+    "subbabs": [
+      {
+        "subbab_num": 1,
+        "heading": "## **1. Pengantar dan Taksonomi Algoritme Pengurutan**",
+        "title": "Pengantar dan Taksonomi Algoritme Pengurutan",
+        "ref": "[[#1. Pengantar dan Taksonomi Algoritme Pengurutan]]"
+      },
+      {
+        "subbab_num": 2,
+        "heading": "## **2. Insertion Sort: Pendekatan Inkremental**",
+        "title": "Insertion Sort: Pendekatan Inkremental",
+        "ref": "[[#2. Insertion Sort: Pendekatan Inkremental]]"
+      },
+      {
+        "subbab_num": 3,
+        "heading": "## **3. Merge Sort: Paradigma Divide and Conquer**",
+        "title": "Merge Sort: Paradigma Divide and Conquer",
+        "ref": "[[#3. Merge Sort: Paradigma Divide and Conquer]]"
+      },
+      {
+        "subbab_num": 4,
+        "heading": "## **4. Quick Sort: Partisi Berbasis Pivot**",
+        "title": "Quick Sort: Partisi Berbasis Pivot",
+        "ref": "[[#4. Quick Sort: Partisi Berbasis Pivot]]"
+      },
+      {
+        "subbab_num": 5,
+        "heading": "## **5. Counting Sort: Paradigma Non-Comparison**",
+        "title": "Counting Sort: Paradigma Non-Comparison",
+        "ref": "[[#5. Counting Sort: Paradigma Non-Comparison]]"
+      },
+      {
+        "subbab_num": 6,
+        "heading": "## **6. Kriteria Pemilihan Algoritme Pengurutan**",
+        "title": "Kriteria Pemilihan Algoritme Pengurutan",
+        "ref": "[[#6. Kriteria Pemilihan Algoritme Pengurutan]]"
+      },
+      {
+        "subbab_num": 7,
+        "heading": "## **7. Praktik dan Implementasi Analisis Algoritme di Industri**",
+        "title": "Praktik dan Implementasi Analisis Algoritme di Industri",
+        "ref": "[[#7. Praktik dan Implementasi Analisis Algoritme di Industri]]"
+      },
+      {
+        "subbab_num": 8,
+        "heading": "## **8. Latihan dan Bedah Kasus: Quicksort Lomuto vs Hoare**",
+        "title": "Latihan dan Bedah Kasus: Quicksort Lomuto vs Hoare",
+        "ref": "[[#8. Latihan dan Bedah Kasus: Quicksort Lomuto vs Hoare]]"
+      }
+    ]
+  }
+]

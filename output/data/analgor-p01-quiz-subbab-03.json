@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "pertemuan": 1,
+    "subbab": 3,
+    "judul": "Model Waktu Eksekusi Teoretis (Cost and Frequency Model)",
+    "heading_ref": "[[#3. Model Waktu Eksekusi Teoretis (Cost and Frequency Model)]]"
+  },
+  "questions": [
+    {
+      "id": "p01s03q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Dalam model Cost and Frequency, bagaimanakah formulasi matematis formal yang digunakan untuk menghitung total waktu eksekusi teoretis T(n) suatu algoritme?",
+      "options": [
+        {
+          "text": "T(n) = Σ (c_i * f_i(n)), di mana c_i adalah biaya per eksekusi instruksi ke-i dan f_i(n) adalah frekuensi eksekusinya.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "T(n) = max(c_i) * log₂(n), di mana waktu total selalu dibatasi oleh operasi aritmetika floating point terberat.",
+          "correct": false,
+          "misconception": "Keliru membatasi model waktu hanya pada operasi terberat dikali logaritma."
+        },
+        {
+          "text": "T(n) = Σ c_i / n!, di mana biaya setiap instruksi dibagi dengan permutasi seluruh variabel memori sistem.",
+          "correct": false,
+          "misconception": "Rumus fiktif yang membagi biaya instruksi dengan faktorial n!."
+        },
+        {
+          "text": "T(n) = c₁ * n + c₂, di mana seluruh algoritme wajib disederhanakan menjadi persamaan garis lurus bergradien konstan.",
+          "correct": false,
+          "misconception": "Menyamaratakan semua algoritme menjadi fungsi linier derajat satu."
+        }
+      ],
+      "explanation": "Total waktu dihitung sebagai penjumlahan hasil kali biaya instruksi konstan dengan frekuensi eksekusinya T(n) = Σ c_i * f_i(n) (lihat [[#3. Model Waktu Eksekusi Teoretis (Cost and Frequency Model)]]).",
+      "ref": "[[#3. Model Waktu Eksekusi Teoretis (Cost and Frequency Model)]]",
+      "verified": true
+    },
+    {
+      "id": "p01s03q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.1",
+      "stem": "Variasi perpotongan fungsi LKP P1: Algoritme P memiliki waktu T₁(n) = n² - 3n dan Algoritme Q memiliki waktu T₂(n) = 5n + 20. Berapakah nilai ukuran masukan n positif saat kedua algoritme memiliki beban komputasi tepat sama?",
+      "options": [
+        {
+          "text": "Tepat pada ukuran masukan n = 20 elemen data uji coba",
+          "correct": false,
+          "misconception": "Kesalahan pemfaktoran: salah menentukan akar positif dari persamaan n² - 8n - 20 = 0."
+        },
+        {
+          "text": "Tepat pada ukuran masukan n = 10 elemen data",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Tepat pada ukuran masukan n = 8 elemen data",
+          "correct": false,
+          "misconception": "Hanya mengambil koefisien suku linier tanpa memperhitungkan konstanta persamaan kuadrat."
+        },
+        {
+          "text": "Tepat pada ukuran masukan n = 5 elemen data",
+          "correct": false,
+          "misconception": "Mencampuradukkan nilai akar kuadrat dengan membagi konstanta 20 dengan 4."
+        }
+      ],
+      "explanation": "Samakan n² - 3n = 5n + 20 menghasilkan n² - 8n - 20 = 0 -> (n - 10)(n + 2) = 0. Karena n positif, maka n = 10 (lihat [[#8.1 Soal 1: Analisis Titik Potong Dua Fungsi (Persamaan Simultan)]]).",
+      "ref": "[[#8.1 Soal 1: Analisis Titik Potong Dua Fungsi (Persamaan Simultan)]]",
+      "verified": true
+    },
+    {
+      "id": "p01s03q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Suatu algoritme memiliki fungsi waktu eksekusi T(n) = 0,001n² + 1000n + 50000. Mengapa suku 0,001n² menjadi penentu utama perilaku asimtotik meskipun untuk n kecil nilainya jauh lebih kecil daripada 1000n?",
+      "options": [
+        {
+          "text": "Karena konstanta 0,001 secara otomatis dibulatkan oleh compiler modern menjadi bilangan bulat 1 sehingga mendominasi seluruh fungsi.",
+          "correct": false,
+          "misconception": "Mengira compiler membulatkan konstanta teoretis dalam analisis matematika."
+        },
+        {
+          "text": "Karena suku linier 1000n dan konstanta 50000 akan otomatis dihapus oleh prosesor saat alokasi heap memori utama penuh.",
+          "correct": false,
+          "misconception": "Mencampuradukkan alokasi memori fisik dengan evaluasi limit asimtotik fungsi."
+        },
+        {
+          "text": "Karena suku kuadratik selalu merepresentasikan operasi percabangan IF yang memakan clock cycle CPU tertinggi secara fisik.",
+          "correct": false,
+          "misconception": "Mengaitkan derajat kuadratik secara kaku dengan instruksi percabangan IF hardware."
+        },
+        {
+          "text": "Karena saat n menuju tak hingga (n -> ∞), pertumbuhan laju suku berpangkat tertinggi n² melampaui suku linier berapapun besarnya konstanta pengali.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Dalam analisis asimtotik, suku berpangkat tertinggi menentukan laju pertumbuhan saat n membesar menuju tak hingga (lihat [[#3. Model Waktu Eksekusi Teoretis (Cost and Frequency Model)]]).",
+      "ref": "[[#3. Model Waktu Eksekusi Teoretis (Cost and Frequency Model)]]",
+      "verified": true
+    },
+    {
+      "id": "p01s03q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.1",
+      "stem": "Variasi titik potong LKP P1: Diberikan fungsi biaya perulangan linier T₁(n) = 6n + 10 dan fungsi kuadratik T₂(n) = n² - 2n - 10. Tentukan nilai ukuran masukan n positif ketika kedua fungsi bernilai sama persis.",
+      "answer": "10",
+      "accepted": [
+        "10",
+        "n=10",
+        "n = 10"
+      ],
+      "explanation": "Persamaan n² - 2n - 10 = 6n + 10 menjadi n² - 8n - 20 = 0 -> (n - 10)(n + 2) = 0, sehingga nilai positifnya adalah n = 10 (lihat [[#8.1 Soal 1: Analisis Titik Potong Dua Fungsi (Persamaan Simultan)]]).",
+      "ref": "[[#8.1 Soal 1: Analisis Titik Potong Dua Fungsi (Persamaan Simultan)]]",
+      "verified": true
+    },
+    {
+      "id": "p01s03q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Instruksi primitif dalam suatu algoritme yang frekuensi eksekusinya paling menentukan laju pertumbuhan fungsi waktu total T(n) secara asimtotik disebut ...",
+      "answer": "operasi dasar",
+      "accepted": [
+        "operasi dasar",
+        "basic operation",
+        "operasi dominan"
+      ],
+      "explanation": "Operasi dasar adalah instruksi yang memberikan kontribusi terbesar terhadap fungsi waktu T(n) (lihat [[#3. Model Waktu Eksekusi Teoretis (Cost and Frequency Model)]]).",
+      "ref": "[[#3. Model Waktu Eksekusi Teoretis (Cost and Frequency Model)]]",
+      "verified": true
+    }
+  ]
+}

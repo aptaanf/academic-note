@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluasi Akhir Bab: Intelligent Agents</title>
+<style>
+:root {
+  --bg-primary: var(--obsidian-bg, #1e1e2e);
+  --bg-secondary: #252538;
+  --bg-card: #2a2a40;
+  --bg-hover: #333350;
+  --text-primary: var(--obsidian-text, #cdd6f4);
+  --text-muted: #a6adc8;
+  --accent: #89b4fa;
+  --warning: #f9e2af;
+  --border: var(--obsidian-border, #45475a);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 18px;
+  line-height: 1.6;
+}
+.container { max-width: 860px; margin: 0 auto; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 20px; }
+.badge {
+  display: inline-block;
+  background: var(--bg-secondary);
+  color: var(--warning);
+  border: 1px solid var(--warning);
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+h1 { font-size: 1.4rem; color: #fff; margin-bottom: 6px; }
+p.subtitle { color: var(--text-muted); font-size: 0.92rem; }
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.q-title { font-weight: 700; color: var(--warning); font-size: 0.95rem; margin-bottom: 8px; }
+.q-text { font-size: 1rem; color: #fff; margin-bottom: 14px; white-space: pre-line; }
+.essay-area {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+.essay-area:focus { border-color: var(--accent); outline: none; }
+.action-btn {
+  padding: 10px 18px;
+  background: #585b70;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.action-btn:hover { background: #6c7086; }
+.rubric-box {
+  display: none;
+  background: var(--bg-secondary);
+  border-left: 4px solid var(--warning);
+  padding: 16px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 14px;
+}
+.rubric-title { font-weight: 700; color: var(--warning); margin-bottom: 8px; font-size: 0.95rem; }
+.rubric-list { margin-left: 20px; font-size: 0.92rem; }
+.rubric-list li { margin-bottom: 6px; }
+.rubric-exp { margin-top: 10px; font-size: 0.9rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">KOM321 &bull; Evaluasi Komprehensif Kuliah 02</div>
+    <h1>Uji Kompetensi Akhir Bab: 2 Soal Analisis Essay</h1>
+    <p class="subtitle">Sintesis analitis mendalam: Hakikat Agen & Lingkungan, Konsep Rasionalitas, Spesifikasi PEAS, Taksonomi Lingkungan, dan Lima Arsitektur Agen.</p>
+  </header>
+  <div id="essay-cards"></div>
+</div>
+<script>
+const essays = [{"id": "es1", "title": "Dekonstruksi Evolusi Arsitektur Agen & Analisis Komparatif Trade-Off", "q": "Dekonstruksi secara analitis evolusi lima arsitektur agen cerdas menurut Stuart Russell & Peter Norvig: Simple Reflex, Model-Based Reflex, Goal-Based, Utility-Based, dan Learning Agents!\n\n(a) Uraikan komponen internal pembeda, representasi state, dan mekanisme pengambilan keputusan pada masing-masing arsitektur.\n(b) Analisis secara mendalam mengapa Simple Reflex Agent rentan mengalami perulangan tak berhingga (infinite loop) pada lingkungan partially observable, dan jelaskan bagaimana representasi model transisi pada Model-Based Reflex Agent mengatasi kelemahan tersebut.\n(c) Bandingkan secara matematis dan konseptual mengapa evaluasi berbasis fungsi utilitas kontinu U(s) superior dibandingkan evaluasi berbasis tujuan biner (goals) saat agen menghadapi situasi tujuan yang saling bertentangan (conflicting objectives) dan ketidakpastian stokastik.", "rubric": ["Dekonstruksi 5 Arsitektur: Simple Reflex (aturan condition-action instan), Model-Based Reflex (internal state + model transisi evolusi dunia), Goal-Based (perencanaan pencarian mencapai state tujuan), Utility-Based (fungsi utilitas kontinu U(s) dan Maximum Expected Utility), serta Learning Agent (decoupling 4 modul: critic, learning element, performance element, problem generator).", "Analisis Infinite Loop vs Internal State: Fenomena perceptual aliasing pada partial observability menyebabkan state berbeda menghasilkan persepsi identik; simple reflex mengeksekusi aksi identik berulang tanpa sadar. Model-based menyimpan riwayat historis dalam internal state sehingga dapat membedakan dua kondisi berbeda walau persepsi sensoris lokalnya sama persis.", "Superioritas Utilitas atas Goals: Goal hanya memberikan nilai biner dikotomis {0, 1} yang buta terhadap derajat kepuasan dan risiko. Fungsi utilitas U: S -> R memungkinkan agen menghitung ekspektasi utilitas MEU = sum P(s' | s, a) U(s') untuk menyeimbangkan trade-off antara kecepatan, kenyamanan, dan keselamatan di bawah ketidakpastian stokastik."], "exp": "Evolusi arsitektur agen mencerminkan transisi dari otomasi refleks reaktif primitif menuju entitas deliberatif yang mampu mengoptimalkan trade-off probabilitas dan belajar secara otonom dari lingkungannya."}, {"id": "es2", "title": "Analisis Taksonomi Lingkungan Tugas, Formulasi PEAS, dan Batasan Epistemik Rasionalitas", "q": "Lingkungan tugas (task environment) merupakan determinan primer yang mendikte keseluruhan rancangan arsitektur dan algoritma agen cerdas.\n\n(a) Rumuskan secara komprehensif spesifikasi PEAS untuk sistem medis otonom (Automated Medical Diagnosis Assistant) atau taksi otonom (Autonomous Taxi Driver), lengkap dengan justifikasi analitis ukuran kinerjanya.\n(b) Analisis ketujuh dimensi karakteristik lingkungan tugas (Observable, Deterministic, Episodic, Static, Discrete, Single/Multiagent, Known). Jelaskan kombinasi karakteristik lingkungan mana yang paling ramah komputasi (most benign) vs yang paling kompleks (hardest case), serta berikan contoh riil representatifnya.\n(c) Berdasarkan studi kasus Champs Élysées (pintu kargo pesawat jatuh dari 33.000 kaki), dekonstruksi batas epistemik antara Rasionalitas (Rationality) dan Kemahatahuan (Omniscience). Mengapa evaluasi rasionalitas wajib bersifat kausal relatif terhadap sekuens persepsi historis agen?", "rubric": ["Formulasi PEAS Lengkap: Performance measure (keselamatan, ketepatan diagnosa/tujuan, kepatuhan hukum, efisiensi bahan bakar/biaya, kenyamanan), Environment (jalan/lalu lintas/pasien/staf medis), Actuators (setir/gas/rem/layar diagnosa/peresepan obat), Sensors (kamera/sonar/GPS/input gejala/tanda vital).", "Kasus Paling Mudah vs Paling Sulit: Kasus paling jinak/ramah komputasi adalah fully observable, deterministic, episodic, static, discrete, single-agent, known (misal: visual part inspection robot). Kasus paling menantang adalah partially observable, stochastic, sequential, dynamic, continuous, multi-agent, unknown (misal: taksi otonom di jalan raya kota atau robot sepak bola RoboCup).", "Batas Rasionalitas vs Kemahatahuan: Rasionalitas memaksimalkan expected performance di bawah informasi yang tersedia; menyeberang jalan saat sepi adalah tindakan rasional karena P(jatuh kargo) ~ 0. Kemahatahuan (omniscience) menuntut pengetahuan absolut masa depan yang secara fisis mustahil di alam semesta stokastik."], "exp": "Prinsip inti teori agen cerdas adalah rasionalitas bersifat kondisional terhadap persepsi historis dan batasan komputasi epistemik, bukan evaluasi retrospektif terhadap kejadian di luar dugaan sensor."}];
+const container = document.getElementById('essay-cards');
+essays.forEach((item, idx) => {
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  const rubricHtml = item.rubric.map(r => `<li>${r}</li>`).join('');
+  card.innerHTML = `
+    <div class="q-title">Soal Essay #${idx+1}: ${item.title}</div>
+    <div class="q-text">${item.q}</div>
+    <textarea class="essay-area" placeholder="Tuliskan rancangan argumentasi analitis Anda di sini..."></textarea>
+    <button class="action-btn" onclick="toggleRubric(${idx})">Buka Rubrik Kunci & Sintesis Resmi</button>
+    <div class="rubric-box" id="rubric-${idx}">
+      <div class="rubric-title">Poin Kunci Penilaian (Rubrik Akademis):</div>
+      <ul class="rubric-list">${rubricHtml}</ul>
+      <div class="rubric-exp"><strong>Sintesis Jawaban:</strong> ${item.exp}</div>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+function toggleRubric(idx) {
+  const b = document.getElementById(`rubric-${idx}`);
+  b.style.display = (b.style.display === 'block') ? 'none' : 'block';
+}
+</script>
+</body>
+</html>

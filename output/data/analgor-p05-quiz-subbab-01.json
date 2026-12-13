@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "pertemuan": 5,
+    "subbab": 1,
+    "judul": "Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi",
+    "heading_ref": "[[#1. Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi]]"
+  },
+  "questions": [
+    {
+      "id": "p05s01q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah dua komponen esensial yang wajib ada dalam setiap definisi fungsi rekursif yang benar menurut prinsip ilmu komputer?",
+      "options": [
+        {
+          "text": "Basis rekursi untuk menghentikan pemanggilan berulang dan langkah rekursif yang mereduksi masalah ke ukuran lebih kecil.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Inisialisasi pointer larik dinamis pada memori heap dan alokasi gelung while untuk memproses pembagian data masukan.",
+          "correct": false,
+          "misconception": "Mengaitkan rekursi dengan alokasi memori heap manual dan gelung while."
+        },
+        {
+          "text": "Klausa try-catch untuk menangani eksepsi runtime dan deklarasi variabel global untuk menyimpan akumulasi hasil akhir.",
+          "correct": false,
+          "misconception": "Variabel global dan try-catch bukan komponen fundamental algoritme rekursif."
+        },
+        {
+          "text": "Tipe pengembalian fungsi bernilai floating-point dan kondisi terminasi berbasis thread paralel pada arsitektur prosesor.",
+          "correct": false,
+          "misconception": "Mengaitkan konsep dasar rekursi dengan floating point dan multithreading."
+        }
+      ],
+      "explanation": "Dua komponen wajib dalam rekursi adalah: (1) Basis Rekursi (base case), yaitu kondisi di mana fungsi langsung mengembalikan nilai tanpa memanggil dirinya lagi, dan (2) Langkah Rekursif (recursive step), yaitu pemanggilan diri sendiri dengan argumen yang strictly lebih dekat ke basis (lihat [[#1. Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi]]).",
+      "ref": "[[#1. Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi]]",
+      "verified": true
+    },
+    {
+      "id": "p05s01q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian C no.1",
+      "stem": "Variasi LKP P5: Sebuah algoritme rekursif membagi array berukuran n menjadi 4 submasalah berukuran n/4, memanggil dirinya sendiri pada ke-4 bagian tersebut, lalu menggabungkannya dalam waktu linear cn. Manakah formulasi relasi rekurens T(n) yang tepat?",
+      "options": [
+        {
+          "text": "T(n) = 2T(n/4) + cn² kali eksekusi instruksi dasar prosesor.",
+          "correct": false,
+          "misconception": "Salah jumlah submasalah (2 alih-alih 4) dan salah orde penggabungan."
+        },
+        {
+          "text": "T(n) = T(n - 4) + cn kali eksekusi instruksi dasar prosesor.",
+          "correct": false,
+          "misconception": "Menyamakan pembagian n/4 dengan pengurangan n - 4 (decrease-by-constant)."
+        },
+        {
+          "text": "T(n) = 4T(n - 1) + c log n kali eksekusi instruksi dasar.",
+          "correct": false,
+          "misconception": "Mengira ukuran berkurang 1 dan biaya penggabungan logaritmik."
+        },
+        {
+          "text": "T(n) = 4T(n/4) + cn dengan kondisi basis T(1) = c₀ konstan.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Algoritme memecah masalah menjadi 4 bagian berukuran n/4 (menghasilkan 4T(n/4)) dan melakukan pekerjaan penggabungan sebesar cn. Maka relasi rekurensnya adalah T(n) = 4T(n/4) + cn (lihat [[#1. Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi]]).",
+      "ref": "[[#1. Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi]]",
+      "verified": true
+    },
+    {
+      "id": "p05s01q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Mengapa sebuah algoritme rekursif tanpa basis rekursi (atau dengan basis yang tidak pernah tercapai) akan berhenti abnormal dengan galat Stack Overflow pada komputer fisik?",
+      "options": [
+        {
+          "text": "Karena prosesor mendeteksi adanya pembagian dengan nol pada saat mengevaluasi kondisi terminasi yang tidak valid.",
+          "correct": false,
+          "misconception": "Ketiadaan basis bukan pembagian dengan nol."
+        },
+        {
+          "text": "Karena setiap pemanggilan fungsi mengalokasikan stack frame baru di memori call stack hingga batas memori terlampaui.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena memori cache L1 prosesor secara otomatis terkunci untuk mencegah korupsi data pada variabel lokal sistem.",
+          "correct": false,
+          "misconception": "Cache L1 tidak terkunci otomatis; Stack Overflow terjadi pada call stack sistem operasi."
+        },
+        {
+          "text": "Karena register akumulator CPU mengalami kejenuhan bit aritmetika akibat penambahan nilai variabel yang terus-menerus.",
+          "correct": false,
+          "misconception": "Masalahnya adalah kehabisan memori call stack, bukan overflow bit register."
+        }
+      ],
+      "explanation": "Setiap kali fungsi dipanggil, sistem operasi mengalokasikan satu stack frame (berisi parameter, variabel lokal, dan return address) pada call stack. Tanpa basis rekursi, pemanggilan terjadi tanpa henti hingga batas alokasi memori stack terlampaui (Stack Overflow) (lihat [[#1. Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi]]).",
+      "ref": "[[#1. Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi]]",
+      "verified": true
+    },
+    {
+      "id": "p05s01q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian C no.1",
+      "stem": "Variasi LKP P5: Diberikan relasi rekurens T(n) = 2T(n/2) + 2n dengan basis T(1) = 2. Untuk ukuran masukan n = 4, berapakah nilai eksak dari T(4)?",
+      "answer": "24",
+      "accepted": [
+        "24",
+        "dua puluh empat"
+      ],
+      "explanation": "T(1) = 2. T(2) = 2*T(1) + 2(2) = 2(2) + 4 = 8. T(4) = 2*T(2) + 2(4) = 2(8) + 8 = 16 + 8 = 24.",
+      "ref": "[[#1. Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi]]",
+      "verified": true
+    },
+    {
+      "id": "p05s01q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Sebutkan nama struktur data memori internal pada sistem operasi yang digunakan untuk menyimpan alamat kembali (return address) dan variabel lokal pada setiap pemanggilan fungsi rekursif!",
+      "answer": "Call Stack",
+      "accepted": [
+        "Call Stack",
+        "Call stack",
+        "Stack",
+        "CallStack",
+        "Execution stack",
+        "Stack memori"
+      ],
+      "explanation": "Call stack adalah struktur data tumpukan pada memori yang mengelola rekaman aktivasi (stack frame) setiap pemanggilan fungsi selama program berjalan (lihat [[#1. Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi]]).",
+      "ref": "[[#1. Fondasi Algoritme Rekursif & Dinamika Pemanggilan Fungsi]]",
+      "verified": true
+    }
+  ]
+}

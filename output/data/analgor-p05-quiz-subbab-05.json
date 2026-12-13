@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 5,
+    "subbab": 5,
+    "judul": "Metode Substitusi & Pembuktian Induksi Matematika",
+    "heading_ref": "[[#5. Metode Substitusi & Pembuktian Induksi Matematika]]"
+  },
+  "questions": [
+    {
+      "id": "p05s05q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa langkah 'menebak bentuk solusi' (guess the solution) menjadi prasyarat mutlak yang tidak dapat dilewati dalam Metode Substitusi?",
+      "options": [
+        {
+          "text": "Karena prosesor komputer tidak dapat menjalankan induksi matematika tanpa adanya inisialisasi tebakan pada memori stack.",
+          "correct": false,
+          "misconception": "Metode substitusi adalah pembuktian matematis manual, bukan instruksi CPU."
+        },
+        {
+          "text": "Karena induksi matematika hanya berfungsi membuktikan kebenaran suatu hipotesis yang sudah ada, bukan menemukan formula dari awal.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena tebakan tersebut wajib dikonfirmasi melalui eksekusi simulasi Monte Carlo sebelum pembuktian dimulai.",
+          "correct": false,
+          "misconception": "Simulasi Monte Carlo tidak diperlukan dalam pembuktian induksi formal."
+        },
+        {
+          "text": "Karena notasi Big-O hanya berlaku pada fungsi yang bentuk aljabarnya telah ditebak terlebih dahulu oleh analis.",
+          "correct": false,
+          "misconception": "Bukan definisi Big-O yang menuntut tebakan, melainkan mekanisme induksi."
+        }
+      ],
+      "explanation": "Induksi matematika adalah perkakas verifikasi hipotesis. Induksi tidak memiliki mekanisme generatif untuk menemukan rumus; analis harus menebak bentuk solusi (misal T(n) ≤ c n log n) lalu menggunakan induksi untuk membuktikan bahwa tebakan tersebut valid untuk semua n (lihat [[#5.1 Empat Langkah Formal Metode Substitusi]]).",
+      "ref": "[[#5.1 Empat Langkah Formal Metode Substitusi]]",
+      "verified": true
+    },
+    {
+      "id": "p05s05q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian B no.2",
+      "stem": "Variasi LKP P5: Saat membuktikan T(n) = 4T(n/2) + n ≤ c n² dengan substitusi, langkah induksi menghasilkan c n² + n yang gagal membuktikan ≤ c n² karena kelebihan suku +n. Bagaimana teknik penyelesaian standar yang diajarkan di catatan kuliah?",
+      "options": [
+        {
+          "text": "Mengabaikan suku +n karena nilainya mendekati nol saat n menuju tak hingga pada model asimtotik.",
+          "correct": false,
+          "misconception": "Dalam induksi matematika formal yang ketat, suku +n tidak boleh diabaikan begitu saja."
+        },
+        {
+          "text": "Mengubah relasi rekurens asli dengan membagi semua suku dengan konstanta empat sebelum induksi dilakukan.",
+          "correct": false,
+          "misconception": "Kita tidak boleh mengubah persamaan rekursif algoritme asli."
+        },
+        {
+          "text": "Menaikkan tebakan batas kompleksitas menjadi fungsi faktorial c n! agar seluruh pertidaksamaannya terpenuhi secara mutlak.",
+          "correct": false,
+          "misconception": "Menaikkan tebakan menjadi n! menghasilkan batas yang terlalu longgar dan tidak berguna."
+        },
+        {
+          "text": "Memperkuat hipotesis induksi dengan mengurangkan suku berorde lebih rendah pada tebakan: T(n) ≤ c₁ n² - c₂ n.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Teknik memperkuat hipotesis induksi (strengthening the induction hypothesis) dilakukan dengan mengurangkan suku berorde lebih rendah: tebak T(n) ≤ c₁ n² - c₂ n. Saat disubstitusikan, suku negatif akan menyerap suku +n sehingga pertidaksamaan formal terbukti (lihat [[#5.3 Menangani Kegagalan Induksi: Trik Memperkuat Hipotesis]]).",
+      "ref": "[[#5.3 Menangani Kegagalan Induksi: Trik Memperkuat Hipotesis]]",
+      "verified": true
+    },
+    {
+      "id": "p05s05q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Manakah kesalahan logika paling fatal yang sering dilakukan mahasiswa saat melakukan pembuktian langkah induktif pada Metode Substitusi?",
+      "options": [
+        {
+          "text": "Mengasumsikan bahwa konstanta c boleh bergantung pada ukuran masukan n pada langkah induktif, padahal c wajib konstan tetap.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Memilih konstanta c yang nilainya lebih besar daripada konstanta dasar c₀ pada pengujian basis rekursi program.",
+          "correct": false,
+          "misconception": "Memilih c yang cukup besar adalah langkah standar dan benar dalam pembuktian batas atas."
+        },
+        {
+          "text": "Membuktikan basis induksi pada beberapa nilai awal n = 2 dan n = 3 selain n = 1 untuk menghindari anomali logaritma.",
+          "correct": false,
+          "misconception": "Memperluas basis induksi ke n=2 atau n=3 adalah teknik yang valid."
+        },
+        {
+          "text": "Mengganti variabel n menjadi 2^k untuk mempermudah perhitungan pembagian pangkat dua pada pohon komputasi.",
+          "correct": false,
+          "misconception": "Substitusi variabel n=2^k adalah teknik standar penyederhanaan pembuktian."
+        }
+      ],
+      "explanation": "Dalam definisi Big-O, konstanta c harus bernilai tetap dan independen dari n. Jika dalam langkah pembuktian mahasiswa menyatakan 'pertidaksamaan terpenuhi asalkan c ≥ n', maka pembuktian gugur karena c bukan lagi konstanta melainkan fungsi variabel (lihat [[#5.2 Jebakan Fatal: Mengira Suku Pengurang Boleh Diabaikan]]).",
+      "ref": "[[#5.2 Jebakan Fatal: Mengira Suku Pengurang Boleh Diabaikan]]",
+      "verified": true
+    },
+    {
+      "id": "p05s05q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian A no.1",
+      "stem": "Variasi LKP P5: Pada pembuktian T(n) = 2T(n/2) + 1 ≤ cn - d dengan T(1) = 1, substitusi menghasilkan: 2(c(n/2) - d) + 1 = cn - 2d + 1. Agar bentuk ini ≤ cn - d, pertidaksamaan menuntut -2d + 1 ≤ -d. Berapakah nilai bilangan bulat positif minimum untuk konstanta d?",
+      "answer": "1",
+      "accepted": [
+        "1",
+        "satu"
+      ],
+      "explanation": "-2d + 1 ≤ -d ⟺ 1 ≤ d ⟺ d ≥ 1. Jadi nilai bilangan bulat positif minimum untuk d adalah 1.",
+      "ref": "[[#5.3 Menangani Kegagalan Induksi: Trik Memperkuat Hipotesis]]",
+      "verified": true
+    },
+    {
+      "id": "p05s05q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Sebutkan dua tahap utama yang wajib dibuktikan dalam struktur formal Induksi Matematika pada Metode Substitusi!",
+      "answer": "Basis induksi dan langkah induktif",
+      "accepted": [
+        "Basis induksi dan langkah induktif",
+        "Basis dan langkah induksi",
+        "Basis induksi dan hipotesis induksi",
+        "Basis dan induksi",
+        "Base case dan inductive step"
+      ],
+      "explanation": "Dua tahap utama induksi matematika adalah: (1) Basis Induksi (membuktikan kebenaran untuk nilai awal n terkecil) dan (2) Langkah Induktif (membuktikan bahwa jika benar untuk ukuran lebih kecil, maka benar untuk ukuran n) (lihat [[#5.1 Empat Langkah Formal Metode Substitusi]]).",
+      "ref": "[[#5.1 Empat Langkah Formal Metode Substitusi]]",
+      "verified": true
+    }
+  ]
+}

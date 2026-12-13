@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluasi Komprehensif Akhir Bab: Constraint Satisfaction Problems (CSP)</title>
+<style>
+:root {
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #252538;
+  --bg-card: #2a2b3d;
+  --text-main: #cdd6f4;
+  --text-muted: #a6adc8;
+  --accent: #89b4fa;
+  --success: #a6e3a1;
+  --danger: #f38ba8;
+  --warning: #f9e2af;
+  --border: #45475a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { background-color: var(--bg-primary); color: var(--text-main); padding: 20px; line-height: 1.6; font-size: 14px; }
+.container { max-width: 800px; margin: 0 auto; }
+header { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.badge { font-size: 12px; background: #313244; color: var(--accent); padding: 4px 10px; border-radius: 6px; font-weight: 700; display: inline-block; margin-bottom: 8px; }
+h1 { font-size: 1.4rem; color: #fff; margin-bottom: 6px; }
+p.subtitle { color: var(--text-muted); font-size: 0.92rem; }
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.q-title { font-weight: 700; color: var(--warning); font-size: 0.95rem; margin-bottom: 8px; }
+.q-text { font-size: 1rem; color: #fff; margin-bottom: 14px; white-space: pre-line; }
+.essay-area {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+.essay-area:focus { border-color: var(--accent); outline: none; }
+.action-btn {
+  padding: 10px 18px;
+  background: #585b70;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.action-btn:hover { background: #6c7086; }
+.rubric-box {
+  display: none;
+  background: var(--bg-secondary);
+  border-left: 4px solid var(--warning);
+  padding: 16px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 14px;
+}
+.rubric-title { font-weight: 700; color: var(--warning); margin-bottom: 8px; font-size: 0.95rem; }
+.rubric-list { margin-left: 20px; font-size: 0.92rem; }
+.rubric-list li { margin-bottom: 6px; }
+.rubric-exp { margin-top: 10px; font-size: 0.9rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">KOM321 &bull; Evaluasi Komprehensif Kuliah 05</div>
+    <h1>Uji Kompetensi Akhir Bab: 2 Soal Analisis Essay</h1>
+    <p class="subtitle">Sintesis analitis mendalam: Dekonstruksi Kerangka CSP vs Standard Search, Reduksi Ruang Keadaan via Komutativitas, Propagasi Kendala AC-3, dan Sinergi MRV + LCV.</p>
+  </header>
+  <div id="essay-cards"></div>
+</div>
+<script>
+const essays = [{"title": "Dekonstruksi Kerangka CSP vs Standar Search: Mengapa Representasi Variabel Menghasilkan Lompatan Efisiensi Algoritmik", "q": "Bandingkan pendekatan pencarian standar (Standard State-Space Search) dengan Masalah Kepuasan Kendala (Constraint Satisfaction Problems - CSP). Mengapa pada pencarian standar keadaan dianggap sebagai 'black box', sedangkan pada CSP keadaan didefinisikan secara terstruktur melalui variabel dan domain? Analisis bagaimana sifat komutatif penugasan (commutativity) dan pengujian kendala bertahap (incremental goal test) memangkas ruang pencarian dari n! * d^n menjadi d^n pada penelusuran mundur (Backtracking Search).", "rubrik": ["Perbandingan ontologis: Standard search memperlakukan keadaan sebagai struktur atomik tertutup ('black box') dengan uji tujuan sebarang fungsi; CSP membuka keadaan menjadi struktur transparan berupa variabel Xi, domain Di, dan kendala eksplisit.", "Distingsi tujuan: Planning (lintasan aksi penting, kedalaman beragam) vs Identification (penugasan lengkap yang konsisten adalah tujuan akhir, kedalaman seragam n).", "Analisis sifat komutatif penugasan: Pembuktian bahwa urutan penugasan variabel bersifat independen ([WA=red, NT=green] = [NT=green, WA=red]), sehingga urutan variabel dapat dikunci tetap satu per kedalaman pohon.", "Rasionalisasi reduksi ruang keadaan: Tanpa komutativitas faktor percabangan (n-l)d menghasilkan n! * d^n daun; dengan komutativitas faktor percabangan d menghasilkan tepat d^n daun, serta pengujian bertahap memangkas cabang (fail-on-violation) jauh sebelum daun tercapai."], "exp": "Pada pencarian standar, keadaan lingkungan diperlakukan sebagai 'black box' atomik di mana algoritma penelusuran tidak memahami struktur internal data dan uji tujuan hanyalah fungsi boolean sebarang. Akibatnya, algoritma penelusuran buta harus mencari jalur aksi langkah demi langkah. Sebaliknya, CSP menyediakan bahasa representasi formal deklaratif: keadaan didefinisikan secara transparan melalui variabel Xi dengan domain Di dan relasi kendala Ci. Pada CSP, kita menghadapi masalah identifikasi di mana lintasan aksi tidak relevan; yang dicari semata-mata adalah konfigurasi akhir variabel yang konsisten. Keunggulan terobosan CSP terletak pada pemanfaatan sifat komutatif penugasan (commutativity). Karena urutan pemberian nilai tidak mengubah status penugasan himpunan, kita dapat mengunci urutan variabel satu per langkah kedalaman. Tanpa penguncian ini, pohon pencarian memiliki faktor percabangan (n - l)d yang membengkak menghasilkan n! * d^n simpul daun. Dengan mengunci urutan variabel, faktor percabangan konstan sebesar d dan jumlah daun terpangkas drastis menjadi d^n. Ditambah dengan incremental goal test (fail-on-violation), cabang yang melanggar kendala langsung dipotong di level atas, mengubah masalah yang semula tampak mustahil menjadi layak diselesaikan."}, {"title": "Sinergi Propagasi Kendala dan Heuristik Penataan: Dari Forward Checking ke AC-3 dan Kolaborasi MRV + LCV", "q": "Penyaringan (filtering) dan penataan (ordering) adalah dua pilar akselerasi utama dalam Backtracking Search. Jelaskan kelemahan mendasar dari Forward Checking yang mendorong perlunya propagasi kendala penuh melalui Arc Consistency (AC-3). Jelaskan mekanisme operasional AC-3 ('delete from the tail') dan kompleksitasnya. Selanjutnya, sintesiskankan bagaimana heuristik pemilihan variabel Minimum Remaining Values (MRV / 'fail-fast') bekerja secara sinergis bersama heuristik pemilihan nilai Least Constraining Value (LCV / 'fail-last') hingga mampu menyelesaikan masalah N-Queens untuk N = 1.000.", "rubrik": ["Analisis keterbatasan Forward Checking: hanya memeriksa busur langsung ke variabel baru dan gagal mendeteksi kegagalan relasi antar-variabel belum bertugas (contoh: NT dan SA sama-sama hanya tersisa warna biru).", "Mekanisme Arc Consistency AC-3: definisi konsistensi busur berarah X -> Y, aturan pemangkasan domain ekor (delete from the tail), antrean busur, dan kompleksitas waktu O(n^2 * d^3) atau O(c * d^3).", "Dekonstruksi filosofi MRV ('fail-fast'): memilih variabel dengan sisa domain paling sedikit untuk meminimalkan branching factor dan memangkas pohon sedini mungkin jika terjadi jalan buntu.", "Dekonstruksi filosofi LCV ('fail-last'): memilih nilai yang menyisakan keleluasaan maksimum pada domain variabel tetangga untuk memaksimalkan peluang sukses pada percobaan pertama.", "Sintesis kolaborasi: MRV mempercepat deteksi kegagalan pada variabel kritis, sementara LCV menghindari kegagalan pada pemilihan nilai, memungkinkan penyelesaian N-Queens skala masif (N=1000)."], "exp": "Forward Checking adalah teknik penyaringan lokal yang hanya memperbarui domain variabel tetangga langsung dari variabel yang baru ditugaskan. Kelemahannya adalah ketidakmampuannya mendeteksi konflik di antara sesama variabel yang belum bertugas. Sebagai contoh pada pewarnaan Australia, setelah WA dan Q diwarnai, NT dan SA mungkin keduanya hanya menyisakan warna biru. Forward Checking tidak mendeteksi kegagalan ini karena domain keduanya belum kosong, padahal kegagalan sudah mutlak karena NT dan SA bertetangga. Arc Consistency (AC-3) mengatasi ini dengan melakukan propagasi kendala penuh: busur X -> Y konsisten jika untuk setiap x di domain X, ada nilai y di domain Y yang legal. Jika tidak ada, x dihapus dari domain ekor X (delete from the tail), dan seluruh busur yang mengarah ke X diperiksa kembali. AC-3 beroperasi dalam waktu O(c * d^3). Sementara filtering memangkas domain, heuristik ordering mengarahkan pencarian secara optimal. MRV (Minimum Remaining Values) menerapkan filosofi 'fail-fast' pada pemilihan variabel: memilih variabel paling terjepit (domain tersisa paling sedikit) sehingga jika tidak ada solusi, kegagalan terdeteksi langsung di puncak pohon tanpa eksplorasi sia-sia. Sebaliknya, LCV (Least Constraining Value) menerapkan filosofi 'fail-last' pada pemilihan nilai: memilih nilai yang paling sedikit membatasi pilihan variabel tetangga, memaksimalkan fleksibilitas pencarian. Sinergi keduanya sangat dahsyat: MRV mempersempit ruang pencarian ke titik paling kritis, sementara LCV memilih jalur paling lapang menuju solusi, memungkinkan penyelesaian masalah berdimensi raksasa seperti N-Queens untuk N=1.000."}];
+const container = document.getElementById('essay-cards');
+essays.forEach((item, idx) => {
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  const rubricHtml = item.rubric.map(r => `<li>${r}</li>`).join('');
+  card.innerHTML = `
+    <div class="q-title">Soal Essay #${idx+1}: ${item.title}</div>
+    <div class="q-text">${item.q}</div>
+    <textarea class="essay-area" placeholder="Tuliskan rancangan argumentasi analitis Anda di sini..."></textarea>
+    <button class="action-btn" onclick="toggleRubric(${idx})">Buka Rubrik Kunci & Sintesis Resmi</button>
+    <div class="rubric-box" id="rubric-${idx}">
+      <div class="rubric-title">Poin Kunci Penilaian (Rubrik Akademis):</div>
+      <ul class="rubric-list">${rubricHtml}</ul>
+      <div class="rubric-exp"><strong>Sintesis Jawaban:</strong> ${item.exp}</div>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+function toggleRubric(idx) {
+  const b = document.getElementById(`rubric-${idx}`);
+  b.style.display = (b.style.display === 'block') ? 'none' : 'block';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Real-World Decision Trees: Conflicting Instances, Multivalue Bias, & Pruning
+
+Mahasiswa menuntaskan analisis empiris pada dua studi kasus tugas perkuliahan: Restaurant Waiting Problem dan dataset diagnosis Hipertensi 8 pasien. Pembahasan mengelusidasi anomali data inkonsisten (Budiman vs Herman) serta mekanika resolusi daun non-deterministik (majority voting / class probabilities). Analisis keterbatasan ID3 (multivalue bias dan overfitting) mengantarkan pemahaman komprehensif terhadap inovasi Gain Ratio algoritma C4.5 dan teknik tree pruning, menuntaskan seluruh objektif misi pembelajaran P12.

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "pertemuan": 2,
+    "subbab": 8,
+    "judul": "Tiga Pilar Notasi Asimtotik: Big-O, Big-Omega, dan Big-Theta",
+    "heading_ref": "[[#8. Tiga Pilar Notasi Asimtotik: Big-O, Big-Omega, dan Big-Theta]]"
+  },
+  "questions": [
+    {
+      "id": "p02s08q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah definisi matematis formal yang paling tepat untuk pernyataan bahwa fungsi waktu f(n) berada dalam himpunan O(g(n))?",
+      "options": [
+        {
+          "text": "Terdapat konstanta positif c > 0 sedemikian sehingga f(n) ≥ c · g(n) selalu berlaku untuk seluruh ukuran n tanpa syarat n₀.",
+          "correct": false,
+          "misconception": "Ini adalah definisi batas bawah (Omega), bukan batas atas (Big-O)."
+        },
+        {
+          "text": "Terdapat konstanta positif c > 0 dan bilangan bulat n₀ ≥ 1 sedemikian sehingga 0 ≤ f(n) ≤ c · g(n) berlaku untuk setiap n ≥ n₀.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Nilai limit perbandingan lim_{n->∞} [f(n) / g(n)] wajib bernilai tepat sama dengan nol tanpa konstanta pengali bilangan riil.",
+          "correct": false,
+          "misconception": "Ini adalah definisi Little-o, bukan Big-O."
+        },
+        {
+          "text": "Fungsi f(n) harus bernilai persis sama dengan fungsi g(n) pada setiap titik koordinat masukan data program komputer.",
+          "correct": false,
+          "misconception": "Big-O adalah batas asimtotik relasi ketidaksamaan, bukan kesamaan identik."
+        }
+      ],
+      "explanation": "Definisi formal Big-O: ∃ c > 0, n₀ ≥ 1 sehingga 0 ≤ f(n) ≤ c · g(n) ∀ n ≥ n₀ (lihat [[#8. Tiga Pilar Notasi Asimtotik: Big-O, Big-Omega, dan Big-Theta]]).",
+      "ref": "[[#8. Tiga Pilar Notasi Asimtotik: Big-O, Big-Omega, dan Big-Theta]]",
+      "verified": true
+    },
+    {
+      "id": "p02s08q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Variasi ekspresi waktu LKP P2 baris 4: Diberikan fungsi pemrosesan T(n) = 0,01n + 100n². Manakah kelas kompleksitas Big-O terkecil yang valid untuk membatasi fungsi pertumbuhan tersebut?",
+      "options": [
+        {
+          "text": "Fungsi tersebut dibatasi atas oleh kelas O(n)",
+          "correct": false,
+          "misconception": "Suku kuadratik 100n² bertumbuh lebih cepat dari n, sehingga tidak dapat dibatasi atas oleh O(n)."
+        },
+        {
+          "text": "Fungsi tersebut dibatasi atas oleh kelas O(n log n)",
+          "correct": false,
+          "misconception": "n² bertumbuh lebih cepat dari n log n, sehingga O(n log n) salah."
+        },
+        {
+          "text": "Fungsi tersebut dibatasi atas oleh kelas O(n³)",
+          "correct": false,
+          "misconception": "Meskipun secara formal n² ∈ O(n³), O(n³) bukan kelas batas terkecil yang ketat."
+        },
+        {
+          "text": "Fungsi tersebut dibatasi atas oleh kelas O(n²)",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Suku dominan adalah 100n² sehingga kompleksitas asimtotiknya adalah O(n²) (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s08q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Seorang mahasiswa berargumen bahwa pernyataan 'Linear Search memiliki waktu O(n²)' adalah salah karena Linear Search berjalan dalam waktu linier n. Mengapa argumen penolakan mahasiswa tersebut keliru secara teoretis?",
+      "options": [
+        {
+          "text": "Karena Big-O adalah batas atas umum; setiap fungsi linier O(n) secara sah juga merupakan himpunan bagian dari O(n²), meskipun batasnya tidak ketat.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena Linear Search selalu dieksekusi dengan perulangan bersarang bertingkat dua pada seluruh implementasi bahasa tingkat tinggi.",
+          "correct": false,
+          "misconception": "Linear Search menggunakan perulangan tunggal, bukan bersarang."
+        },
+        {
+          "text": "Karena notasi Big-O hanya berlaku khusus jika suatu algoritme diuji pada konfigurasi masukan data terburuk (worst case) saja.",
+          "correct": false,
+          "misconception": "Big-O dapat diterapkan pada best-case, average-case, maupun worst-case."
+        },
+        {
+          "text": "Karena secara matematis himpunan O(n) beririsan kosong dengan himpunan O(n²) pada seluruh domain bilangan bulat positif.",
+          "correct": false,
+          "misconception": "O(n) adalah subset dari O(n²): O(n) ⊂ O(n²)."
+        }
+      ],
+      "explanation": "Big-O mendefinisikan batas atas yang longgar (upper bound). Karena n <= c*n² untuk n >= 1, pernyataan f(n) ∈ O(n²) adalah benar secara matematis meskipun longgar (lihat [[#8. Tiga Pilar Notasi Asimtotik: Big-O, Big-Omega, dan Big-Theta]]).",
+      "ref": "[[#8. Tiga Pilar Notasi Asimtotik: Big-O, Big-Omega, dan Big-Theta]]",
+      "verified": true
+    },
+    {
+      "id": "p02s08q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Berdasarkan LKP P2 baris 4, jika fungsi waktu T(n) = 0,01n + 100n² dinyatakan dalam kelas asimtotik O(n^k), berapakah nilai bilangan bulat k terkecil yang valid?",
+      "answer": "2",
+      "accepted": [
+        "2",
+        "k=2",
+        "k = 2"
+      ],
+      "explanation": "Suku dominan adalah kuadratik n² sehingga k = 2 (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s08q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Notasi asimtotik yang digunakan untuk menyatakan batas bawah (lower bound) laju pertumbuhan suatu fungsi algoritme dilambangkan dengan simbol ...",
+      "answer": "Big-Omega",
+      "accepted": [
+        "Big-Omega",
+        "Omega",
+        "Ω",
+        "Big-Ω",
+        "omega"
+      ],
+      "explanation": "Big-Omega (Ω) adalah notasi batas bawah matematis (lihat [[#8. Tiga Pilar Notasi Asimtotik: Big-O, Big-Omega, dan Big-Theta]]).",
+      "ref": "[[#8. Tiga Pilar Notasi Asimtotik: Big-O, Big-Omega, dan Big-Theta]]",
+      "verified": true
+    }
+  ]
+}

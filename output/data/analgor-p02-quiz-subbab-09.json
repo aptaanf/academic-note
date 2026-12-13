@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 2,
+    "subbab": 9,
+    "judul": "Notasi Asimtotik Pelengkap: Little-o dan Little-omega",
+    "heading_ref": "[[#9. Notasi Asimtotik Pelengkap: Little-o dan Little-omega]]"
+  },
+  "questions": [
+    {
+      "id": "p02s09q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Apakah perbedaan mendasar antara batas atas Big-O dengan batas atas ketat Little-o dalam analisis laju pertumbuhan fungsi?",
+      "options": [
+        {
+          "text": "Big-O hanya dapat digunakan untuk fungsi polinomial linier, sedangkan Little-o khusus diciptakan untuk fungsi eksponensial biner.",
+          "correct": false,
+          "misconception": "Kedua notasi berlaku untuk sembarang fungsi matematika."
+        },
+        {
+          "text": "Big-O mengizinkan kedua fungsi memiliki laju pertumbuhan yang sama persis, sedangkan Little-o mensyaratkan f(n) bertumbuh strictly lebih lambat daripada g(n).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Big-O bernilai negatif saat masukan n mendekati nol, sedangkan Little-o selalu bernilai positif pada seluruh kuadran kartesius.",
+          "correct": false,
+          "misconception": "Kompleksitas algoritme mengkaji fungsi bernilai riil non-negatif."
+        },
+        {
+          "text": "Big-O dan Little-o identik secara mutlak dan hanya dibedakan oleh kapitalisasi huruf pada penulisan berkas laporan ilmiah.",
+          "correct": false,
+          "misconception": "Perbedaan definisinya sangat tegas dalam evaluasi limit matematika."
+        }
+      ],
+      "explanation": "Big-O mengizinkan f(n) <= c*g(n) (bisa setara), sedangkan Little-o menuntut lim [f(n)/g(n)] = 0 (strictly lebih lambat) (lihat [[#9. Notasi Asimtotik Pelengkap: Little-o dan Little-omega]]).",
+      "ref": "[[#9. Notasi Asimtotik Pelengkap: Little-o dan Little-omega]]",
+      "verified": true
+    },
+    {
+      "id": "p02s09q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Variasi LKP P2 baris 3: Diberikan f(n) = 100n dan g(n) = 0,01n². Berapakah nilai limit lim_{n->∞} [f(n) / g(n)] dan simpulan notasi Little-o yang tepat?",
+      "options": [
+        {
+          "text": "Nilai limit adalah 0, sehingga membuktikan secara formal bahwa 100n ∈ o(n²).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Nilai limit adalah 10.000, sehingga membuktikan secara formal bahwa 100n ∈ o(n²).",
+          "correct": false,
+          "misconception": "Limit dari 100n / (0,01n²) adalah 10.000 / n yang konvergen ke 0 saat n -> ∞, bukan 10.000."
+        },
+        {
+          "text": "Nilai limit adalah tak hingga (∞), sehingga membuktikan secara formal bahwa 100n ∈ o(n²).",
+          "correct": false,
+          "misconception": "Pembilang linier lebih lambat dari penyebut kuadratik sehingga limit menuju 0, bukan tak hingga."
+        },
+        {
+          "text": "Nilai limit adalah 1, sehingga membuktikan secara formal bahwa 100n ∈ o(n²).",
+          "correct": false,
+          "misconception": "Rasio derajat pangkat berbeda (1 vs 2) sehingga limit tidak bernilai 1."
+        }
+      ],
+      "explanation": "lim_{n->∞} [100n / (0,01n²)] = lim [10.000 / n] = 0, sehingga 100n ∈ o(n²) (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s09q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Mengapa pernyataan matematika n² ∈ o(n²) adalah SALAH, padahal pernyataan n² ∈ O(n²) bernilai BENAR?",
+      "options": [
+        {
+          "text": "Karena fungsi kuadratik n² dilarang digunakan dalam seluruh notasi asimtotik bertanda huruf kecil menurut standar ACM.",
+          "correct": false,
+          "misconception": "Aturan fiktif: Little-o berlaku sah untuk relasi antar fungsi apapun yang memenuhi syarat."
+        },
+        {
+          "text": "Karena nilai limit dari n² / n² tidak terdefinisi akibat terjadinya pembagian dengan tak hingga pada evaluasi asimtotik.",
+          "correct": false,
+          "misconception": "Limit n² / n² = 1 terdefinisi dengan sangat pasti."
+        },
+        {
+          "text": "Karena rasio limit lim_{n->∞} [n² / n²] = 1 (bukan 0), sedangkan syarat mutlak Little-o menuntut rasio limit konvergen tepat ke 0.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena Little-o hanya berlaku jika derajat pangkat pembilang lebih besar daripada derajat pangkat fungsi penyebut.",
+          "correct": false,
+          "misconception": "Terbalik: Little-o menuntut pembilang berderajat lebih kecil dari penyebut."
+        }
+      ],
+      "explanation": "Little-o menuntut lim [f(n)/g(n)] = 0. Karena lim [n²/n²] = 1 ≠ 0, maka n² ∉ o(n²) meskipun n² ∈ O(n²) (lihat [[#9. Notasi Asimtotik Pelengkap: Little-o dan Little-omega]]).",
+      "ref": "[[#9. Notasi Asimtotik Pelengkap: Little-o dan Little-omega]]",
+      "verified": true
+    },
+    {
+      "id": "p02s09q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.2a",
+      "stem": "Berdasarkan evaluasi limit komparasi paket LKP P2, berapakah nilai dari batas limit lim_{n->∞} [(5n) / (0,1 n log₂ n)]?",
+      "answer": "0",
+      "accepted": [
+        "0",
+        "nol",
+        "0.0"
+      ],
+      "explanation": "lim [5n / (0,1 n log₂ n)] = lim [50 / log₂ n] = 0 saat n -> ∞ (lihat [[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]).",
+      "ref": "[[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]",
+      "verified": true
+    },
+    {
+      "id": "p02s09q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Jika fungsi f(n) berada dalam relasi Little-omega dari g(n) atau f(n) ∈ ω(g(n)), berapakah nilai dari batas evaluasi limit lim_{n->∞} [f(n) / g(n)]?",
+      "answer": "tak hingga",
+      "accepted": [
+        "tak hingga",
+        "infinity",
+        "∞",
+        "tak terhingga"
+      ],
+      "explanation": "Definisi Little-omega (ω) adalah kebalikan dari Little-o, di mana lim [f(n)/g(n)] = ∞ (lihat [[#9. Notasi Asimtotik Pelengkap: Little-o dan Little-omega]]).",
+      "ref": "[[#9. Notasi Asimtotik Pelengkap: Little-o dan Little-omega]]",
+      "verified": true
+    }
+  ]
+}

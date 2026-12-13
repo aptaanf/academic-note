@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "pertemuan": 4,
+    "subbab": 8,
+    "judul": "Komposisi Gelung Majemuk & Program Campuran (Mixed Structures)",
+    "heading_ref": "[[#8. Komposisi Gelung Majemuk & Program Campuran (Mixed Structures)]]"
+  },
+  "questions": [
+    {
+      "id": "p04s08q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Berdasarkan Teorema Aturan Penjumlahan Asimtotik (Rule of Sum), jika suatu algoritme mengeksekusi dua blok berurutan dengan durasi T₁(n) ∈ Θ(n) dan T₂(n) ∈ Θ(n²), berapakah kompleksitas total program tersebut?",
+      "options": [
+        {
+          "text": "Kompleksitas total adalah Θ(n³) karena waktu eksekusi kedua blok program otomatis dikalikan berdasarkan aturan perkalian deret instruksi majemuk.",
+          "correct": false,
+          "misconception": "Mencampur aturan penjumlahan (sekuensial) dengan aturan perkalian (bersarang)."
+        },
+        {
+          "text": "Kompleksitas total adalah Θ(n) karena blok pertama yang berjalan lebih cepat menentukan batas bawah kecepatan program.",
+          "correct": false,
+          "misconception": "Mengira blok terkecil mendominasi kompleksitas."
+        },
+        {
+          "text": "Kompleksitas total adalah Θ(n log n) yang merupakan nilai rata-rata geometris antara kedua blok program.",
+          "correct": false,
+          "misconception": "Membuat estimasi rata-rata geometris tanpa dasar matematis."
+        },
+        {
+          "text": "Kompleksitas total adalah Θ(n²) karena dalam aturan penjumlahan asimtotik, suku dengan laju pertumbuhan tertinggilah yang mendominasi.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Pada blok sekuensial, total waktu adalah T(n) = T₁(n) + T₂(n) = c₁n + c₂n². Menurut aturan penjumlahan asimtotik (Rule of Sum), suku dengan derajat tertinggi mendominasi seluruh suku lainnya untuk n menuju tak hingga sehingga T(n) ∈ Θ(n²) (lihat [[#8.1 Teorema Aturan Penjumlahan Asimtotik (Rule of Sum)]]).",
+      "ref": "[[#8.1 Teorema Aturan Penjumlahan Asimtotik (Rule of Sum)]]",
+      "verified": true
+    },
+    {
+      "id": "p04s08q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian B no.7",
+      "stem": "Variasi LKP P4: Tinjau struktur perulangan bertingkat tiga berikut:\nfor (int i = 0; i < n; i++) {\n    for (int j = 0; j < n; j++) {\n        for (int k = 1; k < n; k *= 3) {\n            total++;\n        }\n    }\n}\nManakah kelas kompleksitas Big-Theta yang tepat untuk potongan program di atas?",
+      "options": [
+        {
+          "text": "Kelas kompleksitasnya adalah Θ(n³) karena terdapat tiga tingkatan lapisan gelung for bersarang yang masing-masing berjalan linier n kali.",
+          "correct": false,
+          "misconception": "Mengabaikan bahwa gelung terdalam berjalan logaritmik (k *= 3), bukan linier."
+        },
+        {
+          "text": "Kelas kompleksitasnya adalah Θ(n² log n) karena dua gelung luar berulang linier n sedangkan gelung terdalam berulang logaritmik.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kelas kompleksitasnya adalah Θ(n log² n) karena lompatan perkalian tiga mendominasi dua gelung terluar program.",
+          "correct": false,
+          "misconception": "Salah menduga dua gelung logaritmik padahal gelung i dan j berulang n kali."
+        },
+        {
+          "text": "Kelas kompleksitasnya adalah Θ(3n²) karena faktor pengali tiga pada variabel k diubah menjadi konstanta pengali luar.",
+          "correct": false,
+          "misconception": "Mengeluarkan faktor 3 dari gelung menjadi konstanta linier."
+        }
+      ],
+      "explanation": "Gelung i berulang n kali, gelung j berulang n kali, dan gelung k berulang ⌈log₃ n⌉ kali. Berdasarkan aturan MULTIPLY untuk gelung bersarang independen: T(n) = n * n * log₃ n = Θ(n² log n) (lihat [[#8.2 Komposisi Bersarang dan Sekuensial Campuran]]).",
+      "ref": "[[#8.2 Komposisi Bersarang dan Sekuensial Campuran]]",
+      "verified": true
+    },
+    {
+      "id": "p04s08q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": "LKP P4 Bagian B no.3",
+      "stem": "Perhatikan jebakan variabel tanpa reset pada variasi LKP P4 berikut:\nint c = 0;\nfor (int i = 0; i < n; i++) {\n    while (c < n) {\n        sum += c;\n        c++;\n    }\n}\nBerapakah total frekuensi operasi 'c++' dieksekusi selama seluruh algoritme berjalan?",
+      "options": [
+        {
+          "text": "Operasi dieksekusi tepat n² kali karena while berada di dalam gelung for yang berulang n kali.",
+          "correct": false,
+          "misconception": "Mengira while dieksekusi n kali di setiap putaran for, padahal c tidak di-reset."
+        },
+        {
+          "text": "Operasi dieksekusi sebanyak n(n+1)/2 kali mengikuti pola deret aritmetika gelung dependen.",
+          "correct": false,
+          "misconception": "Mengira while bergantung pada i padahal kondisinya c < n."
+        },
+        {
+          "text": "Operasi dieksekusi tepat n kali karena variabel c tidak pernah di-reset sehingga while hanya aktif pada iterasi i = 0.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Operasi dieksekusi tak hingga kali karena gelung while memicu kondisi kebuntuan logika (deadlock).",
+          "correct": false,
+          "misconception": "Variabel c bertambah terus hingga n lalu berhenti, tidak ada loop tak hingga."
+        }
+      ],
+      "explanation": "Variabel c diinisialisasi 0 di luar gelung for dan TIDAK di-reset di dalam gelung for. Pada iterasi pertama (i = 0), while berjalan dari c = 0 hingga c = n (n kali eksekusi). Setelah itu c bernilai n, sehingga pada iterasi i = 1, 2, ..., n-1 kondisi c < n langsung false! Jadi total eksekusi c++ adalah tepat n kali dan kompleksitasnya adalah Θ(n) (lihat [[#8.3 Jebakan Variabel Kontrol Bersama Tanpa Reset]]).",
+      "ref": "[[#8.3 Jebakan Variabel Kontrol Bersama Tanpa Reset]]",
+      "verified": true
+    },
+    {
+      "id": "p04s08q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian B no.7",
+      "stem": "Variasi LKP P4: Tinjau kode campuran berikut:\nint total = 0;\n// Blok A\nfor (int i = 0; i < 3*n; i++) total++;\n// Blok B\nfor (int i = 0; i < n; i++) {\n    for (int j = 0; j < 2*n; j++) {\n        total++;\n    }\n}\nJika masukan yang diberikan adalah n = 10, berapakah nilai akhir dari variabel 'total'?",
+      "answer": "230",
+      "accepted": [
+        "230",
+        "dua ratus tiga puluh"
+      ],
+      "explanation": "Blok A mengeksekusi 3*10 = 30 kali penambahan. Blok B mengeksekusi 10 * (2*10) = 10 * 20 = 200 kali penambahan. Total nilai akhir adalah 30 + 200 = 230.",
+      "ref": "[[#8.1 Teorema Aturan Penjumlahan Asimtotik (Rule of Sum)]]",
+      "verified": true
+    },
+    {
+      "id": "p04s08q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Sebuah program terdiri dari tiga fungsi berurutan (sekuensial): fungsi F₁ berwaktu Θ(n²), fungsi F₂ berwaktu Θ(n log n), dan fungsi F₃ berwaktu Θ(n³). Tentukan kelas kompleksitas Big-Theta total dari program tersebut!",
+      "answer": "Θ(n^3)",
+      "accepted": [
+        "Θ(n^3)",
+        "Θ(n³)",
+        "O(n^3)",
+        "O(n³)",
+        "theta(n^3)",
+        "theta(n³)",
+        "n^3",
+        "n³"
+      ],
+      "explanation": "Berdasarkan aturan penjumlahan (Rule of Sum), total waktu adalah T(n) = Θ(n²) + Θ(n log n) + Θ(n³). Suku dominan dengan derajat pertumbuhan tertinggi adalah n³, sehingga kompleksitas totalnya adalah Θ(n³) (lihat [[#8.1 Teorema Aturan Penjumlahan Asimtotik (Rule of Sum)]]).",
+      "ref": "[[#8.1 Teorema Aturan Penjumlahan Asimtotik (Rule of Sum)]]",
+      "verified": true
+    }
+  ]
+}

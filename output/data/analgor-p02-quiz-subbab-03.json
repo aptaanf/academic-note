@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "pertemuan": 2,
+    "subbab": 3,
+    "judul": "Taksonomi Teknik Pembuktian Kebenaran Algoritme",
+    "heading_ref": "[[#3. Taksonomi Teknik Pembuktian Kebenaran Algoritme]]"
+  },
+  "questions": [
+    {
+      "id": "p02s03q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Teknik pembuktian manakah yang bekerja dengan mengasumsikan negasi dari pernyataan yang ingin dibuktikan, lalu menurunkan kontradiksi logis dari asumsi tersebut?",
+      "options": [
+        {
+          "text": "Pembuktian dengan kontradiksi (Proof by Contradiction atau Reductio ad Absurdum).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Pembuktian langsung (Direct Proof) dengan menarik rantai implikasi linier dari hipotesis ke konklusi akhir.",
+          "correct": false,
+          "misconception": "Pembuktian langsung tidak mengasumsikan negasi pernyataan."
+        },
+        {
+          "text": "Pembuktian dengan induksi matematika (Mathematical Induction) melalui basis awal dan langkah induksi berulang.",
+          "correct": false,
+          "misconception": "Induksi membuktikan kebenaran bertahap P(k) -> P(k+1), bukan mengasumsikan negasi."
+        },
+        {
+          "text": "Pembuktian empiris melalui benchmarking acak dengan menjalankan kasus uji ekstrem pada mesin uji komputasi.",
+          "correct": false,
+          "misconception": "Benchmarking bukan teknik pembuktian logika deduktif."
+        }
+      ],
+      "explanation": "Proof by Contradiction mengasumsikan kebalikan (negasi) dari klaim, lalu menunjukkan bahwa asumsi itu menimbulkan kontradiksi (lihat [[#3. Taksonomi Teknik Pembuktian Kebenaran Algoritme]]).",
+      "ref": "[[#3. Taksonomi Teknik Pembuktian Kebenaran Algoritme]]",
+      "verified": true
+    },
+    {
+      "id": "p02s03q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.2b",
+      "stem": "Variasi efisiensi LKP P2 Soal 2b: Algoritme X memiliki waktu TX(n) = 0,002n milidetik dan Algoritme Y memiliki waktu TY(n) = 200√n milidetik. Pada nilai n berapakah kedua algoritme berpotongan (crossover point)?",
+      "options": [
+        {
+          "text": "Tepat pada ukuran masukan n = 10⁵ record data",
+          "correct": false,
+          "misconception": "Lupa menguadratkan √n: 10⁵ adalah nilai dari √n, sedangkan n = (10⁵)² = 10¹⁰."
+        },
+        {
+          "text": "Tepat pada ukuran masukan n = 10⁸ record data",
+          "correct": false,
+          "misconception": "Salah mengalikan eksponen saat menguadratkan 10⁵."
+        },
+        {
+          "text": "Tepat pada ukuran masukan n = 10¹² record data",
+          "correct": false,
+          "misconception": "Salah menghitung pembagian 200 / 0,002 (mengira 10⁶ alih-alih 10⁵)."
+        },
+        {
+          "text": "Tepat pada ukuran masukan n = 10¹⁰ record data",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "0,002n = 200√n -> √n = 200 / 0,002 = 100.000 = 10⁵ -> n = (10⁵)² = 10¹⁰ (lihat [[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]).",
+      "ref": "[[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]",
+      "verified": true
+    },
+    {
+      "id": "p02s03q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Dalam membuktikan kebenaran algoritme greedy (seperti Pohon Rentang Minimum Kruskal), teknik apakah yang paling lazim digunakan untuk membuktikan bahwa solusi lokal greedy selalu menghasilkan solusi global optimal?",
+      "options": [
+        {
+          "text": "Tabel kebenaran proposisi 16 baris yang mengevaluasi seluruh kombinasi bit biner secara exhaustive pada register prosesor komputer penguji.",
+          "correct": false,
+          "misconception": "Tabel kebenaran proposisi tidak mampu menangani ruang solusi kombinatorial umum."
+        },
+        {
+          "text": "Argumen pertukaran (Exchange Argument) yang membuktikan bahwa sembarang solusi optimal lain dapat diubah bertahap menjadi solusi greedy tanpa memperburuk biaya.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Ekstrapolasi linier dari tren grafik visual yang diplot pada peramban antarmuka pengguna untuk memperkirakan sifat optimalitas solusi global algoritme.",
+          "correct": false,
+          "misconception": "Plot visual adalah alat bantu empiris, bukan bukti formal."
+        },
+        {
+          "text": "Metode eliminasi Gauss-Jordan pada sistem persamaan matriks berbobot untuk mereduksi seluruh nilai tepi graf menjadi bentuk eselon baris tereduksi.",
+          "correct": false,
+          "misconception": "Metode eliminasi aljabar linier tidak membuktikan sifat optimalitas greedy."
+        }
+      ],
+      "explanation": "Exchange Argument (argumen pertukaran) adalah teknik standar untuk membuktikan optimalitas algoritme greedy (lihat [[#3. Taksonomi Teknik Pembuktian Kebenaran Algoritme]]).",
+      "ref": "[[#3. Taksonomi Teknik Pembuktian Kebenaran Algoritme]]",
+      "verified": true
+    },
+    {
+      "id": "p02s03q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.2b",
+      "stem": "Berdasarkan variasi perhitungan crossover LKP P2, jika √n = 200 / 0,002 = 100.000, berapakah nilai pangkat p dalam notasi n = 10^p?",
+      "answer": "10",
+      "accepted": [
+        "10",
+        "p=10",
+        "p = 10"
+      ],
+      "explanation": "√n = 10⁵ sehingga n = (10⁵)² = 10¹⁰, maka p = 10 (lihat [[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]).",
+      "ref": "[[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]",
+      "verified": true
+    },
+    {
+      "id": "p02s03q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Teknik pembuktian pernyataan implikasi 'Jika P maka Q' dengan cara membuktikan pernyataan kontrapositif ekivalennya 'Jika Bukan Q maka Bukan P' disebut pembuktian secara ...",
+      "answer": "kontraposisi",
+      "accepted": [
+        "kontraposisi",
+        "kontrapositif",
+        "proof by contraposition"
+      ],
+      "explanation": "Pembuktian dengan kontraposisi memanfaatkan kesetaraan logika P -> Q ≡ ¬Q -> ¬P (lihat [[#3. Taksonomi Teknik Pembuktian Kebenaran Algoritme]]).",
+      "ref": "[[#3. Taksonomi Teknik Pembuktian Kebenaran Algoritme]]",
+      "verified": true
+    }
+  ]
+}

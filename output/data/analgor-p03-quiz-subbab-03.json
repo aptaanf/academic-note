@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "pertemuan": 3,
+    "subbab": 3,
+    "judul": "Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case",
+    "heading_ref": "[[#3. Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case]]"
+  },
+  "questions": [
+    {
+      "id": "p03s03q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa dalam analisis algoritme, kasus terburuk (Worst Case) hampir selalu dijadikan standar utama dalam jaminan performa komputasi?",
+      "options": [
+        {
+          "text": "Karena Worst Case selalu bernilai sama dengan waktu terbaik pada seluruh variasi distribusi acak masukan sistem.",
+          "correct": false,
+          "misconception": "Worst Case dan Best Case umumnya sangat berbeda."
+        },
+        {
+          "text": "Karena prosesor komputer selalu secara sengaja memilih konfigurasi data terburuk saat program dikompilasi.",
+          "correct": false,
+          "misconception": "Prosesor mengeksekusi instruksi data masukan pengguna tanpa intensi bias sengaja."
+        },
+        {
+          "text": "Karena Worst Case memberikan jaminan batas atas mutlak bahwa kinerja program tidak akan pernah melampaui batas tersebut pada masukan apapun.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena seluruh algoritme di dunia secara otomatis dilarang berjalan jika kasus terburuknya belum mencapai nol satuan waktu.",
+          "correct": false,
+          "misconception": "Jaminan performa tidak menuntut nol satuan waktu."
+        }
+      ],
+      "explanation": "Worst Case memberikan garansi jaminan kinerja terburuk (upper bound guarantee) bagi perancang sistem (lihat [[#3. Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case]]).",
+      "ref": "[[#3. Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case]]",
+      "verified": true
+    },
+    {
+      "id": "p03s03q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.3",
+      "stem": "Variasi sistem LKP P3 Soal 3: Algoritme X memiliki waktu rata-rata TX(n) = 0,05 n log₂ n ms dan Algoritme Y memiliki TY(n) = 3n ms. Pada nilai n berapakah kedua algoritme berpotongan (crossover point)?",
+      "options": [
+        {
+          "text": "Kedua algoritme berpotongan tepat saat ukuran n = 2³⁰ operasi",
+          "correct": false,
+          "misconception": "Salah membagi: 3 / 0,05 = 60, bukan 30."
+        },
+        {
+          "text": "Kedua algoritme berpotongan tepat saat ukuran n = 2⁶⁰ operasi",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kedua algoritme berpotongan tepat saat ukuran n = 2¹⁵ operasi",
+          "correct": false,
+          "misconception": "Salah menghitung pembagian pecahan desimal."
+        },
+        {
+          "text": "Kedua algoritme berpotongan tepat saat ukuran n = 60² operasi",
+          "correct": false,
+          "misconception": "Mencampuradukkan eksponen biner 2⁶⁰ dengan bentuk kuadratik 60²."
+        }
+      ],
+      "explanation": "0,05 n log₂ n = 3n -> 0,05 log₂ n = 3 -> log₂ n = 3 / 0,05 = 60 -> n = 2⁶⁰ (lihat lembar kerja LKP P3 Soal 3).",
+      "ref": "[[#3. Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case]]",
+      "verified": true
+    },
+    {
+      "id": "p03s03q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Pada algoritme Insertion Sort terhadap larik terurut menurun (descending), kasus masukan apakah yang terjadi dan berapa jumlah perbandingan elemen yang dilakukan untuk ukuran n?",
+      "options": [
+        {
+          "text": "Kasus terburuk (Worst Case) dengan tepat n(n - 1) / 2 kali perbandingan elemen kunci.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kasus terbaik (Best Case) dengan tepat n - 1 kali perbandingan elemen kunci pada memori.",
+          "correct": false,
+          "misconception": "Larik terbalik adalah worst case bagi insertion sort karena setiap elemen harus digeser penuh ke kiri."
+        },
+        {
+          "text": "Kasus rata-rata (Average Case) dengan tepat n² / 4 kali perbandingan elemen kunci pada memori.",
+          "correct": false,
+          "misconception": "Larik terbalik memicu pemindahan maksimal penuh, bukan rata-rata."
+        },
+        {
+          "text": "Kasus konstan dengan tepat 1 kali perbandingan elemen kunci pada register CPU.",
+          "correct": false,
+          "misconception": "Insertion sort pada data terbalik membutuhkan waktu kuadratik penuh."
+        }
+      ],
+      "explanation": "Data terbalik memicu worst case Insertion Sort di mana elemen ke-i dibandingkan i-1 kali, menghasilkan total Σ (i-1) = n(n-1)/2 perbandingan (lihat [[#3. Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case]]).",
+      "ref": "[[#3. Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case]]",
+      "verified": true
+    },
+    {
+      "id": "p03s03q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.3",
+      "stem": "Berdasarkan LKP P3 Soal 3 di mana 0,05 log₂ n = 3, berapakah nilai eksponen k jika titik temu dinyatakan dalam bentuk n = 2^k?",
+      "answer": "60",
+      "accepted": [
+        "60",
+        "k=60",
+        "k = 60"
+      ],
+      "explanation": "log₂ n = 3 / 0,05 = 60 sehingga k = 60 (lihat lembar kerja LKP P3 Soal 3).",
+      "ref": "[[#3. Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case]]",
+      "verified": true
+    },
+    {
+      "id": "p03s03q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Skenario konfigurasi data masukan yang meminimumkan jumlah operasi dasar yang dieksekusi oleh suatu algoritme disebut kasus ...",
+      "answer": "kasus terbaik",
+      "accepted": [
+        "kasus terbaik",
+        "best case",
+        "terbaik"
+      ],
+      "explanation": "Best Case adalah konfigurasi masukan yang menghasilkan jumlah langkah operasi paling sedikit (lihat [[#3. Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case]]).",
+      "ref": "[[#3. Analisis Skenario Kasus Masukan: Best Case, Average Case, dan Worst Case]]",
+      "verified": true
+    }
+  ]
+}

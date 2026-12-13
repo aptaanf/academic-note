@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "pertemuan": 2,
+    "subbab": 7,
+    "judul": "Laju Pertumbuhan Fungsi & Landasan Analisis Asimtotik",
+    "heading_ref": "[[#7. Laju Pertumbuhan Fungsi & Landasan Analisis Asimtotik]]"
+  },
+  "questions": [
+    {
+      "id": "p02s07q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah urutan laju pertumbuhan fungsi asimtotik yang tepat dari yang paling lambat ke yang paling cepat saat ukuran masukan n menuju tak hingga?",
+      "options": [
+        {
+          "text": "1 ≺ √n ≺ log n ≺ n ≺ n² ≺ n log n ≺ 2ⁿ ≺ n³ ≺ n!",
+          "correct": false,
+          "misconception": "Tertukar posisi: logaritma log n bertumbuh lebih lambat daripada akar kuadrat √n."
+        },
+        {
+          "text": "1 ≺ n ≺ log n ≺ √n ≺ n log n ≺ n² ≺ 2ⁿ ≺ n³ ≺ n!",
+          "correct": false,
+          "misconception": "Miskonsepsi: menempatkan fungsi linier n sebelum logaritma dan akar kuadrat."
+        },
+        {
+          "text": "1 ≺ log n ≺ √n ≺ n ≺ n log n ≺ n² ≺ n³ ≺ 2ⁿ ≺ n!",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "1 ≺ log n ≺ n ≺ √n ≺ n² ≺ n log n ≺ n³ ≺ n! ≺ 2ⁿ",
+          "correct": false,
+          "misconception": "Tertukar: akar kuadrat lebih lambat dari linier dan eksponensial lebih lambat dari faktorial."
+        }
+      ],
+      "explanation": "Urutan baku laju pertumbuhan fungsi adalah 1 ≺ log n ≺ √n ≺ n ≺ n log n ≺ n² ≺ n³ ≺ 2ⁿ ≺ n! (lihat [[#7. Laju Pertumbuhan Fungsi & Landasan Analisis Asimtotik]]).",
+      "ref": "[[#7. Laju Pertumbuhan Fungsi & Landasan Analisis Asimtotik]]",
+      "verified": true
+    },
+    {
+      "id": "p02s07q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Variasi suku dominan LKP P2 baris 5: Diberikan fungsi waktu eksekusi T(n) = 2n + n^{0,5} + 0,5n^{1,25}. Manakah suku yang terbukti mendominasi laju pertumbuhan fungsi tersebut saat n -> ∞?",
+      "options": [
+        {
+          "text": "Suku dominan adalah 0,5n^{1,25} karena memiliki derajat pangkat pecahan tertinggi 1,25.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Suku dominan adalah 2n karena memiliki koefisien bilangan bulat pengali konstan terbesar 2.",
+          "correct": false,
+          "misconception": "Koefisien konstanta tidak menentukan dominansi dibandingkan derajat pangkat n."
+        },
+        {
+          "text": "Suku dominan adalah n^{0,5} karena fungsi akar kuadrat selalu menyusutkan waktu pemrosesan di memori.",
+          "correct": false,
+          "misconception": "n^{0,5} adalah suku dengan derajat paling rendah di antara ketiganya."
+        },
+        {
+          "text": "Suku dominan adalah 2n + n^{0,5} karena penjumlahan kedua suku tersebut melampaui suku pecahan tunggal.",
+          "correct": false,
+          "misconception": "Hanya satu suku dengan derajat tertinggi yang mendominasi saat n -> ∞."
+        }
+      ],
+      "explanation": "Karena 1,25 > 1 > 0,5, maka suku berpangkat tertinggi 0,5n^{1,25} adalah suku dominan dengan kelas O(n^{1,25}) (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s07q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Berdasarkan evaluasi batas limit rasio lim_{n->∞} [f(n) / g(n)], simpulan formal apakah yang diperoleh jika hasil evaluasi limit tersebut bernilai tepat 0?",
+      "options": [
+        {
+          "text": "Fungsi f(n) dan g(n) terbukti memiliki kelas kompleksitas yang tepat setara atau f(n) ∈ Θ(g(n)) pada ruang status memori.",
+          "correct": false,
+          "misconception": "Jika limit = 0, kelasnya tidak setara; untuk Θ limit harus bernilai konstanta positif c > 0."
+        },
+        {
+          "text": "Fungsi f(n) bertumbuh jauh lebih cepat daripada g(n) sehingga f(n) mendominasi g(n) secara asimtotik tak berhingga.",
+          "correct": false,
+          "misconception": "Terbalik: limit = 0 membuktikan pembilang bertumbuh lebih lambat daripada penyebut."
+        },
+        {
+          "text": "Kedua fungsi mengalami kegagalan konvergensi sehingga hubungan asimtotik keduanya tidak dapat didefinisikan secara matematis.",
+          "correct": false,
+          "misconception": "Limit bernilai 0 adalah hasil yang terdefinisi dengan sangat jelas dalam kalkulus."
+        },
+        {
+          "text": "Fungsi f(n) bertumbuh secara asimtotik lebih lambat daripada g(n), sehingga f(n) ∈ o(g(n)) dan g(n) mendominasi secara mutlak.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Jika lim [f(n)/g(n)] = 0, maka f(n) bertumbuh strictly lebih lambat daripada g(n) atau f(n) ∈ o(g(n)) (lihat [[#7. Laju Pertumbuhan Fungsi & Landasan Analisis Asimtotik]]).",
+      "ref": "[[#7. Laju Pertumbuhan Fungsi & Landasan Analisis Asimtotik]]",
+      "verified": true
+    },
+    {
+      "id": "p02s07q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Berdasarkan analisis LKP P2 pada ekspresi T(n) = 2n + n^{0,5} + 0,5n^{1,25}, berapakah nilai eksponen pecahan desimal p pada suku dominan c·n^p?",
+      "answer": "1.25",
+      "accepted": [
+        "1.25",
+        "1,25",
+        "5/4"
+      ],
+      "explanation": "Suku dominan adalah 0,5n^{1,25} sehingga nilai eksponen p = 1,25 (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s07q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Jika nilai evaluasi batas limit lim_{n->∞} [f(n) / g(n)] = c di mana 0 < c < ∞, maka f(n) dan g(n) memiliki laju pertumbuhan ketat yang setara dalam notasi Big-...",
+      "answer": "Theta",
+      "accepted": [
+        "Theta",
+        "Big-Theta",
+        "Θ",
+        "Big-Θ",
+        "theta"
+      ],
+      "explanation": "Limit bernilai konstanta positif non-nol membuktikan f(n) = Θ(g(n)) (lihat [[#7. Laju Pertumbuhan Fungsi & Landasan Analisis Asimtotik]]).",
+      "ref": "[[#7. Laju Pertumbuhan Fungsi & Landasan Analisis Asimtotik]]",
+      "verified": true
+    }
+  ]
+}

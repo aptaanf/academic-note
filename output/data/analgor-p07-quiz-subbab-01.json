@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "pertemuan": 7,
+    "subbab": 1,
+    "judul": "Pengantar dan Taksonomi Algoritme Pengurutan",
+    "heading_ref": "[[#1. Pengantar dan Taksonomi Algoritme Pengurutan]]"
+  },
+  "questions": [
+    {
+      "id": "p07s01q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Dalam taksonomi algoritme pengurutan, apakah definisi yang tepat dari kriteria algoritme pengurutan 'in-place'?",
+      "options": [
+        {
+          "text": "Algoritme yang sama sekali tidak membutuhkan instruksi percabangan bersyarat dan hanya berjalan eksklusif pada register CPU.",
+          "correct": false,
+          "misconception": "In-place mengukur alokasi memori tambahan, bukan struktur percabangan."
+        },
+        {
+          "text": "Algoritme yang hanya membutuhkan alokasi memori tambahan konstan O(1) di luar array penyimpanan data masukan aslinya.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Algoritme yang memodifikasi tipe data elemen masukan secara permanen menjadi format biner terkompresi hemat ruang.",
+          "correct": false,
+          "misconception": "In-place tidak mengubah tipe data elemen."
+        },
+        {
+          "text": "Algoritme yang mengeksekusi operasi pengurutan langsung di dalam chip memori storage tanpa melalui CPU komputer.",
+          "correct": false,
+          "misconception": "Distraktor tak masuk akal."
+        }
+      ],
+      "explanation": "Algoritme pengurutan dikatakan in-place jika kebutuhan memori tambahannya (auxiliary space) adalah konstan O(1), yaitu hanya membutuhkan beberapa variabel sementara untuk pertukaran elemen tanpa membuat salinan larik baru (lihat [[#1. Pengantar dan Taksonomi Algoritme Pengurutan]]).",
+      "ref": "[[#1. Pengantar dan Taksonomi Algoritme Pengurutan]]",
+      "verified": true
+    },
+    {
+      "id": "p07s01q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P7 Bagian B no.1a",
+      "stem": "Variasi LKP P7: Anda memiliki 3 juta record transaksi berisi (timestamp, userId, amount) yang harus diurutkan primer berdasarkan timestamp naik, lalu sekunder berdasarkan userId naik. Mengapa stabilitas algoritme menjadi syarat mutlak?",
+      "options": [
+        {
+          "text": "Karena algoritme stabil mempertahankan urutan relatif kunci sekunder (userId) saat diurutkan ulang pada kunci primer.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena algoritme stabil menjamin proses kompilasi kode bebas dari galat deadlock pada arsitektur prosesor multi-core.",
+          "correct": false,
+          "misconception": "Stabilitas algoritme adalah sifat matematika pengurutan, bukan proteksi deadlock CPU."
+        },
+        {
+          "text": "Karena algoritme stabil secara otomatis memotong kebutuhan memori RAM menjadi setengah dari kapasitas semula sistem.",
+          "correct": false,
+          "misconception": "Stabilitas tidak memotong alokasi RAM menjadi separuh."
+        },
+        {
+          "text": "Karena algoritme tidak stabil akan memicu korupsi data permanen pada tipe data timestamp sistem operasi komputer.",
+          "correct": false,
+          "misconception": "Algoritme tidak stabil tidak merusak data, hanya mengacak urutan elemen yang berbobot sama."
+        }
+      ],
+      "explanation": "Dalam multi-key sorting, kita mengurutkan kunci sekunder (userId) terlebih dahulu, kemudian mengurutkan kunci primer (timestamp). Algoritme stabil menjamin bahwa transaksi dengan timestamp yang sama akan tetap mempertahankan keterurutan userId yang sudah diurutkan sebelumnya (lihat LKP P7 Bagian B no.1a dan [[#1. Pengantar dan Taksonomi Algoritme Pengurutan]]).",
+      "ref": "[[#1. Pengantar dan Taksonomi Algoritme Pengurutan]]",
+      "verified": true
+    },
+    {
+      "id": "p07s01q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Manakah miskonsepsi paling umum mengenai pemahaman istilah 'ruang memori in-place' pada analisis algoritme pengurutan?",
+      "options": [
+        {
+          "text": "Mengira algoritme in-place hanya dapat diimplementasikan menggunakan fungsi rekursif bertingkat dua.",
+          "correct": false,
+          "misconception": "Sebagian besar algoritme in-place justru bersifat iteratif (misal Insertion Sort)."
+        },
+        {
+          "text": "Mengira memori in-place melarang penggunaan variabel penampung sementara (seperti variabel temp swap).",
+          "correct": false,
+          "misconception": "Variabel temp O(1) sepenuhnya diperbolehkan dalam in-place."
+        },
+        {
+          "text": "Mengira seluruh algoritme yang bersifat in-place secara otomatis memiliki stabilitas pengurutan sempurna.",
+          "correct": false,
+          "misconception": "Banyak algoritme in-place tidak stabil, seperti Quick Sort dan Selection Sort."
+        },
+        {
+          "text": "Mengira bahwa total penggunaan memori program adalah O(1), padahal yang bernilai O(1) adalah memori kerja tambahannya di luar array masukan.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Banyak pemula salah mengira bahwa algoritme in-place hanya memakai O(1) total memori. Padahal, array masukan sendiri sudah berukuran Θ(n). Yang bernilai O(1) adalah auxiliary space (memori kerja tambahan di luar array masukan) (lihat [[#1. Pengantar dan Taksonomi Algoritme Pengurutan]]).",
+      "ref": "[[#1. Pengantar dan Taksonomi Algoritme Pengurutan]]",
+      "verified": true
+    },
+    {
+      "id": "p07s01q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P7 Bagian B no.1a",
+      "stem": "Variasi LKP P7: Berapakah kebutuhan memori ruang ekstra (auxiliary space) dalam notasi Big-O dari algoritme Merge Sort standar untuk mengurutkan larik berukuran n?",
+      "answer": "O(n)",
+      "accepted": [
+        "O(n)",
+        "Θ(n)",
+        "theta(n)",
+        "linear",
+        "O(N)",
+        "Θ(N)"
+      ],
+      "explanation": "Merge Sort standar memerlukan larik sementara berukuran n untuk menggabungkan dua sub-larik yang telah terurut, sehingga kebutuhan memori ekstranya adalah O(n) (bukan in-place) (lihat [[#1. Pengantar dan Taksonomi Algoritme Pengurutan]]).",
+      "ref": "[[#1. Pengantar dan Taksonomi Algoritme Pengurutan]]",
+      "verified": true
+    },
+    {
+      "id": "p07s01q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Berdasarkan Teorema Batas Bawah Komparasi (Decision Tree Theorem), berapakah batas bawah teoretis (lower bound) kompleksitas waktu terburuk untuk SEMBARANG algoritme pengurutan berbasis perbandingan kunci?",
+      "answer": "Ω(n log n)",
+      "accepted": [
+        "Ω(n log n)",
+        "Ω(nlogn)",
+        "O(n log n)",
+        "n log n",
+        "Omega(n log n)",
+        "Omega(nlogn)",
+        "Ω(n logn)"
+      ],
+      "explanation": "Pohon keputusan untuk mengurutkan n elemen harus memiliki minimal n! daun (karena terdapat n! kemungkinan permutasi). Ketinggian pohon minimal adalah log₂(n!) = Θ(n log n), sehingga batas bawahnya adalah Ω(n log n) (lihat [[#1. Pengantar dan Taksonomi Algoritme Pengurutan]]).",
+      "ref": "[[#1. Pengantar dan Taksonomi Algoritme Pengurutan]]",
+      "verified": true
+    }
+  ]
+}

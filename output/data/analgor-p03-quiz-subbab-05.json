@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 3,
+    "subbab": 5,
+    "judul": "Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan",
+    "heading_ref": "[[#5. Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan]]"
+  },
+  "questions": [
+    {
+      "id": "p03s05q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa dalam analisis asimtotik, konstanta pengali dan suku-suku berderajat rendah dari fungsi biaya eksak f(n) sengaja diabaikan?",
+      "options": [
+        {
+          "text": "Karena saat ukuran masukan n bertambah sangat besar, suku dominan berderajat tertinggi secara mutlak menentukan profil laju pertumbuhan.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena konstanta pengali selalu bernilai nol pada mesin komputasi 64-bit yang mendukung arsitektur multi-core.",
+          "correct": false,
+          "misconception": "Konstanta bernilai nyata, namun diabaikan demi menangkap esensi pertumbuhan skala."
+        },
+        {
+          "text": "Karena bahasa pemrograman modern secara otomatis menghapus baris kode yang memiliki konstanta bertipe pecahan.",
+          "correct": false,
+          "misconception": "Miskonsepsi proses kompilasi kode."
+        },
+        {
+          "text": "Karena analisis asimtotik hanya berlaku khusus saat ukuran masukan n bernilai kurang dari satu satuan waktu.",
+          "correct": false,
+          "misconception": "Asimtotik justru mengamati perilaku masukan sangat besar saat n -> ∞."
+        }
+      ],
+      "explanation": "Analisis asimtotik fokus pada laju pertumbuhan saat n -> ∞ di mana suku tertinggi mendominasi dan konstanta pengali tidak mengubah kelas kompleksitas (lihat [[#5. Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan]]).",
+      "ref": "[[#5. Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan]]",
+      "verified": true
+    },
+    {
+      "id": "p03s05q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.1b",
+      "stem": "Variasi penentuan Big-O LKP P3 Soal 1b: Diberikan fungsi biaya f(n) = 3n² + 5n + 12. Tentukan konstanta c dan n₀ yang valid untuk membuktikan secara formal bahwa f(n) ≤ c·n² berdasarkan definisi Big-O!",
+      "options": [
+        {
+          "text": "Pilihan c = 2 dan n₀ = 1 merupakan pasangan batas yang valid karena 3n² dapat dibatasi oleh 2n².",
+          "correct": false,
+          "misconception": "c = 2 salah karena 3n² > 2n² sehingga f(n) tidak pernah berada di bawah 2n²."
+        },
+        {
+          "text": "Pilihan c = 0 dan n₀ = 12 merupakan pasangan batas yang valid untuk fungsi polinomial kuadratik.",
+          "correct": false,
+          "misconception": "Konstanta c wajib berupa bilangan riil positif c > 0."
+        },
+        {
+          "text": "Pilihan c = 20 dan n₀ = 1 merupakan pasangan batas yang valid karena 3 + 5 + 12 = 20.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Pilihan c = 5 dan n₀ = 0 merupakan pasangan batas yang valid untuk seluruh bilangan bulat non-positif.",
+          "correct": false,
+          "misconception": "n₀ harus berupa bilangan bulat positif n₀ >= 1 dan c=5 tidak cukup membatasi 3n² + 5n + 12."
+        }
+      ],
+      "explanation": "Untuk n >= 1: 3n² + 5n + 12 <= 3n² + 5n² + 12n² = 20n². Sehingga c = 20 dan n₀ = 1 memenuhi definisi formal f(n) <= c·n² (lihat [[#5. Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan]] dan LKP P3 Soal 1b).",
+      "ref": "[[#5. Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan]]",
+      "verified": true
+    },
+    {
+      "id": "p03s05q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Suatu algoritme A memiliki waktu eksak f_A(n) = 100n, sedangkan algoritme B memiliki waktu eksak f_B(n) = 2n². Manakah simpulan perbandingan asimtotik yang paling valid?",
+      "options": [
+        {
+          "text": "Algoritme B terbukti lebih efisien dalam seluruh kondisi komputasi karena konstanta pengalinya 2 jauh lebih kecil daripada 100.",
+          "correct": false,
+          "misconception": "Konstanta kecil tidak dapat menahan ledakan kuadratik n² saat n membesar."
+        },
+        {
+          "text": "Kedua algoritme memiliki performa yang identik karena keduanya tergolong fungsi polinomial aljabar berderajat terhingga.",
+          "correct": false,
+          "misconception": "Derajat 1 dan derajat 2 berada dalam kelas kompleksitas yang sangat berbeda."
+        },
+        {
+          "text": "Algoritme A otomatis mengalami kegagalan komputasi saat n melebihi nilai 50 karena konstanta 100 membebani memori utama.",
+          "correct": false,
+          "misconception": "Algoritme A justru unggul saat n > 50."
+        },
+        {
+          "text": "Meskipun algoritme B lebih cepat untuk n < 50, algoritme A secara asimtotik jauh lebih efisien untuk n > 50 karena kelas O(n) mengungguli O(n²).",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Crossover point terjadi saat 100n = 2n² -> n = 50. Untuk n > 50, algoritme linier A jauh lebih cepat daripada algoritme kuadratik B (lihat [[#5. Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan]]).",
+      "ref": "[[#5. Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan]]",
+      "verified": true
+    },
+    {
+      "id": "p03s05q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.1b",
+      "stem": "Berdasarkan pembuktian Big-O LKP P3 untuk f(n) = 4n² + 6n + 10 pada n ≥ 1, tentukan konstanta penjumlahan koefisien c (di mana f(n) ≤ c·n²).",
+      "answer": "20",
+      "accepted": [
+        "20",
+        "c=20",
+        "c = 20"
+      ],
+      "explanation": "Untuk n >= 1: 4n² + 6n + 10 <= (4 + 6 + 10)n² = 20n², sehingga c = 20 (lihat LKP P3 Soal 1b).",
+      "ref": "[[#5. Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan]]",
+      "verified": true
+    },
+    {
+      "id": "p03s05q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Titik ukuran masukan n₀ di mana suatu algoritme dengan kelas kompleksitas lebih rendah mulai secara konsisten mengalahkan algoritme berkelas lebih tinggi disebut titik impas atau titik ...",
+      "answer": "crossover",
+      "accepted": [
+        "crossover",
+        "crossover point",
+        "titik temu",
+        "ambang batas"
+      ],
+      "explanation": "Crossover point adalah titik ambang n₀ di mana kurva laju pertumbuhan berpotongan dan algoritme yang lebih mangkus mulai unggul (lihat [[#5. Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan]]).",
+      "ref": "[[#5. Landasan Analisis Asimtotik: Dari Biaya Eksak Menuju Laju Pertumbuhan]]",
+      "verified": true
+    }
+  ]
+}

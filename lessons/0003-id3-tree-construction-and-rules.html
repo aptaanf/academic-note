@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelajaran 03: Algoritma ID3, Tracing Rekursif, & Ekstraksi Aturan</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- KaTeX Local & Fast Math Rendering -->
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/render-math.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="lesson-tag">Pelajaran 03 / Seri Learning From Observations</div>
+      <h1>Algoritma ID3, Tracing Rekursif, & Ekstraksi Aturan</h1>
+      <div class="subtitle">Membangun pohon keputusan lengkap dari awal hingga akhir dan mengekstrak aturan produksi IF-THEN</div>
+    </header>
+
+    <main>
+      <div class="epigraph">
+        "Constructing a decision tree is a matter of finding the attribute that is most informative, dividing the problem into subproblems, and repeating recursively."
+        <span class="epigraph-author">— J. Ross Quinlan, <em>Induction of Decision Trees (1986)</em></span>
+      </div>
+
+      <h2>1. Paradigma Pencarian Algoritma ID3</h2>
+      <p>
+        Algoritma <strong>ID3 (Iterative Dichotomiser 3)</strong> bekerja menggunakan pendekatan <strong>Top-Down Induction of Decision Trees (TDIDT)</strong> berbasis strategi <em>divide-and-conquer</em>:
+      </p>
+      <ul>
+        <li><strong>Pencarian Rakus (Greedy Hill-Climbing):</strong> Pada setiap langkah, ID3 memilih atribut terbaik yang memberikan <em>Information Gain</em> tertinggi saat itu juga, tanpa melakukan penelusuran balik (<em>no backtracking</em>).</li>
+        <li><strong>Eksekusi Rekursif:</strong> Dataset dipecah menjadi beberapa subset berdasarkan nilai-nilai atribut terpilih, dan algoritma dipanggil kembali secara rekursif pada setiap cabang anak hingga memenuhi kriteria penghentian.</li>
+      </ul>
+
+      <h2>2. Tracing Manual: Menentukan Simpul Akar (Dataset Cuaca)</h2>
+      <p>
+        Diberikan dataset historis cuaca klasik (14 hari observasi) dengan target <code>Play</code>: $9\text{ Yes}$ dan $5\text{ No}$.
+      </p>
+      <div class="math-block">
+        $$\text{Entropy}(S) = -\frac{9}{14}\log_2\left(\frac{9}{14}\right) - \frac{5}{14}\log_2\left(\frac{5}{14}\right) = \mathbf{0.940\text{ bit}}$$
+      </div>
+
+      <p>ID3 menguji seluruh 4 atribut kandidat untuk mencari yang memiliki nilai perolehan informasi terbesar:</p>
+
+      <div class="diagram-container">
+        <img src="../attachments/ai-p12-id3-attribute-selection-root-07.png" alt="Komparasi Gain Simpul Akar">
+        <div class="diagram-caption">Gambar 3.1: Evaluasi empat atribut kandidat: Outlook, Humidity, Temperature, dan Windy pada simpul akar.</div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Hasil Perhitungan Gain Keempat Kandidat:</div>
+        <ul>
+          <li><strong>Outlook:</strong> $\text{Expected Entropy} = 0.693\text{ bit} \implies \mathbf{\text{Gain} = 0.247\text{ bit}}$ (TERTINGGI!)</li>
+          <li><strong>Humidity:</strong> $\text{Expected Entropy} = 0.788\text{ bit} \implies \text{Gain} = 0.152\text{ bit}$</li>
+          <li><strong>Windy:</strong> $\text{Expected Entropy} = 0.892\text{ bit} \implies \text{Gain} = 0.048\text{ bit}$</li>
+          <li><strong>Temperature:</strong> $\text{Expected Entropy} = 0.911\text{ bit} \implies \text{Gain} = 0.029\text{ bit}$</li>
+        </ul>
+        <p><strong>Keputusan Simpul Akar:</strong> Karena atribut <strong>Outlook</strong> memiliki Information Gain tertinggi ($0.247\text{ bit}$), maka <strong>Outlook</strong> resmi ditetapkan sebagai <strong>Simpul Akar (Root Node)</strong>!</p>
+      </div>
+
+      <h2>3. Rekursi Pemecahan Cabang</h2>
+      <p>Setelah <code>Outlook</code> menjadi akar, terbentuk $3$ cabang utama:</p>
+
+      <h3>A. Cabang Overcast (Murni Langsung)</h3>
+      <p>
+        Subset data pada cabang <code>Overcast</code> memiliki $4$ sampel yang semuanya berlabel <code>Yes</code> ($4\text{ Yes}, 0\text{ No}$). Karena $\text{Entropy} = 0.0\text{ bit}$, rekursi langsung berhenti dan menghasilkan <strong>simpul daun terminal: YES</strong>.
+      </p>
+
+      <h3>B. Cabang Sunny (5 Data: 2 Yes, 3 No)</h3>
+      <p>
+        Entropi lokal simpul ini adalah $0.971\text{ bit}$. Atribut yang tersisa diuji kembali:
+      </p>
+      <div class="diagram-container">
+        <img src="../attachments/ai-p12-id3-split-sunny-branch-08.png" alt="Pemecahan Cabang Sunny">
+        <div class="diagram-caption">Gambar 3.2: Uji atribut pada cabang Sunny. Humidity menghasilkan reduksi entropi maksimal menjadi 0.0 bit.</div>
+      </div>
+      <p>
+        Atribut <strong>Humidity</strong> membagi data secara sempurna:
+      </p>
+      <ul>
+        <li><code>High</code> (3 data): semuanya bernilai <strong>No</strong> ($\text{Entropy} = 0.0$).</li>
+        <li><code>Normal</code> (2 data): semuanya bernilai <strong>Yes</strong> ($\text{Entropy} = 0.0$).</li>
+        <li>$\text{Expected Entropy} = 0.0\text{ bit} \implies \mathbf{\text{Gain} = 0.971\text{ bit}}$ (Maksimal!).</li>
+      </ul>
+
+      <h3>C. Cabang Rainy (5 Data: 3 Yes, 2 No)</h3>
+      <p>
+        Entropi lokal simpul ini adalah $0.971\text{ bit}$. Atribut yang tersisa diuji kembali:
+      </p>
+      <div class="diagram-container">
+        <img src="../attachments/ai-p12-id3-split-rainy-branch-09.png" alt="Pemecahan Cabang Rainy">
+        <div class="diagram-caption">Gambar 3.3: Uji atribut pada cabang Rainy. Windy menghasilkan perolehan informasi maksimal 0.971 bit.</div>
+      </div>
+      <p>
+        Atribut <strong>Windy</strong> membagi data secara sempurna:
+      </p>
+      <ul>
+        <li><code>FALSE (Weak)</code> (3 data): semuanya bernilai <strong>Yes</strong> ($\text{Entropy} = 0.0$).</li>
+        <li><code>TRUE (Strong)</code> (2 data): semuanya bernilai <strong>No</strong> ($\text{Entropy} = 0.0$).</li>
+        <li>$\text{Expected Entropy} = 0.0\text{ bit} \implies \mathbf{\text{Gain} = 0.971\text{ bit}}$ (Maksimal!).</li>
+      </ul>
+
+      <h2>4. Struktur Pohon Keputusan Final</h2>
+      <p>Pohon keputusan lengkap yang dihasilkan oleh algoritma ID3:</p>
+
+      <div class="diagram-container">
+        <img src="../attachments/ai-p12-id3-final-tree-10.png" alt="Pohon Keputusan Final ID3">
+        <div class="diagram-caption">Gambar 3.4: Pohon keputusan final ID3 dengan akurasi 100% pada data latih cuaca.</div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Mengapa Atribut Temperature Sama Sekali Tidak Muncul?</div>
+        <p>
+          Perhatikan bahwa atribut <code>Temperature</code> sama sekali tidak digunakan di dalam pohon! Hal ini membuktikan keunggulan algoritma ID3: <strong>atribut yang redundan atau memiliki korelasi lemah akan otomatis tereliminasi</strong>, menghasilkan model yang paling ringkas sesuai prinsip <em>Ockham's Razor</em>.
+        </p>
+      </div>
+
+      <h2>5. Ekstraksi Aturan Produksi (Rule Induction)</h2>
+      <p>
+        Struktur pohon keputusan dapat ditransformasikan secara instan menjadi sekumpulan aturan logika <strong>IF-THEN</strong> dengan menelusuri setiap jalur dari akar ke daun:
+      </p>
+
+      <div class="diagram-container">
+        <img src="../attachments/ai-p12-tree-to-rules-conversion-11.png" alt="Konversi Pohon Menjadi Aturan">
+        <div class="diagram-caption">Gambar 3.5: Pemetaan 5 jalur pohon menjadi 5 aturan implikasi IF-THEN.</div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Himpunan 5 Aturan Produksi Hasil Ekstraksi:</div>
+        <ul>
+          <li><strong>R1:</strong> IF $(\text{Outlook} = \text{Sunny}) \land (\text{Humidity} = \text{High}) \implies \text{Play} = \text{No}$</li>
+          <li><strong>R2:</strong> IF $(\text{Outlook} = \text{Sunny}) \land (\text{Humidity} = \text{Normal}) \implies \text{Play} = \text{Yes}$</li>
+          <li><strong>R3:</strong> IF $(\text{Outlook} = \text{Overcast}) \implies \text{Play} = \text{Yes}$</li>
+          <li><strong>R4:</strong> IF $(\text{Outlook} = \text{Rain}) \land (\text{Windy} = \text{TRUE}) \implies \text{Play} = \text{No}$</li>
+          <li><strong>R5:</strong> IF $(\text{Outlook} = \text{Rain}) \land (\text{Windy} = \text{FALSE}) \implies \text{Play} = \text{Yes}$</li>
+        </ul>
+        <p><strong>Dua Karakteristik Mutlak Himpunan Aturan Ini:</strong></p>
+        <ol>
+          <li><strong>Mutually Exclusive (Saling Lepas):</strong> Setiap data baru hanya akan mengaktifkan <em>tepat satu aturan saja</em> (tidak akan ada konflik keputusan).</li>
+          <li><strong>Exhaustive (Lengkap Menyeluruh):</strong> Mencakup seluruh variasi kemungkinan kasus diskrit yang valid.</li>
+        </ol>
+      </div>
+
+      <!-- Interactive Quiz Section -->
+      <div class="quiz-widget" id="quiz-block-1">
+        <span class="quiz-badge">Kuis Pemahaman #1</span>
+        <div class="quiz-question">
+          Mengapa atribut Temperature sama sekali tidak dimasukkan ke dalam struktur pohon keputusan final oleh algoritma ID3?
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="checkQuiz(1, 'A')">A. Menghasilkan Information Gain terkecil</button>
+          <button class="quiz-option" onclick="checkQuiz(1, 'B')">B. Mengandung nilai kontinu berderau</button>
+          <button class="quiz-option" onclick="checkQuiz(1, 'C')">C. Memiliki nilai missing value</button>
+          <button class="quiz-option" onclick="checkQuiz(1, 'D')">D. Memiliki varians sangat ekstrem</button>
+        </div>
+        <div class="quiz-feedback" id="feedback-1"></div>
+      </div>
+
+      <div class="quiz-widget" id="quiz-block-2">
+        <span class="quiz-badge">Kuis Pemahaman #2</span>
+        <div class="quiz-question">
+          Apa arti sifat 'Mutually Exclusive' pada himpunan aturan produksi yang diekstrak langsung dari pohon keputusan?
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="checkQuiz(2, 'A')">A. Setiap contoh memicu tepat satu aturan</button>
+          <button class="quiz-option" onclick="checkQuiz(2, 'B')">B. Setiap aturan memiliki banyak premis uji</button>
+          <button class="quiz-option" onclick="checkQuiz(2, 'C')">C. Semua aturan bernilai benar secara serentak</button>
+          <button class="quiz-option" onclick="checkQuiz(2, 'D')">D. Seluruh variabel terwakili pada setiap jalur</button>
+        </div>
+        <div class="quiz-feedback" id="feedback-2"></div>
+      </div>
+
+      <h2>6. Rekomendasi Bacaan & Langkah Penutup Modul</h2>
+      <p>
+        Pelajari lebih dalam mengenai keterbatasan ID3 terhadap atribut bernilai banyak (*multivalue bias*) dan solusinya menggunakan <strong>Gain Ratio</strong> pada algoritma C4.5 di buku teks <em>Mitchell, Tom M. (Machine Learning, McGraw-Hill, Chapter 3)</em>.
+      </p>
+      <div class="callout">
+        <div class="callout-title">Selamat! Kamu Telah Menuntaskan Seluruh Rangkaian Materi Inti!</div>
+        <p>
+          Sekarang kamu telah memahami:
+          <br>1. Arsitektur Learning Agent & Ockham's Razor (Pelajaran 01).
+          <br>2. Formula Entropi Shannon & Perhitungan Logaritma Biner (Pelajaran 02).
+          <br>3. Algoritma ID3, Tracing Rekursif, dan Rule Induction (Pelajaran 03).
+          <br><br>Kamu sudah sangat siap menghadapi kuis, responsi, maupun ujian bab ini!
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="nav-buttons">
+        <a href="0002-entropy-and-information-gain.html" class="btn">← Pelajaran 02</a>
+        <a href="../reference/0003-id3-algorithm-and-rule-induction.html" class="btn">Lembar Referensi 03</a>
+      </div>
+      <div>Target: Persiapan Ujian KOM321 (Semester 5)</div>
+    </footer>
+  </div>
+
+  <script>
+    const explanations = {
+      1: {
+        correct: 'A',
+        text: 'Tepat sekali! Temperature memberikan Information Gain terkecil (0.029 bit), dan seluruh sampel data sudah terpisahkan secara murni oleh kombinasi atribut Outlook, Humidity, dan Windy sebelum Temperature sempat digunakan.',
+        wrong: 'Kurang tepat. Temperature tidak digunakan murni karena perolehan informasinya paling rendah dan data sudah terpartisi murni 100% oleh atribut lain yang lebih informatif.'
+      },
+      2: {
+        correct: 'A',
+        text: 'Tepat sekali! Mutually exclusive berarti saling lepas: setiap satu sampel data uji hanya akan cocok dengan tepat satu jalur aturan saja, sehingga tidak akan pernah timbul ambiguitas atau konflik aturan.',
+        wrong: 'Kurang tepat. Sifat mutually exclusive menjamin bahwa satu instance data pengujian hanya akan mengaktifkan (firing) tepat satu aturan saja.'
+      }
+    };
+
+    function checkQuiz(qNum, selected) {
+      const block = document.getElementById('quiz-block-' + qNum);
+      const feedback = document.getElementById('feedback-' + qNum);
+      const buttons = block.querySelectorAll('.quiz-option');
+      const data = explanations[qNum];
+
+      buttons.forEach(btn => {
+        btn.classList.remove('selected-correct', 'selected-wrong');
+        btn.disabled = true;
+      });
+
+      if (selected === data.correct) {
+        event.target.classList.add('selected-correct');
+        feedback.className = 'quiz-feedback show correct';
+        feedback.innerHTML = '<strong>Jawaban Benar!</strong> ' + data.text;
+      } else {
+        event.target.classList.add('selected-wrong');
+        feedback.className = 'quiz-feedback show wrong';
+        feedback.innerHTML = '<strong>Jawaban Belum Tepat.</strong> ' + data.wrong;
+      }
+    }
+  </script>
+</body>
+</html>

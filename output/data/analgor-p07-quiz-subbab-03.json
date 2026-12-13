@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "pertemuan": 7,
+    "subbab": 3,
+    "judul": "Merge Sort: Paradigma Divide and Conquer",
+    "heading_ref": "[[#3. Merge Sort: Paradigma Divide and Conquer]]"
+  },
+  "questions": [
+    {
+      "id": "p07s03q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa prosedur penggabungan (MERGE) pada algoritme Merge Sort menjamin sifat kestabilan pengurutan (stable sort) terhadap data yang memiliki nilai kunci identik?",
+      "options": [
+        {
+          "text": "Karena algoritme selalu membagi larik masukan menjadi sub-larik ganjil dan genap sehingga elemen identik tidak pernah saling bertemu pada tumpukan rekursi pada memori.",
+          "correct": false,
+          "misconception": "Mengira pembagian dilakukan berdasarkan paritas ganjil-genap alih-alih pembagian posisi tengah indeks."
+        },
+        {
+          "text": "Karena alokasi memori tambahan yang dialokasikan dijamin selalu mempertahankan urutan fisik alamat memori pointer dari arsitektur prosesor 64-bit pada lingkungan sistem operasi modern.",
+          "correct": false,
+          "misconception": "Mengaitkan stabilitas algoritmik dengan arsitektur fisik pointer hardware."
+        },
+        {
+          "text": "Karena saat membandingkan elemen bernilai sama, operator pembanding menggunakan tanda kurang dari sama dengan (<=) sehingga elemen sub-larik kiri selalu didahulukan.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena tahap penggabungan menggunakan struktur antrean prioritas berbasis min-heap biner yang otomatis menjaga indeks awal setiap record transaksi pada berkas data.",
+          "correct": false,
+          "misconception": "Mencampuradukkan Merge Sort dengan Heap Sort."
+        }
+      ],
+      "explanation": "Pada prosedur MERGE standar, saat A[i] == A[j], pembandingan if L[i] <= R[j] memilih elemen dari sub-larik kiri L terlebih dahulu. Karena elemen L asalnya berada sebelum elemen R pada larik asli, urutan relatif elemen kembar tetap terjaga, menjamin kestabilan (lihat [[#3.6 Properti Stabilitas (Stability) Merge Sort]]).",
+      "ref": "[[#3.6 Properti Stabilitas (Stability) Merge Sort]]",
+      "verified": true
+    },
+    {
+      "id": "p07s03q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P7 Bagian A no.(b)",
+      "stem": "Variasi dari simulasi prosedur MERGE pada LKP P7: Diberikan dua sub-larik yang telah terurut, yaitu sub-larik kiri L = [3, 7, 12, 15] dan sub-larik kanan R = [2, 7, 9, 20]. Berapa banyak perbandingan elemen (element comparisons) yang dilakukan selama proses penggabungan kedua sub-larik tersebut hingga tuntas?",
+      "options": [
+        {
+          "text": "Tepat 4 perbandingan elemen",
+          "correct": false,
+          "misconception": "Hanya menghitung separuh panjang larik (mengira perbandingan berhenti saat salah satu sub-larik mencapai indeks tengah)."
+        },
+        {
+          "text": "Tepat 5 perbandingan elemen",
+          "correct": false,
+          "misconception": "Salah melakukan penelusuran (missed tracing pada elemen 7 kedua dan 12)."
+        },
+        {
+          "text": "Tepat 8 perbandingan elemen",
+          "correct": false,
+          "misconception": "Mengira perbandingan selalu dilakukan sebanyak jumlah total elemen n = |L| + |R| = 8 (lupa bahwa elemen terakhir 20 disalin langsung tanpa pembanding saat L habis)."
+        },
+        {
+          "text": "Tepat 7 perbandingan elemen",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Langkah perbandingan:\n1. 3 vs 2 -> ambil 2 (R)\n2. 3 vs 7 -> ambil 3 (L)\n3. 7 vs 7 -> ambil 7 (L, stabil <=)\n4. 12 vs 7 -> ambil 7 (R)\n5. 12 vs 9 -> ambil 9 (R)\n6. 12 vs 20 -> ambil 12 (L)\n7. 15 vs 20 -> ambil 15 (L)\nSub-larik L habis. Sisa elemen [20] disalin langsung tanpa perbandingan. Total pembandingan = 7 (lihat [[#3.3 Anatomi Prosedur Penggabungan (The MERGE Procedure)]]).",
+      "ref": "[[#3.3 Anatomi Prosedur Penggabungan (The MERGE Procedure)]]",
+      "verified": true
+    },
+    {
+      "id": "p07s03q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Mengapa implementasi Merge Sort standar pada larik (array) selalu membutuhkan alokasi memori tambahan (auxiliary space) sebesar O(n), dan tidak praktis dijadikan algoritme in-place murni?",
+      "options": [
+        {
+          "text": "Karena penggabungan dua sub-larik terurut secara in-place tanpa larik bantu membutuhkan pergeseran elemen berulang yang merusak efisiensi waktu menjadi O(n²), sehingga larik pembantu O(n) esensial untuk menjaga waktu O(n log n).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena sistem operasi Linux dan Windows melarang modifikasi array di tempat secara rekursif jika tumpukan panggilan fungsi melebihi batas kedalaman logaritma biner log₂ n demi stabilitas alokasi thread kernel sistem.",
+          "correct": false,
+          "misconception": "Mengklaim batasan sistem operasi fiktif alih-alih trade-off waktu dan memori algoritme."
+        },
+        {
+          "text": "Karena pembagian sub-larik n/2 secara otomatis menduplikasi seluruh blok alamat fisik di memori cache L1 sehingga alokasi O(n) terjadi karena arsitektur perangkat keras mikroprosesor dan bukan akibat rancangan algoritme.",
+          "correct": false,
+          "misconception": "Menyalahkan cache hardware daripada kebutuhan alokasi buffer penggabungan."
+        },
+        {
+          "text": "Karena algoritme Merge Sort wajib menyimpan seluruh pohon rekursi panggilan fungsi di dalam heap memori sekunder agar prosedur backtrack pengurutan tidak mengalami kehilangan data variabel lokal pada tumpukan stack.",
+          "correct": false,
+          "misconception": "Salah menafsirkan stack rekursi sebagai alokasi heap sekunder untuk menyimpan seluruh node pohon."
+        }
+      ],
+      "explanation": "Pada array, menggabungkan dua bagian terurut langsung di tempat (in-place) tanpa array bantuan membutuhkan pergeseran elemen array (shifting) yang memakan waktu O(n) per elemen, sehingga total runtime melonjak drastis menjadi O(n²). Oleh karena itu, Merge Sort mengorbankan memori bantu O(n) demi menjamin runtime optimal O(n log n) (lihat [[#3.5 Beban Memori Tambahan: Mengapa Merge Sort Membutuhkan O(n) Auxiliary Space?]]).",
+      "ref": "[[#3.5 Beban Memori Tambahan: Mengapa Merge Sort Membutuhkan O(n) Auxiliary Space?]]",
+      "verified": true
+    },
+    {
+      "id": "p07s03q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P7 Bagian B no.(a)",
+      "stem": "Variasi studi skala data LKP P7: Jika suatu berkas larik berukuran n = 1024 diurutkan menggunakan Merge Sort standar, berapakah jumlah tingkatan pembagian (tinggi pohon rekursi / depth) dari akar hingga mencapai basis sub-masalah berukuran n = 1?",
+      "answer": "10",
+      "accepted": [
+        "10",
+        "10 tingkat",
+        "10 level"
+      ],
+      "explanation": "Setiap tahap membagi ukuran masalah menjadi separuhnya (n/2). Tinggi pohon rekursi pembagian dari n = 1024 hingga n = 1 adalah log₂(1024) = 10 tingkatan dekomposisi rekursif (lihat [[#3.2 Visualisasi Pohon Rekursi Divide and Conquer]]).",
+      "ref": "[[#3.2 Visualisasi Pohon Rekursi Divide and Conquer]]",
+      "verified": true
+    },
+    {
+      "id": "p07s03q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Berapakah kelas kompleksitas memori tambahan (Auxiliary Space Complexity) yang dialokasikan oleh algoritme Merge Sort standar untuk buffer penggabungan larik berukuran n?",
+      "answer": "Θ(n)",
+      "accepted": [
+        "Θ(n)",
+        "O(n)",
+        "Theta(n)",
+        "O(N)",
+        "linear"
+      ],
+      "explanation": "Prosedur penggabungan standar mengalokasikan larik sementara (temporary array) berukuran proporsional terhadap sub-larik yang digabungkan, dengan kebutuhan puncak memori sebesar Θ(n) elemen (lihat [[#3.5 Beban Memori Tambahan: Mengapa Merge Sort Membutuhkan O(n) Auxiliary Space?]]).",
+      "ref": "[[#3.5 Beban Memori Tambahan: Mengapa Merge Sort Membutuhkan O(n) Auxiliary Space?]]",
+      "verified": true
+    }
+  ]
+}

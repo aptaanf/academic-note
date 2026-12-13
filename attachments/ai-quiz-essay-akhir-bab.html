@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluasi Akhir Bab: Soal Analisis Essay Komprehensif</title>
+<style>
+:root {
+  --bg-primary: var(--obsidian-bg, #1e1e2e);
+  --bg-secondary: #252538;
+  --bg-card: #2a2a40;
+  --bg-hover: #333350;
+  --text-primary: var(--obsidian-text, #cdd6f4);
+  --text-muted: #a6adc8;
+  --accent: #89b4fa;
+  --warning: #f9e2af;
+  --border: var(--obsidian-border, #45475a);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 18px;
+  line-height: 1.6;
+}
+.container { max-width: 860px; margin: 0 auto; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 20px; }
+.badge {
+  display: inline-block;
+  background: var(--bg-secondary);
+  color: var(--warning);
+  border: 1px solid var(--warning);
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+h1 { font-size: 1.4rem; color: #fff; margin-bottom: 6px; }
+p.subtitle { color: var(--text-muted); font-size: 0.92rem; }
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.q-title { font-weight: 700; color: var(--warning); font-size: 0.95rem; margin-bottom: 8px; }
+.q-text { font-size: 1rem; color: #fff; margin-bottom: 14px; white-space: pre-line; }
+.essay-area {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+.essay-area:focus { border-color: var(--accent); outline: none; }
+.action-btn {
+  padding: 10px 18px;
+  background: #585b70;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.action-btn:hover { background: #6c7086; }
+.rubric-box {
+  display: none;
+  background: var(--bg-secondary);
+  border-left: 4px solid var(--warning);
+  padding: 16px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 14px;
+}
+.rubric-title { font-weight: 700; color: var(--warning); margin-bottom: 8px; font-size: 0.95rem; }
+.rubric-list { margin-left: 20px; font-size: 0.92rem; }
+.rubric-list li { margin-bottom: 6px; }
+.rubric-exp { margin-top: 10px; font-size: 0.9rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">KOM321 &bull; Evaluasi Komprehensif Bab</div>
+    <h1>Uji Kompetensi Akhir Bab: 2 Soal Analisis Essay</h1>
+    <p class="subtitle">Sintesis analitis lintas materi: Hakikat AI, Empat Kuadran, Evolusi Simbolik vs Statistik, Model Fondasi Generatif, dan Tata Kelola Etika.</p>
+  </header>
+  <div id="essay-cards"></div>
+</div>
+<script>
+const essays = [{"id": "es1", "title": "Dekonstruksi Empat Paradigma AI & Evaluasi Kritis Hukum Penalaran", "q": "Dekonstruksi secara analitis empat kuadran pendekatan kecerdasan buatan (Thinking Humanly, Acting Humanly, Thinking Rationally, Acting Rationally) merujuk pada standar kanonikal Russell & Norvig!\n\n(a) Jelaskan fokus evaluasi, tolok ukur, dan contoh representatif dari masing-masing kuadran.\n(b) Bandingkan secara metodologis kelemahan pendekatan berbasis silogisme logika formal (Thinking Rationally) dengan pendekatan agen rasional berbasis optimasi utilitas (Acting Rationally).\n(c) Berikan argumen mengapa paradigma Acting Rationally dipilih sebagai fondasi ilmiah dan standar rekayasa utama dalam pengembangan AI modern.", "rubric": ["Dekonstruksi 4 Kuadran: Thinking Humanly (kognitif/otak, validasi empiris), Acting Humanly (uji Turing, peniruan perilaku luar), Thinking Rationally (hukum logika Aristoteles, pembuktian deduktif), Acting Rationally (agen rasional, maksimalisasi expected performance).", "Kelemahan Thinking Rationally: Kesulitan formalisasi pengetahuan informal dunia nyata ke dalam proposisi logika kaku; serta ledakan kombinatorial (combinatorial explosion/NP-hard) saat memproses ruang klausa besar yang memicu kelambatan komputasi fatal.", "Keunggulan Acting Rationally: Definisi matematis presisi melalui Maximum Expected Utility (MEU); lebih umum karena mencakup aksi refleks cepat tanpa penalaran logika bertele-tele; serta tolok ukur objektif yang dapat dievaluasi dari keberhasilan di lingkungan nyata tanpa bergantung pada keterbatasan biologis manusia."], "exp": "Acting Rationally memberikan kerangka kerja optimasi matematis terpadu yang membebaskan ilmu komputer dari keharusan meniru keterbatasan kognitif manusia, sekaligus mengakomodasi penanganan ketidakpastian stokastik di dunia nyata."}, {"id": "es2", "title": "Evolusi Menuju Model Fondasi Generatif, Risiko Etika, dan Tata Kelola Multilateral", "q": "Evolusi kecerdasan buatan mengalami lompatan besar dari sistem simbolik berbasis aturan pakar (era pra-1995) menuju model fondasi generatif multimodal berbasis Transformer (era kontemporer).\n\n(a) Uraikan faktor komputasional dan metodologis yang memicu transisi dari kecerdasan simbolik ke model generatif modern.\n(b) Analisis secara mendalam dua tantangan etika kritis yang menyertai adopsi masif Generative AI (misalnya: bias algoritmik, halusinasi faktual, pelanggaran privasi data/memorization, atau jejak karbon/lingkungan).\n(c) Jelaskan peran kolaboratif dari Lima Pemangku Kepentingan (Tech Companies, Regulators/Governments, Academia, Civil Society, End-Users) dalam membangun kerangka tata kelola AI yang aman, transparan, dan akuntabel.", "rubric": ["Transisi Metodologis: Kerapuhan (brittleness) sistem simbolik digantikan oleh konvergensi mahadata (Big Data), komputasi paralel GPU, dan arsitektur Transformer (self-attention) dengan pelatihan self-supervised learning skala raksasa.", "Dua Tantangan Etika Kritis: Analisis mendalam terhadap 2 isu terpilih (misal: Bias Algoritmik dari data latih historis dan proksi diskriminatif; Halusinasi akibat pemodelan probabilitas token; Kebocoran PII dari memorisasi data; atau emisi karbon Red AI).", "Tata Kelola 5 Pemangku Kepentingan: Pembagian tanggung jawab checks-and-balances lintas pengembang (safety guardrails & red-teaming), regulator (EU AI Act & akuntabilitas hukum), akademisi (audit independen), masyarakat sipil (advokasi hak asasi), dan pengguna akhir (literasi etis)."], "exp": "Keberlanjutan revolusi Generative AI bergantung mutlak pada tata kelola multilateral yang mampu menyeimbangkan laju inovasi dengan pelindungan martabat manusia dan kelestarian biosfer."}];
+const container = document.getElementById('essay-cards');
+essays.forEach((item, idx) => {
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  const rubricHtml = item.rubric.map(r => `<li>${r}</li>`).join('');
+  card.innerHTML = `
+    <div class="q-title">Soal Essay #${idx+1}: ${item.title}</div>
+    <div class="q-text">${item.q}</div>
+    <textarea class="essay-area" placeholder="Tuliskan rancangan argumen analitis Anda di sini..."></textarea>
+    <button class="action-btn" onclick="toggleRubric(${idx})">Buka Rubrik Kunci & Sintesis Resmi</button>
+    <div class="rubric-box" id="rubric-${idx}">
+      <div class="rubric-title">Poin Kunci Penilaian (Rubrik Akademis):</div>
+      <ul class="rubric-list">${rubricHtml}</ul>
+      <div class="rubric-exp"><strong>Sintesis Jawaban:</strong> ${item.exp}</div>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+function toggleRubric(idx) {
+  const b = document.getElementById(`rubric-${idx}`);
+  b.style.display = (b.style.display === 'block') ? 'none' : 'block';
+}
+</script>
+</body>
+</html>

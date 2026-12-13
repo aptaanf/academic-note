@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelajaran 04: Kasus Riil, Data Inkonsisten, & Limitasi ID3</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- KaTeX Local & Fast Math Rendering -->
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/render-math.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="lesson-tag">Pelajaran 04 / Seri Learning From Observations (Modul Penutup)</div>
+      <h1>Kasus Riil, Data Inkonsisten, & Limitasi ID3</h1>
+      <div class="subtitle">Membedah tugas kuliah diagnosis hipertensi, restoran, dan penanganan data bising di dunia nyata</div>
+    </header>
+
+    <main>
+      <div class="epigraph">
+        "Real-world data is rarely pristine. It is incomplete, noisy, and often inconsistent. A robust learning agent must know how to compromise."
+        <span class="epigraph-author">— Tom M. Mitchell, <em>Machine Learning (1997)</em></span>
+      </div>
+
+      <h2>1. Bedah Tugas 1: Restaurant Waiting Problem</h2>
+      <p>
+        Pada slide kuliah 31-32, diberikan permasalahan memutuskan apakah pelanggan bersedia menunggu (<em>Wait</em>) meja kosong di restoran berdasarkan 10 atribut kondisi:
+      </p>
+
+      <div class="diagram-container">
+        <img src="../attachments/ai-p12-restaurant-dataset-representation-12.png" alt="Tabel Dataset Restoran">
+        <div class="diagram-caption">Gambar 4.1: Representasi berbasis atribut pada 12 contoh observasi pelanggan restoran ($X_1$ hingga $X_{12}$).</div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Dua Pelajaran Kritis dari Kasus Restoran:</div>
+        <ul>
+          <li><strong>Atribut Patrons (Jumlah Pengunjung):</strong> Menghasilkan Information Gain tertinggi ($\text{Gain} = \mathbf{0.541\text{ bit}}$) sehingga terpilih sebagai simpul akar. Cabang <code>None</code> langsung menjadi daun <strong>No</strong>, dan cabang <code>Some</code> langsung menjadi daun <strong>Yes</strong>.</li>
+          <li><strong>Atribut Type (Jenis Kuliner):</strong> Memiliki nilai $\text{Gain} = \mathbf{0.000\text{ bit}}$. Hal ini membuktikan secara matematis bahwa jenis masakan (French, Italian, Thai, Burger) sama sekali tidak memberikan informasi terhadap keputusan menunggu meja.</li>
+        </ul>
+      </div>
+
+      <h2>2. Bedah Tugas 2: Dataset Diagnosis Hipertensi (8 Pasien)</h2>
+      <p>
+        Pada slide kuliah 33, disajikan tugas menentukan pohon keputusan untuk memprediksi penyakit hipertensi berdasarkan 8 orang pasien:
+      </p>
+
+      <div class="diagram-container">
+        <img src="../attachments/ai-p12-tugas-hipertensi-dataset-13.png" alt="Tabel Dataset Hipertensi">
+        <div class="diagram-caption">Gambar 4.2: Data sampel 8 pasien: Ali, Edi, Annie, Budiman, Herman, Didi, Rina, dan Gatot.</div>
+      </div>
+
+      <h3>Langkah 1: Entropi Awal Populasi Pasien</h3>
+      <p>Dari 8 pasien: terdapat 3 pasien berpenyakit hipertensi (<code>ya</code>) dan 5 pasien sehat (<code>tidak</code>):</p>
+      <div class="math-block">
+        $$\text{Entropy}(S) = -\frac{3}{8}\log_2\left(\frac{3}{8}\right) - \frac{5}{8}\log_2\left(\frac{5}{8}\right) = \mathbf{0.9544\text{ bit}}$$
+      </div>
+
+      <h3>Langkah 2: Evaluasi Information Gain Tiap Atribut</h3>
+      <ul>
+        <li><strong>Berat Badan:</strong> Membagi data menjadi 3 subset:
+          <ul>
+            <li><code>underweight</code> (2 pasien: Edi, Didi $\to$ 0 ya, 2 tidak): $\text{Entropy} = \mathbf{0.0\text{ bit}}$ (Murni!)</li>
+            <li><code>average</code> (2 pasien: Annie, Gatot $\to$ 0 ya, 2 tidak): $\text{Entropy} = \mathbf{0.0\text{ bit}}$ (Murni!)</li>
+            <li><code>overweight</code> (4 pasien: Ali, Budiman, Herman, Rina $\to$ 3 ya, 1 tidak): $\text{Entropy} = 0.8113\text{ bit}$</li>
+          </ul>
+          $$\text{Expected Entropy} = \frac{4}{8}(0.8113) + \frac{2}{8}(0) + \frac{2}{8}(0) = \mathbf{0.4056\text{ bit}}$$
+          $$\text{Gain}(S, \text{Berat}) = 0.9544 - 0.4056 = \mathbf{0.5488\text{ bit}} \quad (\text{TERTINGGI!})$$
+        </li>
+        <li><strong>Usia:</strong> $\text{Gain} = 0.9544 - 0.9056 = \mathbf{0.0488\text{ bit}}$</li>
+        <li><strong>Jenis Kelamin:</strong> $\text{Gain} = 0.9544 - 0.9387 = \mathbf{0.0157\text{ bit}}$</li>
+      </ul>
+      <p><strong>Keputusan Simpul Akar:</strong> Atribut <strong>Berat Badan</strong> terpilih sebagai akar pohon keputusan!</p>
+
+      <h2>3. Anomali Besar: Penyingkapan Data Inkonsisten (Budiman vs Herman)</h2>
+      <p>
+        Ketika kita menelusuri cabang <code>overweight</code> (4 pasien), perhatikan profil pasien ke-4 (<strong>Budiman</strong>) dan pasien ke-5 (<strong>Herman</strong>):
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">Dilema Data Inkonsisten (Conflicting / Noisy Instances):</div>
+        <ul>
+          <li><strong>Budiman:</strong> $\text{Usia} = \text{tua}, \ \text{Berat} = \text{overweight}, \ \text{Kelamin} = \text{pria} \implies \text{Hipertensi} = \mathbf{TIDAK}$</li>
+          <li><strong>Herman:</strong> $\text{Usia} = \text{tua}, \ \text{Berat} = \text{overweight}, \ \text{Kelamin} = \text{pria} \implies \text{Hipertensi} = \mathbf{YA}$</li>
+        </ul>
+        <p>
+          Kedua pasien ini memiliki <strong>kombinasi seluruh nilai fitur yang identik 100%</strong>, namun memiliki <strong>label diagnosis yang saling bertolak belakang</strong>!
+        </p>
+      </div>
+
+      <p>Mengapa ini terjadi dan bagaimana sistem AI menyelesaikannya?</p>
+      <ol>
+        <li><strong>Ruang Fitur Belum Memadai:</strong> Atribut yang dicatat (Usia, Berat, Kelamin) belum cukup untuk membedakan penyakit secara deterministik. Diperlukan fitur klinis tambahan (<em>Feature Engineering</em>), seperti tekanan darah, kadar garam makanan, atau genetik.</li>
+        <li><strong>Resolusi Suara Mayoritas (Majority Voting):</strong> Karena seluruh atribut pemecah sudah habis diuji, ID3 tidak dapat membuat daun murni ($H=0$). Solusi standarnya adalah menghentikan cabang dan menetapkan daun berbasis suara terbanyak pada cabang <code>overweight</code>, yaitu <strong>Hipertensi = Ya</strong> (karena 3 ya vs 1 tidak), atau mengembalikan nilai probabilitas:
+          $$P(\text{Hipertensi} = \text{ya} \mid \text{overweight}) = \frac{3}{4} = 75\%$$
+        </li>
+      </ol>
+
+      <h2>4. Limitasi Algoritma ID3 & Solusi C4.5</h2>
+      <p>Meskipun elegan, algoritma ID3 memiliki dua kelemahan klasik yang disempurnakan oleh algoritma penerusnya (<strong>C4.5</strong>):</p>
+
+      <div class="callout">
+        <div class="callout-title">Dua Limitasi Utama ID3:</div>
+        <ul>
+          <li><strong>Bias Terhadap Atribut Multivalue:</strong> Jika tabel data memuat kolom seperti <code>Nomor KTP</code> atau <code>ID_Pasien</code> di mana setiap orang memiliki nomor unik, ID3 akan langsung memilih atribut tersebut karena setiap cabang hanya berisi 1 orang ($\text{Entropy} = 0$). Ini menghasilkan pohon yang lebar namun tidak berguna untuk generalisasi.
+            <br><em>Solusi C4.5:</em> Menggunakan metrik <strong>Gain Ratio</strong> yang dinormalisasi dengan <em>Split Information</em>.
+          </li>
+          <li><strong>Kecenderungan Overfitting:</strong> ID3 akan terus membelah simpul sampai data latih murni 100%, sehingga rentan menghafal derau acak.
+            <br><em>Solusi:</em> Melakukan <strong>Tree Pruning</strong> (pemangkasan cabang yang tidak signifikan) baik secara <em>pre-pruning</em> (berhenti sebelum overfit) maupun <em>post-pruning</em> (memotong cabang setelah pohon selesai tumbuh).
+          </li>
+        </ul>
+      </div>
+
+      <!-- Interactive Quiz Section -->
+      <div class="quiz-widget" id="quiz-block-1">
+        <span class="quiz-badge">Kuis Evaluasi Akhir #1</span>
+        <div class="quiz-question">
+          Bagaimana cara algoritma pohon keputusan menyelesaikan konflik jika terdapat dua pasien dengan atribut identik namun label kelas berbeda?
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="checkQuiz(1, 'A')">A. Menghapus kedua data dari database</button>
+          <button class="quiz-option" onclick="checkQuiz(1, 'B')">B. Menggunakan suara mayoritas atau peluang</button>
+          <button class="quiz-option" onclick="checkQuiz(1, 'C')">C. Memaksa pohon melakukan pengulangan cabang</button>
+          <button class="quiz-option" onclick="checkQuiz(1, 'D')">D. Mengubah tipe target menjadi numerik</button>
+        </div>
+        <div class="quiz-feedback" id="feedback-1"></div>
+      </div>
+
+      <div class="quiz-widget" id="quiz-block-2">
+        <span class="quiz-badge">Kuis Evaluasi Akhir #2</span>
+        <div class="quiz-question">
+          Mengapa algoritma C4.5 menggantikan kriteria Information Gain murni dengan Gain Ratio?
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="checkQuiz(2, 'A')">A. Mempercepat perhitungan logaritma biner</button>
+          <button class="quiz-option" onclick="checkQuiz(2, 'B')">B. Mengatasi bias atribut banyak nilai unik</button>
+          <button class="quiz-option" onclick="checkQuiz(2, 'C')">C. Menghilangkan kebutuhan data latih terarah</button>
+          <button class="quiz-option" onclick="checkQuiz(2, 'D')">D. Memastikan seluruh simpul daun selalu murni</button>
+        </div>
+        <div class="quiz-feedback" id="feedback-2"></div>
+      </div>
+
+      <h2>5. Rekapitulasi Menyeluruh Seri Pembelajaran P12</h2>
+      <p>
+        Selamat! Kamu telah menyelesaikan seluruh <strong>4 Pelajaran Inti</strong>:
+      </p>
+      <ol>
+        <li><a href="0001-learning-agents-and-inductive-bias.html">Pelajaran 01:</a> Hakikat Learning Agent, 4 Komponen Russell & Norvig, dan Ockham's Razor.</li>
+        <li><a href="0002-entropy-and-information-gain.html">Pelajaran 02:</a> Teori Informasi Shannon, Rumus Entropi $H$, dan Perhitungan Logaritma Biner.</li>
+        <li><a href="0003-id3-tree-construction-and-rules.html">Pelajaran 03:</a> Algoritma ID3, Tracing Rekursif Cuaca Play Tennis, dan Ekstraksi Aturan IF-THEN.</li>
+        <li><a href="0004-real-world-cases-and-id3-limitations.html">Pelajaran 04:</a> Studi Kasus Tugas Hipertensi, Anomali Data Inkonsisten, dan Solusi C4.5 / Pruning.</li>
+      </ol>
+    </main>
+
+    <footer>
+      <div class="nav-buttons">
+        <a href="0003-id3-tree-construction-and-rules.html" class="btn">← Pelajaran 03</a>
+        <a href="../reference/0004-multivalue-bias-and-pruning.html" class="btn">Lembar Referensi 04</a>
+      </div>
+      <div>Target: Persiapan Ujian KOM321 (Semester 5) — Tuntas!</div>
+    </footer>
+  </div>
+
+  <script>
+    const explanations = {
+      1: {
+        correct: 'B',
+        text: 'Tepat sekali! Ketika seluruh atribut penguji telah habis namun data tetap tidak murni karena adanya data inkonsisten, pohon keputusan menetapkan simpul daun menggunakan suara mayoritas (majority voting) atau mengembalikan distribusi probabilitas kelas.',
+        wrong: 'Kurang tepat. Pohon keputusan tidak menghapus data sembarangan, melainkan menetapkan keputusan pada simpul daun menggunakan suara terbanyak (majority voting) atau estimasi peluang.'
+      },
+      2: {
+        correct: 'B',
+        text: 'Tepat sekali! Information Gain murni sangat bias terhadap atribut dengan banyak nilai unik (seperti Nomor KTP). Gain Ratio menormalisasinya dengan Split Information sehingga atribut tersebut tidak lagi diuntungkan secara semu.',
+        wrong: 'Kurang tepat. Inovasi Gain Ratio pada C4.5 secara spesifik dirancang untuk mengatasi kelemahan ID3 yang bias terhadap atribut dengan banyak nilai unik (multivalue bias).'
+      }
+    };
+
+    function checkQuiz(qNum, selected) {
+      const block = document.getElementById('quiz-block-' + qNum);
+      const feedback = document.getElementById('feedback-' + qNum);
+      const buttons = block.querySelectorAll('.quiz-option');
+      const data = explanations[qNum];
+
+      buttons.forEach(btn => {
+        btn.classList.remove('selected-correct', 'selected-wrong');
+        btn.disabled = true;
+      });
+
+      if (selected === data.correct) {
+        event.target.classList.add('selected-correct');
+        feedback.className = 'quiz-feedback show correct';
+        feedback.innerHTML = '<strong>Jawaban Benar!</strong> ' + data.text;
+      } else {
+        event.target.classList.add('selected-wrong');
+        feedback.className = 'quiz-feedback show wrong';
+        feedback.innerHTML = '<strong>Jawaban Belum Tepat.</strong> ' + data.wrong;
+      }
+    }
+  </script>
+</body>
+</html>

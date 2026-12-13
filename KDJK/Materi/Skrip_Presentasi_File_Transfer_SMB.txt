@@ -1,0 +1,118 @@
+================================================================================
+SKRIP PRESENTASI LISAN - FILE TRANSFER & SHARING SERVICES (2 SLIDE)
+MATA KULIAH : KOMUNIKASI DATA DAN JARINGAN KOMPUTER (KDJK)
+TOPIK       : FILE TRANSFER & SHARING SERVICES (FTP, TFTP, & SMB)
+REFERENSI   : TAMPILAN SLIDE 1 (FTP & TFTP) DAN SLIDE 2 (SMB)
+DURASI      : ESTIMASI 4 - 6 MENIT (PADAT, LUGAS, DAN MENGALIR NATURAL)
+================================================================================
+
+PETUNJUK UMUM PRESENTASI:
+- Tanda [AKSI / VISUAL] adalah instruksi gestur, intonasi, atau penunjuk layar.
+- Teks di dalam tanda petik ("...") adalah kata-kata persis yang Anda ucapkan.
+- Berbicaralah dengan tempo sedang, artikulasi jelas, dan tatap audiens/dosen.
+
+
+================================================================================
+SLIDE 1: FILE TRANSFER PROTOCOL (FTP) & TRIVIAL FILE TRANSFER PROTOCOL (TFTP)
+================================================================================
+[TAMPILKAN SLIDE PERTAMA: Kolom Kiri FTP, Kolom Kanan TFTP]
+
+[PEMBUKAAN & TRANSISI]
+"Selamat pagi/siang rekan-rekan dan Bapak/Ibu Dosen pengampu. 
+
+Pada bagian ini, saya akan memaparkan topik File Transfer and Sharing Services. 
+
+Jika kita berbicara tentang pertukaran berkas di jaringan, karakteristik kebutuhannya sangat beragam. Ada kebutuhan memindahkan berkas besar secara andal, ada kebutuhan transfer data cepat untuk perangkat sederhana tanpa harddisk, dan ada kebutuhan berbagi berkas secara kolaboratif. 
+
+Oleh karena itu, pada slide pertama ini, kita akan membedah dua protokol transfer berkas yang memiliki karakteristik arsitektur sangat kontras: yaitu FTP di sebelah kiri, dan TFTP di sebelah kanan."
+
+
+--------------------------------------------------------------------------------
+[BAGIAN KIRI SLIDE: FILE TRANSFER PROTOCOL (FTP)]
+--------------------------------------------------------------------------------
+[AKSI: Tunjuk judul FTP dan diagram dua panah di sisi kiri]
+
+"Pertama, mari kita bedah File Transfer Protocol atau FTP.
+
+Secara karakteristik dasar, FTP beroperasi dengan model Klien-Server, mendukung sistem otentikasi login dengan username dan password, serta melayani dua arah transaksi: yaitu PUSH untuk mengunggah dan PULL untuk mengunduh.
+
+Nah, keunikan arsitektural paling utama dari FTP yang membedakannya dari protokol web adalah penggunaan Dua Kanal Koneksi Terpisah, atau Dual-Channel Architecture. 
+
+Bisa kita perhatikan pada diagram di layar:
+1. Pertama, ada Kanal Kontrol (Control Connection) pada TCP Port 21. Kanal ini dibuka pertama kali oleh klien khusus untuk mengirim perintah teks—seperti login USER, PASS, perintah melihat isi folder LIST, hingga perintah unduh RETR. Kanal kontrol ini bersifat persisten dan tetap terbuka selama sesi aktif, namun kanal ini sama sekali TIDAK PERNAH mengalirkan isi berkas mentah.
+2. Kedua, ada Kanal Data (Data Connection) pada TCP Port 20 atau port efemeral. Kanal ini baru dibuka secara dinamis ketika terjadi transfer data berkas atau pembacaan direktori, dan akan langsung ditutup begitu pengiriman satu berkas selesai.
+
+[AKSI: Berikan penekanan intonasi pada poin Active vs Passive]
+Hal penting yang sering menjadi tantangan di lapangan adalah mode operasinya:
+- Pada Active Mode, server yang berinisiatif menghubungi klien untuk membuka koneksi data dari port 20. Jika komputer klien berada di balik firewall atau router NAT, koneksi masuk dari server ini sering kali diblokir karena dianggap lalu lintas berbahaya yang tidak diminta.
+- Solusinya adalah Passive Mode (atau perintah PASV): di mana klien yang berinisiatif membuka KEDUA koneksi—baik kontrol maupun data—ke port yang telah disiapkan server. Mode pasif inilah yang ramah terhadap firewall dan NAT."
+
+
+--------------------------------------------------------------------------------
+[BAGIAN KANAN SLIDE: TRIVIAL FILE TRANSFER PROTOCOL (TFTP)]
+--------------------------------------------------------------------------------
+[AKSI: Geser pandangan dan tunjuk kolom kanan: TFTP dan diagram Stop-and-Wait]
+
+"Sekarang, mari kita bandingkan dengan saudaranya di kolom sebelah kanan, yaitu TFTP atau Trivial File Transfer Protocol (RFC 1350). Kata 'trivial' secara harfiah berarti sangat sederhana.
+
+Berbeda dari FTP yang kompleks dan berjalan di atas TCP, TFTP adalah protokol ultra-ringan yang berjalan di atas protokol transport UDP. Klien memulai permintaan awal ke porta terkenal UDP Port 69, lalu transaksi berikutnya dialihkan ke nomor port acak yang disebut Transfer Identifier atau TID.
+
+Karena TFTP dirancang untuk perangkat dengan keterbatasan memori perangkat keras, TFTP tidak memiliki fitur otentikasi username-password dan tidak bisa melakukan penelusuran direktori seperti perintah ls atau cd.
+
+Lalu bagaimana TFTP memastikan berkas terkirim dengan benar jika menggunakan UDP?
+[AKSI: Tunjuk diagram alur panah kuning Stop-and-Wait]
+TFTP menerapkan mekanisme keandalan sendiri di lapisan aplikasi yang disebut Stop-and-Wait Lockstep ARQ:
+- Berkas dipecah menjadi blok-blok kecil berukuran tetap 512 Byte.
+- Server mengirim Data Packet Blok nomor 1, lalu server wajib BERHENTI dan MENUNGGU paket konfirmasi Acknowledgment nomor 1 dari klien sebelum diizinkan mengirim blok nomor 2.
+- Proses kirim-tunggu-kirim ini berlangsung terus-menerus. Dan ketika tiba satu paket data dengan ukuran kurang dari 512 Byte, klien langsung mengenali bahwa pengiriman berkas telah selesai sempurna (End-of-File).
+
+Skenario penggunaannya sangat spesifik: TFTP merupakan standar emas untuk Network Booting (PXE Boot) pada komputer laboratorium tanpa harddisk (diskless clients), serta proses flashing firmware IOS dan backup berkas konfigurasi pada router dan switch Cisco."
+
+
+================================================================================
+SLIDE 2: SERVER MESSAGE BLOCK (SMB)
+================================================================================
+[PINDAH KE SLIDE KEDUA: SERVER MESSAGE BLOCK (SMB)]
+
+[PEMBUKAAN SLIDE 2 & TRANSISI]
+[AKSI: Tunjuk judul SMB dan diagram Shared Resources di sisi kiri]
+
+"Jika pada slide sebelumnya FTP dan TFTP berfokus pada 'memindahkan berkas utuh dari satu tempat ke tempat lain', maka pada slide kedua ini kita masuk ke protokol yang jauh lebih canggih untuk lingkungan kolaborasi, yaitu Server Message Block atau SMB.
+
+SMB adalah protokol client/server berbasis request-response yang dirancang untuk berbagi struktur sumber daya jaringan secara terpusat, dan telah menjadi tulang punggung andalan (backbone) lingkungan jaringan Microsoft Windows."
+
+
+--------------------------------------------------------------------------------
+[PENJELASAN DIAGRAM DAN STRUKTUR SUMBER DAYA BERSAMA]
+--------------------------------------------------------------------------------
+[AKSI: Tunjuk diagram server yang terhubung ke kotak-kotak layanan]
+
+"Bisa kita lihat pada diagram di sisi kiri:
+Server SMB dapat membuat berbagai sumber daya internalnya tersedia untuk diakses bersama oleh klien di jaringan, meliputi:
+1. File Systems: Berbagi folder penyimpanan atau drive partisi cakram.
+2. Printers: Mengelola antrean pencetakan dokumen bersama pada satu printer kantor.
+3. Layanan Komunikasi Antar-Proses (IPC): Seperti Mailslots dan Named Pipes untuk Remote Procedure Call (RPC).
+
+[AKSI: Tekankan keunggulan manipulasi in-place dengan analogi nyata]
+Keunggulan paling revolusioner dari SMB dibanding FTP adalah kemampuannya dalam melakukan Integrasi Sistem Operasi dan Manipulasi In-Place (langsung di tempat):
+- SMB terintegrasi native dengan Windows Explorer. Saat kita mengakses folder jaringan, kita bisa menyalin, menyeret berkas (drag-and-drop), atau langsung mengklik dua kali dokumen Word dan mengeditnya secara langsung di server.
+- SMB memiliki fitur file locking, sehingga mencegah tabrakan saat ada dua pengguna yang membuka berkas yang sama. Kita tidak perlu mengunduh seluruh berkas ke komputer lokal lalu mengunggahnya kembali seperti pada FTP!
+- Selain itu, akses SMB dilindungi oleh otentikasi terpusat dan daftar kontrol akses (Access Control Lists / ACL) yang terintegrasi dengan Active Directory dan Kerberos."
+
+
+--------------------------------------------------------------------------------
+[NOMOR PORT & PENUTUP PRESENTASI]
+--------------------------------------------------------------------------------
+[AKSI: Tunjuk poin 4 di kanan bawah mengenai nomor port]
+
+"Terakhir, dari sisi lapisan transpor:
+- Standar SMB modern beroperasi langsung di atas TCP Port 445 (Direct Host SMB over IP).
+- Sementara pada sistem warisan lama, SMB berjalan melalui lapisan NetBIOS di atas TCP Port 139.
+
+Sebagai kesimpulan singkat dari kedua slide ini:
+- Kita gunakan FTP untuk pemindahan berkas besar antar-server secara andal.
+- Kita gunakan TFTP untuk transmisi ringan firmware atau proses bootstrap jaringan.
+- Dan kita gunakan SMB untuk ekosistem kerja kolaboratif berbagi folder dan printer di jaringan lokal kantor.
+
+Demikian pemaparan materi File Transfer and Sharing Services dari saya. Terima kasih atas perhatian rekan-rekan dan Bapak/Ibu Dosen, saya kembalikan ke moderator / pembicara berikutnya."
+================================================================================

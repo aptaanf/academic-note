@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 2,
+    "subbab": 5,
+    "judul": "Pengukuran Efisiensi Bebas Mesin: Operasi Dasar & Ukuran Masalah",
+    "heading_ref": "[[#5. Pengukuran Efisiensi Bebas Mesin: Operasi Dasar & Ukuran Masalah]]"
+  },
+  "questions": [
+    {
+      "id": "p02s05q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Bagaimanakah cara menentukan parameter ukuran masukan (input size n) yang tepat pada algoritme operasi aritmetika bilangan bulat sangat besar (Large Integer Multiplication)?",
+      "options": [
+        {
+          "text": "Ukuran masukan n selalu bernilai sama dengan nilai nominal angka bilangan bulat itu sendiri secara langsung.",
+          "correct": false,
+          "misconception": "Miskonsepsi: jika n adalah nilai nominal angka, operasinya eksponensial terhadap panjang bit b."
+        },
+        {
+          "text": "Ukuran masukan n diukur berdasarkan berat fisik keping memori RAM yang digunakan saat menyimpan bilangan.",
+          "correct": false,
+          "misconception": "Membawa aspek fisis perangkat keras alih-alih panjang representasi biner data."
+        },
+        {
+          "text": "Ukuran masukan n otomatis dianggap bernilai 1 karena bilangan tunggal selalu dihitung sebagai elemen tunggal di memori.",
+          "correct": false,
+          "misconception": "Bilangan besar menempati banyak kata memori (multi-precision word)."
+        },
+        {
+          "text": "Ukuran masukan n diukur berdasarkan jumlah bit (atau jumlah digit) yang diperlukan untuk merepresentasikan bilangan bulat tersebut pada memori.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Untuk operasi bilangan besar, ukuran masukan diukur berdasarkan jumlah digit atau jumlah bit b = ⌊log₂ N⌋ + 1 (lihat [[#5. Pengukuran Efisiensi Bebas Mesin: Operasi Dasar & Ukuran Masalah]]).",
+      "ref": "[[#5. Pengukuran Efisiensi Bebas Mesin: Operasi Dasar & Ukuran Masalah]]",
+      "verified": true
+    },
+    {
+      "id": "p02s05q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Variasi perbandingan LKP P2: Diberikan fungsi T(n) = 100n log₃ n + n³ + 100n. Pada analisis operasi dasar bebas mesin, berapa kali lipat kontribusi suku dominan n³ bertambah jika ukuran masukan n digandakan dari n menjadi 2n?",
+      "options": [
+        {
+          "text": "Bertambah menjadi tepat 4 kali lipat dari nilai semula",
+          "correct": false,
+          "misconception": "Keliru menganggap fungsi kuadratik (2² = 4) alih-alih kubik (2³ = 8)."
+        },
+        {
+          "text": "Bertambah menjadi tepat 2 kali lipat dari nilai semula",
+          "correct": false,
+          "misconception": "Keliru menganggap fungsi linier (2¹ = 2)."
+        },
+        {
+          "text": "Bertambah menjadi tepat 8 kali lipat dari nilai semula",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Bertambah menjadi tepat 6 kali lipat dari nilai semula",
+          "correct": false,
+          "misconception": "Salah mengalikan 2 dengan 3 alih-alih mengevaluasi pemangkatan 2³."
+        }
+      ],
+      "explanation": "Suku dominan adalah n³. Jika n digandakan menjadi 2n, maka (2n)³ = 8n³, sehingga bertambah 8 kali lipat (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s05q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Pada algoritme graf (misal penjelajahan DFS atau BFS), mengapa efisiensi algoritme lazimnya diukur menggunakan dua parameter ukuran masukan (|V| dan |E|) alih-alih parameter tunggal n?",
+      "options": [
+        {
+          "text": "Karena model RAM melarang penggunaan variabel tunggal untuk struktur data hierarkis berpohon pada memori.",
+          "correct": false,
+          "misconception": "Model RAM tidak melarang variabel tunggal; penggunaan dua parameter murni merefleksikan variabilitas graf."
+        },
+        {
+          "text": "Karena kerapatan graf sangat bervariasi: jumlah sisi |E| dapat berkisar dari O(|V|) pada graf renggang (sparse) hingga O(|V|²) pada graf padat (dense).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena jumlah simpul |V| selalu diasumsikan bernilai persis sama dengan jumlah sisi |E| pada setiap representasi struktur graf terhubung secara universal.",
+          "correct": false,
+          "misconception": "Miskonsepsi struktur graf: |E| dan |V| umumnya berbeda jauh."
+        },
+        {
+          "text": "Karena algoritme graf wajib dieksekusi secara serentak pada dua unit pemrosesan grafis kartu GPU terpisah pada lingkungan perangkat keras komputer penguji.",
+          "correct": false,
+          "misconception": "Mencampuradukkan istilah Graph (graf) dengan Graphics Card (kartu grafis GPU)."
+        }
+      ],
+      "explanation": "Graf membutuhkan |V| (jumlah simpul) dan |E| (jumlah sisi) karena relasi keduanya sangat fleksibel antara sparse dan dense (lihat [[#5. Pengukuran Efisiensi Bebas Mesin: Operasi Dasar & Ukuran Masalah]]).",
+      "ref": "[[#5. Pengukuran Efisiensi Bebas Mesin: Operasi Dasar & Ukuran Masalah]]",
+      "verified": true
+    },
+    {
+      "id": "p02s05q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Variasi LKP P2: Jika suku dominan suatu algoritme adalah n³, berapakah rasio pelipatgandaan waktu pemrosesan f(3n) / f(n) saat ukuran masukan n dilipatgandakan menjadi 3 kali semula?",
+      "answer": "27",
+      "accepted": [
+        "27",
+        "27 kali",
+        "27x"
+      ],
+      "explanation": "f(3n) / f(n) = (3n)³ / n³ = 27n³ / n³ = 27 (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s05q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Pada algoritme perkalian dua matriks persegi berukuran n x n menggunakan metode klasik, berapakah jumlah total operasi perkalian skalar dasar yang dieksekusi?",
+      "answer": "n³",
+      "accepted": [
+        "n^3",
+        "n³",
+        "O(n^3)",
+        "n kubik"
+      ],
+      "explanation": "Perkalian matriks n x n klasik melibatkan n baris, n kolom, dan n operasi perkalian per elemen, sehingga total eksekusinya adalah n³ (lihat [[#5. Pengukuran Efisiensi Bebas Mesin: Operasi Dasar & Ukuran Masalah]]).",
+      "ref": "[[#5. Pengukuran Efisiensi Bebas Mesin: Operasi Dasar & Ukuran Masalah]]",
+      "verified": true
+    }
+  ]
+}

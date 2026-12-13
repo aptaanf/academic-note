@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>CHEATSHEET UTS: Sistem Operasi (KOM1313)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.18;
+    color: #111;
+    background: #444;
+    padding: 10px 0;
+  }
+  .page {
+    width: 190mm;
+    height: 277mm;
+    background: #fff;
+    margin: 0 auto 15px auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  }
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .page {
+      margin: 0;
+      width: 190mm;
+      height: 277mm;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+  }
+
+  /* Header Band */
+  .header-band {
+    background: #222;
+    color: #fff;
+    padding: 4px 6px;
+    border-bottom: 2px solid #000;
+  }
+  .header-title {
+    font-size: 11pt;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .header-subtitle {
+    font-size: 7.6pt;
+    color: #ddd;
+    margin-top: 1px;
+    font-style: italic;
+  }
+  .peta-materi {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    border-left: 3px solid #333;
+    padding: 2.5px 5px;
+    margin: 3px 0 4px 0;
+    font-size: 7.5pt;
+    line-height: 1.15;
+  }
+
+  /* 2-Column Layout */
+  .columns {
+    display: flex;
+    gap: 4mm;
+    width: 100%;
+    padding: 0 1px;
+  }
+  .col {
+    flex: 1;
+    width: 93mm;
+    max-width: 93mm;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  /* Section Box */
+  .section {
+    border: 1px solid #888;
+    background: #fff;
+    margin-bottom: 2px;
+  }
+  .sec-title {
+    background: #333;
+    color: #fff;
+    font-size: 8.8pt;
+    font-weight: bold;
+    padding: 2px 4px;
+    letter-spacing: 0.3px;
+  }
+  .sec-content {
+    padding: 3px 4px;
+    font-size: 8.1pt;
+    line-height: 1.16;
+  }
+
+  /* Typography */
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  li {
+    position: relative;
+    padding-left: 8px;
+    margin-bottom: 1.5px;
+  }
+  li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #444;
+    font-size: 7.5pt;
+  }
+  b, strong {
+    font-weight: 700;
+    color: #000;
+  }
+  code {
+    font-family: Consolas, monospace;
+    font-size: 7.8pt;
+    background: #f2f2f2;
+    padding: 0 2px;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+  }
+  
+  /* Tables */
+  table.ctable {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2px 0;
+    font-size: 7.5pt;
+    line-height: 1.1;
+  }
+  table.ctable th, table.ctable td {
+    border: 1px solid #888;
+    padding: 1.5px 3px;
+    vertical-align: top;
+  }
+  table.ctable th {
+    background: #e6e6e6;
+    font-weight: bold;
+    text-align: left;
+  }
+
+  /* Callout & Diagrams */
+  .cbox {
+    background: #f6f6f6;
+    border-left: 2.5px solid #444;
+    padding: 2px 4px;
+    margin: 2px 0;
+    font-size: 7.8pt;
+  }
+  .diagram-box {
+    border: 1px dashed #666;
+    background: #fafafa;
+    padding: 2px 4px;
+    margin: 2px 0;
+    text-align: center;
+    font-family: Consolas, monospace;
+    font-size: 7.4pt;
+    line-height: 1.15;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========================================== -->
+<!-- SISI A (HALAMAN 1): PERTEMUAN 1 - 4        -->
+<!-- ========================================== -->
+<div class="page" id="sisi-a">
+  <div class="header-band">
+    <div class="header-title">
+      <span>CHEATSHEET UTS: SISTEM OPERASI (KOM1313)</span>
+      <span style="font-size: 8pt; font-weight: normal; color: #fff;">SISI A: KONSEP, STRUKTUR, PROSES &amp; THREAD</span>
+    </div>
+    <div class="header-subtitle">
+      Bahan Salin Tangan Master Ringkas-Padat • Rujukan Utama: Silberschatz Operating System Concepts 10th Ed. (Bab 1–7)
+    </div>
+  </div>
+
+  <div class="peta-materi">
+    <b>Peta Materi:</b> P1 Pengantar SO (Proteksi &amp; Dual-Mode) • P2 Layanan &amp; Struktur SO (Syscall, Kernel &amp; LKM) • P3 Proses &amp; IPC (PCB, State, Fork, Pipe) • P4 Thread &amp; Konkurensi (Model Thread, Pthreads &amp; Amdahl) • P5 Penjadwalan CPU (FCFS, SJF, RR) • P6 Real-Time (RM &amp; EDF) • P7 Sinkronisasi &amp; Deadlock (Semaphores, RAG &amp; Banker)
+  </div>
+
+  <div class="columns">
+    <!-- KOLOM KIRI SISI A: P1 & P2 -->
+    <div class="col">
+      
+      <!-- P1: PENGANTAR SISTEM OPERASI -->
+      <div class="section">
+        <div class="sec-title">1. Pengantar Sistem Operasi (P1)</div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Peran SO</b>: <i>Resource Allocator</i> (kelola CPU, RAM, I/O adil &amp; efisien) &amp; <i>Control Program</i> (cegah error &amp; akses ilegal).</li>
+            <li><b>Dual-Mode</b>: <code>User Mode</code> (bit=1, aplikasi biasa) vs <code>Kernel Mode</code> (bit=0, supervisor, kontrol penuh hardware).</li>
+            <li><b>Privileged Instructions</b>: Hanya di Kernel Mode (I/O langsung, manipulasi timer/memori, <code>halt</code>); di user mode picu trap/exception.</li>
+            <li><b>Hardware Timer</b>: Interupsi periodik berbasis hardware counter; cegah proses memonopoli CPU (cegah infinite loop).</li>
+            <li><b>Multiprogramming vs Multitasking</b>:
+              <br>• <i>Multiprogramming</i>: Maksimalkan utilisasi CPU (pindah proses saat I/O/idle).
+              <br>• <i>Multitasking (Time-Sharing)</i>: Responsif bagi pengguna via alih cepat kuantum CPU.</li>
+            <li><b>Boot Loader</b>: Bootstrap di ROM/EEPROM (firmware) memuat kernel ke RAM saat boot.</li>
+            <li><b>Hypervisor</b>: Type 1 (Bare-Metal, langsung di HW: ESXi; cepat, server) vs Type 2 (Hosted, di atas OS induk: VirtualBox; overhead, lab).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- P2: LAYANAN & STRUKTUR SO -->
+      <div class="section">
+        <div class="sec-title">2. Layanan &amp; Struktur Sistem Operasi (P2)</div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Layanan SO</b>: Eksekusi program, I/O, file, IPC, alokasi sumber daya, proteksi.</li>
+            <li><b>System Call</b>: Jembatan program ke kernel. Kategori: Process (<code>fork</code>, <code>exit</code>), File (<code>open</code>, <code>read</code>), Device, Info (<code>getpid</code>), Comm, Protection.</li>
+            <li><b>Alih Mode Syscall</b>: User app → trap software → bit 1 → 0 → cek <i>System Call Table</i> via nomor indeks → eksekusi handler kernel → bit 0 → 1 → kembali ke user.</li>
+            <li><b>Passing Parameter</b>: (1) Register CPU (cepat, terbatas); (2) Blok/Tabel memori (pointer di register, data besar); (3) Stack (<code>push</code>/<code>pop</code>).</li>
+            <li><b>Loader &amp; Pustaka</b>: Loader muat biner ke RAM. Static linking (gabung saat kompilasi, biner besar) vs Dynamic linking/DLL (di-link saat runtime, hemat RAM &amp; modular).</li>
+            <li><b>Arsitektur Kernel SO</b>:
+              <br>• <i>Monolitik</i>: Semua di kernel space; performa tercepat; 1 bug crash seluruh OS.
+              <br>• <i>Layered</i>: Berlapis modular (0=HW..N=UI); mudah debug; overhead antar-lapis tinggi.
+              <br>• <i>Microkernel (Mach)</i>: Kernel minimal (IPC, memori, thread), modul lain di user space; aman &amp; stabil; overhead IPC tinggi.
+              <br>• <i>LKM (Modules)</i>: Monolitik modern; modul dimuat dinamis saat runtime tanpa reboot; fleksibel &amp; cepat.</li>
+            <li><b>Policy vs Mechanism</b>: Mechanism = BAGAIMANA (timer, alih konteks); Policy = APA YG DILAKUKAN (kuantum 10 ms, prioritas). Pisahkan demi fleksibilitas.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- KOLOM KANAN SISI A: P3 & P4 -->
+    <div class="col">
+
+      <!-- P3: PROSES -->
+      <div class="section">
+        <div class="sec-title">3. Manajemen Proses (P3)</div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Proses vs Program</b>: Program = entitas pasif di disk. Proses = program aktif di RAM + status (PC, register, stack, heap).</li>
+            <li><b>Layout Memori</b>: <code>Text</code> (kode, read-only) → <code>Data</code> (global diinisialisasi) → <code>BSS</code> (global tak diinisialisasi) → <code>Heap</code> (alokasi dinamis <code>malloc()</code>; tumbuh ↑) → <code>Stack</code> (lokal, return; tumbuh ↓).</li>
+            <li><b>PCB (Process Control Block)</b>: PID, state, PC, register CPU, prioritas, limit memori, open files.</li>
+            <li><b>Context Switch</b>: Simpan state ke PCB lama &amp; muat dari PCB baru; overhead murni.</li>
+          </ul>
+
+          <div class="diagram-box">
+            <b>Diagram State Proses (5 State):</b><br>
+            [New] ──admit──► [Ready] ◄──timeout/interrupt── [Running] ──exit──► [Terminated]<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▲&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dispatch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── I/O Selesai ─── [Waiting] ◄─ I/O Minta ─┘
+          </div>
+
+          <ul>
+            <li><b>Operasi Proses</b>:
+              <br>• <code>fork()</code>: Kloning proses. Return PID anak ke parent (&gt; 0), return 0 ke anak, &lt; 0 gagal.
+              <br>• <code>exec*()</code>: Timpa total address space proses dengan program baru.
+              <br>• <code>wait()</code>: Tahan parent sampai anak terminasi; bersihkan entri PCB anak.
+              <br>• <b>Pohon Fork</b>: n panggilan <code>fork()</code> sekuensial menghasilkan 2ⁿ proses total (2ⁿ − 1 anak).</li>
+            <li><b>Zombie vs Orphan</b>:
+              <br>• <i>Zombie</i>: Anak terminasi (<code>exit</code>), parent belum <code>wait()</code>. PCB tersisa di tabel proses.
+              <br>• <i>Orphan</i>: Parent terminasi sebelum anak selesai. Diadopsi <code>init</code>/<code>systemd</code> (PID 1).</li>
+            <li><b>IPC</b>: Shared Memory (tercepat, tanpa trap, butuh sinkronisasi pengguna) vs Message Passing (lewat kernel via <code>send</code>/<code>recv</code>, cocok sistem terdistribusi) vs Ordinary Pipe (unidirectional parent-child; write <code>fd[1]</code>, read <code>fd[0]</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- P4: THREAD & KONKURENSI -->
+      <div class="section">
+        <div class="sec-title">4. Thread, Konkurensi &amp; Hukum Amdahl (P4)</div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Thread</b>: Unit dasar eksekusi CPU; berbagi text, data, files; memiliki TID, PC, register, dan stack sendiri.</li>
+            <li><b>Manfaat</b>: Responsif, resource sharing, hemat biaya (buat/switch jauh lebih murah dibanding proses), skalabilitas multi-core.</li>
+            <li><b>Model Thread</b>:
+              <br>• <i>Many-to-One</i>: Banyak user → 1 kernel. 1 blocking syscall memblokir semua; no parallel.
+              <br>• <i>One-to-One</i>: 1 user → 1 kernel (Linux/Win). Konkuren sejati, overhead kernel thread.
+              <br>• <i>Many-to-Many</i>: M user → N kernel (M ≥ N). Fleksibel, pemetaan kompleks.</li>
+            <li><b>Implicit Threading</b>: Thread Pool (antrean thread siap pakai; hemat memori &amp; kurangi overhead buat baru), OpenMP (<code>#pragma omp parallel</code>), GCD.</li>
+            <li><b>Data vs Task Parallelism</b>: Data = sebar data identik ke core; Task = sebar fungsi/tugas berbeda ke core.</li>
+            <li><b>Konkurensi vs Paralelisme</b>: Konkurensi = interleaved progress (1 core); Paralelisme = simultan fisik (multi-core).</li>
+            <li><b>Pthreads API</b>: <code>pthread_create(&amp;tid, NULL, func, arg)</code>; <code>pthread_join(tid, NULL)</code>; <code>pthread_exit(NULL)</code>.</li>
+            <li><b>Hukum Amdahl &amp; Overhead Thread</b>:
+              <br>• Speedup ≤ 1 / (S + (1 − S)/N); batas N → ∞ = 1/S (S = serial, N = core).
+              <br>• <b>Overhead Thread</b> (n thread, kerja T, overhead o):
+              <br>&nbsp;&nbsp;▸ <i>Paralel (simultan)</i>: T_total = (T / n) + o
+              <br>&nbsp;&nbsp;▸ <i>Serial (satu per satu)</i>: T_total = (T / n) + (n × o)</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- SISI B (HALAMAN 2): PERTEMUAN 5 - 7 & HITUNG -->
+<!-- ========================================== -->
+<div class="page" id="sisi-b">
+  <div class="header-band" style="padding: 3px 6px;">
+    <div class="header-title" style="font-size: 9.8pt;">
+      <span>CHEATSHEET UTS: SISTEM OPERASI (KOM1313) — SISI B</span>
+      <span style="font-size: 7.8pt; font-weight: normal; color: #fff;">PENJADWALAN CPU, REAL-TIME, DEADLOCK &amp; RUMUS HITUNG</span>
+    </div>
+  </div>
+
+  <div class="columns" style="margin-top: 3px;">
+    <!-- KOLOM KIRI SISI B: P5, P6 & CONTOH KILAT -->
+    <div class="col">
+
+      <!-- P5: PENJADWALAN CPU -->
+      <div class="section">
+        <div class="sec-title">5. Penjadwalan CPU (P5)</div>
+        <div class="sec-content">
+          <div class="cbox">
+            <b>Konvensi Ujian CPU</b>: Semua proses tiba di t=0; antrean awal ikuti nomor (P₁, P₂, P₃, …); SJF non-preemptive; pada RR, kuantum habis → masuk belakang antrean.
+          </div>
+          <ul>
+            <li><b>Metrik</b>: Turnaround Tᵢ = Cᵢ − Aᵢ; Waktu Tunggu Wᵢ = Tᵢ − Burstᵢ; AWT = Σ Wᵢ / n.</li>
+            <li><b>FCFS (First-Come, First-Served)</b>:
+              <br>1. Urut datang: P₁ → P₂ → P₃ …
+              <br>2. Wᵢ = Cᵢ₋₁ − Aᵢ (W₁=0, W₂=Burst₁, W₃=W₂+Burst₂).
+              <br>3. Kelemahan: <i>Convoy Effect</i> (CPU-bound besar hambat I/O pendek).</li>
+            <li><b>SJF Non-Preemptive</b>:
+              <br>1. Urut naik burst terkecil (τ₁ ≤ τ₂ ≤ …). Jika burst sama, PID kecil duluan.
+              <br>2. Jalankan tiap proses hingga selesai tanpa interupsi.
+              <br>3. Optimal minimalkan AWT; rentan <i>starvation</i> bagi proses panjang.</li>
+            <li><b>Round Robin (RR)</b>:
+              <br>1. Antrean FIFO [P₁, P₂, …], jalankan min(sisa, q).
+              <br>2. Kuantum habis sebelum selesai → masukkan ke ekor antrean.
+              <br>3. q → ∞ ⇒ FCFS; q → 0 ⇒ overhead context switch tinggi. Aturan praktis: 80% burst selesai dalam 1 kuantum.</li>
+            <li><b>Priority Inversion &amp; Inheritance</b>: Prioritas tinggi terhambat karena lock dipegang prioritas rendah. Solusi: <i>Priority Inheritance</i> (prioritas rendah warisi sementara prioritas tertinggi proses yang menunggunya).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- P6: PENJADWALAN REAL-TIME -->
+      <div class="section">
+        <div class="sec-title">6. Penjadwalan Real-Time: RM &amp; EDF (P6)</div>
+        <div class="sec-content">
+          <div class="cbox">
+            <b>Konvensi Ujian Real-Time</b>: Tugas periodik punya periode p, burst t, deadline d=p. Tiba pertama di t=0. Utilisasi U = Σ (tᵢ/pᵢ).
+          </div>
+          <ul>
+            <li><b>Rate-Monotonic Scheduling (RMS)</b>:
+              <br>• Prioritas <b>statis</b>: periode p lebih pendek ⇒ prioritas lebih tinggi. Preemptive.
+              <br>• Ambang Keterjadwalan: U ≤ n(2^(1/n) − 1) <code>(*)</code>; n=2 ⇒ U ≤ 0,828 (82,8%), limit n → ∞ ≈ 0,693 (69,3%). U ≤ bound ⇒ pasti terjadwal.
+              <br>• <b>Konvensi Ujian RM</b>: Jika deadline lewat, proses <b>tetap dijalankan sampai selesai</b>. Tabel diisi per segmen (t_awal, Proses) sampai <b>instance 1 P₂ selesai</b>. Catat waktu P₂ lewat deadline &amp; waktu selesai.</li>
+            <li><b>Earliest-Deadline-First (EDF)</b>:
+              <br>• Prioritas <b>dinamis</b>: deadline absolut terdekat dᵢ ⇒ prioritas tertinggi.
+              <br>• Ambang Keterjadwalan: U ≤ 1,0 (100%). Optimal tanpa miss jika U ≤ 1.
+              <br>• <b>Konvensi Ujian EDF</b>: Jika deadline sama, <b>proses yang sedang berjalan dilanjutkan</b>. Tabel diisi sampai pola berulang pada <b>KPK kedua periode</b> (KPK(p₁, p₂)); CPU idle ditulis <code>"___"</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CONTOH KILAT HITUNGAN -->
+      <div class="section">
+        <div class="sec-title">10. Contoh Kilat Hitungan Terverifikasi</div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Amdahl</b>: S=0,25, N=4 ⇒ Speedup = 1 / (0,25 + 0,75/4) = 1/0,4375 ≈ 2,29×. Limit N → ∞ = 1/0,25 = 4,0×.</li>
+            <li><b>Overhead Thread</b>: T=100, n=4, o=5:
+              <br>▸ Paralel: 100/4 + 5 = 25 + 5 = <b>30</b>.
+              <br>▸ Serial: 100/4 + (4 × 5) = 25 + 20 = <b>45</b>.</li>
+            <li><b>Utilisasi RM</b>: P₁(50, 20), P₂(100, 35) ⇒ U = 20/50 + 35/100 = 0,40 + 0,35 = 0,75. Bound 2(2^(1/2)−1) ≈ 0,828. Karena 0,75 ≤ 0,828 ⇒ <b>Terjadwal</b>.</li>
+            <li><b>Pohon Fork</b>: 3 panggilan <code>fork()</code> sekuensial ⇒ 2³ = <b>8</b> proses total (<b>7</b> anak baru).</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- KOLOM KANAN SISI B: P7, RUMUS CEPAT, SERING TERTUKAR & STRATEGI -->
+    <div class="col">
+
+      <!-- P7: SINKRONISASI & DEADLOCK -->
+      <div class="section">
+        <div class="sec-title">7. Sinkronisasi &amp; Deadlock (P7)</div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Race Condition</b>: Hasil tergantung urutan akses konkruen data bersama.</li>
+            <li><b>Critical Section (CS) - 3 Syarat</b>:
+              <br>1. <i>Mutual Exclusion</i>: Hanya 1 proses di CS pada satu waktu.
+              <br>2. <i>Progress</i>: Seleksi masuk CS jika kosong tidak tertunda tanpa batas.
+              <br>3. <i>Bounded Waiting</i>: Batas giliran antrean masuk CS (cegah starvation).</li>
+            <li><b>Mekanisme Sinkronisasi</b>:
+              <br>• <i>Mutex / Spinlock</i>: Kunci boolean (<code>acquire()</code>/<code>release()</code>); spinlock busy waiting.
+              <br>• <i>Semaphore</i>: Integer atomik. <code>wait(S)</code> kurangi S, blokir jika S &lt; 0; <code>signal(S)</code> tambah S, bangunkan. Binary (0/1) vs Counting (≥ 0).
+              <br>• <i>Bounded Buffer</i>: <code>mutex=1</code>, <code>empty=N</code>, <code>full=0</code>.
+              <br>• <i>Dining Philosophers</i>: 5 filsuf, 5 sumpit; nomor ganjil-genap cegah deadlock.</li>
+            <li><b>4 Syarat Coffman &amp; Pencegahan (Prevention)</b>:
+              <br>1. <i>Mutual Exclusion</i> → Gunakan sumber daya shareable (read-only).
+              <br>2. <i>Hold and Wait</i> → Alokasi semua sumber daya di awal atau lepas sebelum minta.
+              <br>3. <i>No Preemption</i> → Paksa pelepasan sumber daya jika permintaan ditolak.
+              <br>4. <i>Circular Wait</i> → Penomoran global sumber daya; minta urut naik.</li>
+            <li><b>Prevention vs Avoidance</b>:
+              <br>• <i>Prevention</i>: Statis meniadakan minimal 1 dari 4 syarat Coffman.
+              <br>• <i>Avoidance</i>: Dinamis mengecek <i>safe state</i> via klaim maksimum (Banker).</li>
+            <li><b>Resource-Allocation Graph (RAG)</b>:
+              <br>• Titik Proses bulat (Pᵢ), Resource kotak (Rⱼ). Panah: Pᵢ → Rⱼ (Request), Rⱼ → Pᵢ (Assignment). Tanpa siklus ⇒ <b>pasti TIDAK deadlock</b>. Siklus + single-instance ⇒ <b>PASTI deadlock</b>. Siklus + multi-instance ⇒ <b>MUNGKIN deadlock</b>.</li>
+            <li><b>Algoritma Banker</b>:
+              <br>• Data: Available[m], Max[n][m], Allocation[n][m], Need = Max − Allocation.
+              <br>• <i>Safety Test</i>: Work = Available, Finish[i] = false. Cari i dengan Finish[i] == false dan Needᵢ ≤ Work. Update Work += Allocationᵢ, Finish[i] = true. Semua true ⇒ <b>Safe State</b>.
+              <br>• <i>Resource Request</i>: Jika Requestᵢ ≤ Needᵢ dan Requestᵢ ≤ Available ⇒ alokasikan sementara &amp; uji safety. Jika safe ⇒ izinkan; unsafe ⇒ tunda.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RUMUS CEPAT -->
+      <div class="section">
+        <div class="sec-title">8. Rumus Cepat Ujian</div>
+        <div class="sec-content">
+          <table class="ctable">
+            <tr><th>Topik</th><th>Rumus / Aturan</th><th>Catatan</th></tr>
+            <tr><td>Turnaround Time</td><td>Tᵢ = Cᵢ − Aᵢ</td><td>Waktu selesai − datang</td></tr>
+            <tr><td>Waktu Tunggu</td><td>Wᵢ = Tᵢ − Burstᵢ</td><td>Turnaround − durasi CPU</td></tr>
+            <tr><td>Hukum Amdahl</td><td>Speedup ≤ 1 / (S + (1−S)/N)</td><td>S = fraksi serial, N = core</td></tr>
+            <tr><td>Overhead Thread</td><td>Paralel: (T/n) + o • Serial: (T/n) + no</td><td>o = biaya buat per thread</td></tr>
+            <tr><td>Pohon Fork</td><td>Total proses = 2ⁿ; Anak = 2ⁿ − 1</td><td>n panggilan berurutan</td></tr>
+            <tr><td>Batas Utilisasi RM</td><td>U ≤ n(2^(1/n) − 1) <code>(*)</code></td><td>n=2: 0,828; limit: 0,693</td></tr>
+            <tr><td>Batas Utilisasi EDF</td><td>U ≤ 1,0 (100%)</td><td>Pasti terjadwal jika U ≤ 1</td></tr>
+            <tr><td>Matriks Kebutuhan</td><td>Need[i][j] = Max − Allocation</td><td>Sisa klaim maksimal</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- SERING TERTUKAR & STRATEGI -->
+      <div class="section">
+        <div class="sec-title">9. Konsep Sering Tertukar (≠) &amp; 11. Format Jawaban</div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Konkurensi ≠ Paralelisme</b>: Konkurensi = interleaved progress (1 core); Paralelisme = eksekusi simultan fisik (multi-core).</li>
+            <li><b>Zombie ≠ Orphan</b>: Zombie = anak selesai, parent belum <code>wait()</code>; Orphan = parent selesai lebih dulu, anak diadopsi <code>init</code>.</li>
+            <li><b>Microkernel ≠ Monolitik</b>: Microkernel pindahkan modul ke user space via IPC; Monolitik gabungkan semua di kernel space.</li>
+            <li><b>Prevention ≠ Avoidance</b>: Prevention meniadakan 1 dari 4 syarat Coffman secara statis; Avoidance cek dinamis safe state via Banker.</li>
+            <li><b>Starvation ≠ Deadlock</b>: Starvation = proses tertunda terus tapi sistem jalan; Deadlock = semua proses saling tunggu macet total.</li>
+            <li><b>Ketelitian Format Jawaban UTS</b>:
+              <br>• Tanda desimal pada cloze/isian wajib memakai <b>titik</b> (<code>.</code>), misal: <code>0.75</code>.
+              <br>• Nama fungsi ditulis persis: <code>fork</code>, <code>execvp</code>, <code>wait</code>, <code>pthread_create</code>, <code>pthread_join</code>, <code>sem_wait</code>, <code>sem_post</code>.
+              <br>• Slot kosong/idle pada tabel timeline real-time wajib diisi <code>"___"</code> (tiga underscore).
+              <br>• Kondisi Banker: gunakan tanda ≤ pada Needᵢ ≤ Work dan Requestᵢ ≤ Available.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

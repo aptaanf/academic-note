@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 3,
+    "subbab": 2,
+    "judul": "Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)",
+    "heading_ref": "[[#2. Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)]]"
+  },
+  "questions": [
+    {
+      "id": "p03s02q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Operasi manakah yang paling tepat diidentifikasi sebagai operasi dasar (basic operation) pada algoritme pencarian elemen target di dalam larik tak terurut?",
+      "options": [
+        {
+          "text": "Operasi inisialisasi variabel penghitung indeks perulangan i = 0 pada awal program.",
+          "correct": false,
+          "misconception": "Inisialisasi hanya dieksekusi sekali di awal sehingga bukan operasi dominan."
+        },
+        {
+          "text": "Operasi penutupan berkas data larik dari sistem penyimpanan sekunder di hard disk.",
+          "correct": false,
+          "misconception": "Operasi I/O penutupan berkas bukan operasi dasar dalam loop pencarian."
+        },
+        {
+          "text": "Operasi pencetakan status teks pesan hasil pencarian ke terminal konsol pengguna.",
+          "correct": false,
+          "misconception": "Pencetakan output dilakukan di akhir pencarian sebanyak konstan satu kali."
+        },
+        {
+          "text": "Operasi perbandingan kesamaan antara elemen larik A[i] dengan nilai target yang dicari.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Operasi perbandingan elemen kunci di dalam tubuh loop adalah operasi dasar yang frekuensinya proporsional terhadap n (lihat [[#2. Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)]]).",
+      "ref": "[[#2. Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)]]",
+      "verified": true
+    },
+    {
+      "id": "p03s02q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.4",
+      "stem": "Variasi perbandingan algoritme LKP P3 Soal 4: Algoritme kuadratik Q membutuhkan waktu 5 detik untuk memproses n = 50 item data. Berapakah waktu yang dihabiskan algoritme Q untuk memproses n = 5000 item data?",
+      "options": [
+        {
+          "text": "Algoritme Q membutuhkan waktu tepat 500 detik",
+          "correct": false,
+          "misconception": "Hanya mengalikan dengan faktor rasio linier (5000/50 = 100) dan lupa menguadratkannya."
+        },
+        {
+          "text": "Algoritme Q membutuhkan waktu tepat 50.000 detik",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Algoritme Q membutuhkan waktu tepat 5.000.000 detik",
+          "correct": false,
+          "misconception": "Keliru menghitung pemangkatan kubik (100³ * 5) alih-alih kuadratik (100² * 5)."
+        },
+        {
+          "text": "Algoritme Q membutuhkan waktu tepat 25.000 detik",
+          "correct": false,
+          "misconception": "Salah membagi konstanta waktu awal dengan faktor dua secara tidak berdasar."
+        }
+      ],
+      "explanation": "Rasio kelipatan n = 5000 / 50 = 100. Karena Q berorde kuadratik O(n²), waktu bertambah 100² = 10.000 kali. Waktu = 10.000 * 5 detik = 50.000 detik (lihat lembar kerja LKP P3 Soal 4).",
+      "ref": "[[#2. Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)]]",
+      "verified": true
+    },
+    {
+      "id": "p03s02q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Dalam algoritme pengurutan matriks segitiga atas berukuran n x n, tubuh perulangan terdalam dieksekusi sebanyak Σ_{i=1}^n (n - i) kali. Berapakah jumlah eksak eksekusi operasi dasar tersebut?",
+      "options": [
+        {
+          "text": "Tepat dieksekusi sebanyak [n(n - 1)] / 2 kali pemanggilan operasi dasar.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Tepat dieksekusi sebanyak [n(n + 1)] / 2 kali pemanggilan operasi dasar.",
+          "correct": false,
+          "misconception": "Kesalahan off-by-one: [n(n+1)]/2 adalah deret dari 1 hingga n, bukan dari 0 hingga n-1."
+        },
+        {
+          "text": "Tepat dieksekusi sebanyak n² kali pemanggilan operasi dasar secara menyeluruh.",
+          "correct": false,
+          "misconception": "Mengabaikan fakta bahwa perulangan segitiga hanya mengeksekusi separuh dari matriks persegi."
+        },
+        {
+          "text": "Tepat dieksekusi sebanyak (n - 1)² kali pemanggilan operasi dasar pada memori.",
+          "correct": false,
+          "misconception": "Miskonsepsi formula aljabar deret segitiga bertingkat."
+        }
+      ],
+      "explanation": "Σ_{i=1}^n (n - i) = (n-1) + (n-2) + ... + 1 + 0 = n(n-1)/2 (lihat [[#2. Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)]]).",
+      "ref": "[[#2. Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)]]",
+      "verified": true
+    },
+    {
+      "id": "p03s02q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.4",
+      "stem": "Berdasarkan LKP P3 Soal 4, jika algoritme kubik P memerlukan 5 detik untuk n = 50 data, berapa detik waktu yang dihabiskan untuk n = 500 data?",
+      "answer": "5000",
+      "accepted": [
+        "5000",
+        "5.000",
+        "5000 detik",
+        "5000 s"
+      ],
+      "explanation": "Kelipatan n = 500 / 50 = 10. Karena kubik O(n³), waktu bertambah 10³ = 1000 kali. Waktu total = 1000 * 5 = 5000 detik (lihat lembar kerja LKP P3 Soal 4).",
+      "ref": "[[#2. Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)]]",
+      "verified": true
+    },
+    {
+      "id": "p03s02q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Operasi dalam tubuh algoritme yang frekuensi eksekusinya paling tinggi dan proporsional terhadap total waktu pemrosesan disebut operasi ...",
+      "answer": "operasi dasar",
+      "accepted": [
+        "operasi dasar",
+        "basic operation",
+        "operasi primitif"
+      ],
+      "explanation": "Basic operation adalah operasi paling signifikan dalam menentukan efisiensi algoritme (lihat [[#2. Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)]]).",
+      "ref": "[[#2. Ukuran Masalah ($n$) dan Identifikasi Operasi Dasar (Basic Operation)]]",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 1,
+    "subbab": 4,
+    "judul": "Enam Perangkat Matematika (The 6 Mathematical Toolboxes)",
+    "heading_ref": "[[#4. Enam Perangkat Matematika (The 6 Mathematical Toolboxes)]]"
+  },
+  "questions": [
+    {
+      "id": "p01s04q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah pasangan yang paling tepat antara jenis struktur algoritme dengan perangkat matematika utama (toolbox) yang digunakan untuk menganalisisnya?",
+      "options": [
+        {
+          "text": "Algoritme rekursif dianalisis dengan relasi rekurensi, sedangkan gelung bersarang independen dianalisis dengan notasi sigma deret.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Algoritme rekursif dianalisis dengan kalkulus diferensial, sedangkan gelung bersarang dianalisis dengan teori graf pohon biner.",
+          "correct": false,
+          "misconception": "Salah memasangkan alat matematika: rekursi diselesaikan dengan rekurensi, bukan turunan fungsi."
+        },
+        {
+          "text": "Algoritme sekuensial tunggal dianalisis dengan integral lipat tiga, sedangkan algoritme devide and conquer dianalisis dengan aljabar linier matriks.",
+          "correct": false,
+          "misconception": "Memasangkan metode kalkulus tingkat lanjut yang tidak relevan untuk perulangan tunggal."
+        },
+        {
+          "text": "Algoritme probabilistik dianalisis dengan geometri analitik, sedangkan perulangan while tak berhingga dianalisis dengan faktorisasi prima.",
+          "correct": false,
+          "misconception": "Mencampuradukkan bidang matematika yang sama sekali tidak sesuai dengan karakteristik algoritme."
+        }
+      ],
+      "explanation": "Relasi rekurensi digunakan untuk rekursi (misal Teorema Master), sedangkan deret/sigma digunakan untuk perulangan bersarang (lihat [[#4. Enam Perangkat Matematika (The 6 Mathematical Toolboxes)]]).",
+      "ref": "[[#4. Enam Perangkat Matematika (The 6 Mathematical Toolboxes)]]",
+      "verified": true
+    },
+    {
+      "id": "p01s04q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.2a",
+      "stem": "Variasi kombinatorika LKP P1: Seorang manajer proyek teknologi informasi harus memilih 3 proyek perangkat lunak dari 8 proyek yang tersedia tanpa memperhatikan urutan. Berapakah banyak cara pemilihan kombinasi proyek tersebut?",
+      "options": [
+        {
+          "text": "Tepat 336 cara pemilihan kombinasi unik",
+          "correct": false,
+          "misconception": "Menghitung permutasi P(8, 3) = 8 * 7 * 6 dan lupa membagi dengan 3! = 6."
+        },
+        {
+          "text": "Tepat 56 cara pemilihan kombinasi unik",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Tepat 24 cara pemilihan kombinasi unik",
+          "correct": false,
+          "misconception": "Hanya mengalikan 8 dengan 3 tanpa menerapkan rumus kombinasi binomial."
+        },
+        {
+          "text": "Tepat 64 cara pemilihan kombinasi unik",
+          "correct": false,
+          "misconception": "Menghitung 8 pangkat 2 alih-alih mengevaluasi koefisien binomial C(8, 3)."
+        }
+      ],
+      "explanation": "C(8, 3) = 8! / (3! * 5!) = (8 * 7 * 6) / (3 * 2 * 1) = 56 cara (lihat [[#8.2 Soal 2: Teori Kombinatorika dan Pencacahan Proyek]] dan [[#4. Enam Perangkat Matematika (The 6 Mathematical Toolboxes)]]).",
+      "ref": "[[#8.2 Soal 2: Teori Kombinatorika dan Pencacahan Proyek]]",
+      "verified": true
+    },
+    {
+      "id": "p01s04q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Mengapa dalam analisis algoritme, fungsi kompleksitas logaritma log_a(n) dan log_b(n) dengan basis berbeda selalu berada dalam kelas asimtotik yang sama Θ(log n)?",
+      "options": [
+        {
+          "text": "Karena seluruh logaritma secara otomatis dibulatkan menjadi basis sepuluh oleh standar baku IEEE 754 pada arsitektur perangkat keras.",
+          "correct": false,
+          "misconception": "Mengira basis logaritma ditentukan oleh spesifikasi representasi floating point IEEE."
+        },
+        {
+          "text": "Karena fungsi logaritma memiliki laju pertumbuhan yang selalu identik dengan fungsi linier n pada skala masukan tak hingga.",
+          "correct": false,
+          "misconception": "Miskonsepsi fatal: menyamakan laju pertumbuhan fungsi logaritmik dengan fungsi linier."
+        },
+        {
+          "text": "Karena rumus perubahan basis log_b(n) = log_a(n) / log_a(b) membuktikan bahwa perbedaan basis hanya berupa perkalian konstanta positif tetap 1 / log_a(b).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena basis logaritma tidak pernah mempengaruhi hasil perhitungan komputasi apapun saat dieksekusi di prosesor 64-bit.",
+          "correct": false,
+          "misconception": "Mengklaim arsitektur prosesor mengabaikan basis matematika alih-alih prinsip konstanta asimtotik."
+        }
+      ],
+      "explanation": "Perubahan basis log_b(n) = log_a(n) / log_a(b) menunjukkan kedua fungsi hanya berselisih faktor konstanta pengali c = 1 / log_a(b), sehingga kelas asimtotiknya identik (lihat [[#4. Enam Perangkat Matematika (The 6 Mathematical Toolboxes)]]).",
+      "ref": "[[#4. Enam Perangkat Matematika (The 6 Mathematical Toolboxes)]]",
+      "verified": true
+    },
+    {
+      "id": "p01s04q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.2c",
+      "stem": "Variasi sub-tim LKP P1: Dari suatu tim pengembang perangkat lunak beranggotakan 6 orang, akan dibentuk sub-tim pengujian beranggotakan 2 orang. Berapakah banyak kombinasi sub-tim berbeda yang dapat dibentuk?",
+      "answer": "15",
+      "accepted": [
+        "15",
+        "15 kombinasi",
+        "15 cara"
+      ],
+      "explanation": "C(6, 2) = (6 * 5) / (2 * 1) = 15 cara kombinasi sub-tim (lihat [[#8.2 Soal 2: Teori Kombinatorika dan Pencacahan Proyek]]).",
+      "ref": "[[#8.2 Soal 2: Teori Kombinatorika dan Pencacahan Proyek]]",
+      "verified": true
+    },
+    {
+      "id": "p01s04q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Perangkat matematika toolbox yang digunakan untuk memodelkan hubungan waktu eksekusi sub-masalah rekursif T(n) dengan sub-masalah berukuran lebih kecil T(n/2) disebut persamaan ...",
+      "answer": "relasi rekurensi",
+      "accepted": [
+        "relasi rekurensi",
+        "rekurensi",
+        "recurrence relation",
+        "persamaan rekurensi"
+      ],
+      "explanation": "Relasi rekurensi (recurrence relation) memodelkan waktu eksekusi fungsi rekursif terhadap ukuran masukan yang lebih kecil (lihat [[#4. Enam Perangkat Matematika (The 6 Mathematical Toolboxes)]]).",
+      "ref": "[[#4. Enam Perangkat Matematika (The 6 Mathematical Toolboxes)]]",
+      "verified": true
+    }
+  ]
+}

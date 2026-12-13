@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "pertemuan": 1,
+    "subbab": 5,
+    "judul": "Pembuktian Kebenaran Algoritme Berbasis Loop Invariant",
+    "heading_ref": "[[#5. Pembuktian Kebenaran Algoritme Berbasis Loop Invariant]]"
+  },
+  "questions": [
+    {
+      "id": "p01s05q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Tiga kondisi esensial apakah yang wajib dibuktikan secara berurutan dalam membuktikan kebenaran algoritme iteratif menggunakan teknik Loop Invariant?",
+      "options": [
+        {
+          "text": "Kompilasi (bebas dari galat sintaks kode program), Eksekusi (berjalan lancar pada inti CPU), dan Terminasi (selesai tanpa kebocoran memori utama komputer).",
+          "correct": false,
+          "misconception": "Mencampuradukkan syarat pembuktian matematis dengan siklus build software."
+        },
+        {
+          "text": "Inisialisasi (variabel bernilai nol), Paralelisasi (dibagi ke multi-thread), dan Optimasi (kecepatan meningkat dua kali lipat).",
+          "correct": false,
+          "misconception": "Menggunakan istilah komputasi performa tinggi yang tidak relevan dengan logika kebenaran."
+        },
+        {
+          "text": "Inisialisasi (bernilai benar sebelum perulangan), Pemeliharaan (tetap benar antaran iterasi), dan Terminasi (menjamin kebenaran saat gelung berhenti).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Abstraksi (menyembunyikan detail), Enkapsulasi (mengamankan data), dan Polimorfisme (mendukung berbagai tipe masukan data larik).",
+          "correct": false,
+          "misconception": "Mencantumkan pilar Object-Oriented Programming (OOP) alih-alih metode pembuktian invarian."
+        }
+      ],
+      "explanation": "Tiga syarat Loop Invariant adalah Inisialisasi, Pemeliharaan (Maintenance), dan Terminasi (lihat [[#5. Pembuktian Kebenaran Algoritme Berbasis Loop Invariant]]).",
+      "ref": "[[#5. Pembuktian Kebenaran Algoritme Berbasis Loop Invariant]]",
+      "verified": true
+    },
+    {
+      "id": "p01s05q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.3",
+      "stem": "Pada analisis struktur perulangan pencarian beruntun berukuran n, invarian menyatakan bahwa elemen target tidak ada di A[1..i-1]. Jika perulangan berhenti pada iterasi ke-i = n + 1 tanpa menemukan target, kesimpulan formal apakah yang diperoleh pada tahap Terminasi?",
+      "options": [
+        {
+          "text": "Algoritme mengalami kegagalan sistematis (crash) karena variabel indeks indeks i melampaui batas fisik alokasi memori larik.",
+          "correct": false,
+          "misconception": "Miskonsepsi: mengira terminasi loop normal sebagai error out-of-bounds."
+        },
+        {
+          "text": "Elemen target secara otomatis disisipkan ke indeks terakhir A[n] oleh sistem untuk memulihkan kebenaran invarian program.",
+          "correct": false,
+          "misconception": "Miskonsepsi fiktif mengenai manipulasi array otomatis."
+        },
+        {
+          "text": "Nilai invarian menjadi tidak terdefinisi sehingga status kebenaran algoritme harus diverifikasi ulang dengan uji coba empiris.",
+          "correct": false,
+          "misconception": "Mengabaikan kekuatan inferensi logika deduktif saat terminasi tercapai."
+        },
+        {
+          "text": "Elemen target terbukti secara deduktif tidak terdapat di seluruh larik A[1..n] karena invarian tetap terpelihara hingga batas terminasi.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Pada terminasi i = n + 1, substitusi ke invarian A[1..i-1] menghasilkan A[1..n], yang membuktikan target memang tidak ada di seluruh array (lihat [[#5. Pembuktian Kebenaran Algoritme Berbasis Loop Invariant]]).",
+      "ref": "[[#5. Pembuktian Kebenaran Algoritme Berbasis Loop Invariant]]",
+      "verified": true
+    },
+    {
+      "id": "p01s05q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Seorang mahasiswa membuktikan bahwa pernyataan invarian bernilai benar pada iterasi pertama (i = 1), lalu langsung menyimpulkan algoritme pasti benar saat berhenti tanpa memeriksa langkah pemeliharaan. Mengapa penalaran ini cacat logika?",
+      "options": [
+        {
+          "text": "Karena inisialisasi pada i = 1 tidak pernah diakui sebagai langkah pembuktian yang valid dalam literatur matematika komputer.",
+          "correct": false,
+          "misconception": "Inisialisasi adalah langkah valid, namun tidak cukup tanpa langkah pemeliharaan."
+        },
+        {
+          "text": "Karena tanpa pembuktian langkah pemeliharaan (induksi), pernyataan invarian bisa saja rusak dan menjadi salah pada iterasi berikutnya sebelum perulangan berhenti.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena setiap algoritme perulangan otomatis berubah menjadi algoritme rekursif jika pemeliharaan tidak dibuktikan secara manual.",
+          "correct": false,
+          "misconception": "Klaim tak berdasar bahwa ketiadaan bukti mengubah struktur kode iteratif."
+        },
+        {
+          "text": "Karena sistem compiler akan menolak mengeksekusi program jika berkas kode tidak menyertakan komentar anotasi loop invariant formal.",
+          "correct": false,
+          "misconception": "Mencampuradukkan verifikasi logika formal dengan proses kompilasi kode."
+        }
+      ],
+      "explanation": "Loop Invariant mengadopsi prinsip induksi matematika: basis (inisialisasi) harus disertai langkah induktif (pemeliharaan) agar klaim berlaku di seluruh iterasi (lihat [[#5. Pembuktian Kebenaran Algoritme Berbasis Loop Invariant]]).",
+      "ref": "[[#5. Pembuktian Kebenaran Algoritme Berbasis Loop Invariant]]",
+      "verified": true
+    },
+    {
+      "id": "p01s05q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.2b",
+      "stem": "Berdasarkan prinsip kombinatorika dasar pada LKP P1, berapakah banyaknya cara yang dapat dilakukan seorang analis untuk memilih himpunan kosong (0 proyek) dari 12 proyek yang tersedia?",
+      "answer": "1",
+      "accepted": [
+        "1",
+        "1 cara",
+        "satu cara"
+      ],
+      "explanation": "C(12, 0) = 12! / (0! * 12!) = 1 cara, merepresentasikan satu keputusan tunggal untuk tidak memilih proyek apapun (lihat [[#8.2 Soal 2: Teori Kombinatorika dan Pencacahan Proyek]]).",
+      "ref": "[[#8.2 Soal 2: Teori Kombinatorika dan Pencacahan Proyek]]",
+      "verified": true
+    },
+    {
+      "id": "p01s05q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Tahapan pembuktian Loop Invariant yang menunjukkan bahwa jika pernyataan benar sebelum suatu iterasi, maka pernyataan tersebut tetap bernilai benar sebelum iterasi berikutnya disebut tahap ...",
+      "answer": "pemeliharaan",
+      "accepted": [
+        "pemeliharaan",
+        "maintenance",
+        "tahap pemeliharaan"
+      ],
+      "explanation": "Tahap pemeliharaan (maintenance) adalah analogi dari langkah induksi matematis dalam Loop Invariant (lihat [[#5. Pembuktian Kebenaran Algoritme Berbasis Loop Invariant]]).",
+      "ref": "[[#5. Pembuktian Kebenaran Algoritme Berbasis Loop Invariant]]",
+      "verified": true
+    }
+  ]
+}

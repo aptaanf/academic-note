@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "pertemuan": 2,
+    "subbab": 10,
+    "judul": "Pembahasan Lengkap Lembar Kerja Responsi (LKP) Pertemuan 2",
+    "heading_ref": "[[#10. Pembahasan Lengkap Lembar Kerja Responsi (LKP) Pertemuan 2]]"
+  },
+  "questions": [
+    {
+      "id": "p02s10q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Berdasarkan pembahasan formal LKP P2 Soal 1 baris 1, mengapa pada fungsi T(n) = 5 + 0,001n³ + 0,025n, suku dominannya adalah 0,001n³ dan bukan suku 0,025n ataupun konstanta 5?",
+      "options": [
+        {
+          "text": "Karena konstanta 0,001 secara otomatis dikalikan dengan faktor seribu oleh compiler perangkat lunak saat eksekusi dimulai.",
+          "correct": false,
+          "misconception": "Compiler tidak mengubah konstanta matematika dalam analisis asimtotik teoretis."
+        },
+        {
+          "text": "Karena saat n membesar menuju tak hingga (n -> ∞), pertumbuhan suku n³ mengerdilkan suku linier dan konstanta terlepas dari kecilnya koefisien 0,001.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena suku berderajat kubik selalu dijamin membutuhkan memori fisik RAM terkecil pada model Random Access Machine.",
+          "correct": false,
+          "misconception": "Mencampuradukkan waktu eksekusi suku kubik dengan konsumsi memori."
+        },
+        {
+          "text": "Karena suku linier 0,025n dilarang digunakan dalam penentuan suku dominan menurut kesepakatan notasi Big-O internasional.",
+          "correct": false,
+          "misconception": "Suku linier tetap dievaluasi, namun kalah derajat dari suku kubik."
+        }
+      ],
+      "explanation": "Evaluasi limit lim (0,025n / 0,001n³) = lim (25/n²) = 0 membuktikan 0,001n³ adalah suku dominan O(n³) (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s10q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.2a",
+      "stem": "Variasi LKP P2 Soal 2a: Diberikan Paket A dengan TA(n) = 0,1 n log₂ n mikrodetik dan Paket B dengan TB(n) = 5n mikrodetik. Untuk ukuran masukan n = 1024 record (di mana log₂ 1024 = 10), berapakah selisih waktu penghematan TB(n) - TA(n)?",
+      "options": [
+        {
+          "text": "Paket A menghemat waktu sebesar 4100,0 mikrodetik dibanding Paket B",
+          "correct": false,
+          "misconception": "Salah menghitung TA: 0,1 * 1024 * 10 = 1024 alih-alih 102,4."
+        },
+        {
+          "text": "Paket A menghemat waktu sebesar 2560,0 mikrodetik dibanding Paket B",
+          "correct": false,
+          "misconception": "Hanya menghitung separuh dari total waktu eksekusi Paket B."
+        },
+        {
+          "text": "Paket A menghemat waktu sebesar 1024,5 mikrodetik dibanding Paket B",
+          "correct": false,
+          "misconception": "Mencampuradukkan nilai ukuran masukan n dengan selisih waktu eksekusi."
+        },
+        {
+          "text": "Paket A menghemat waktu sebesar 5017,6 mikrodetik dibanding Paket B",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "TA(1024) = 0,1 * 1024 * 10 = 102,4 mikrodetik. TB(1024) = 5 * 1024 = 5120 mikrodetik. Selisih = 5120 - 102,4 = 5017,6 mikrodetik (lihat [[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]).",
+      "ref": "[[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]",
+      "verified": true
+    },
+    {
+      "id": "p02s10q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": "LKP P2 no.2b",
+      "stem": "Pada analisis komparasi LKP P2 Soal 2b antara Paket A linier TA(n) = 0,001n ms dan Paket B sub-linier TB(n) = 500√n ms, mengapa Paket A jauh lebih cepat pada basis data 10⁹ record meskipun secara asimtotik √n bertumbuh lebih lambat daripada n?",
+      "options": [
+        {
+          "text": "Karena fungsi akar kuadrat √n secara matematis selalu bertumbuh lebih cepat daripada fungsi linier n pada seluruh domain bilangan bulat.",
+          "correct": false,
+          "misconception": "Miskonsepsi laju pertumbuhan: √n bertumbuh lebih lambat daripada n secara asimtotik."
+        },
+        {
+          "text": "Karena sistem database relasional melarang eksekusi algoritme yang memiliki fungsi biaya berpangkat pecahan pada prosesor 64-bit.",
+          "correct": false,
+          "misconception": "Database tidak memiliki larangan terhadap fungsi biaya teoretis."
+        },
+        {
+          "text": "Karena titik impas crossover n₀ = 2,5 × 10¹¹ record berada jauh di atas ukuran 10⁹, sehingga koefisien besar Paket B (500) masih mendominasi rentang tersebut.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena Paket B mengalami kegagalan alokasi memori virtual saat memproses masukan data yang melebihi satu juta record.",
+          "correct": false,
+          "misconception": "Analisis matematis membandingkan waktu fungsi teoretis, bukan kegagalan crash."
+        }
+      ],
+      "explanation": "Crossover point terjadi pada n₀ = (500 / 0,001)² = 2,5 * 10¹¹. Untuk n = 10⁹ < n₀, Paket A jauh lebih efisien karena pengaruh konstanta 500 vs 0,001 (lihat [[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]).",
+      "ref": "[[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]",
+      "verified": true
+    },
+    {
+      "id": "p02s10q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Variasi LKP P2 Soal 1 baris 7: Tentukan kelas kompleksitas Big-O yang paling ketat dan sederhana untuk fungsi T(n) = 0,004 log₄ n + log₂ log₂ n.",
+      "answer": "O(log n)",
+      "accepted": [
+        "O(log n)",
+        "O(logn)",
+        "Θ(log n)",
+        "Theta(log n)",
+        "log n"
+      ],
+      "explanation": "log₄ n = (log n) / (log 4) bertumbuh lebih cepat daripada log log n, sehingga suku dominannya adalah log₄ n dengan kelas O(log n) (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s10q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": "LKP P2 no.2a",
+      "stem": "Berdasarkan analisis titik impas LKP P2 Soal 2a di mana 0,1 n log₂ n = 5n, berapakah nilai eksponen k jika titik crossover dinyatakan dalam bentuk n₀ = 2^k?",
+      "answer": "50",
+      "accepted": [
+        "50",
+        "k=50",
+        "k = 50"
+      ],
+      "explanation": "0,1 log₂ n = 5 -> log₂ n = 50 -> n₀ = 2⁵⁰, sehingga k = 50 (lihat [[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]).",
+      "ref": "[[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]",
+      "verified": true
+    }
+  ]
+}

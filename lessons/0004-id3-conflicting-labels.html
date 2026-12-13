@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P12 · Latihan ID3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#26251f;font:1.08rem/1.6 Georgia,serif}main{max-width:48rem;margin:auto;padding:2.5rem 1rem}h1,h2{line-height:1.17}h1{font-size:clamp(2.4rem,8vw,4rem);margin:.3em 0}small{color:#56594d}.table{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:.35rem .6rem;border-bottom:1px solid #bbb6a7;text-align:left}fieldset{border:0;border-top:1px solid #bbb6a7;padding:.7rem 0;margin:1rem 0;min-width:0}legend{font-weight:bold;max-width:100%}label{display:block;padding:.2rem 0}button{font:inherit;background:#254a3a;color:white;border:0;border-radius:.25rem;padding:.3rem .8rem;cursor:pointer}output{display:block;margin-top:.5rem;color:#254a3a}details{border-left:3px solid #526d5e;padding-left:1rem}summary{cursor:pointer}@media print{body{background:white}main{padding:0}button{display:none}fieldset{break-inside:avoid}}
+</style><main>
+<small>KOM321 · Pertemuan 12 · 8–10 menit</small>
+<h1>Latihan ID3</h1>
+<p>Bangun pohon keputusan dari delapan observasi. Hitung entropi dan gain di kertas sebelum memeriksa jawaban. Gunakan Usia untuk memecahkan seri gain di cabang <i>overweight</i>.</p>
+<h2>Data latihan</h2><div class="table"><table><thead><tr><th scope="col">Nama</th><th scope="col">Usia</th><th scope="col">Berat badan</th><th scope="col">Kelamin</th><th scope="col">Hipertensi</th></tr></thead><tbody><tr><th scope="row">Ali</th><td>muda</td><td>overweight</td><td>pria</td><td>ya</td></tr><tr><th scope="row">Edi</th><td>muda</td><td>underweight</td><td>pria</td><td>tidak</td></tr><tr><th scope="row">Annie</th><td>muda</td><td>average</td><td>wanita</td><td>tidak</td></tr><tr><th scope="row">Budiman</th><td>tua</td><td>overweight</td><td>pria</td><td>tidak</td></tr><tr><th scope="row">Herman</th><td>tua</td><td>overweight</td><td>pria</td><td>ya</td></tr><tr><th scope="row">Didi</th><td>muda</td><td>underweight</td><td>pria</td><td>tidak</td></tr><tr><th scope="row">Rina</th><td>tua</td><td>overweight</td><td>wanita</td><td>ya</td></tr><tr><th scope="row">Gatot</th><td>tua</td><td>average</td><td>pria</td><td>tidak</td></tr></tbody></table></div>
+<p>Nama berfungsi sebagai penanda baris. Gunakan Usia, Berat badan, dan Kelamin sebagai kandidat atribut.</p>
+<h2>Uji pemahaman</h2>
+<fieldset><legend>1. Berapa entropi awal dataset dalam bit?</legend><label><input type="radio" name="q0" value="0"> 0,8113</label><label><input type="radio" name="q0" value="1"> 0,9544</label><label><input type="radio" name="q0" value="2"> 1,0000</label><button type="button" data-question="0">Periksa</button><output aria-live="polite"></output></fieldset><fieldset><legend>2. Atribut mana yang dipilih sebagai akar?</legend><label><input type="radio" name="q1" value="0"> Usia</label><label><input type="radio" name="q1" value="1"> Berat badan</label><label><input type="radio" name="q1" value="2"> Kelamin</label><button type="button" data-question="1">Periksa</button><output aria-live="polite"></output></fieldset><fieldset><legend>3. Pada cabang overweight, bagaimana perbandingan gain Usia dan Kelamin?</legend><label><input type="radio" name="q2" value="0"> Usia lebih tinggi</label><label><input type="radio" name="q2" value="1"> Kelamin lebih tinggi</label><label><input type="radio" name="q2" value="2"> Keduanya sama</label><button type="button" data-question="2">Periksa</button><output aria-live="polite"></output></fieldset><fieldset><legend>4. Berapa entropi daun overweight ∧ tua ∧ pria?</legend><label><input type="radio" name="q3" value="0"> 0 bit</label><label><input type="radio" name="q3" value="1"> 0,5 bit</label><label><input type="radio" name="q3" value="2"> 1 bit</label><button type="button" data-question="3">Periksa</button><output aria-live="polite"></output></fieldset><fieldset><legend>5. Mengapa ID pasien bisa mendapat gain 0,9544 bit jika setiap ID unik?</legend><label><input type="radio" name="q4" value="0"> Setiap cabang menjadi murni</label><label><input type="radio" name="q4" value="1"> Semua cabang tetap bercampur</label><label><input type="radio" name="q4" value="2"> Jumlah kelas bertambah</label><button type="button" data-question="4">Periksa</button><output aria-live="polite"></output></fieldset>
+<h2>Dari pohon ke aturan</h2><p>Tuliskan satu aturan IF–THEN untuk setiap daun. Untuk seri di daun, gunakan kelas mayoritas simpul induk langsung.</p>
+<details><summary>Lihat pembahasan lengkap</summary>
+<p>Berat badan menjadi akar. Cabang <i>average</i> dan <i>underweight</i> murni. Di cabang <i>overweight</i>, Usia dan Kelamin sama-sama memberi gain 0,1226 bit. Dengan memilih Usia, cabang <i>muda</i> murni. Cabang <i>tua</i> memiliki 2 ya dan 1 tidak. Split Kelamin menurunkan entropinya dari 0,9183 menjadi (2/3) × 1 + (1/3) × 0 ≈ 0,6667 bit, sehingga gain ≈ 0,2516 bit.</p>
+<table><thead><tr><th scope="col">IF</th><th scope="col">THEN</th></tr></thead><tbody><tr><td>Berat = average</td><td>tidak</td></tr><tr><td>Berat = underweight</td><td>tidak</td></tr><tr><td>Berat = overweight ∧ Usia = muda</td><td>ya</td></tr><tr><td>Berat = overweight ∧ Usia = tua ∧ Kelamin = wanita</td><td>ya</td></tr><tr><td>Berat = overweight ∧ Usia = tua ∧ Kelamin = pria</td><td>ya, dengan pemecah seri</td></tr></tbody></table>
+<p>Daun terakhir berisi 1 ya dan 1 tidak. Mayoritas induk langsung adalah ya (2 dari 3). Dengan kebijakan ini, pohon mengklasifikasikan 7 dari 8 baris latih secara benar. Angka itu adalah akurasi pada data latih.</p>
+<p>ID3 memiliki <i>preference bias</i> karena memilih gain lokal terbesar. Atribut bernilai banyak seperti ID dapat membuat daun kecil yang murni dan meningkatkan risiko <i>overfitting</i>. Sebaliknya, dua label yang bertentangan pada kombinasi atribut identik tetap berakhir di daun yang sama selama fitur yang tersedia tetap sama.</p>
+</details>
+<p><small>Sumber data latihan · Catatan P12 KOM321, bagian 6.5, berdasarkan slide 33.</small></p>
+</main><script>
+const answers = [[1,"H(S) = −(3/8) log₂(3/8) − (5/8) log₂(5/8) = 0,9544 bit."],[1,"Gain berat badan ≈ 0,5488 bit. Gain usia ≈ 0,0488 bit dan gain kelamin ≈ 0,0157 bit."],[2,"Keduanya menghasilkan satu subset murni berisi 1 baris dan satu subset berisi 2 ya serta 1 tidak. Gain keduanya = 0,8113 − (3/4)(0,9183) ≈ 0,1226 bit."],[2,"Budiman dan Herman memiliki kombinasi atribut identik dengan label berlawanan. H = −2(1/2)log₂(1/2) = 1 bit."],[0,"Setiap ID membentuk cabang satu baris, sehingga entropi setelah split nol. Pohon dapat menghafal data latih dan perlu dinilai dengan data validasi untuk menguji generalisasi."]]
+document.querySelectorAll('button[data-question]').forEach(button => {
+  button.addEventListener('click', () => {
+    const field = button.closest('fieldset')
+    const selected = field.querySelector('input:checked')
+    const output = field.querySelector('output')
+    const [correct, explanation] = answers[Number(button.dataset.question)]
+    if (!selected) {
+      output.textContent = 'Pilih satu jawaban terlebih dahulu.'
+      return
+    }
+    const verdict = Number(selected.value) === correct ? 'Tepat. ' : 'Coba cek kembali. '
+    output.textContent = verdict + explanation
+  })
+})
+</script></html>

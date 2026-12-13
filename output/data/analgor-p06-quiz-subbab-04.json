@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "pertemuan": 6,
+    "subbab": 4,
+    "judul": "Pencarian dalam Ruang Dua Dimensi (Matriks 2D)",
+    "heading_ref": "[[#4. Pencarian dalam Ruang Dua Dimensi (Matriks 2D)]]"
+  },
+  "questions": [
+    {
+      "id": "p06s04q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": "LKP P6 Bagian B variation",
+      "stem": "Variasi LKP P6: Pada matriks berukuran m × n di mana setiap baris dan setiap kolom terurut secara independen (Skenario 2), dari sudut manakah algoritme Saddleback Search (Staircase Search) paling tepat dimulai?",
+      "options": [
+        {
+          "text": "Sudut kanan atas (baris 0, kolom n-1) atau sudut kiri bawah (baris m-1, kolom 0) karena memiliki dua arah eliminasi yang berlawanan.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Sudut kiri atas (baris 0, kolom 0) karena merupakan elemen terkecil dalam seluruh matriks pada arsitektur memori sistem.",
+          "correct": false,
+          "misconception": "Dari (0, 0), kedua tetangga (bawah dan kanan) sama-sama bernilai lebih besar sehingga tidak bisa mengeliminasi jalur."
+        },
+        {
+          "text": "Sudut kanan bawah (baris m-1, kolom n-1) karena merupakan elemen terbesar dalam seluruh susunan matriks data.",
+          "correct": false,
+          "misconception": "Dari (m-1, n-1), kedua tetangga sama-sama bernilai lebih kecil sehingga juga tidak bisa mengeliminasi jalur."
+        },
+        {
+          "text": "Titik pusat matriks (baris m/2, kolom n/2) untuk membagi ruang dua dimensi menjadi empat kuadran terpisah.",
+          "correct": false,
+          "misconception": "Membagi empat kuadran adalah divide and conquer 2D, bukan Saddleback Search."
+        }
+      ],
+      "explanation": "Pada sudut kanan atas (0, n-1), bergerak ke kiri nilainya mengecil dan bergerak ke bawah nilainya membesar. Sifat dua arah berlawanan ini memungkinkan kita mengeliminasi satu kolom penuh (jika target < elemen) atau satu baris penuh (jika target > elemen) dalam setiap perbandingan (lihat [[#4. Pencarian dalam Ruang Dua Dimensi (Matriks 2D)]]).",
+      "ref": "[[#4. Pencarian dalam Ruang Dua Dimensi (Matriks 2D)]]",
+      "verified": true
+    },
+    {
+      "id": "p06s04q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P6 Bagian B variation",
+      "stem": "Variasi LKP P6: Berapakah kelas kompleksitas waktu terburuk (worst-case) dari algoritme Saddleback Search saat mencari elemen pada matriks m × n dengan baris dan kolom terurut independen?",
+      "options": [
+        {
+          "text": "Kompleksitas waktunya adalah Θ(mn) karena algoritme berpotensi memindai seluruh elemen matriks secara menyeluruh pada kasus terburuk.",
+          "correct": false,
+          "misconception": "mn adalah pemindaian naif tanpa memanfaatkan keterurutan baris dan kolom."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(m + n) karena setiap perbandingan mengeliminasi tepat satu baris atau satu kolom.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(log(mn)) karena pencarian bekerja layaknya Binary Search pada bidang datar.",
+          "correct": false,
+          "misconception": "log(mn) hanya tercapai pada matriks terurut penuh Skenario 3, bukan terurut independen Skenario 2."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(m log n) akibat eksekusi perulangan bertingkat pada memori cache CPU.",
+          "correct": false,
+          "misconception": "m log n terjadi jika melakukan binary search per baris secara terpisah."
+        }
+      ],
+      "explanation": "Pada setiap langkah, indeks baris bertambah satu (ke bawah) atau indeks kolom berkurang satu (ke kiri). Jumlah pergeseran maksimal dari sudut kanan atas hingga sudut kiri bawah adalah m + n langkah. Maka kompleksitas waktunya adalah Θ(m + n) (lihat [[#4. Pencarian dalam Ruang Dua Dimensi (Matriks 2D)]]).",
+      "ref": "[[#4. Pencarian dalam Ruang Dua Dimensi (Matriks 2D)]]",
+      "verified": true
+    },
+    {
+      "id": "p06s04q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Mengapa memulai pencarian dari sudut kiri atas (0, 0) pada matriks dengan baris dan kolom terurut independen merupakan strategi yang salah dan menemui jalan buntu?",
+      "options": [
+        {
+          "text": "Karena bahasa pemrograman C melarang pengaksesan indeks elemen pertama matriks dua dimensi secara langsung pada komputasi.",
+          "correct": false,
+          "misconception": "Akses A[0][0] sepenuhnya sah."
+        },
+        {
+          "text": "Karena indeks nol selalu dialokasikan pada blok memori terproteksi kernel sistem operasi komputer server aplikasi.",
+          "correct": false,
+          "misconception": "Array dialokasikan di user space, bukan memori terproteksi kernel."
+        },
+        {
+          "text": "Karena jika target lebih besar dari elemen (0, 0), kedua tetangga (bawah dan kanan) sama-sama bernilai lebih besar sehingga tidak ada arah yang dapat dieliminasi.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena nilai pada indeks (0, 0) selalu bernilai negatif pada seluruh representasi matriks matematika diskret komputasi.",
+          "correct": false,
+          "misconception": "Nilai elemen matriks dapat berupa sembarang angka."
+        }
+      ],
+      "explanation": "Pada sudut (0, 0), baik bergerak ke kanan maupun ke bawah, nilai elemen selalu membesar. Jika target > A[0][0], target bisa berada di baris pertama sebelah kanan atau di kolom pertama sebelah bawah. Tidak ada sub-ruang yang bisa dieliminasi dengan pasti tanpa memeriksa kedua cabang (menghasilkan percabangan pohon rekursif lambat) (lihat [[#4. Pencarian dalam Ruang Dua Dimensi (Matriks 2D)]]).",
+      "ref": "[[#4. Pencarian dalam Ruang Dua Dimensi (Matriks 2D)]]",
+      "verified": true
+    },
+    {
+      "id": "p06s04q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P6 Bagian B variation",
+      "stem": "Variasi LKP P6: Untuk matriks berukuran m = 120 baris dan n = 180 kolom dengan baris dan kolom terurut secara independen, berapakah jumlah perbandingan kunci maksimum (worst-case) yang dilakukan oleh algoritme Saddleback Search?",
+      "answer": "300",
+      "accepted": [
+        "300",
+        "tiga ratus"
+      ],
+      "explanation": "Dalam kasus terburuk, algoritme berpindah dari baris 0 ke baris m-1 (m langkah) dan dari kolom n-1 ke kolom 0 (n langkah). Jumlah perbandingan maksimum adalah m + n = 120 + 180 = 300 perbandingan.",
+      "ref": "[[#4. Pencarian dalam Ruang Dua Dimensi (Matriks 2D)]]",
+      "verified": true
+    },
+    {
+      "id": "p06s04q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": "LKP P6 Bagian C variation",
+      "stem": "Variasi LKP P6: Pada persoalan mencari submatriks (n-1) × (n-1) dengan jumlah elemen terbesar dari matriks A[n × n], algoritme optimal menghitung jumlah setiap baris dan kolom lalu mengeliminasi satu baris dan satu kolom dengan jumlah terkecil. Tentukan kelas kompleksitas Big-Theta dari algoritme optimal tersebut!",
+      "answer": "Θ(n^2)",
+      "accepted": [
+        "Θ(n^2)",
+        "Θ(n²)",
+        "O(n^2)",
+        "O(n²)",
+        "theta(n^2)",
+        "theta(n²)",
+        "n^2",
+        "n²"
+      ],
+      "explanation": "Menghitung jumlah seluruh baris dan kolom matriks n x n membutuhkan satu kali pembacaan seluruh elemen matriks yang berbiaya Θ(n²). Menemukan nilai minimum baris dan kolom membutuhkan waktu O(n). Maka total kompleksitasnya adalah Θ(n²) (lihat LKP P6 Bagian C).",
+      "ref": "[[#4. Pencarian dalam Ruang Dua Dimensi (Matriks 2D)]]",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 2,
+    "subbab": 1,
+    "judul": "Paradigma Kebaikan Algoritme: Dari Kebenaran Menuju Efisiensi",
+    "heading_ref": "[[#1. Paradigma Kebaikan Algoritme: Dari Kebenaran Menuju Efisiensi]]"
+  },
+  "questions": [
+    {
+      "id": "p02s01q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Dalam hierarki kriteria kebaikan algoritme, mengapa aspek kebenaran (correctness) diposisikan sebagai syarat mutlak yang mendahului efisiensi?",
+      "options": [
+        {
+          "text": "Karena seluruh sistem operasi secara otomatis mematikan program jika efisiensi waktu tidak mencapai batas logaritma biner log₂ n.",
+          "correct": false,
+          "misconception": "Miskonsepsi sistem operasi: OS tidak mematikan program hanya karena perbedaan kelas algoritme."
+        },
+        {
+          "text": "Karena kebenaran algoritme secara otomatis menjamin bahwa kompleksitas waktunya tereduksi menjadi kelas konstan O(1) di memori.",
+          "correct": false,
+          "misconception": "Kebenaran sama sekali tidak menjamin efisiensi runtime konstan."
+        },
+        {
+          "text": "Karena efisiensi algoritme hanya boleh diukur setelah kode program dikonversi menjadi bahasa rakitan mikroprosesor tingkat rendah.",
+          "correct": false,
+          "misconception": "Analisis efisiensi teoretis bersifat bebas mesin dan tidak mensyaratkan assembly."
+        },
+        {
+          "text": "Karena algoritme yang berjalan sangat cepat tidak memiliki nilai guna praktis sama sekali jika solusi komputasi yang dihasilkannya keliru.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Kebenaran adalah prasyarat mutlak: algoritme yang cepat tidak ada artinya jika menghasilkan keluaran salah (lihat [[#1. Paradigma Kebaikan Algoritme: Dari Kebenaran Menuju Efisiensi]]).",
+      "ref": "[[#1. Paradigma Kebaikan Algoritme: Dari Kebenaran Menuju Efisiensi]]",
+      "verified": true
+    },
+    {
+      "id": "p02s01q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Variasi suku dominan LKP P2: Suatu algoritme memiliki fungsi waktu T(n) = 20n + 0,05n² + 400. Pada ukuran masukan n berapakah kontribusi suku kuadratik 0,05n² mulai melampaui kontribusi suku linier 20n?",
+      "options": [
+        {
+          "text": "Mulai melampaui saat ukuran masukan n > 200 elemen",
+          "correct": false,
+          "misconception": "Salah menghitung pembagian 20 / 0,05 (mengira hasilnya 200 alih-alih 400)."
+        },
+        {
+          "text": "Mulai melampaui saat ukuran masukan n > 400 elemen",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Mulai melampaui saat ukuran masukan n > 100 elemen",
+          "correct": false,
+          "misconception": "Hanya membagi konstanta 400 dengan 4 tanpa menghitung titik impas suku."
+        },
+        {
+          "text": "Mulai melampaui saat ukuran masukan n > 800 elemen",
+          "correct": false,
+          "misconception": "Mengalikan hasil pembagian dengan faktor 2 secara tidak berdasar."
+        }
+      ],
+      "explanation": "Suku kuadratik melampaui linier saat 0,05n² > 20n -> 0,05n > 20 -> n > 400 (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s01q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Dua pengembang merancang algoritme untuk masalah yang sama. Pengembang A mengklaim kodenya lebih baik karena menggunakan memori O(1) meskipun waktunya O(n²), sedangkan Pengembang B memiliki waktu O(n) namun memori O(n). Kriteria manakah yang paling tepat menentukan pilihan terbaik?",
+      "options": [
+        {
+          "text": "Rancangan A mutlak lebih baik dalam seluruh konteks industri komputasi karena penggunaan memori konstan selalu mengalahkan optimasi waktu apapun secara universal.",
+          "correct": false,
+          "misconception": "Miskonsepsi: tidak ada aturan bahwa memori selalu lebih utama daripada waktu (trade-off space-time)."
+        },
+        {
+          "text": "Rancangan B secara otomatis didiskualifikasi oleh standar rekayasa perangkat lunak karena alokasi memori linier melanggar prinsip kebaikan algoritme modern.",
+          "correct": false,
+          "misconception": "Alokasi memori linier sangat umum dan sah dalam banyak algoritme optimal."
+        },
+        {
+          "text": "Pilihan bergantung pada batasan lingkungan: jika ruang memori perangkat sangat terbatas maka rancangan A dipilih, namun jika kecepatan respons kritis maka rancangan B lebih unggul.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kedua algoritme dianggap cacat karena algoritme yang baik wajib mencapai waktu O(1) dan memori O(1) secara serentak pada setiap persoalan komputasi.",
+          "correct": false,
+          "misconception": "Klaim mustahil bahwa setiap masalah komputasi dapat diselesaikan dalam O(1) waktu dan memori."
+        }
+      ],
+      "explanation": "Trade-off waktu dan memori (time-space tradeoff) ditentukan oleh arsitektur dan kebutuhan spesifik sistem (lihat [[#1. Paradigma Kebaikan Algoritme: Dari Kebenaran Menuju Efisiensi]]).",
+      "ref": "[[#1. Paradigma Kebaikan Algoritme: Dari Kebenaran Menuju Efisiensi]]",
+      "verified": true
+    },
+    {
+      "id": "p02s01q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.1",
+      "stem": "Variasi LKP P2 Soal 1: Diberikan fungsi waktu eksekusi T(n) = 15n + 0,03n². Tentukan nilai ukuran masukan n di mana kontribusi suku kuadratik tepat bernilai sama dengan suku linier.",
+      "answer": "500",
+      "accepted": [
+        "500",
+        "n=500",
+        "n = 500"
+      ],
+      "explanation": "0,03n² = 15n -> 0,03n = 15 -> n = 15 / 0,03 = 500 (lihat [[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]).",
+      "ref": "[[#10.1 Soal 1: Analisis Suku Dominan (Dominant Terms) & Kompleksitas Big-Oh]]",
+      "verified": true
+    },
+    {
+      "id": "p02s01q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Prinsip kompromi fundamental dalam rekayasa komputasi di mana pengurangan penggunaan memori sering kali menuntut peningkatan waktu eksekusi (atau sebaliknya) disebut kompromi waktu dan ruang (trade-off ...)",
+      "answer": "time-space tradeoff",
+      "accepted": [
+        "time-space tradeoff",
+        "space-time tradeoff",
+        "waktu dan ruang",
+        "kompromi waktu-ruang"
+      ],
+      "explanation": "Time-space tradeoff adalah trade-off klasik antara konsumsi waktu pemrosesan dan ruang memori (lihat [[#1. Paradigma Kebaikan Algoritme: Dari Kebenaran Menuju Efisiensi]]).",
+      "ref": "[[#1. Paradigma Kebaikan Algoritme: Dari Kebenaran Menuju Efisiensi]]",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 1,
+    "subbab": 1,
+    "judul": "Pengantar Analisis Algoritme dan Urgensi Efisiensi",
+    "heading_ref": "[[#1. Pengantar Analisis Algoritme dan Urgensi Efisiensi]]"
+  },
+  "questions": [
+    {
+      "id": "p01s01q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa dalam ilmu komputer teoretis, efisiensi suatu algoritme diukur berdasarkan laju pertumbuhan asimtotik fungsi dan bukan menggunakan waktu jam fisik (stopwatch)?",
+      "options": [
+        {
+          "text": "Karena seluruh bahasa pemrograman modern secara otomatis mengoptimasi instruksi mesin menjadi waktu konstan pada prosesor tingkat tinggi.",
+          "correct": false,
+          "misconception": "Mengira compiler modern selalu mengeliminasi perbedaan kompleksitas antar algoritme."
+        },
+        {
+          "text": "Karena waktu fisik sangat dipengaruhi oleh spesifikasi perangkat keras, sistem operasi, dan beban memori latar belakang saat pengujian berlangsung.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena stopwatch fisik tidak memiliki presisi waktu mikrodetik yang cukup akurat untuk mencatat eksekusi instruksi perulangan sederhana.",
+          "correct": false,
+          "misconception": "Menganggap kendala stopwatch hanya masalah resolusi alat ukur fisik, bukan ketergantungan arsitektur."
+        },
+        {
+          "text": "Karena laju pertumbuhan asimtotik dapat menghitung konsumsi energi baterai perangkat keras secara eksak pada skala industri komputasi.",
+          "correct": false,
+          "misconception": "Mencampuradukkan efisiensi komputasi teoretis dengan efisiensi konsumsi daya listrik perangkat."
+        }
+      ],
+      "explanation": "Efisiensi teoretis mengukur performa secara bebas mesin karena waktu riil bergantung pada jenis CPU, compiler, dan kondisi sistem (lihat [[#1. Pengantar Analisis Algoritme dan Urgensi Efisiensi]]).",
+      "ref": "[[#1. Pengantar Analisis Algoritme dan Urgensi Efisiensi]]",
+      "verified": true
+    },
+    {
+      "id": "p01s01q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.1",
+      "stem": "Variasi perbandingan algoritme LKP P1: Dua algoritme pengurutan data memiliki fungsi kebutuhan langkah T₁(n) = 4n + 15 dan T₂(n) = 2n + 45. Pada ukuran masukan n berapakah kedua algoritme membutuhkan jumlah langkah eksekusi yang tepat sama?",
+      "options": [
+        {
+          "text": "Tepat pada ukuran masukan n = 30 elemen data",
+          "correct": false,
+          "misconception": "Kesalahan aljabar: lupa membagi selisih konstanta dengan selisih koefisien variabel n."
+        },
+        {
+          "text": "Tepat pada ukuran masukan n = 20 elemen data",
+          "correct": false,
+          "misconception": "Salah menghitung selisih konstanta (mengira 45 - 15 = 40 lalu dibagi 2)."
+        },
+        {
+          "text": "Tepat pada ukuran masukan n = 15 elemen data",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Tepat pada ukuran masukan n = 10 elemen data",
+          "correct": false,
+          "misconception": "Salah memasukkan suku persamaan saat memindahkan variabel ke ruas kiri."
+        }
+      ],
+      "explanation": "Titik potong dicari dengan menyamakan 4n + 15 = 2n + 45, menghasilkan 2n = 30 sehingga n = 15 (lihat [[#8.1 Soal 1: Analisis Titik Potong Dua Fungsi (Persamaan Simultan)]]).",
+      "ref": "[[#8.1 Soal 1: Analisis Titik Potong Dua Fungsi (Persamaan Simultan)]]",
+      "verified": true
+    },
+    {
+      "id": "p01s01q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Seorang praktisi mengamati bahwa untuk data kecil n ≤ 20, Algoritme Kuadratik A berjalan lebih cepat daripada Algoritme Linearitmik B. Kesimpulan manakah yang paling tepat menjelaskan fenomena ini?",
+      "options": [
+        {
+          "text": "Analisis asimtotik terbukti keliru secara matematis karena pada kenyataannya algoritme kuadratik selalu lebih unggul daripada algoritme logaritmik.",
+          "correct": false,
+          "misconception": "Miskonsepsi fatal: mengira anomali masukan kecil membantah kebenaran analisis asimtotik global."
+        },
+        {
+          "text": "Algoritme A mengalami penurunan kompleksitas otomatis menjadi konstan berkat mekanisme cache prosesor yang mengabaikan perulangan bersarang.",
+          "correct": false,
+          "misconception": "Mencampuradukkan optimasi hardware level-cache dengan penurunan kelas kompleksitas esensial."
+        },
+        {
+          "text": "Algoritme B gagal melakukan proses kompilasi optimal sehingga eksekusinya melambat drastis pada seluruh rentang ukuran data tanpa terkecuali.",
+          "correct": false,
+          "misconception": "Menyalahkan compiler tanpa memahami pengaruh dominasi konstanta suku rendah pada n kecil."
+        },
+        {
+          "text": "Algoritme B memiliki konstanta pengali atau biaya inisialisasi awal yang jauh lebih besar daripada Algoritme A, meskipun laju pertumbuhannya lebih lambat.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Pada input kecil, suku konstanta dan suku berderajat rendah dapat mendominasi sehingga algoritme berkelas lebih tinggi bisa unggul sementara sebelum titik temu crossover n₀ (lihat [[#1. Pengantar Analisis Algoritme dan Urgensi Efisiensi]]).",
+      "ref": "[[#1. Pengantar Analisis Algoritme dan Urgensi Efisiensi]]",
+      "verified": true
+    },
+    {
+      "id": "p01s01q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.1",
+      "stem": "Variasi titik potong LKP P1: Diberikan Algoritme Alpha dengan T(n) = 5n - 8 dan Algoritme Beta dengan T(n) = 3n + 16. Berapakah nilai n di mana kedua algoritme memiliki beban komputasi yang identik?",
+      "answer": "12",
+      "accepted": [
+        "12",
+        "n=12",
+        "n = 12"
+      ],
+      "explanation": "Penyelesaian persamaan 5n - 8 = 3n + 16 menghasilkan 2n = 24 sehingga n = 12 (lihat [[#8.1 Soal 1: Analisis Titik Potong Dua Fungsi (Persamaan Simultan)]]).",
+      "ref": "[[#8.1 Soal 1: Analisis Titik Potong Dua Fungsi (Persamaan Simultan)]]",
+      "verified": true
+    },
+    {
+      "id": "p01s01q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Dalam metodologi analisis algoritme bebas mesin, satuan teoretis baku yang dihitung untuk merepresentasikan waktu eksekusi tanpa memedulikan mikroprosesor fisik disebut operasi ...",
+      "answer": "operasi dasar",
+      "accepted": [
+        "operasi dasar",
+        "basic operation",
+        "dasar",
+        "operasi primitif"
+      ],
+      "explanation": "Operasi dasar (basic operation) adalah operasi yang paling dominan berkontribusi terhadap total waktu eksekusi program (lihat [[#1. Pengantar Analisis Algoritme dan Urgensi Efisiensi]]).",
+      "ref": "[[#1. Pengantar Analisis Algoritme dan Urgensi Efisiensi]]",
+      "verified": true
+    }
+  ]
+}

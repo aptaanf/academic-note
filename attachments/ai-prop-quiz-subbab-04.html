@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Interaktif Subbab 4: Logika Proposisi: Sintaks, Semantik & Aksiomatisasi Wumpus</title>
+<style>
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --border-color: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0284c7;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  body { background-color: var(--bg-color); color: var(--text-primary); padding: 16px; line-height: 1.5; font-size: 14px; }
+  .quiz-card { max-width: 800px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3); }
+  .header { padding: 18px 20px; background: rgba(30, 41, 59, 0.8); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .header h2 { font-size: 16px; font-weight: 600; color: var(--accent); }
+  .score-badge { background: #0369a1; color: #e0f2fe; padding: 4px 12px; border-radius: 9999px; font-weight: 600; font-size: 13px; border: 1px solid #38bdf8; }
+  .tabs { display: flex; background: #0f172a; border-bottom: 1px solid var(--border-color); }
+  .tab-btn { flex: 1; padding: 12px 16px; background: none; border: none; color: var(--text-secondary); font-weight: 600; cursor: pointer; transition: all 0.2s; font-size: 13px; text-align: center; }
+  .tab-btn.active { color: var(--accent); border-bottom: 2px solid var(--accent); background: rgba(56, 189, 248, 0.05); }
+  .tab-content { padding: 20px; display: none; }
+  .tab-content.active { display: block; }
+  .question-item { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--border-color); }
+  .question-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .q-text { font-size: 14px; font-weight: 500; margin-bottom: 12px; color: #f1f5f9; }
+  .q-text code { background: #0f172a; padding: 2px 6px; border-radius: 4px; color: #38bdf8; font-family: monospace; font-size: 13px; }
+  .options-group { display: flex; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .btn-opt { flex: 1; min-width: 120px; padding: 8px 16px; background: #334155; border: 1px solid #475569; color: var(--text-primary); border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+  .btn-opt:hover:not(:disabled) { background: #475569; }
+  .btn-opt.correct { background: rgba(34, 197, 94, 0.2) !important; border-color: var(--success) !important; color: #86efac !important; font-weight: 600; }
+  .btn-opt.wrong { background: rgba(239, 68, 68, 0.2) !important; border-color: var(--danger) !important; color: #fca5a5 !important; font-weight: 600; }
+  .input-group { display: flex; gap: 8px; margin-bottom: 10px; }
+  .text-input { flex: 1; padding: 8px 12px; background: #0f172a; border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-primary); font-size: 13px; }
+  .text-input:focus { outline: none; border-color: var(--accent); }
+  .btn-check { padding: 8px 16px; background: var(--accent); border: none; border-radius: 6px; color: #0f172a; font-weight: 600; cursor: pointer; font-size: 13px; transition: background 0.2s; }
+  .btn-check:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-check:disabled { opacity: 0.6; cursor: not-allowed; }
+  .feedback { padding: 10px 14px; border-radius: 6px; font-size: 12.5px; margin-top: 10px; display: none; line-height: 1.5; }
+  .feedback.show { display: block; }
+  .feedback.success { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); color: #86efac; }
+  .feedback.error { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; }
+  .actions-bar { padding: 14px 20px; background: #0f172a; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; }
+  .btn-reset { padding: 6px 14px; background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary); border-radius: 6px; cursor: pointer; font-size: 12px; }
+  .btn-reset:hover { color: var(--text-primary); border-color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="quiz-card">
+  <div class="header">
+    <h2>Subbab 4: Logika Proposisi: Sintaks, Semantik & Aksiomatisasi Wumpus</h2>
+    <div class="score-badge" id="score-display">Skor: 0 / 5</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">🔘 Benar / Salah (3 Soal)</button>
+    <button class="tab-btn" onclick="switchTab(1)">✏️ Isian Singkat (2 Soal)</button>
+  </div>
+  
+  <div class="tab-content active" id="tab-0">
+
+    <div class="question-item" id="item-tf_0">
+      <div class="q-text"><strong>1.</strong> Kalimat implikasi material (P ⇒ Q) bernilai False jika dan hanya jika P bernilai True dan Q bernilai False.</div>
+      <div class="options-group">
+        <button class="btn-opt" onclick="checkTF('tf_0', true, 'true')" id="btn-tf_0-true">Benar</button>
+        <button class="btn-opt" onclick="checkTF('tf_0', false, 'true')" id="btn-tf_0-false">Salah</button>
+      </div>
+      <div class="feedback" id="fb-tf_0">
+        <strong>Penjelasan:</strong> Tepat. Implikasi material hanya gagal ketika premis/anteseden benar tetapi konsekuen salah. Jika anteseden False, implikasi otomatis bernilai True.
+      </div>
+    </div>
+
+    <div class="question-item" id="item-tf_1">
+      <div class="q-text"><strong>2.</strong> Hukum ekuivalensi De Morgan menyatakan bahwa ¬(P ∨ Q) setara secara logis dengan (¬P ∨ ¬Q).</div>
+      <div class="options-group">
+        <button class="btn-opt" onclick="checkTF('tf_1', true, 'false')" id="btn-tf_1-true">Benar</button>
+        <button class="btn-opt" onclick="checkTF('tf_1', false, 'false')" id="btn-tf_1-false">Salah</button>
+      </div>
+      <div class="feedback" id="fb-tf_1">
+        <strong>Penjelasan:</strong> Salah. Hukum De Morgan yang benar menyatakan ¬(P ∨ Q) ≡ (¬P ∧ ¬Q). Perangkai disjungsi berubah menjadi konjungsi saat dinegasikan.
+      </div>
+    </div>
+
+    <div class="question-item" id="item-tf_2">
+      <div class="q-text"><strong>3.</strong> Aksioma formal sebab-akibat jurang di [1,1] dinyatakan secara presisi menggunakan perangkai bikondisional: B₁,₁ ⇔ (P₁,₂ ∨ P₂,₁).</div>
+      <div class="options-group">
+        <button class="btn-opt" onclick="checkTF('tf_2', true, 'true')" id="btn-tf_2-true">Benar</button>
+        <button class="btn-opt" onclick="checkTF('tf_2', false, 'true')" id="btn-tf_2-false">Salah</button>
+      </div>
+      <div class="feedback" id="fb-tf_2">
+        <strong>Penjelasan:</strong> Tepat. Bikondisional menjamin relasi dua arah: jika ada jurang di tetangga maka berangin, dan jika berangin maka pasti ada jurang di salah satu tetangga.
+      </div>
+    </div>
+  </div>
+  
+  <div class="tab-content" id="tab-1">
+
+    <div class="question-item" id="item-sa_0">
+      <div class="q-text"><strong>1.</strong> Sebuah kalimat atomik tunggal atau bentuk negasinya dalam kalkulus logika proposisi (contoh: P atau ¬P) diklasifikasikan sebagai sebuah ...</div>
+      <div class="input-group">
+        <input type="text" class="text-input" id="input-sa_0" placeholder="Ketik jawaban singkat..." onkeydown="if(event.key==='Enter') checkSA('sa_0', 'literal|literals')">
+        <button class="btn-check" id="btn-sa_0" onclick="checkSA('sa_0', 'literal|literals')">Periksa</button>
+      </div>
+      <div class="feedback" id="fb-sa_0">
+        <strong>Kunci Jawaban:</strong> <code>Literal</code><br>
+        <strong>Penjelasan:</strong> Literal adalah unit atomik klausa yang berwujud simbol proposisi positif atau ternegasi.
+      </div>
+    </div>
+
+    <div class="question-item" id="item-sa_1">
+      <div class="q-text"><strong>2.</strong> Hukum ekuivalensi logika yang menyatakan kesetaraan antara implikasi asli dengan kebalikan negasinya, yaitu (α ⇒ β) ≡ (¬β ⇒ ¬α), dinamakan hukum ...</div>
+      <div class="input-group">
+        <input type="text" class="text-input" id="input-sa_1" placeholder="Ketik jawaban singkat..." onkeydown="if(event.key==='Enter') checkSA('sa_1', 'kontraposisi|contraposition')">
+        <button class="btn-check" id="btn-sa_1" onclick="checkSA('sa_1', 'kontraposisi|contraposition')">Periksa</button>
+      </div>
+      <div class="feedback" id="fb-sa_1">
+        <strong>Kunci Jawaban:</strong> <code>Kontraposisi (Contraposition)</code><br>
+        <strong>Penjelasan:</strong> Hukum kontraposisi menjamin bahwa implikasi asli memiliki nilai kebenaran identik dengan negasi kebalikan anteseden dan konsekuennya.
+      </div>
+    </div>
+  </div>
+  
+  <div class="actions-bar">
+    <button class="btn-reset" onclick="resetQuiz()">Ulangi Kuis</button>
+  </div>
+</div>
+
+<script>
+  let scores = {};
+  
+  function switchTab(idx) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === idx));
+  }
+  
+  function updateScore() {
+    const total = Object.values(scores).filter(Boolean).length;
+    document.getElementById('score-display').textContent = `Skor: ${total} / 5`;
+  }
+  
+  function checkTF(id, userChoice, correctChoice) {
+    const isCorrect = (userChoice.toString() === correctChoice);
+    scores[id] = isCorrect;
+    
+    const btnTrue = document.getElementById(`btn-${id}-true`);
+    const btnFalse = document.getElementById(`btn-${id}-false`);
+    btnTrue.disabled = true;
+    btnFalse.disabled = true;
+    
+    if (correctChoice === 'true') {
+      btnTrue.classList.add('correct');
+      if (!isCorrect) btnFalse.classList.add('wrong');
+    } else {
+      btnFalse.classList.add('correct');
+      if (!isCorrect) btnTrue.classList.add('wrong');
+    }
+    
+    const fb = document.getElementById(`fb-${id}`);
+    fb.classList.add('show', isCorrect ? 'success' : 'error');
+    updateScore();
+  }
+  
+  function checkSA(id, keywordsStr) {
+    const input = document.getElementById(`input-${id}`);
+    const btn = document.getElementById(`btn-${id}`);
+    const val = input.value.trim().toLowerCase();
+    if (!val) return;
+    
+    const keywords = keywordsStr.toLowerCase().split('|');
+    const isCorrect = keywords.some(k => val.includes(k) || k.includes(val));
+    scores[id] = isCorrect;
+    
+    input.disabled = true;
+    btn.disabled = true;
+    
+    const fb = document.getElementById(`fb-${id}`);
+    fb.classList.add('show', isCorrect ? 'success' : 'error');
+    updateScore();
+  }
+  
+  function resetQuiz() {
+    scores = {};
+    document.querySelectorAll('.btn-opt').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('correct', 'wrong');
+    });
+    document.querySelectorAll('.text-input').forEach(i => {
+      i.disabled = false;
+      i.value = '';
+    });
+    document.querySelectorAll('.btn-check').forEach(b => b.disabled = false);
+    document.querySelectorAll('.feedback').forEach(f => {
+      f.classList.remove('show', 'success', 'error');
+    });
+    updateScore();
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 3,
+    "subbab": 6,
+    "judul": "Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer",
+    "heading_ref": "[[#6. Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer]]"
+  },
+  "questions": [
+    {
+      "id": "p03s06q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah urutan hierarki enam kelas fungsi asimtotik yang paling tepat dari yang paling mangkus (efisien) hingga yang paling tidak mangkus?",
+      "options": [
+        {
+          "text": "Konstan O(1) ≺ Logaritmik O(log n) ≺ Linier O(n) ≺ Linearitmik O(n log n) ≺ Kuadratik O(n²) ≺ Eksponensial O(2ⁿ)",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Konstan O(1) ≺ Linier O(n) ≺ Logaritmik O(log n) ≺ Kuadratik O(n²) ≺ Linearitmik O(n log n) ≺ Eksponensial O(2ⁿ)",
+          "correct": false,
+          "misconception": "Miskonsepsi: menempatkan linier sebelum logaritmik dan kuadratik sebelum linearitmik."
+        },
+        {
+          "text": "Logaritmik O(log n) ≺ Konstan O(1) ≺ Linier O(n) ≺ Linearitmik O(n log n) ≺ Eksponensial O(2ⁿ) ≺ Kuadratik O(n²)",
+          "correct": false,
+          "misconception": "Fungsi konstan selalu lebih mangkus daripada logaritma, dan kuadratik lebih cepat dari eksponensial."
+        },
+        {
+          "text": "Konstan O(1) ≺ Logaritmik O(log n) ≺ Linearitmik O(n log n) ≺ Linier O(n) ≺ Kuadratik O(n²) ≺ Eksponensial O(2ⁿ)",
+          "correct": false,
+          "misconception": "Tertukar urutan: fungsi linier O(n) bertumbuh lebih lambat daripada linearitmik O(n log n)."
+        }
+      ],
+      "explanation": "Urutan hierarki baku: O(1) ≺ O(log n) ≺ O(n) ≺ O(n log n) ≺ O(n²) ≺ O(2ⁿ) (lihat [[#6. Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer]]).",
+      "ref": "[[#6. Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer]]",
+      "verified": true
+    },
+    {
+      "id": "p03s06q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.4",
+      "stem": "Variasi perbandingan skala data LKP P3 Soal 4: Tiga algoritme P kubik O(n³), Q kuadratik O(n²), dan R linearitmik masing-masing menghabiskan 5 detik untuk n = 50 data. Berapakah waktu yang dihabiskan algoritme kubik P untuk memproses n = 5000 data?",
+      "options": [
+        {
+          "text": "Algoritme P menghabiskan waktu tepat 50.000 detik (setara sekitar 13,89 jam)",
+          "correct": false,
+          "misconception": "Menghitung pemangkatan kuadratik 100² * 5 detik alih-alih pemangkatan kubik 100³ * 5."
+        },
+        {
+          "text": "Algoritme P menghabiskan waktu tepat 5.000.000 detik (setara sekitar 57,87 hari)",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Algoritme P menghabiskan waktu tepat 500.000 detik (setara sekitar 5,78 hari)",
+          "correct": false,
+          "misconception": "Kesalahan aljabar pemangkatan: lupa mengalikan faktor 100 dengan dirinya sendiri tiga kali."
+        },
+        {
+          "text": "Algoritme P menghabiskan waktu tepat 25.000 detik (setara sekitar 6,94 jam)",
+          "correct": false,
+          "misconception": "Hanya mengalikan waktu awal 5 detik dengan 5000 tanpa memperhitungkan relasi kubik."
+        }
+      ],
+      "explanation": "Rasio n = 5000 / 50 = 100. Waktu bertambah 100³ = 1.000.000 kali lipat. Waktu total = 1.000.000 * 5 = 5.000.000 detik (lihat lembar kerja LKP P3 Soal 4).",
+      "ref": "[[#6. Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer]]",
+      "verified": true
+    },
+    {
+      "id": "p03s06q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Mengapa dalam komputasi praktis modern, algoritme dengan kompleksitas eksponensial O(2ⁿ) dikategorikan sebagai masalah yang tidak mangkus (intractable) untuk masukan n ≥ 100?",
+      "options": [
+        {
+          "text": "Karena seluruh memori RAM komputer di dunia secara otomatis meledak secara fisik jika mengeksekusi lebih dari dua pangkat tiga puluh instruksi biner.",
+          "correct": false,
+          "misconception": "Miskonsepsi fisis: algoritme tidak merusak fisik RAM melainkan runtime komputasi yang mustahil selesai."
+        },
+        {
+          "text": "Karena bahasa pemrograman tingkat tinggi menolak kompilasi loop eksponensial demi menjaga kepatuhan lisensi perangkat lunak terbuka.",
+          "correct": false,
+          "misconception": "Tidak ada batasan kompilator terhadap kompleksitas asimtotik fungsi algoritme."
+        },
+        {
+          "text": "Karena prosesor 64-bit hanya mampu merepresentasikan bilangan bulat hingga batas maksimal nilai seratus pada variabel counter perulangan.",
+          "correct": false,
+          "misconception": "Arsitektur 64-bit dapat menampung hingga 2⁶⁴-1, dan kendala eksponensial bukan pada counter."
+        },
+        {
+          "text": "Karena nilai 2¹⁰⁰ melampaui 10³⁰ operasi dan bahkan melebihi estimasi seluruh atom di alam semesta, sehingga tidak akan selesai dieksekusi dalam jutaan tahun.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Ledakan kombinatorial 2ⁿ untuk n >= 100 menghasilkan angka astronomis yang melampaui umur alam semesta (lihat [[#6. Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer]]).",
+      "ref": "[[#6. Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer]]",
+      "verified": true
+    },
+    {
+      "id": "p03s06q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.4",
+      "stem": "Berdasarkan perbandingan LKP P3 Soal 4 antara algoritme kubik P (5.000.000 s) dan kuadratik Q (50.000 s) pada n = 5000, berapakah rasio pelambatan waktu eksekusi TP(5000) / TQ(5000)?",
+      "answer": "100",
+      "accepted": [
+        "100",
+        "100 kali",
+        "100x"
+      ],
+      "explanation": "5.000.000 / 50.000 = 100 kali lebih lambat (lihat lembar kerja LKP P3 Soal 4).",
+      "ref": "[[#6. Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer]]",
+      "verified": true
+    },
+    {
+      "id": "p03s06q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Batas kelas kompleksitas waktu matematis yang memisahkan antara persoalan yang dapat diselesaikan secara mangkus (tractable) dan tidak mangkus (intractable) adalah kelas waktu berpangkat ...",
+      "answer": "polinomial",
+      "accepted": [
+        "polinomial",
+        "polynomial",
+        "waktu polinomial",
+        "P"
+      ],
+      "explanation": "Kelas waktu polinomial P = O(n^k) mendefinisikan batas efisiensi komputasi praktis menurut tesis Cobham-Edmonds (lihat [[#6. Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer]]).",
+      "ref": "[[#6. Hierarki Laju Pertumbuhan Enam Kelas Fungsi Populer]]",
+      "verified": true
+    }
+  ]
+}

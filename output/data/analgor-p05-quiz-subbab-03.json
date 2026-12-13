@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "pertemuan": 5,
+    "subbab": 3,
+    "judul": "Esensi Penyelesaian Rekurens Menuju Bentuk Tertutup (Closed-Form)",
+    "heading_ref": "[[#3. Esensi Penyelesaian Rekurens Menuju Bentuk Tertutup (Closed-Form)]]"
+  },
+  "questions": [
+    {
+      "id": "p05s03q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa penyajian kompleksitas dalam bentuk relasi rekurens seperti T(n) = 2T(n/2) + n belum dianggap sebagai kesimpulan akhir analisis algoritme?",
+      "options": [
+        {
+          "text": "Karena relasi rekurens dilarang oleh aturan penulisan jurnal ilmiah internasional ACM dan IEEE komputer.",
+          "correct": false,
+          "misconception": "Relasi rekurens tidak dilarang; ini adalah model matematis perantara."
+        },
+        {
+          "text": "Karena rumus rekursif tersebut hanya berlaku jika masukan n berupa bilangan prima yang habis dibagi oleh konstanta pembagi sistem.",
+          "correct": false,
+          "misconception": "Relasi rekurens berlaku untuk semua ukuran masukan n."
+        },
+        {
+          "text": "Karena bentuk rekursif tidak dapat dijalankan secara langsung oleh kompiler tanpa library matematika tambahan.",
+          "correct": false,
+          "misconception": "Analisis asimtotik adalah analisis matematis teoritis, bukan eksekusi compiler."
+        },
+        {
+          "text": "Karena T(n) masih didefinisikan secara rekursif terhadap dirinya sendiri, bukan sebagai bentuk tertutup (closed-form) fungsi n.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Relasi rekurens adalah definisi implisit karena T(n) didefinisikan memakai T(n/2). Analisis baru selesai ketika kita mendapatkan bentuk tertutup (closed-form), yaitu rumus eksplisit murni terhadap n yang bebas dari simbol T(...) (lihat [[#3.1 Relasi Rekurens Belum Menjawab Kompleksitas Asimtotik]]).",
+      "ref": "[[#3.1 Relasi Rekurens Belum Menjawab Kompleksitas Asimtotik]]",
+      "verified": true
+    },
+    {
+      "id": "p05s03q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian A no.2",
+      "stem": "Variasi LKP P5: Diberikan relasi rekurens T(n) = 3T(n/3) + n dengan kondisi basis T(1) = 1 untuk n = 3^k. Bagaimanakah bentuk tertutup eksplisit T(n) dan kelas kompleksitas asimtotiknya?",
+      "options": [
+        {
+          "text": "Bentuk tertutupnya adalah T(n) = n² + n dengan kelas kompleksitas waktu kuadratik Θ(n²).",
+          "correct": false,
+          "misconception": "Salah menurunkan deret rekurensi menjadi n^2."
+        },
+        {
+          "text": "Bentuk tertutupnya adalah T(n) = 3ⁿ + n dengan kelas kompleksitas waktu eksponensial Θ(3ⁿ).",
+          "correct": false,
+          "misconception": "Mengacaukan suku n log n dengan fungsi eksponensial 3^n."
+        },
+        {
+          "text": "Bentuk tertutupnya adalah T(n) = n log₃ n + n dengan kelas kompleksitas waktu linieritmik Θ(n log n).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Bentuk tertutupnya adalah T(n) = 3n - 2 dengan kelas kompleksitas waktu linier murni Θ(n).",
+          "correct": false,
+          "misconception": "Lupa mengalikan kedalaman pohon log3 n dengan biaya per level n."
+        }
+      ],
+      "explanation": "Pada setiap level pohon rekursi, total biaya adalah 3^j * (n / 3^j) = n. Karena kedalaman pohon adalah k = log₃ n, total biaya rekursif adalah k * n = n log₃ n. Ditambah biaya daun n * T(1) = n, diperoleh bentuk tertutup T(n) = n log₃ n + n ∈ Θ(n log n) (lihat [[#3.2 Menuju Bentuk Tertutup (Closed-Form Expression)]]).",
+      "ref": "[[#3.2 Menuju Bentuk Tertutup (Closed-Form Expression)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s03q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Manakah kekeliruan paling umum saat mahasiswa mencoba menyelesaikan relasi rekurens secara intuitif tanpa metode formal?",
+      "options": [
+        {
+          "text": "Menghitung biaya penggabungan f(n) secara berulang-ulang hingga melampaui jumlah total simpul pada pohon komputasi.",
+          "correct": false,
+          "misconception": "Beban lokal dihitung per simpul, bukan dilipatgandakan sembarangan."
+        },
+        {
+          "text": "Mengabaikan biaya penggabungan f(n) pada simpul internal dan hanya menghitung jumlah simpul daun pada basis rekursi saja.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Mengasumsikan bahwa pohon rekursi selalu memiliki kedalaman tak hingga untuk semua bilangan bulat positif.",
+          "correct": false,
+          "misconception": "Pohon rekursi selalu berhenti di basis n=1."
+        },
+        {
+          "text": "Mengubah basis rekursi T(1) = 1 menjadi nilai negatif untuk mempermudah eliminasi suku konstanta aljabar.",
+          "correct": false,
+          "misconception": "T(1) ditentukan oleh algoritme, bukan diubah menjadi negatif."
+        }
+      ],
+      "explanation": "Banyak pemula hanya fokus menghitung jumlah daun T(1) = n^(log_b a) dan lupa mengakumulasikan biaya operasi pemecahan/penggabungan f(n) di setiap level simpul internal. Padahal, pada banyak algoritme (seperti Merge Sort), biaya f(n) justru mendominasi atau setara dengan biaya daun (lihat [[#3.1 Relasi Rekurens Belum Menjawab Kompleksitas Asimtotik]]).",
+      "ref": "[[#3.1 Relasi Rekurens Belum Menjawab Kompleksitas Asimtotik]]",
+      "verified": true
+    },
+    {
+      "id": "p05s03q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian B no.2",
+      "stem": "Variasi LKP P5: Diberikan relasi rekurens T(n) = T(n - 1) + 2n dengan kondisi basis T(0) = 0. Berapakah nilai eksak dari T(10)?",
+      "answer": "110",
+      "accepted": [
+        "110",
+        "seratus sepuluh"
+      ],
+      "explanation": "T(n) = 2*(1 + 2 + ... + n) = 2 * n(n+1)/2 = n(n+1). Untuk n = 10, T(10) = 10 * 11 = 110.",
+      "ref": "[[#3.2 Menuju Bentuk Tertutup (Closed-Form Expression)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s03q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Sebutkan istilah matematis untuk formula fungsi T(n) yang tidak lagi memuat ekspresi rekursif terhadap dirinya sendiri dan hanya diekspresikan dalam operasi aljabar variabel n!",
+      "answer": "Bentuk tertutup",
+      "accepted": [
+        "Bentuk tertutup",
+        "Closed-form",
+        "Closed form",
+        "Bentuk eksplisit",
+        "Rumus tertutup",
+        "Closed form expression"
+      ],
+      "explanation": "Bentuk tertutup (closed-form expression) adalah ekspresi matematis yang dapat dievaluasi dalam sejumlah operasi berhingga tanpa memerlukan definisi rekursif (lihat [[#3.2 Menuju Bentuk Tertutup (Closed-Form Expression)]]).",
+      "ref": "[[#3.2 Menuju Bentuk Tertutup (Closed-Form Expression)]]",
+      "verified": true
+    }
+  ]
+}

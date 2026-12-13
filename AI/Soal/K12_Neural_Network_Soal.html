@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal K12 AI: Neural Network (Salinan UAS AI 2021)</title>
+<style>
+:root {
+  --bg-primary: var(--obsidian-bg, #1e1e2e);
+  --bg-secondary: #252538;
+  --bg-card: #2a2a40;
+  --bg-hover: #333350;
+  --text-primary: var(--obsidian-text, #cdd6f4);
+  --text-muted: #a6adc8;
+  --accent: #89b4fa;
+  --accent-strong: #74c7ec;
+  --success: #a6e3a1;
+  --success-bg: rgba(166, 227, 161, 0.12);
+  --warning: #f9e2af;
+  --warning-bg: rgba(249, 226, 175, 0.12);
+  --danger: #f38ba8;
+  --mauve: #cba6f7;
+  --border: var(--obsidian-border, #45475a);
+  --btn-text: #11111b;
+  --code-bg: #181825;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="light"] {
+  --bg-primary: #eff1f5;
+  --bg-secondary: #e6e9ef;
+  --bg-card: #ffffff;
+  --bg-hover: #dce0e8;
+  --text-primary: #4c4f69;
+  --text-muted: #6c6f85;
+  --accent: #1e66f5;
+  --accent-strong: #209fb5;
+  --success: #40a02b;
+  --success-bg: rgba(64, 160, 43, 0.10);
+  --warning: #df8e1d;
+  --warning-bg: rgba(223, 142, 29, 0.10);
+  --danger: #d20f39;
+  --mauve: #8839ef;
+  --border: #ccd0da;
+  --btn-text: #ffffff;
+  --code-bg: #f4f6fa;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 18px;
+  line-height: 1.65;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container { max-width: 900px; margin: 0 auto; }
+
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+
+.badge {
+  display: inline-block;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge.source { color: var(--mauve); border-color: var(--mauve); }
+.badge.format { color: var(--success); border-color: var(--success); }
+
+h1 { font-size: 1.35rem; margin-bottom: 4px; font-weight: 700; }
+p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+.theme-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 7px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.theme-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+
+.status-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status-left { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.status-pill {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+.status-pill.saved { color: var(--warning); border-color: var(--warning); background: var(--warning-bg); }
+.status-pill.opened { color: var(--success); border-color: var(--success); background: var(--success-bg); }
+
+.status-hint { font-size: 0.84rem; color: var(--text-muted); }
+
+.reset-btn {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.q-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--accent-strong);
+  border: 1px solid var(--border);
+}
+.q-tag.ref { color: var(--mauve); }
+
+.q-stem { font-size: 0.98rem; margin-bottom: 16px; }
+.q-stem .section-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+.q-stem p { margin-bottom: 8px; }
+
+.workspace-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
+textarea.essay-input {
+  width: 100%;
+  min-height: 190px;
+  background: var(--code-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+textarea.essay-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.action-row {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.primary-btn:hover { opacity: 0.9; }
+
+.feedback-box {
+  display: none;
+  margin-top: 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--success);
+  border-radius: 10px;
+  padding: 18px;
+}
+.feedback-box.visible { display: block; }
+
+.fb-header {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fb-block { margin-bottom: 16px; }
+.fb-block:last-child { margin-bottom: 0; }
+.fb-block h3 {
+  font-size: 0.95rem;
+  color: var(--accent-strong);
+  margin-bottom: 8px;
+}
+.fb-block p, .fb-block li { font-size: 0.92rem; }
+.fb-block ul, .fb-block ol { margin-left: 20px; margin-top: 6px; }
+.fb-block li { margin-bottom: 6px; }
+
+.svg-box {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 10px;
+  text-align: center;
+  overflow-x: auto;
+}
+.svg-box svg { max-width: 100%; height: auto; }
+
+pre.math-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  margin: 8px 0;
+  color: var(--text-primary);
+}
+
+table.rubric-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+table.rubric-table th, table.rubric-table td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+table.rubric-table th {
+  background: var(--bg-card);
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="badge-row">
+        <span class="badge">Kecerdasan Buatan (KOM321)</span>
+        <span class="badge">K12: Artificial Neural Network</span>
+        <span class="badge format">1 Soal Esai</span>
+        <span class="badge source">Salinan UAS AI 2021</span>
+      </div>
+      <h1>Evaluasi Bab K12: Konsep Dasar &amp; Arsitektur Neural Network</h1>
+      <p class="subtitle">Salinan langsung 1 soal esai dari arsip UAS sesuai Protokol 02 (1 Bab = 1 Soal Esai).</p>
+    </div>
+    <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">Mode Terang</button>
+  </header>
+
+  <div class="status-banner">
+    <div class="status-left">
+      <span class="status-pill" id="status-pill">Status: Belum Dijawab</span>
+      <span class="status-hint" id="status-hint">Uraikan prinsip kerja Neural Network beserta skema arsitekturnya sebelum membuka kunci.</span>
+    </div>
+    <button class="reset-btn" onclick="resetEssay()">Reset Jawaban</button>
+  </div>
+
+  <article class="question-card">
+    <div class="q-meta">
+      <span class="q-tag">Soal Esai Bab K12 (Utuh)</span>
+      <span class="q-tag ref">Sumber: UAS AI 2021.pdf &bull; Bagian Neural Network dan Deep Learning &bull; Soal No. 1</span>
+    </div>
+
+    <div class="q-stem">
+      <h2 class="section-title">Neural Network dan Deep Learning</h2>
+      <p><strong>1.</strong> Jelaskan ide yang mendasari algoritme Neural Network dan gambarkan arsitektur Neural Network!</p>
+    </div>
+
+    <label class="workspace-label" for="essay-draft">Draf Jawaban Esai Mandiri (Ide Dasar Algoritme &amp; Deskripsi/Sketsa Arsitektur):</label>
+    <textarea class="essay-input" id="essay-draft" placeholder="Tuliskan inspirasi biologis, formulasi neuron (bobot, bias, fungsi aktivasi), mekanisme Forward & Backward Propagation (Gradient Descent), serta lapisan-lapisan arsitektur MLP..."></textarea>
+
+    <div class="action-row">
+      <button class="primary-btn" id="toggle-key-btn" onclick="toggleAnswerKey()">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+    </div>
+
+    <div class="feedback-box" id="feedback-box">
+      <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Rubrik Pembahasan</h2>
+
+      <div class="fb-block">
+        <h3>1. Ide Dasar yang Mendasari Algoritme Neural Network</h3>
+        <ol>
+          <li><strong>Inspirasi Neurobiologis:</strong> Neural Network meniru cara kerja jaringan sel saraf otak manusia (<em>biological neurons</em>). Dendrit menerima sinyal masukan dari luar/neuron lain, sinapsis memberi bobot kekuatan sinyal, badan sel menjumlahkan sinyal terbobot ditambah bias, dan akson memancarkan sinyal keluar apabila melampaui ambang aktivasi.</li>
+          <li><strong>Komputasi Unit Neuron (Kombinasi Linier + Aktivasi Non-Linear):</strong> Setiap neuron buatan menghitung kombinasi linier masukan terbobot <code>z = &sum; w<sub>i</sub>x<sub>i</sub> + b</code> lalu meneruskannya ke <em>activation function</em> non-linear (seperti <code>Sigmoid</code>, <code>Tanh</code>, atau <code>ReLU</code>). Non-linearitas ini memungkinkan jaringan &ldquo;membengkokkan&rdquo; ruang fitur untuk memisahkan pola yang tidak terpisahkan secara linier (seperti masalah XOR).</li>
+          <li><strong>Pembelajaran Berbasis Koreksi Galat (<em>Forward &amp; Backward Propagation</em>):</strong>
+            <ul>
+              <li><em>Forward Propagation:</em> Data input dialirkan lapis demi lapis (<code>Input &rarr; Hidden &rarr; Output</code>) untuk menghasilkan prediksi awal.</li>
+              <li><em>Perhitungan Loss:</em> Selisih antara prediksi <code>y</code> dan label target <code>t</code> diukur dengan fungsi kerugian (misal MSE: <code>&frac12;(y &minus; t)<sup>2</sup></code>).</li>
+              <li><em>Backward Propagation &amp; Gradient Descent:</em> Galat dirambatkan mundur memakai <em>chain rule</em> untuk menghitung gradien <code>&part;Loss/&part;w</code>, lalu setiap bobot diperbarui ke arah penurunan gradien: <code>w &larr; w &minus; &eta;(&part;Loss/&part;w)</code> hingga batas keputusan (<em>decision boundary</em>) memisahkan kelas secara akurat.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="fb-block">
+        <h3>2. Arsitektur Neural Network (Multilayer Perceptron / MLP)</h3>
+        <p>Arsitektur standar Neural Network terdiri atas tiga komponen lapisan berurutan yang saling terhubung penuh (<em>fully connected</em>):</p>
+        <ul>
+          <li><strong>Input Layer:</strong> Menerima vektor fitur mentah (<code>x<sub>1</sub>, x<sub>2</sub>, &hellip;, x<sub>N</sub></code>).</li>
+          <li><strong>Hidden Layer(s):</strong> Satu atau lebih lapisan tersembunyi yang melakukan ekstraksi kombinasi fitur dan transformasi non-linear.</li>
+          <li><strong>Output Layer:</strong> Menghasilkan prediksi akhir (<code>y<sub>1</sub>, &hellip;, y<sub>M</sub></code>).</li>
+        </ul>
+        <div class="svg-box">
+          <svg viewBox="0 0 660 280" width="620" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+            <defs>
+              <marker id="nn-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+            </defs>
+            <!-- Layer Labels -->
+            <text x="90" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">Input Layer</text>
+            <text x="260" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Hidden Layer 1</text>
+            <text x="430" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Hidden Layer 2</text>
+            <text x="580" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#be123c">Output Layer</text>
+
+            <!-- Connections Input -> Hidden 1 -->
+            <g stroke="#94a3b8" stroke-width="1.3">
+              <line x1="112" y1="80" x2="238" y2="65"/><line x1="112" y1="80" x2="238" y2="125"/><line x1="112" y1="80" x2="238" y2="185"/><line x1="112" y1="80" x2="238" y2="245"/>
+              <line x1="112" y1="150" x2="238" y2="65"/><line x1="112" y1="150" x2="238" y2="125"/><line x1="112" y1="150" x2="238" y2="185"/><line x1="112" y1="150" x2="238" y2="245"/>
+              <line x1="112" y1="220" x2="238" y2="65"/><line x1="112" y1="220" x2="238" y2="125"/><line x1="112" y1="220" x2="238" y2="185"/><line x1="112" y1="220" x2="238" y2="245"/>
+
+              <!-- Connections Hidden 1 -> Hidden 2 -->
+              <line x1="282" y1="65" x2="408" y2="65"/><line x1="282" y1="65" x2="408" y2="125"/><line x1="282" y1="65" x2="408" y2="185"/><line x1="282" y1="65" x2="408" y2="245"/>
+              <line x1="282" y1="125" x2="408" y2="65"/><line x1="282" y1="125" x2="408" y2="125"/><line x1="282" y1="125" x2="408" y2="185"/><line x1="282" y1="125" x2="408" y2="245"/>
+              <line x1="282" y1="185" x2="408" y2="65"/><line x1="282" y1="185" x2="408" y2="125"/><line x1="282" y1="185" x2="408" y2="185"/><line x1="282" y1="185" x2="408" y2="245"/>
+              <line x1="282" y1="245" x2="408" y2="65"/><line x1="282" y1="245" x2="408" y2="125"/><line x1="282" y1="245" x2="408" y2="185"/><line x1="282" y1="245" x2="408" y2="245"/>
+
+              <!-- Connections Hidden 2 -> Output -->
+              <line x1="452" y1="65" x2="558" y2="115"/><line x1="452" y1="65" x2="558" y2="195"/>
+              <line x1="452" y1="125" x2="558" y2="115"/><line x1="452" y1="125" x2="558" y2="195"/>
+              <line x1="452" y1="185" x2="558" y2="115"/><line x1="452" y1="185" x2="558" y2="195"/>
+              <line x1="452" y1="245" x2="558" y2="115"/><line x1="452" y1="245" x2="558" y2="195"/>
+            </g>
+
+            <!-- Input Arrows & Nodes -->
+            <line x1="35" y1="80" x2="66" y2="80" stroke="#475569" stroke-width="1.8" marker-end="url(#nn-arr)"/>
+            <line x1="35" y1="150" x2="66" y2="150" stroke="#475569" stroke-width="1.8" marker-end="url(#nn-arr)"/>
+            <line x1="35" y1="220" x2="66" y2="220" stroke="#475569" stroke-width="1.8" marker-end="url(#nn-arr)"/>
+            <circle cx="90" cy="80" r="21" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="90" y="85" text-anchor="middle" font-size="13" font-weight="bold">x1</text>
+            <circle cx="90" cy="150" r="21" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="90" y="155" text-anchor="middle" font-size="13" font-weight="bold">x2</text>
+            <circle cx="90" cy="220" r="21" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="90" y="225" text-anchor="middle" font-size="13" font-weight="bold">x3</text>
+
+            <!-- Hidden Layer 1 Nodes -->
+            <circle cx="260" cy="65" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="260" y="70" text-anchor="middle" font-size="12" font-weight="bold">h1,1</text>
+            <circle cx="260" cy="125" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="260" y="130" text-anchor="middle" font-size="12" font-weight="bold">h1,2</text>
+            <circle cx="260" cy="185" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="260" y="190" text-anchor="middle" font-size="12" font-weight="bold">h1,3</text>
+            <circle cx="260" cy="245" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="260" y="250" text-anchor="middle" font-size="12" font-weight="bold">h1,4</text>
+
+            <!-- Hidden Layer 2 Nodes -->
+            <circle cx="430" cy="65" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="430" y="70" text-anchor="middle" font-size="12" font-weight="bold">h2,1</text>
+            <circle cx="430" cy="125" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="430" y="130" text-anchor="middle" font-size="12" font-weight="bold">h2,2</text>
+            <circle cx="430" cy="185" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="430" y="190" text-anchor="middle" font-size="12" font-weight="bold">h2,3</text>
+            <circle cx="430" cy="245" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="430" y="250" text-anchor="middle" font-size="12" font-weight="bold">h2,4</text>
+
+            <!-- Output Nodes & Arrows -->
+            <circle cx="580" cy="115" r="21" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+            <text x="580" y="120" text-anchor="middle" font-size="13" font-weight="bold">y1</text>
+            <circle cx="580" cy="195" r="21" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+            <text x="580" y="200" text-anchor="middle" font-size="13" font-weight="bold">y2</text>
+            <line x1="602" y1="115" x2="635" y2="115" stroke="#475569" stroke-width="1.8" marker-end="url(#nn-arr)"/>
+            <line x1="602" y1="195" x2="635" y2="195" stroke="#475569" stroke-width="1.8" marker-end="url(#nn-arr)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="fb-block">
+        <h3>Rubrik Penilaian Mandiri</h3>
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>Komponen Evaluasi</th>
+              <th>Bobot</th>
+              <th>Kriteria Kunci</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Inspirasi Biologis &amp; Model Neuron</td>
+              <td>30%</td>
+              <td>Menjelaskan analogi dendrit/sinapsis/akson ke masukan, bobot <code>w</code>, bias <code>b</code>, penjumlahan linier, dan fungsi aktivasi non-linear.</td>
+            </tr>
+            <tr>
+              <td>Mekanisme Pembelajaran (Forward &amp; Backprop)</td>
+              <td>35%</td>
+              <td>Menguraikan aliran <em>Forward Propagation</em>, perhitungan <em>Loss</em>, dan pembaruan bobot via <em>Backpropagation + Gradient Descent</em>.</td>
+            </tr>
+            <tr>
+              <td>Penggambaran Arsitektur Neural Network</td>
+              <td>35%</td>
+              <td>Menggambarkan dan melabeli <em>Input Layer</em>, <em>Hidden Layer(s)</em>, <em>Output Layer</em>, serta koneksi berarah berbobot antar-neuron.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script>
+const STORAGE_DRAFT_KEY = "k12-neural-network-essay-draft";
+const STORAGE_THEME_KEY = "k12-neural-network-soal-theme";
+let keyVisible = false;
+
+function initTheme() {
+  const saved = localStorage.getItem(STORAGE_THEME_KEY);
+  if (saved === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  if (isLight) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem(STORAGE_THEME_KEY, "dark");
+    document.getElementById("theme-toggle").textContent = "Mode Terang";
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem(STORAGE_THEME_KEY, "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function updateStatus() {
+  const draft = document.getElementById("essay-draft").value.trim();
+  const pill = document.getElementById("status-pill");
+  const hint = document.getElementById("status-hint");
+
+  pill.classList.remove("saved", "opened");
+  if (keyVisible) {
+    pill.textContent = "Status: Kunci Dibuka";
+    pill.classList.add("opened");
+    hint.textContent = "Bandingkan penjelasan dan diagram arsitektur Anda dengan kunci terverifikasi.";
+  } else if (draft.length > 0) {
+    pill.textContent = "Status: Draf Tersimpan";
+    pill.classList.add("saved");
+    hint.textContent = "Draf jawaban tersimpan otomatis di browser. Buka kunci jika sudah siap.";
+  } else {
+    pill.textContent = "Status: Belum Dijawab";
+    hint.textContent = "Uraikan prinsip kerja Neural Network beserta skema arsitekturnya sebelum membuka kunci.";
+  }
+}
+
+function toggleAnswerKey() {
+  keyVisible = !keyVisible;
+  const box = document.getElementById("feedback-box");
+  const btn = document.getElementById("toggle-key-btn");
+  box.classList.toggle("visible", keyVisible);
+  btn.textContent = keyVisible
+    ? "Sembunyikan Kunci & Rubrik Pembahasan"
+    : "Tampilkan Kunci & Rubrik Pembahasan";
+  updateStatus();
+}
+
+function resetEssay() {
+  document.getElementById("essay-draft").value = "";
+  localStorage.removeItem(STORAGE_DRAFT_KEY);
+  if (keyVisible) {
+    toggleAnswerKey();
+  } else {
+    updateStatus();
+  }
+}
+
+function initEssay() {
+  const textarea = document.getElementById("essay-draft");
+  const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEY);
+  if (savedDraft) {
+    textarea.value = savedDraft;
+  }
+  textarea.addEventListener("input", () => {
+    localStorage.setItem(STORAGE_DRAFT_KEY, textarea.value);
+    updateStatus();
+  });
+  updateStatus();
+}
+
+initTheme();
+initEssay();
+</script>
+</body>
+</html>

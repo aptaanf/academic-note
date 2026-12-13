@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 3,
+    "subbab": 4,
+    "judul": "Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris",
+    "heading_ref": "[[#4. Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris]]"
+  },
+  "questions": [
+    {
+      "id": "p03s04q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Dalam perulangan for (int i = 1; i <= n; i++), berapa kali header kondisi 'i <= n' dievaluasi selama keseluruhan eksekusi gelung?",
+      "options": [
+        {
+          "text": "Tepat dievaluasi sebanyak n kali karena tubuh perulangan hanya berjalan sejumlah n putaran.",
+          "correct": false,
+          "misconception": "Kondisi harus diuji sekali lagi saat bernilai false untuk menghentikan loop."
+        },
+        {
+          "text": "Tepat dievaluasi sebanyak n - 1 kali karena iterasi dimulai dari indeks bilangan bulat satu.",
+          "correct": false,
+          "misconception": "Indeks 1 hingga n berjalan n kali plus 1 kali uji false = n+1."
+        },
+        {
+          "text": "Tepat dievaluasi sebanyak n + 1 kali (n kali bernilai true dan 1 kali bernilai false saat terminasi).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Tepat dievaluasi sebanyak 2n kali karena prosesor memeriksa kondisi sebelum dan sesudah setiap baris.",
+          "correct": false,
+          "misconception": "Header diperiksa tepat satu kali per siklus putaran iterasi."
+        }
+      ],
+      "explanation": "Header loop dievaluasi n kali saat bernilai true dan 1 kali saat bernilai false (i = n+1), sehingga totalnya adalah n+1 kali (lihat [[#4. Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris]]).",
+      "ref": "[[#4. Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris]]",
+      "verified": true
+    },
+    {
+      "id": "p03s04q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.5",
+      "stem": "Variasi penelusuran kode LKP P3 Soal 5: Diberikan gelung int i = n; while(i > 1) { count++; i = i / 2; }. Jika n = 64, berapa kali tubuh perulangan while tersebut dieksekusi?",
+      "options": [
+        {
+          "text": "Tubuh perulangan dieksekusi tepat 7 kali",
+          "correct": false,
+          "misconception": "Lupa bahwa kondisi i > 1 berhenti saat i = 1 (tidak mengeksekusi saat i = 1)."
+        },
+        {
+          "text": "Tubuh perulangan dieksekusi tepat 6 kali",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Tubuh perulangan dieksekusi tepat 5 kali",
+          "correct": false,
+          "misconception": "Salah menghitung pembagian bertingkat: 64 -> 32 -> 16 -> 8 -> 4 -> 2 -> 1 (ada 6 langkah)."
+        },
+        {
+          "text": "Tubuh perulangan dieksekusi tepat 32 kali",
+          "correct": false,
+          "misconception": "Mengira loop membagi n menjadi n/2 langkah linier."
+        }
+      ],
+      "explanation": "Nilai i berturut-turut: 64 -> 32 -> 16 -> 8 -> 4 -> 2 -> 1 (berhenti). Jumlah eksekusi tubuh while adalah log₂(64) = 6 kali (lihat lembar kerja LKP P3 Soal 5).",
+      "ref": "[[#4. Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris]]",
+      "verified": true
+    },
+    {
+      "id": "p03s04q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Perhatikan potongan kode kalkulasi biaya berikut:\nint sum = 0;\nfor (int i = 1; i <= n; i++)\n    for (int j = 1; j <= n; j++)\n        sum += 1;\nBerapa total biaya eksak f(n) jika setiap evaluasi kondisi dihitung 1 satuan dan setiap operasi penambahan dihitung 1 satuan?",
+      "options": [
+        {
+          "text": "Fungsi biaya eksak adalah f(n) = n² satuan waktu komputasi secara menyeluruh.",
+          "correct": false,
+          "misconception": "Hanya menghitung tubuh loop terdalam dan mengabaikan evaluasi header kedua gelung."
+        },
+        {
+          "text": "Fungsi biaya eksak adalah f(n) = n³ + n² satuan waktu komputasi secara menyeluruh.",
+          "correct": false,
+          "misconception": "Struktur kode hanya dua tingkat (kuadratik), bukan tiga tingkat kubik."
+        },
+        {
+          "text": "Fungsi biaya eksak adalah f(n) = 3n² + 4n + 2 satuan waktu komputasi secara menyeluruh.",
+          "correct": false,
+          "misconception": "Salah menghitung kontribusi evaluasi kondisi gelung luar dan dalam."
+        },
+        {
+          "text": "Fungsi biaya eksak adalah f(n) = 2n² + 2n + 1 satuan waktu komputasi.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Loop luar dievaluasi (n+1) kali. Untuk setiap putaran luar, loop dalam dievaluasi (n+1) kali dan tubuh sum+=1 dieksekusi n kali (total 2n+1 per putaran luar). Total = (n+1) + n(2n+1) = n+1 + 2n² + n = 2n² + 2n + 1 (lihat [[#4. Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris]]).",
+      "ref": "[[#4. Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris]]",
+      "verified": true
+    },
+    {
+      "id": "p03s04q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.5",
+      "stem": "Berdasarkan penelusuran perulangan pembagian LKP P3, jika loop while(i > 1) { i /= 2; } dijalankan dengan masukan n = 256, berapakah jumlah putaran eksekusi tubuh while?",
+      "answer": "8",
+      "accepted": [
+        "8",
+        "8 kali",
+        "8 putaran"
+      ],
+      "explanation": "log₂(256) = 8 kali putaran pemotongan (lihat lembar kerja LKP P3 Soal 5).",
+      "ref": "[[#4. Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris]]",
+      "verified": true
+    },
+    {
+      "id": "p03s04q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Untuk gelung for (int i = 1; i <= n; i++), berapa kalikah instruksi pengujian kondisi terminasi bernilai false dieksekusi?",
+      "answer": "1",
+      "accepted": [
+        "1",
+        "1 kali",
+        "satu kali",
+        "sekali"
+      ],
+      "explanation": "Pengujian kondisi bernilai false dieksekusi tepat 1 kali pada akhir loop saat i = n + 1 (lihat [[#4. Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris]]).",
+      "ref": "[[#4. Kalkulasi Fungsi Biaya Eksak $f(n)$ Berbasis Eksekusi Baris demi Baris]]",
+      "verified": true
+    }
+  ]
+}

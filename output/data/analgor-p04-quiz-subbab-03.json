@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "pertemuan": 4,
+    "subbab": 3,
+    "judul": "Analisis Struktur Gelung Tunggal (Single Loop Analysis)",
+    "heading_ref": "[[#3. Analisis Struktur Gelung Tunggal (Single Loop Analysis)]]"
+  },
+  "questions": [
+    {
+      "id": "p04s03q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Bagaimana karakteristik kompleksitas waktu dari sebuah algoritme yang sama sekali tidak memiliki struktur gelung (misal hanya operasi penugasan dan pertukaran variabel)?",
+      "options": [
+        {
+          "text": "Kompleksitas waktunya selalu bernilai nol detik karena tidak ada instruksi perulangan yang diproses pada unit logika aritmetika prosesor.",
+          "correct": false,
+          "misconception": "Mengira algoritme tanpa gelung memiliki runtime nol."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(n) karena prosesor tetap harus membaca seluruh ukuran masukan n ke dalam register memori kerja.",
+          "correct": false,
+          "misconception": "Mencampuradukkan ukuran input dengan jumlah eksekusi instruksi."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(1) karena jumlah instruksi yang dieksekusi selalu konstan terlepas dari apakah n = 10 atau n = 10⁹.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kompleksitas waktunya adalah O(log n) karena eksekusi sekuensial memotong waktu proses menjadi fraksi logaritmik secara otomatis.",
+          "correct": false,
+          "misconception": "Mengaitkan struktur sekuensial dengan kompleksitas logaritmik tanpa dasar."
+        }
+      ],
+      "explanation": "Algoritme tanpa gelung hanya mengeksekusi sejumlah instruksi tetap (primitif) yang biayanya konstan c, sehingga waktu eksekusinya tidak bertumbuh seiring n dan berada di kelas Θ(1) (lihat [[#3.1 Algoritme Tanpa Gelung: Kompleksitas Waktu Konstan $\\Theta(1)$]]).",
+      "ref": "[[#3.1 Algoritme Tanpa Gelung: Kompleksitas Waktu Konstan $\\Theta(1)$]]",
+      "verified": true
+    },
+    {
+      "id": "p04s03q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian A no.6",
+      "stem": "Variasi LKP P4: Tinjau gelung tunggal berikut:\nfor (int i = 0; i < 6*n; i += 3) {\n    sum += A[i];\n}\nBerapakah total frekuensi eksekusi operasi 'sum += A[i]' dan kelas kompleksitasnya?",
+      "options": [
+        {
+          "text": "T(n) = 6n kali eksekusi, dengan kelas kompleksitas Θ(n²) karena batas perulangan mengandung perkalian koefisien dengan masukan n.",
+          "correct": false,
+          "misconception": "Mengira faktor perkalian 6*n menghasilkan n^2 dan lupa membagi dengan langkah step 3."
+        },
+        {
+          "text": "T(n) = 3n kali eksekusi, dengan kelas kompleksitas Θ(n log n) akibat efek lompatan indeks perulangan sebesar tiga langkah.",
+          "correct": false,
+          "misconception": "Mengira lompatan aritmetika += 3 menghasilkan kompleksitas n log n."
+        },
+        {
+          "text": "T(n) = 18n kali eksekusi, dengan kelas kompleksitas Θ(n) karena mengalikan batas atas 6n dengan langkah pertambahan perulangan 3.",
+          "correct": false,
+          "misconception": "Mengalikan batas atas dengan step alih-alih membaginya."
+        },
+        {
+          "text": "T(n) = 2n kali eksekusi, dengan kelas kompleksitas Θ(n) karena indeks melompat dengan langkah 3 konstan hingga batas 6n.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Iterasi berjalan dari 0 dengan pertambahan 3 hingga sebelum 6n. Jumlah iterasi adalah 6n / 3 = 2n kali. Karena laju pertumbuhannya linier terhadap n, kompleksitasnya adalah Θ(n) (lihat [[#3.2 Gelung Tunggal Linier: Kompleksitas Waktu $\\Theta(n)$]]).",
+      "ref": "[[#3.2 Gelung Tunggal Linier: Kompleksitas Waktu $\\Theta(n)$]]",
+      "verified": true
+    },
+    {
+      "id": "p04s03q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Tinjau gelung tunggal dengan decrement: 'for (int i = n; i > 0; i -= 4)'. Manakah miskonsepsi yang paling sering terjadi saat menganalisis kompleksitas gelung ini?",
+      "options": [
+        {
+          "text": "Mahasiswa mengira batas i > 0 menyebabkan gelung menjadi tak hingga karena variabel i tidak pernah mencapai nilai negatif.",
+          "correct": false,
+          "misconception": "Kondisi loop berhenti saat i <= 0, bukan tak hingga."
+        },
+        {
+          "text": "Mahasiswa mengira pengurangan i -= 4 menghasilkan kompleksitas logaritmik Θ(log n), padahal pengurangan aritmetika tetap menghasilkan Θ(n).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Mahasiswa mengira gelung tersebut berjalan dalam waktu kuadratik Θ(n²) karena dimulai dari nilai tertinggi masukan n.",
+          "correct": false,
+          "misconception": "Memulai dari n tidak menyebabkan kompleksitas kuadratik."
+        },
+        {
+          "text": "Mahasiswa mengira pembagian 4 membatalkan pengaruh n sehingga kompleksitasnya berubah menjadi konstan Θ(1) secara mutlak.",
+          "correct": false,
+          "misconception": "Langkah -4 tidak membatalkan n menjadi konstan."
+        }
+      ],
+      "explanation": "Pemula sering menyamakan decrement i -= 4 dengan pembagian i /= 4. Pengurangan i -= 4 adalah deret aritmetika berjarak 4 yang membutuhkan n/4 iterasi (tetap linier Θ(n)). Hanya pembagian (misal i /= 4) yang menghasilkan kompleksitas logaritmik Θ(log n) (lihat [[#3.2 Gelung Tunggal Linier: Kompleksitas Waktu $\\Theta(n)$]]).",
+      "ref": "[[#3.2 Gelung Tunggal Linier: Kompleksitas Waktu $\\Theta(n)$]]",
+      "verified": true
+    },
+    {
+      "id": "p04s03q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian A no.6",
+      "stem": "Variasi LKP P4: Tinjau potongan kode berikut:\nint total = 0;\nfor (int i = 0; i < 4*n; i += 4) {\n    total += i;\n}\nJika diberikan ukuran masukan n = 45, berapakah jumlah tepat eksekusi pernyataan 'total += i'?",
+      "answer": "45",
+      "accepted": [
+        "45",
+        "empat puluh lima"
+      ],
+      "explanation": "Batas atas adalah 4*n = 4*45 = 180. Indeks berjalan dari 0 dengan penambahan 4: 0, 4, 8, ..., 176. Jumlah eksekusi tepat adalah 180 / 4 = 45 kali.",
+      "ref": "[[#3.2 Gelung Tunggal Linier: Kompleksitas Waktu $\\Theta(n)$]]",
+      "verified": true
+    },
+    {
+      "id": "p04s03q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Sebuah gelung tunggal berulang n kali ('for i = 0 to n-1'). Di dalam setiap iterasinya, gelung tersebut memanggil algoritme Binary Search pada array berukuran n. Tentukan kelas kompleksitas Big-Theta total dari algoritme ini!",
+      "answer": "Θ(n log n)",
+      "accepted": [
+        "Θ(n log n)",
+        "O(n log n)",
+        "theta(n log n)",
+        "n log n",
+        "Θ(nlogn)",
+        "O(nlogn)",
+        "theta(nlogn)",
+        "nlogn"
+      ],
+      "explanation": "Gelung luar berjalan n kali dan setiap putarannya mengeksekusi operasi berbiaya Θ(log n). Berdasarkan aturan perkalian sederhana, total waktu eksekusi adalah n * Θ(log n) = Θ(n log n) (lihat [[#3.2 Gelung Tunggal Linier: Kompleksitas Waktu $\\Theta(n)$]]).",
+      "ref": "[[#3.2 Gelung Tunggal Linier: Kompleksitas Waktu $\\Theta(n)$]]",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal K10 AI: Bayesian Network (Salinan UAS AI 2021)</title>
+<style>
+:root {
+  --bg-primary: var(--obsidian-bg, #1e1e2e);
+  --bg-secondary: #252538;
+  --bg-card: #2a2a40;
+  --bg-hover: #333350;
+  --text-primary: var(--obsidian-text, #cdd6f4);
+  --text-muted: #a6adc8;
+  --accent: #89b4fa;
+  --accent-strong: #74c7ec;
+  --success: #a6e3a1;
+  --success-bg: rgba(166, 227, 161, 0.12);
+  --warning: #f9e2af;
+  --warning-bg: rgba(249, 226, 175, 0.12);
+  --danger: #f38ba8;
+  --mauve: #cba6f7;
+  --border: var(--obsidian-border, #45475a);
+  --btn-text: #11111b;
+  --code-bg: #181825;
+  --svg-bg: #ffffff;
+  --svg-ink: #111827;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="light"] {
+  --bg-primary: #eff1f5;
+  --bg-secondary: #e6e9ef;
+  --bg-card: #ffffff;
+  --bg-hover: #dce0e8;
+  --text-primary: #4c4f69;
+  --text-muted: #6c6f85;
+  --accent: #1e66f5;
+  --accent-strong: #209fb5;
+  --success: #40a02b;
+  --success-bg: rgba(64, 160, 43, 0.10);
+  --warning: #df8e1d;
+  --warning-bg: rgba(223, 142, 29, 0.10);
+  --danger: #d20f39;
+  --mauve: #8839ef;
+  --border: #ccd0da;
+  --btn-text: #ffffff;
+  --code-bg: #f4f6fa;
+  --svg-bg: #ffffff;
+  --svg-ink: #111827;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 18px;
+  line-height: 1.65;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container { max-width: 920px; margin: 0 auto; }
+
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+
+.badge {
+  display: inline-block;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge.source { color: var(--mauve); border-color: var(--mauve); }
+.badge.format { color: var(--success); border-color: var(--success); }
+
+h1 { font-size: 1.35rem; margin-bottom: 4px; font-weight: 700; }
+p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+.theme-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 7px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.theme-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+
+.status-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status-left { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.status-pill {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+.status-pill.saved { color: var(--warning); border-color: var(--warning); background: var(--warning-bg); }
+.status-pill.opened { color: var(--success); border-color: var(--success); background: var(--success-bg); }
+
+.status-hint { font-size: 0.84rem; color: var(--text-muted); }
+
+.reset-btn {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.q-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--accent-strong);
+  border: 1px solid var(--border);
+}
+.q-tag.ref { color: var(--mauve); }
+
+.q-stem { font-size: 0.98rem; }
+.q-stem .section-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+.q-stem p { margin-bottom: 10px; }
+
+.diagram-frame {
+  background: var(--svg-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0 16px;
+  overflow-x: auto;
+  text-align: center;
+}
+.diagram-frame svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.subq-list {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.subq-list p { margin-bottom: 6px; }
+.subq-list p:last-child { margin-bottom: 0; }
+
+.workspace-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
+textarea.essay-input {
+  width: 100%;
+  min-height: 200px;
+  background: var(--code-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+textarea.essay-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.action-row {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.primary-btn:hover { opacity: 0.9; }
+
+.feedback-box {
+  display: none;
+  margin-top: 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--success);
+  border-radius: 10px;
+  padding: 18px;
+}
+.feedback-box.visible { display: block; }
+
+.fb-header {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fb-block { margin-bottom: 16px; }
+.fb-block:last-child { margin-bottom: 0; }
+.fb-block h3 {
+  font-size: 0.95rem;
+  color: var(--accent-strong);
+  margin-bottom: 8px;
+}
+.fb-block p, .fb-block li { font-size: 0.92rem; }
+.fb-block ul, .fb-block ol { margin-left: 20px; margin-top: 6px; }
+.fb-block li { margin-bottom: 6px; }
+
+pre.math-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  margin: 8px 0;
+  color: var(--text-primary);
+}
+
+table.rubric-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+table.rubric-table th, table.rubric-table td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+table.rubric-table th {
+  background: var(--bg-card);
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="badge-row">
+        <span class="badge">Kecerdasan Buatan (KOM321)</span>
+        <span class="badge">K10: Bayesian Network</span>
+        <span class="badge format">1 Soal Esai</span>
+        <span class="badge source">Salinan UAS AI 2021</span>
+      </div>
+      <h1>Evaluasi Bab K10: Inferensi pada Bayesian Network</h1>
+      <p class="subtitle">Salinan langsung 1 soal esai dari arsip UAS sesuai Protokol 02 (1 Bab = 1 Soal Esai).</p>
+    </div>
+    <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">Mode Terang</button>
+  </header>
+
+  <div class="status-banner">
+    <div class="status-left">
+      <span class="status-pill" id="status-pill">Status: Belum Dijawab</span>
+      <span class="status-hint" id="status-hint">Hitung marginalisasi dan probabilitas bersyarat untuk poin a&ndash;d sebelum membuka kunci.</span>
+    </div>
+    <button class="reset-btn" onclick="resetEssay()">Reset Jawaban</button>
+  </div>
+
+  <article class="question-card">
+    <div class="q-meta">
+      <span class="q-tag">Soal Esai Bab K10 (Utuh Poin a&ndash;d)</span>
+      <span class="q-tag ref">Sumber: UAS AI 2021.pdf &bull; Bagian BAYESIAN NETWORK &bull; Soal No. 4</span>
+    </div>
+
+    <div class="q-stem">
+      <h2 class="section-title">BAYESIAN NETWORK</h2>
+      <p><strong>4.</strong> Perhatikan gambar berikut ini:</p>
+
+      <div class="diagram-frame" role="img" aria-label="Bayesian Network Exercise, Diet, Heart Disease, Heartburn, Blood Pressure, dan Chest Pain beserta CPT lengkap">
+        <svg viewBox="0 0 820 560" width="760" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" fill="#111827">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827" />
+            </marker>
+          </defs>
+
+          <!-- Top CPT: Exercise -->
+          <rect x="145" y="18" width="110" height="46" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
+          <line x1="145" y1="41" x2="255" y2="41" stroke="#111827" stroke-width="1.2" />
+          <text x="200" y="34" text-anchor="middle" font-size="14">E=Yes</text>
+          <text x="200" y="59" text-anchor="middle" font-size="14">0.7</text>
+
+          <!-- Top CPT: Diet -->
+          <rect x="465" y="18" width="120" height="46" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
+          <line x1="465" y1="41" x2="585" y2="41" stroke="#111827" stroke-width="1.2" />
+          <text x="525" y="34" text-anchor="middle" font-size="14">D=Healthy</text>
+          <text x="525" y="59" text-anchor="middle" font-size="14">0.25</text>
+
+          <!-- Node: Exercise -->
+          <ellipse cx="200" cy="105" rx="68" ry="28" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <text x="200" y="110" text-anchor="middle" font-size="16">Exercise</text>
+
+          <!-- Node: Diet -->
+          <ellipse cx="525" cy="105" rx="68" ry="28" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <text x="525" y="110" text-anchor="middle" font-size="16">Diet</text>
+
+          <!-- Node: Heart Disease -->
+          <ellipse cx="375" cy="245" rx="68" ry="34" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <text x="375" y="241" text-anchor="middle" font-size="16">Heart</text>
+          <text x="375" y="261" text-anchor="middle" font-size="16">Disease</text>
+
+          <!-- Node: Heartburn -->
+          <ellipse cx="640" cy="245" rx="74" ry="28" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <text x="640" y="250" text-anchor="middle" font-size="16">Heartburn</text>
+
+          <!-- Node: Blood Pressure -->
+          <ellipse cx="235" cy="435" rx="68" ry="34" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <text x="235" y="431" text-anchor="middle" font-size="16">Blood</text>
+          <text x="235" y="451" text-anchor="middle" font-size="16">Pressure</text>
+
+          <!-- Node: Chest Pain -->
+          <ellipse cx="525" cy="435" rx="68" ry="34" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <text x="525" y="431" text-anchor="middle" font-size="16">Chest</text>
+          <text x="525" y="451" text-anchor="middle" font-size="16">Pain</text>
+
+          <!-- Directed Edges -->
+          <line x1="226" y1="131" x2="345" y2="213" stroke="#111827" stroke-width="2.4" marker-end="url(#arrow)" />
+          <line x1="498" y1="131" x2="404" y2="213" stroke="#111827" stroke-width="2.4" marker-end="url(#arrow)" />
+          <line x1="552" y1="131" x2="625" y2="216" stroke="#111827" stroke-width="2.4" marker-end="url(#arrow)" />
+          <line x1="346" y1="276" x2="255" y2="402" stroke="#111827" stroke-width="2.4" marker-end="url(#arrow)" />
+          <line x1="404" y1="276" x2="504" y2="402" stroke="#111827" stroke-width="2.4" marker-end="url(#arrow)" />
+          <line x1="628" y1="273" x2="546" y2="402" stroke="#111827" stroke-width="2.4" marker-end="url(#arrow)" />
+
+          <!-- CPT: Heart Disease -->
+          <rect x="20" y="168" width="210" height="192" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
+          <line x1="150" y1="168" x2="150" y2="360" stroke="#111827" stroke-width="1.2" />
+          <line x1="20" y1="196" x2="230" y2="196" stroke="#111827" stroke-width="1.2" />
+          <line x1="20" y1="237" x2="230" y2="237" stroke="#111827" stroke-width="1.2" />
+          <line x1="20" y1="278" x2="230" y2="278" stroke="#111827" stroke-width="1.2" />
+          <line x1="20" y1="319" x2="230" y2="319" stroke="#111827" stroke-width="1.2" />
+          <text x="190" y="187" text-anchor="middle" font-size="13.5">HD=Yes</text>
+          <text x="28" y="213" font-size="13">E=Yes</text>
+          <text x="28" y="229" font-size="13">D=Healthy</text>
+          <text x="190" y="222" text-anchor="middle" font-size="14">0.25</text>
+          <text x="28" y="254" font-size="13">E=Yes</text>
+          <text x="28" y="270" font-size="13">D=Unhealthy</text>
+          <text x="190" y="263" text-anchor="middle" font-size="14">0.45</text>
+          <text x="28" y="295" font-size="13">E=No</text>
+          <text x="28" y="311" font-size="13">D=Healthy</text>
+          <text x="190" y="304" text-anchor="middle" font-size="14">0.55</text>
+          <text x="28" y="336" font-size="13">E=No</text>
+          <text x="28" y="352" font-size="13">D=Unhealthy</text>
+          <text x="190" y="345" text-anchor="middle" font-size="14">0.75</text>
+
+          <!-- CPT: Heartburn -->
+          <rect x="598" y="120" width="204" height="72" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
+          <line x1="722" y1="120" x2="722" y2="192" stroke="#111827" stroke-width="1.2" />
+          <line x1="598" y1="144" x2="802" y2="144" stroke="#111827" stroke-width="1.2" />
+          <line x1="598" y1="168" x2="802" y2="168" stroke="#111827" stroke-width="1.2" />
+          <text x="762" y="137" text-anchor="middle" font-size="13.5">H =Yes</text>
+          <text x="606" y="161" font-size="13">D=Healthy</text>
+          <text x="762" y="161" text-anchor="middle" font-size="14">0.2</text>
+          <text x="606" y="185" font-size="13">D=Unhealthy</text>
+          <text x="762" y="185" text-anchor="middle" font-size="14">0.85</text>
+
+          <!-- CPT: Blood Pressure -->
+          <rect x="20" y="425" width="154" height="72" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
+          <line x1="100" y1="425" x2="100" y2="497" stroke="#111827" stroke-width="1.2" />
+          <line x1="20" y1="449" x2="174" y2="449" stroke="#111827" stroke-width="1.2" />
+          <line x1="20" y1="473" x2="174" y2="473" stroke="#111827" stroke-width="1.2" />
+          <text x="137" y="442" text-anchor="middle" font-size="13">BP=High</text>
+          <text x="27" y="466" font-size="13">HD=Yes</text>
+          <text x="137" y="466" text-anchor="middle" font-size="14">0.85</text>
+          <text x="27" y="490" font-size="13">HD=No</text>
+          <text x="137" y="490" text-anchor="middle" font-size="14">0.2</text>
+
+          <!-- CPT: Chest Pain -->
+          <rect x="615" y="348" width="185" height="192" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
+          <line x1="720" y1="348" x2="720" y2="540" stroke="#111827" stroke-width="1.2" />
+          <line x1="615" y1="376" x2="800" y2="376" stroke="#111827" stroke-width="1.2" />
+          <line x1="615" y1="417" x2="800" y2="417" stroke="#111827" stroke-width="1.2" />
+          <line x1="615" y1="458" x2="800" y2="458" stroke="#111827" stroke-width="1.2" />
+          <line x1="615" y1="499" x2="800" y2="499" stroke="#111827" stroke-width="1.2" />
+          <text x="760" y="367" text-anchor="middle" font-size="13.5">CP=Yes</text>
+          <text x="623" y="393" font-size="13">HD=Yes</text>
+          <text x="623" y="409" font-size="13">Hb=Yes</text>
+          <text x="760" y="402" text-anchor="middle" font-size="14">0.8</text>
+          <text x="623" y="434" font-size="13">HD=Yes</text>
+          <text x="623" y="450" font-size="13">Hb=No</text>
+          <text x="760" y="443" text-anchor="middle" font-size="14">0.6</text>
+          <text x="623" y="475" font-size="13">HD=No</text>
+          <text x="623" y="491" font-size="13">Hb=Yes</text>
+          <text x="760" y="484" text-anchor="middle" font-size="14">0.4</text>
+          <text x="623" y="516" font-size="13">HD=No</text>
+          <text x="623" y="532" font-size="13">Hb=No</text>
+          <text x="760" y="525" text-anchor="middle" font-size="14">0.1</text>
+        </svg>
+      </div>
+
+      <div class="subq-list">
+        <p><strong>a.</strong> Berapa peluang terkena Heart Disease (HD) setelah diketahui dia melakukan diet (D)?</p>
+        <p><strong>b.</strong> Berapa peluang dia melakukan Exercise (E) jika diketahui dia telah melakukan Diet (D)</p>
+        <p><strong>c.</strong> Berapa peluang menderita Blood Pressure (BP) setelah diketahui melakukan diet (D) dan Exercise (E)?</p>
+        <p><strong>d.</strong> Berapa pelulang terkena Chest Pain (CP) setelah diketahui dia tidak melakukan Exercise dan tidak melakukan diet sehat?</p>
+      </div>
+    </div>
+
+    <label class="workspace-label" for="essay-draft">Draf Jawaban Esai Mandiri (Poin a, b, c, dan d):</label>
+    <textarea class="essay-input" id="essay-draft" placeholder="Tuliskan rumus marginalisasi, identifikasi independensi graf, dan perhitungan lengkap poin a–d di sini..."></textarea>
+
+    <div class="action-row">
+      <button class="primary-btn" id="toggle-key-btn" onclick="toggleAnswerKey()">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+    </div>
+
+    <div class="feedback-box" id="feedback-box">
+      <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Rubrik Pembahasan</h2>
+
+      <div class="fb-block">
+        <h3>Konvensi Variabel dari CPT Jaringan</h3>
+        <ul>
+          <li><code>E=Yes</code> (melakukan Exercise) = <code>0,7</code> &rArr; <code>E=No</code> = <code>0,3</code>.</li>
+          <li><code>D=Healthy</code> (melakukan diet sehat) = <code>0,25</code> &rArr; <code>D=Unhealthy</code> (tidak melakukan diet sehat) = <code>0,75</code>.</li>
+          <li><code>H</code> / <code>Hb</code> menyatakan <em>Heartburn</em>; <code>HD</code> = <em>Heart Disease</em>; <code>BP</code> = <em>Blood Pressure</em> (High); <code>CP</code> = <em>Chest Pain</em>.</li>
+        </ul>
+      </div>
+
+      <div class="fb-block">
+        <h3>a. Peluang Heart Disease (HD=Yes) Diketahui Diet Sehat (D=Healthy)</h3>
+        <p>Karena <code>Exercise</code> (<em>E</em>) dan <code>Diet</code> (<em>D</em>) adalah simpul akar yang independen secara marjinal (<code>P(E | D) = P(E)</code>), maka kita memarginalisasikan <em>E</em>:</p>
+        <pre class="math-block">P(HD=Yes | D=Healthy)
+  = P(HD=Yes | E=Yes, D=Healthy) &times; P(E=Yes)
+    + P(HD=Yes | E=No, D=Healthy) &times; P(E=No)
+  = (0,25 &times; 0,7) + (0,55 &times; 0,3)
+  = 0,175 + 0,165
+  = 0,34</pre>
+      </div>
+
+      <div class="fb-block">
+        <h3>b. Peluang Exercise (E=Yes) Diketahui Diet Sehat (D=Healthy)</h3>
+        <p>Pada struktur graf konvergen <code>Exercise &rarr; Heart Disease &larr; Diet</code>, simpul tengah <code>Heart Disease</code> (dan keturunannya) <strong>tidak diamati</strong>. Oleh sebab itu, <code>Exercise</code> dan <code>Diet</code> saling bebas secara marjinal (<em>E &perp; D</em>):</p>
+        <pre class="math-block">P(E=Yes | D=Healthy) = P(E=Yes) = 0,7</pre>
+      </div>
+
+      <div class="fb-block">
+        <h3>c. Peluang Blood Pressure (BP=High) Diketahui D=Healthy dan E=Yes</h3>
+        <p>Berdasarkan asumsi Markov, <code>Blood Pressure</code> hanya bergantung langsung pada <code>Heart Disease</code>. Dari CPT <code>HD</code> untuk <code>E=Yes, D=Healthy</code> diperoleh <code>P(HD=Yes | E=Yes, D=Healthy) = 0,25</code> dan komplemennya <code>P(HD=No | E=Yes, D=Healthy) = 0,75</code>:</p>
+        <pre class="math-block">P(BP=High | D=Healthy, E=Yes)
+  = P(BP=High | HD=Yes) &times; P(HD=Yes | E=Yes, D=Healthy)
+    + P(BP=High | HD=No) &times; P(HD=No | E=Yes, D=Healthy)
+  = (0,85 &times; 0,25) + (0,20 &times; 0,75)
+  = 0,2125 + 0,15
+  = 0,3625</pre>
+      </div>
+
+      <div class="fb-block">
+        <h3>d. Peluang Chest Pain (CP=Yes) Diketahui E=No dan D=Unhealthy</h3>
+        <p>Diberikan <code>E=No</code> dan <code>D=Unhealthy</code>, induk dari <code>Chest Pain</code> yakni <code>HD</code> dan <code>Hb</code> bersifat independen bersyarat (koneksi <em>diverging</em> pada <code>D</code> memblokir jalur <code>HD &larr; D &rarr; Hb</code> saat <code>D</code> diketahui):</p>
+        <pre class="math-block">&bull; P(HD=Yes | E=No, D=Unhealthy) = 0,75  &rArr;  P(HD=No | E=No, D=Unhealthy) = 0,25
+&bull; P(Hb=Yes | D=Unhealthy)      = 0,85  &rArr;  P(Hb=No | D=Unhealthy)      = 0,15
+
+P(CP=Yes | E=No, D=Unhealthy)
+  = P(CP=Yes | HD=Yes, Hb=Yes) &times; P(HD=Yes | E=No, D=Un) &times; P(Hb=Yes | D=Un)
+  + P(CP=Yes | HD=Yes, Hb=No)  &times; P(HD=Yes | E=No, D=Un) &times; P(Hb=No  | D=Un)
+  + P(CP=Yes | HD=No,  Hb=Yes) &times; P(HD=No  | E=No, D=Un) &times; P(Hb=Yes | D=Un)
+  + P(CP=Yes | HD=No,  Hb=No)  &times; P(HD=No  | E=No, D=Un) &times; P(Hb=No  | D=Un)
+  = (0,8 &times; 0,75 &times; 0,85) + (0,6 &times; 0,75 &times; 0,15)
+    + (0,4 &times; 0,25 &times; 0,85) + (0,1 &times; 0,25 &times; 0,15)
+  = 0,5100 + 0,0675 + 0,0850 + 0,00375
+  = 0,66625</pre>
+      </div>
+
+      <div class="fb-block">
+        <h3>Rubrik Penilaian Mandiri</h3>
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>Komponen Evaluasi</th>
+              <th>Bobot</th>
+              <th>Kriteria Kunci</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Poin a: <code>P(HD=Yes | D=Healthy)</code></td>
+              <td>25%</td>
+              <td>Melakukan marginalisasi atas <code>E=Yes</code> (0,7) dan <code>E=No</code> (0,3) sehingga diperoleh <code>0,34</code>.</td>
+            </tr>
+            <tr>
+              <td>Poin b: <code>P(E=Yes | D=Healthy)</code></td>
+              <td>20%</td>
+              <td>Mengidentifikasi independensi marjinal (kolider <code>HD</code> tak diamati) sehingga nilainya tetap <code>0,7</code>.</td>
+            </tr>
+            <tr>
+              <td>Poin c: <code>P(BP=High | D=Healthy, E=Yes)</code></td>
+              <td>25%</td>
+              <td>Menggunakan distribusi <code>HD</code> pada kondisi <code>(E=Yes, D=Healthy)</code> (0,25 vs 0,75) untuk menghasilkan <code>0,3625</code>.</td>
+            </tr>
+            <tr>
+              <td>Poin d: <code>P(CP=Yes | E=No, D=Unhealthy)</code></td>
+              <td>30%</td>
+              <td>Menjumlahkan keempat kombinasi kondisi <code>(HD, Hb)</code> secara lengkap hingga menghasilkan <code>0,66625</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script>
+const STORAGE_DRAFT_KEY = "k10-bayesian-network-essay-draft";
+const STORAGE_THEME_KEY = "k10-bayesian-network-soal-theme";
+let keyVisible = false;
+
+function initTheme() {
+  const saved = localStorage.getItem(STORAGE_THEME_KEY);
+  if (saved === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  if (isLight) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem(STORAGE_THEME_KEY, "dark");
+    document.getElementById("theme-toggle").textContent = "Mode Terang";
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem(STORAGE_THEME_KEY, "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function updateStatus() {
+  const draft = document.getElementById("essay-draft").value.trim();
+  const pill = document.getElementById("status-pill");
+  const hint = document.getElementById("status-hint");
+
+  pill.classList.remove("saved", "opened");
+  if (keyVisible) {
+    pill.textContent = "Status: Kunci Dibuka";
+    pill.classList.add("opened");
+    hint.textContent = "Bandingkan perhitungan Anda dengan kunci terverifikasi dan rubrik di bawah.";
+  } else if (draft.length > 0) {
+    pill.textContent = "Status: Draf Tersimpan";
+    pill.classList.add("saved");
+    hint.textContent = "Draf jawaban tersimpan otomatis di browser. Buka kunci jika sudah siap.";
+  } else {
+    pill.textContent = "Status: Belum Dijawab";
+    hint.textContent = "Hitung marginalisasi dan probabilitas bersyarat untuk poin a–d sebelum membuka kunci.";
+  }
+}
+
+function toggleAnswerKey() {
+  keyVisible = !keyVisible;
+  const box = document.getElementById("feedback-box");
+  const btn = document.getElementById("toggle-key-btn");
+  box.classList.toggle("visible", keyVisible);
+  btn.textContent = keyVisible
+    ? "Sembunyikan Kunci & Rubrik Pembahasan"
+    : "Tampilkan Kunci & Rubrik Pembahasan";
+  updateStatus();
+}
+
+function resetEssay() {
+  document.getElementById("essay-draft").value = "";
+  localStorage.removeItem(STORAGE_DRAFT_KEY);
+  if (keyVisible) {
+    toggleAnswerKey();
+  } else {
+    updateStatus();
+  }
+}
+
+function initEssay() {
+  const textarea = document.getElementById("essay-draft");
+  const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEY);
+  if (savedDraft) {
+    textarea.value = savedDraft;
+  }
+  textarea.addEventListener("input", () => {
+    localStorage.setItem(STORAGE_DRAFT_KEY, textarea.value);
+    updateStatus();
+  });
+  updateStatus();
+}
+
+initTheme();
+initEssay();
+</script>
+</body>
+</html>

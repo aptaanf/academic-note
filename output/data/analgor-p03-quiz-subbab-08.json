@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 3,
+    "subbab": 8,
+    "judul": "Dekonstruksi Formal dan Prosedur Pembuktian Tiga Notasi Asimtotik",
+    "heading_ref": "[[#8. Dekonstruksi Formal dan Prosedur Pembuktian Tiga Notasi Asimtotik]]"
+  },
+  "questions": [
+    {
+      "id": "p03s08q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Kondisi apakah yang wajib terpenuhi secara serentak agar suatu fungsi f(n) dapat dinyatakan berada dalam kelas asimtotik ketat Θ(g(n))?",
+      "options": [
+        {
+          "text": "Fungsi f(n) wajib memiliki nilai turunan analitik pertama yang tepat bernilai nol pada seluruh titik ekstrem grafik fungsinya.",
+          "correct": false,
+          "misconception": "Konsep turunan nol adalah stasioneritas, bukan definisi Big-Theta."
+        },
+        {
+          "text": "Fungsi f(n) wajib terbukti berada dalam batas atas O(g(n)) dan sekaligus berada dalam batas bawah Ω(g(n)) secara bersamaan.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Fungsi f(n) wajib memiliki nilai konstanta pengali c yang bernilai mutlak negatif pada domain masukan n bilangan bulat.",
+          "correct": false,
+          "misconception": "Konstanta pengali asimtotik wajib positif c > 0."
+        },
+        {
+          "text": "Fungsi f(n) wajib dieksekusi dalam waktu kurang dari satu mikrodetik pada pengujian komputer berkecepatan tinggi.",
+          "correct": false,
+          "misconception": "Big-Theta adalah konsep matematis teoritis yang bebas dari satuan fisik mikrodetik."
+        }
+      ],
+      "explanation": "Teorema batas ketat menyatakan f(n) = Θ(g(n)) jika dan hanya jika f(n) = O(g(n)) dan f(n) = Ω(g(n)) (lihat [[#8. Dekonstruksi Formal dan Prosedur Pembuktian Tiga Notasi Asimtotik]]).",
+      "ref": "[[#8. Dekonstruksi Formal dan Prosedur Pembuktian Tiga Notasi Asimtotik]]",
+      "verified": true
+    },
+    {
+      "id": "p03s08q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.1a",
+      "stem": "Variasi LKP P3 Soal 1a: Mengapa pernyataan matematika '2^{n+1} = O(2ⁿ)' bernilai BENAR berdasarkan definisi formal notasi Big-O?",
+      "options": [
+        {
+          "text": "Karena seluruh fungsi eksponensial secara otomatis memiliki laju pertumbuhan yang setara tanpa mempedulikan pangkatnya.",
+          "correct": false,
+          "misconception": "Eksponensial dengan basis atau laju pangkat berbeda tidak selalu setara asimtotik."
+        },
+        {
+          "text": "Karena konstanta 1 pada eksponen n+1 selalu diabaikan oleh compiler sistem saat kode program dijalankan.",
+          "correct": false,
+          "misconception": "Compiler tidak memodifikasi eksponen matematika pembuktian formal."
+        },
+        {
+          "text": "Karena 2^{n+1} = 2 · 2ⁿ, sehingga terdapat konstanta c = 2 dan n₀ = 1 yang memenuhi 2^{n+1} ≤ c · 2ⁿ untuk seluruh n ≥ n₀.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena nilai limit dari 2^{n+1} / 2ⁿ terbukti konvergen tepat ke angka nol saat n menuju bilangan tak hingga.",
+          "correct": false,
+          "misconception": "Limit rasionya adalah 2, bukan 0."
+        }
+      ],
+      "explanation": "2^{n+1} = 2 · 2ⁿ <= c · 2ⁿ dengan memilih c = 2 dan n₀ = 1, sehingga 2^{n+1} = O(2ⁿ) terbukti benar (lihat LKP P3 Soal 1a).",
+      "ref": "[[#8. Dekonstruksi Formal dan Prosedur Pembuktian Tiga Notasi Asimtotik]]",
+      "verified": true
+    },
+    {
+      "id": "p03s08q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": "LKP P3 no.1a",
+      "stem": "Variasi kritis LKP P3 Soal 1a: Mengapa pernyataan matematika '2^{2n} = O(2ⁿ)' bernilai SALAH secara mutlak?",
+      "options": [
+        {
+          "text": "Karena bilangan pokok 2 pada fungsi eksponensial dilarang dipangkatkan dengan kelipatan bilangan bulat genap 2n.",
+          "correct": false,
+          "misconception": "Aturan matematika fiktif mengenai bilangan pokok eksponensial."
+        },
+        {
+          "text": "Karena fungsi 2^{2n} selalu bernilai negatif saat dievaluasi pada ukuran masukan data bernilai bilangan ganjil.",
+          "correct": false,
+          "misconception": "Eksponensial bernilai positif pada seluruh domain riil."
+        },
+        {
+          "text": "Karena notasi Big-O hanya berlaku khusus jika eksponen fungsi tidak memuat variabel masukan n di dalamnya.",
+          "correct": false,
+          "misconception": "Big-O berlaku untuk seluruh kelas fungsi termasuk eksponensial."
+        },
+        {
+          "text": "Karena 2^{2n} = (2ⁿ)² = 4ⁿ, dan rasio limit lim_{n->∞} [4ⁿ / 2ⁿ] = lim_{n->∞} 2ⁿ = ∞, sehingga tidak ada konstanta c yang mampu membatasinya.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "2^{2n} / 2ⁿ = 2ⁿ -> ∞ saat n -> ∞. Tidak ada konstanta c berhingga sehingga 4ⁿ <= c · 2ⁿ, maka 2^{2n} ∉ O(2ⁿ) (lihat LKP P3 Soal 1a).",
+      "ref": "[[#8. Dekonstruksi Formal dan Prosedur Pembuktian Tiga Notasi Asimtotik]]",
+      "verified": true
+    },
+    {
+      "id": "p03s08q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.1a",
+      "stem": "Berdasarkan variasi pembuktian eksponensial LKP P3 Soal 1a, berapakah nilai konstanta bilangan bulat positif c terkecil untuk membuktikan 2^{n+3} ≤ c · 2ⁿ bagi seluruh n ≥ 1?",
+      "answer": "8",
+      "accepted": [
+        "8",
+        "c=8",
+        "c = 8"
+      ],
+      "explanation": "2^{n+3} = 2³ · 2ⁿ = 8 · 2ⁿ, sehingga c = 8 (lihat LKP P3 Soal 1a).",
+      "ref": "[[#8. Dekonstruksi Formal dan Prosedur Pembuktian Tiga Notasi Asimtotik]]",
+      "verified": true
+    },
+    {
+      "id": "p03s08q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Metode praktis evaluasi asimtotik yang membagi f(n) dengan g(n) lalu menghitung nilainya saat n menuju tak hingga disebut metode evaluasi ...",
+      "answer": "limit",
+      "accepted": [
+        "limit",
+        "evaluasi limit",
+        "uji limit",
+        "rasio limit"
+      ],
+      "explanation": "Metode limit adalah cara tercepat untuk membandingkan laju pertumbuhan fungsi asimtotik (lihat [[#8. Dekonstruksi Formal dan Prosedur Pembuktian Tiga Notasi Asimtotik]]).",
+      "ref": "[[#8. Dekonstruksi Formal dan Prosedur Pembuktian Tiga Notasi Asimtotik]]",
+      "verified": true
+    }
+  ]
+}

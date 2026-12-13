@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluasi Akhir Bab: Soal Analisis Essay Komprehensif Logical Agents</title>
+<style>
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --border-color: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0284c7;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  body { background-color: var(--bg-color); color: var(--text-primary); padding: 18px; line-height: 1.6; font-size: 14px; }
+  .essay-card { max-width: 860px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3); }
+  .header { padding: 20px 24px; background: rgba(30, 41, 59, 0.9); border-bottom: 1px solid var(--border-color); }
+  .header h2 { font-size: 17px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .header p { font-size: 13px; color: var(--text-secondary); }
+  .content { padding: 24px; }
+  .essay-item { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--border-color); }
+  .essay-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .q-badge { display: inline-block; background: #0369a1; color: #e0f2fe; padding: 3px 10px; border-radius: 4px; font-weight: 600; font-size: 12px; margin-bottom: 10px; }
+  .q-title { font-size: 15px; font-weight: 600; color: #f1f5f9; margin-bottom: 10px; }
+  .q-desc { font-size: 13.5px; color: #cbd5e1; margin-bottom: 14px; background: #0f172a; padding: 12px 16px; border-radius: 8px; border-left: 4px solid var(--accent); }
+  .q-desc code { color: #38bdf8; font-family: monospace; background: #1e293b; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+  textarea { width: 100%; min-height: 150px; background: #0f172a; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; color: var(--text-primary); font-size: 13.5px; line-height: 1.5; resize: vertical; margin-bottom: 12px; }
+  textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
+  .btn-rubric { padding: 9px 18px; background: #334155; border: 1px solid #475569; color: var(--accent); border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-rubric:hover { background: #475569; color: #f8fafc; }
+  .rubric-box { margin-top: 14px; background: #0b1329; border: 1px solid #1e3a8a; border-radius: 8px; padding: 16px; display: none; }
+  .rubric-box.show { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+  .rubric-box h4 { font-size: 13.5px; color: #60a5fa; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .checklist { margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+  .check-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #e2e8f0; }
+  .check-item input { margin-top: 3px; accent-color: var(--accent); }
+  .model-ans { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #334155; font-size: 13px; color: #cbd5e1; }
+  .model-ans strong { color: #38bdf8; }
+  .model-ans pre { background: #0f172a; padding: 10px; border-radius: 6px; overflow-x: auto; margin: 8px 0; color: #93c5fd; font-family: monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="essay-card">
+  <div class="header">
+    <h2>📝 Evaluasi Analisis Komprehensif: Logical Agents & Propositional Logic</h2>
+    <p>Selesaikan 2 soal essay analitis mendalam berikut. Setelah mengetikkan argumen Anda, buka rubrik penilaian resmi untuk mengevaluasi kualitas penalaran deduktif Anda.</p>
+  </div>
+  <div class="content">
+    
+    <!-- SOAL 1 -->
+    <div class="essay-item">
+      <span class="q-badge">Soal Analisis 1</span>
+      <div class="q-title">Dekonstruksi Komparatif Model Checking vs Theorem Proving pada Penalaran Dunia Wumpus</div>
+      <div class="q-desc">
+        Dalam eksplorasi Dunia Wumpus, agen berada di petak [2,1] dan mendeteksi Breeze setelah sebelumnya petak [1,1] bersih dari persepsi.<br>
+        (a) Buktikan secara matematis menggunakan <strong>Teori Model (Model Checking)</strong> mengapa <code>KB ⊨ "[1,2] is safe"</code> namun <code>KB ⊭ "[2,2] is safe"</code> dengan menguraikan ruang 8 model kombinatorial pit.<br>
+        (b) Bandingkan efisiensi komputasi antara pendekatan Model Checking (Truth Table Enumeration berukuran <code>2ⁿ</code>) dengan pendekatan <strong>Theorem Proving (Manipulasi Aturan Inferensi)</strong> pada skala lingkungan berukuran <code>N × N</code>!
+      </div>
+      <textarea id="essay-ans-1" placeholder="Tuliskan analisis perbandingan ruang model dan analisis kompleksitas komputasi Anda di sini..."></textarea>
+      <button class="btn-rubric" onclick="toggleRubric(1)">
+        <span>👁️</span> Buka Rubrik Penilaian & Model Solusi Resmi
+      </button>
+      
+      <div class="rubric-box" id="rubric-1">
+        <h4>📋 Checklist Evaluasi Diri (Rubrik Analitis):</h4>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox"> Menjelaskan bahwa 3 petak yang belum terpetakan ([1,2], [2,2], [3,1]) menghasilkan 2³ = 8 kemungkinan model dunia.</label>
+          <label class="check-item"><input type="checkbox"> Menunjukkan bahwa hanya ada 3 model yang konsisten memuaskan KB (KB true).</label>
+          <label class="check-item"><input type="checkbox"> Membuktikan bahwa pada ketiga model KB tersebut, petak [1,2] selalu bebas pit (P₁,₂ = False), sehingga M(KB) ⊆ M(α₁).</label>
+          <label class="check-item"><input type="checkbox"> Menunjukkan bahwa pada model KB terdapat model di mana [2,2] berisi pit (P₂,₂ = True), sehingga M(KB) ⊈ M(α₂).</label>
+          <label class="check-item"><input type="checkbox"> Menganalisis kompleksitas Model Checking eksponensial O(2^(N²)) vs Theorem Proving berarah tujuan.</label>
+        </div>
+        <div class="model-ans">
+          <strong>Sintesis Jawaban Model:</strong>
+          <p>1. <strong>Pembuktian Teori Model:</strong> Ada 3 variabel boolean: P₁,₂, P₂,₂, dan P₃,₁ yang menghasilkan 8 model. Observasi dari [1,1] bebas breeze menetapkan ¬P₁,₂ dan ¬P₂,₁. Namun dari [2,1], Breeze mengharuskan B₂,₁ ⇔ (P₁,₁ ∨ P₂,₂ ∨ P₃,₁). Karena P₁,₁ False, maka (P₂,₂ ∨ P₃,₁) harus bernilai True. Terdapat tepat 3 model di mana KB bernilai True: model di mana hanya P₃,₁ berisi pit, model di mana hanya P₂,₂ berisi pit, dan model di mana keduanya berisi pit. Pada SEMUA ketiga model ini, P₁,₂ bernilai False (petak [1,2] aman), sehingga M(KB) ⊆ M(α₁) (terbukti valid). Sebaliknya, untuk petak [2,2], pada model di mana P₂,₂ = True, petak [2,2] mematikan, sehingga M(KB) bukan himpunan bagian dari M(α₂) (invalid).</p>
+          <p>2. <strong>Komparasi Kompleksitas:</strong> Model Checking eksplisit membutuhkan tabel kebenaran berukuran 2ⁿ dengan n = O(N²) simbol proposisi pada grid N×N, sehingga kompleksitasnya adalah eksponensial murni O(2^(N²)) yang tidak scalable. Sebaliknya, Theorem Proving (seperti Resolution dan Modus Ponens) beroperasi secara simbolik langsung pada klausa-klausa relevan dan dapat menemukan bukti tanpa menguji kombinasi petak yang tidak terkait, memangkas ruang pencarian secara drastis.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOAL 2 -->
+    <div class="essay-item">
+      <span class="q-badge">Soal Analisis 2</span>
+      <div class="q-title">Teorema Pembuktian Kontradiksi (Refutation) dan Batasan Ekspresivitas Proposisional</div>
+      <div class="q-desc">
+        (a) Jelaskan hubungan formal antara <strong>Entailment</strong>, <strong>Validitas</strong>, dan <strong>Satisfiability</strong> melalui <em>Deduction Theorem</em> dan <em>Proof by Refutation</em> (Teorema Kontradiksi):<br>
+        <code>KB ⊨ α ⇔ (KB ∧ ¬α) bernilai unsatisfiable</code>.<br>
+        Mengapa algoritma solver SAT modern (seperti DPLL) lebih memilih pendekatan refutasi daripada model checking langsung?<br>
+        (b) Berikan analisis kritis mengapa ketiadaan kuantor (<code>∀, ∃</code>) dan variabel objek pada logika proposisi menyebabkan fenomena <em>rapid proliferation of clauses</em>, dan bagaimana First-Order Logic (FOL) menyelesaikan masalah ini secara ontologis!
+      </div>
+      <textarea id="essay-ans-2" placeholder="Tuliskan pembuktian matematis teorema refutasi dan evaluasi batas ekspresivitas proposisi di sini..."></textarea>
+      <button class="btn-rubric" onclick="toggleRubric(2)">
+        <span>👁️</span> Buka Rubrik Penilaian & Model Solusi Resmi
+      </button>
+      
+      <div class="rubric-box" id="rubric-2">
+        <h4>📋 Checklist Evaluasi Diri (Rubrik Analitis):</h4>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox"> Menjelaskan Teorema Deduksi: KB ⊨ α ⇔ (KB ⇒ α) adalah valid.</label>
+          <label class="check-item"><input type="checkbox"> Menurunkan pembuktian kontradiksi: ¬(KB ⇒ α) ≡ ¬(¬KB ∨ α) ≡ (KB ∧ ¬α). Jika implikasi valid di semua model, maka negasinya tidak memiliki model yang memuaskan (unsatisfiable).</label>
+          <label class="check-item"><input type="checkbox"> Menguraikan keunggulan DPLL pada pengujian unsatisfiability via CNF, unit propagation, dan pure symbol heuristic.</label>
+          <label class="check-item"><input type="checkbox"> Menganalisis fenomena proliferasi klausa O(N²) pada fisika grid dan gerak waktu t ke t+1.</label>
+          <label class="check-item"><input type="checkbox"> Menyimpulkan transisi ontologis ke FOL: memperkenalkan Objek, Relasi n-ary, dan Kuantor universal/eksistensial.</label>
+        </div>
+        <div class="model-ans">
+          <strong>Sintesis Jawaban Model:</strong>
+          <p>1. <strong>Fondasi Teorema Refutasi:</strong> Menurut Teorema Deduksi, KB ⊨ α ekuivalen dengan kalimat (KB ⇒ α) valid (bernilai True di semua model M). Sebuah kalimat valid jika dan hanya jika negasinya tidak pernah bernilai True di model manapun (unsatisfiable). Negasi dari (KB ⇒ α) adalah ¬(¬KB ∨ α) ≡ (KB ∧ ¬α). Solver SAT modern seperti DPLL sangat efisien dalam memeriksa satisfiability pada bentuk CNF karena dapat menerapkan heuristik Unit Propagation dan Pure Symbol Elimination untuk memangkas jutaan cabang penelusuran secara instan.</p>
+          <p>2. <strong>Batas Ekspresivitas Proposisional:</strong> Logika proposisi hanya memiliki komitmen ontologis atas 'fakta' biner tanpa pengenalan objek, fungsi, maupun variabel. Akibatnya, hukum fisika umum seperti 'petak di depan agen menjadi petak baru agen setelah bergerak maju' tidak dapat diungkapkan secara ringkas. Agen harus menulis klausa eksplisit untuk setiap pasangan koordinat [x, y], orientasi arah, dan langkah waktu t: <code>L_{x,y}^t ∧ FacingRight^t ∧ Forward^t ⇒ L_{x+1,y}^{t+1}</code>. Ini memicu ledakan klausa (proliferation of clauses) yang tidak terkendali. FOL mengatasi kelemahan ini dengan memperkenalkan komitmen ontologis terhadap Objek, Relasi, dan Fungsi, memungkinkan hukum fisika dirumuskan dalam satu kalimat elegan tunggal menggunakan kuantor universal: <code>∀x, y, t (At(Agent, [x,y], t) ∧ Facing(Agent, Right, t) ∧ Action(Forward, t) ⇒ At(Agent, [x+1,y], t+1))</code>.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function toggleRubric(id) {
+    const box = document.getElementById(`rubric-${id}`);
+    box.classList.toggle('show');
+  }
+</script>
+</body>
+</html>

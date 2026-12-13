@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lembar Referensi 04: Limitasi ID3, Gain Ratio (C4.5), & Pruning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/render-math.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="lesson-tag">Lembar Referensi Cepat #0004</div>
+      <h1>Limitasi ID3, Gain Ratio (C4.5), & Tree Pruning</h1>
+      <div class="subtitle">Penanganan Atribut Multivalue, Data Inkonsisten, dan Pencegahan Overfitting — KOM321</div>
+    </header>
+
+    <main>
+      <h2>1. Masalah Bias Atribut Multivalue pada ID3</h2>
+      <p>
+        ID3 memiliki kelemahan kritis: algoritma ini sangat menyukai atribut yang memiliki banyak nilai unik (misalnya: <code>ID_Pelanggan</code>, <code>Tanggal</code>, atau <code>Nomor KTP</code>).
+      </p>
+      <div class="callout">
+        <p>
+          Jika suatu atribut memiliki nilai unik untuk setiap baris, setiap partisi cabang hanya akan memuat $1$ data dengan $\text{Entropy} = 0.0\text{ bit}$. Akibatnya, $\text{Gain}$ atribut tersebut menjadi maksimal semu, meskipun pohon yang terbentuk tidak memiliki daya generalisasi sama sekali.
+        </p>
+      </div>
+
+      <h2>2. Solusi C4.5: Metrik Gain Ratio & Split Information</h2>
+      <p>Untuk mengoreksi bias tersebut, Quinlan merancang algoritma <strong>C4.5</strong> yang menormalisasi Information Gain menggunakan <strong>Split Information</strong>:</p>
+      
+      <div class="math-block">
+        $$\text{SplitInfo}(S, A) = -\sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} \log_2\left(\frac{|S_v|}{|S|}\right)$$
+        $$\text{GainRatio}(S, A) = \frac{\text{Gain}(S, A)}{\text{SplitInfo}(S, A)}$$
+        <div class="math-legend">
+          <strong>Keterangan:</strong><br>
+          • $\text{SplitInfo}(S, A)$: Mengukur potensi informasi intrinsik dari pemecahan atribut $A$. Atribut dengan banyak cabang kecil akan memiliki nilai SplitInfo yang sangat besar, sehingga membagi dan menekan nilai GainRatio-nya.
+        </div>
+      </div>
+
+      <h2>3. Teknik Pemangkasan Pohon (Tree Pruning)</h2>
+      <div class="callout">
+        <div class="callout-title">Dua Strategi Pruning Pencegah Overfitting:</div>
+        <ul>
+          <li><strong>Pre-Pruning (Pencegahan Dini / Early Stopping):</strong> Menghentikan pertumbuhan cabang sebelum pohon sempurna jika kedalaman maksimum tercapai (<em>max depth</em>), jumlah sampel per daun terlalu sedikit (<em>min samples leaf</em>), atau nilai perolehan informasi berada di bawah ambang batas statistik ($\text{Gain} < \theta$).</li>
+          <li><strong>Post-Pruning (Pemangkasan Pasca-Tumbuh):</strong> Membiarkan pohon tumbuh penuh hingga daun murni $100\%$, kemudian menelusuri simpul dari bawah ke atas (<em>bottom-up</em>) dan memotong subpohon yang tidak memberikan peningkatan akurasi pada himpunan data validasi terpisah (<em>validation set</em>).</li>
+        </ul>
+      </div>
+
+      <h2>4. Penanganan Data Inkonsisten (Conflicting Instances)</h2>
+      <p>
+        Ketika dua sampel memiliki seluruh nilai atribut yang identik namun memiliki label kelas yang berbeda ($\mathbf{x}_i = \mathbf{x}_j$ namun $y_i \neq y_j$), simpul murni tidak akan pernah tercapai.
+      </p>
+      <ul>
+        <li><strong>Solusi Algoritmik:</strong> Hentikan pembelahan ketika seluruh atribut telah habis digunakan, lalu tetapkan simpul daun berbasis <strong>suara mayoritas (majority voting)</strong> atau keluarkan <strong>distribusi probabilitas</strong> ($P(\text{Kelas}_1) = 75\%, P(\text{Kelas}_2) = 25\%$).</li>
+        <li><strong>Solusi Domain:</strong> Melakukan <em>Feature Engineering</em> untuk menambahkan atribut prediktor pembeda baru.</li>
+      </ul>
+    </main>
+
+    <footer>
+      <div>Mata Kuliah: Kecerdasan Buatan (KOM321)</div>
+      <div class="nav-buttons">
+        <a href="0003-id3-algorithm-and-rule-induction.html" class="btn">← Referensi 03</a>
+        <a href="../lessons/0004-real-world-cases-and-id3-limitations.html" class="btn btn-primary">Buka Pelajaran 04 →</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

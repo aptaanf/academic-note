@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 5,
+    "subbab": 4,
+    "judul": "Metode Pohon Rekursi (Recursion Tree Method)",
+    "heading_ref": "[[#4. Metode Pohon Rekursi (Recursion Tree Method)]]"
+  },
+  "questions": [
+    {
+      "id": "p05s04q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Bagaimana total beban komputasi dihitung pada metode pohon rekursi untuk sembarang tingkat kedalaman j?",
+      "options": [
+        {
+          "text": "Membagi total ukuran masukan awal n dengan pangkat dua kedalaman pohon j pada memori register prosesor.",
+          "correct": false,
+          "misconception": "Beban per level bukan sekadar n dibagi 2^j."
+        },
+        {
+          "text": "Menjumlahkan secara acak biaya simpul daun pada dasar pohon tanpa mempertimbangkan simpul perantara.",
+          "correct": false,
+          "misconception": "Metode pohon rekursi menjumlahkan biaya level per level secara terstruktur."
+        },
+        {
+          "text": "Mengalikan jumlah simpul pada level j (yaitu aʲ) dengan biaya operasi lokal pada masing-masing simpul (f(n/bʲ)).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Mengalikan kedalaman logaritma j dengan konstanta alokasi stack memori sistem operasi komputer.",
+          "correct": false,
+          "misconception": "Mengaitkan biaya level pohon rekursi dengan alokasi stack OS."
+        }
+      ],
+      "explanation": "Pada kedalaman j, terdapat aʲ buah simpul anak, dan masing-masing simpul memproses submasalah berukuran n/bʲ sehingga berbiaya f(n/bʲ). Total biaya pada level j adalah aʲ * f(n/bʲ) (lihat [[#4.1 Mekanisme Ekspansi Pohon Rekursi]]).",
+      "ref": "[[#4.1 Mekanisme Ekspansi Pohon Rekursi]]",
+      "verified": true
+    },
+    {
+      "id": "p05s04q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian A no.3",
+      "stem": "Variasi LKP P5: Tinjau relasi rekurens T(n) = 4T(n/2) + n. Pada pohon rekursi, biaya level 0 adalah n, level 1 adalah 2n, dan level j adalah 2ʲn. Di manakah beban komputasi terbesar terakumulasi?",
+      "options": [
+        {
+          "text": "Beban komputasi terbesar terkonsentrasi pada level daun terbawah (leaf-heavy) sehingga kompleksitasnya adalah Θ(n²).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Beban komputasi terbesar terkonsentrasi pada simpul akar teratas (root-heavy) sehingga kompleksitas totalnya adalah Θ(n).",
+          "correct": false,
+          "misconception": "Karena biaya level bertambah (n, 2n, 4n, ...), pohon ini leaf-heavy, bukan root-heavy."
+        },
+        {
+          "text": "Beban komputasi terdistribusi secara seimbang merata pada setiap level sehingga kompleksitasnya adalah Θ(n log n).",
+          "correct": false,
+          "misconception": "Distribusi merata hanya terjadi jika biaya tiap level konstan sama."
+        },
+        {
+          "text": "Beban komputasi terakumulasi tepat di tingkat tengah pohon akibat fenomena bottleneck memori cache CPU.",
+          "correct": false,
+          "misconception": "Menduga akumulasi di tengah pohon tanpa dasar barisan deret."
+        }
+      ],
+      "explanation": "Biaya per level adalah n, 2n, 4n, ..., 2^k * n, yang membentuk deret geometri naik dengan rasio r = 2 > 1. Suku terakhir (level daun) mendominasi seluruh jumlah deret: total simpul daun adalah 4^(log₂ n) = n^(log₂ 4) = n², sehingga T(n) ∈ Θ(n²) (lihat [[#4.3 Tiga Tipologi Distribusi Beban Komputasi]]).",
+      "ref": "[[#4.3 Tiga Tipologi Distribusi Beban Komputasi]]",
+      "verified": true
+    },
+    {
+      "id": "p05s04q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Dalam pohon rekursi untuk relasi standar T(n) = aT(n/b) + f(n), manakah faktor yang menentukan secara mutlak kedalaman (tinggi) pohon dari akar hingga daun?",
+      "options": [
+        {
+          "text": "Banyaknya cabang pemanggilan anak a, sehingga tinggi pohon selalu sama dengan log_a n.",
+          "correct": false,
+          "misconception": "Jumlah cabang a menentukan jumlah simpul per level (a^j), bukan kedalaman pohon."
+        },
+        {
+          "text": "Konstanta perkalian biaya f(n) yang dieksekusi pada simpul akar pohon komputasi.",
+          "correct": false,
+          "misconception": "Fungsi f(n) menentukan biaya per simpul, bukan tinggi pohon."
+        },
+        {
+          "text": "Kapasitas alokasi register 64-bit pada unit logika aritmetika prosesor yang menjalankan program.",
+          "correct": false,
+          "misconception": "Mengaitkan tinggi pohon rekursi dengan arsitektur register CPU."
+        },
+        {
+          "text": "Faktor pembagi ukuran masukan b, karena pohon berhenti saat n / bʲ = 1 sehingga tingginya adalah log_b n.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Tinggi pohon ditentukan oleh seberapa cepat ukuran masukan n tereduksi hingga mencapai basis n = 1. Pada level j, ukuran masukan adalah n / bʲ. Kondisi basis tercapai saat n / bʲ = 1 ⟺ bʲ = n ⟺ j = log_b n (lihat [[#4.2 Menghitung Tinggi Pohon & Jumlah Daun]]).",
+      "ref": "[[#4.2 Menghitung Tinggi Pohon & Jumlah Daun]]",
+      "verified": true
+    },
+    {
+      "id": "p05s04q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian A no.1",
+      "stem": "Variasi LKP P5: Diberikan relasi rekurens T(n) = 2T(n/4) + n. Jika ukuran masukan awal adalah n = 64, berapakah total biaya penggabungan f(n) pada level 1 dari pohon rekursi tersebut?",
+      "answer": "32",
+      "accepted": [
+        "32",
+        "tiga puluh dua"
+      ],
+      "explanation": "Pada level 1, terdapat 2 simpul anak. Masing-masing simpul memproses masukan berukuran n/4 = 64/4 = 16. Total biaya penggabungan pada level 1 adalah 2 * 16 = 32.",
+      "ref": "[[#4.1 Mekanisme Ekspansi Pohon Rekursi]]",
+      "verified": true
+    },
+    {
+      "id": "p05s04q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Untuk relasi rekurens T(n) = 8T(n/2) + n², berapakah jumlah simpul daun pada dasar pohon rekursi dinyatakan dalam suku n?",
+      "answer": "n^3",
+      "accepted": [
+        "n^3",
+        "n³",
+        "Θ(n^3)",
+        "Θ(n³)",
+        "n kubik"
+      ],
+      "explanation": "Jumlah daun pada dasar pohon adalah a^(log_b n) = n^(log_b a). Dengan a = 8 dan b = 2, jumlah daun adalah n^(log₂ 8) = n³ (lihat [[#4.2 Menghitung Tinggi Pohon & Jumlah Daun]]).",
+      "ref": "[[#4.2 Menghitung Tinggi Pohon & Jumlah Daun]]",
+      "verified": true
+    }
+  ]
+}

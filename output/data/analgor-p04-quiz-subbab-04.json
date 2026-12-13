@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "pertemuan": 4,
+    "subbab": 4,
+    "judul": "Gelung Sekuensial vs Bersarang: Prinsip ADD vs MULTIPLY",
+    "heading_ref": "[[#4. Gelung Sekuensial vs Bersarang: Prinsip ADD vs MULTIPLY]]"
+  },
+  "questions": [
+    {
+      "id": "p04s04q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah syarat mutlak yang harus terpenuhi agar aturan perkalian (MULTIPLY principle) dapat diterapkan secara langsung pada gelung bersarang dengan mengalikan batas iterasi luar dan dalam?",
+      "options": [
+        {
+          "text": "Kedua gelung wajib menggunakan tipe data numerik float dan batas akhir iterasi gelung dalam harus selalu bertambah secara eksponensial terhadap gelung luar pada setiap siklus eksekusi program.",
+          "correct": false,
+          "misconception": "Mengira aturan perkalian menuntut tipe data float dan relasi eksponensial."
+        },
+        {
+          "text": "Batas iterasi dan pembaruan variabel gelung dalam harus independen dari nilai variabel kontrol gelung luar pada setiap siklus putaran eksekusi.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Gelung luar dan gelung dalam harus dieksekusi pada thread terpisah secara paralel untuk mencegah terjadinya perlambatan runtime asimtotik pada sistem komputasi berkinerja tinggi.",
+          "correct": false,
+          "misconception": "Mencampuradukkan model eksekusi multithreading hardware dengan analisis frekuensi sekuensial matematis."
+        },
+        {
+          "text": "Jumlah iterasi gelung terluar harus selalu lebih besar daripada jumlah iterasi gelung terdalam agar tidak terjadi pembagian dengan nol saat compiler melakukan optimasi loop.",
+          "correct": false,
+          "misconception": "Membuat asumsi tak berdasar mengenai rasio ukuran iterasi luar dan dalam."
+        }
+      ],
+      "explanation": "Aturan perkalian (MULTIPLY) hanya sah digunakan jika gelung dalam berjalan sejumlah kali yang tetap dan independen dari variabel indeks gelung luar (misal j = 1 to m). Jika batas gelung dalam bergantung pada nilai variabel luar i (gelung dependen), aturan perkalian tidak berlaku dan harus diselesaikan dengan notasi sigma deret (lihat [[#4.4 Syarat Mutlak Independensi pada Aturan MULTIPLY]]).",
+      "ref": "[[#4.4 Syarat Mutlak Independensi pada Aturan MULTIPLY]]",
+      "verified": true
+    },
+    {
+      "id": "p04s04q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian B no.1",
+      "stem": "Variasi dari persoalan perulangan bertingkat LKP P4: Suatu algoritme memiliki sebuah gelung luar yang berulang n kali. Di dalam setiap putarannya, terdapat dua gelung independen yang berjalan berurutan (sekuensial), masing-masing berulang 3n kali dan 2n kali. Berapakah total frekuensi eksekusi instruksi dasar di dalam kedua gelung tersebut?",
+      "options": [
+        {
+          "text": "T(n) = 5n² kali eksekusi instruksi dasar",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "T(n) = 6n³ kali eksekusi instruksi dasar",
+          "correct": false,
+          "misconception": "Salah mengalikan kedua gelung dalam (menganggap bersarang 3n * 2n = 6n²) lalu dikalikan n luar menjadi 6n³."
+        },
+        {
+          "text": "T(n) = 5n kali eksekusi instruksi dasar",
+          "correct": false,
+          "misconception": "Lupa mengalikan dengan gelung luar n (hanya menjumlahkan 3n + 2n = 5n)."
+        },
+        {
+          "text": "T(n) = 6n² kali eksekusi instruksi dasar",
+          "correct": false,
+          "misconception": "Mencampur prinsip ADD dan MULTIPLY dengan mengalikan 3 * 2 = 6 alih-alih menjumlahkan (3n + 2n)."
+        }
+      ],
+      "explanation": "Kedua gelung di dalam dieksekusi secara sekuensial sehingga biayanya dijumlahkan berdasarkan prinsip ADD: 3n + 2n = 5n. Karena blok ini berada di dalam gelung luar yang berulang n kali, berdasarkan prinsip MULTIPLY total eksekusi adalah n * 5n = 5n² (lihat [[#4.5 Analisis Skenario Campuran: Gelung Sekuensial di Dalam Gelung Bersarang]]).",
+      "ref": "[[#4.5 Analisis Skenario Campuran: Gelung Sekuensial di Dalam Gelung Bersarang]]",
+      "verified": true
+    },
+    {
+      "id": "p04s04q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": "LKP P4 Bagian B no.3",
+      "stem": "Perhatikan jebakan kritis pada variasi kode LKP P4 Bagian B berikut:\nint c = 0;\nfor (int i = 0; i < n; i++) {\n    while (c < i) {\n        sum += c;\n        c++;\n    }\n}\nBerapakah kompleksitas waktu asimtotik dari potongan kode di atas?",
+      "options": [
+        {
+          "text": "Kompleksitasnya adalah Θ(n²) karena terdapat perulangan while di dalam gelung for yang secara visual terlihat bersarang sehingga beban totalnya pasti merupakan perkalian kuadratik n kali n secara menyeluruh.",
+          "correct": false,
+          "misconception": "Jebakan visual: mengira setiap gelung bersarang pasti berbiaya kuadratik, tanpa memperhatikan bahwa variabel kontrol c tidak pernah di-reset ke 0 di dalam gelung."
+        },
+        {
+          "text": "Kompleksitasnya adalah Θ(log n) karena operasi while membagi rentang pencarian variabel c secara biner setiap kali indeks i bertambah pada gelung for.",
+          "correct": false,
+          "misconception": "Keliru mengira perulangan while bersifat logaritmik padahal inkrementasi c adalah penambahan konstan c++."
+        },
+        {
+          "text": "Kompleksitasnya adalah Θ(n log n) karena penjumlahan deret variabel c menghasilkan fungsi linearitmik saat digabungkan dengan batas atas n pada gelung luar.",
+          "correct": false,
+          "misconception": "Menebak n log n karena melihat kombinasi for dan while bertingkat."
+        },
+        {
+          "text": "Kompleksitasnya adalah Θ(n) karena variabel kontrol c tidak di-reset ke 0 di dalam gelung luar, sehingga total eksekusi tubuh while diakumulasikan paling banyak n-1 kali.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Karena inisialisasi c = 0 diletakkan di luar gelung for dan tidak pernah di-reset ke 0 di dalam perulangan, nilai c terus bertambah dari 0 hingga n-1 sepanjang keseluruhan program. Akibatnya, tubuh gelung while hanya dieksekusi total n-1 kali secara teramortisasi, menghasilkan kompleksitas linier Θ(n), BUKAN kuadratik (lihat [[#4.4 Syarat Mutlak Independensi pada Aturan MULTIPLY]] dan telaah kode LKP P4 B no.3).",
+      "ref": "[[#4.4 Syarat Mutlak Independensi pada Aturan MULTIPLY]]",
+      "verified": true
+    },
+    {
+      "id": "p04s04q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P4 Bagian B no.1",
+      "stem": "Suatu algoritme memiliki sebuah gelung luar yang berjalan n = 50 kali. Di dalam setiap iterasinya, dieksekusi tiga gelung sekuensial independen yang masing-masing melakukan 4 operasi, 2n operasi, dan 3n operasi dasar. Berapakah jumlah total operasi dasar yang dieksekusi untuk n = 50?",
+      "answer": "12700",
+      "accepted": [
+        "12700",
+        "12.700",
+        "12700 operasi"
+      ],
+      "explanation": "Beban kerja per iterasi luar adalah 4 + 2(50) + 3(50) = 4 + 100 + 150 = 254 operasi. Karena gelung luar berulang n = 50 kali, total operasi adalah 50 * 254 = 12.700 operasi dasar (lihat [[#4.5 Analisis Skenario Campuran: Gelung Sekuensial di Dalam Gelung Bersarang]]).",
+      "ref": "[[#4.5 Analisis Skenario Campuran: Gelung Sekuensial di Dalam Gelung Bersarang]]",
+      "verified": true
+    },
+    {
+      "id": "p04s04q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Diberikan dua blok perulangan sekuensial (berurutan) di mana blok pertama membutuhkan waktu Θ(n²) dan blok kedua membutuhkan waktu Θ(n log n). Berdasarkan prinsip penjumlahan (ADD principle), kelas kompleksitas asimtotik gabungan dari kedua gelung tersebut adalah ...",
+      "answer": "Θ(n²)",
+      "accepted": [
+        "Θ(n²)",
+        "O(n²)",
+        "Theta(n^2)",
+        "O(n^2)",
+        "n^2",
+        "n²"
+      ],
+      "explanation": "Berdasarkan prinsip penjumlahan, biaya total adalah T(n) = c₁·n² + c₂·n log n. Karena suku kuadratik n² tumbuh jauh lebih cepat dan mendominasi n log n saat n menuju tak hingga, kelas asimtotik gabungannya ditentukan oleh suku dominan yaitu Θ(n²) (lihat [[#4.2 Prinsip Penjumlahan: Gelung Sekuensial Menghasilkan ADD Costs]]).",
+      "ref": "[[#4.2 Prinsip Penjumlahan: Gelung Sekuensial Menghasilkan ADD Costs]]",
+      "verified": true
+    }
+  ]
+}

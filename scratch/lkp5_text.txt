@@ -1,0 +1,135 @@
+--- Page 1 ---
+ Page 1 
+ 
+ 
+ 
+ 
+ 
+LEMBAR KERJA RESPONSI PERTEMUAN 5 
+MATA KULIAH ANALISIS ALGORITME 
+SEMESTER GANJIL 2026-2027 
+Tujuan : Setelah melaksanakan responsi minggu keempat mahasiswa dapat menghitung kompleksitas dari 
+algoritme rekursif dan dapat menerapkan Teknik Master Theorem untuk menghitung kompleksitas dari algoritme 
+rekursif.  
+ 
+Waktu Penyelesaian : 120 menit (langsung dikumpulkan pada jam praktikum) 
+ 
+A. Metode Pohon Keputusan 
+Untuk setiap relasi rekursif berikut, gambarkan pohon keputusan, jumlahkan biaya kompleksitas per 
+level dan hitung kompleksitas akhirnya. 
+1. 𝑇(𝑛) = 2𝑇 (
+𝑛
+4) + 𝑛 
+2. 𝑇(𝑛) = 3𝑇 (
+𝑛
+3) + 𝑛 
+3. 𝑇(𝑛) = 4𝑇 (
+𝑛
+2) + 𝑛 
+4. 𝑇(𝑛) = 7𝑇 (
+𝑛
+8) + 𝑛 
+B. Metode Master Theorem 
+Untuk setiap relasi rekursi berikut, tentukan nilai 𝑎, 𝑏, 𝑓(𝑛) dan 𝑛log𝑏 𝑎, kemudian tentukan kasus 
+mana dari Master Theorem yang dapat diterapkan, serta hasil dari kompleksitasnya. 
+No 𝑇(𝑛) a b  𝑓(𝑛) 𝑛log𝑏 𝑎 Kasus Kompleksitas 
+1 2𝑇 (𝑛
+2) + 𝑛𝑙𝑜𝑔 𝑛       
+2 4𝑇 (𝑛
+2) + 𝑛       
+3 9𝑇 (𝑛
+3) + 𝑛2       
+4 3𝑇 (𝑛
+3) + 𝑛3/2       
+ 
+C. Analisis Kompleksitas Algoritme Rekursif 
+Untuk setiap algoritme berikut, tentukan bentuk rekursi 𝑇(𝑛) nya, lalu terapkan metode pohon 
+keputusan atau Master Theorem untuk menghitung kompleksitas algoritmenya! 
+  
+
+--- Page 2 ---
+ Page 2 
+ 
+PROCEDURE TRIMERGESORT(A, ℓ, r) 
+    if ℓ ≥ r then 
+        return 
+    n ← r - ℓ + 1 
+    m1 ← ℓ + ⌊n/3⌋ - 1 
+    m2 ← ℓ + ⌊2n/3⌋ - 1 
+ 
+    TRIMERGESORT(A, ℓ, m1) 
+    TRIMERGESORT(A, m1+1, m2) 
+    TRIMERGESORT(A, m2+1, r) 
+ 
+    MERGE3_IN_PLACE(A, ℓ, m1, m2, r) 
+END PROCEDURE 
+PROCEDURE QUADHISTOGRAM(A, ℓ, r, K)  
+// returns H[1..K] 
+    if ℓ > r then 
+        return ZERO_VEC(K)            
+// all zeros 
+    if ℓ = r then 
+        H ← ZERO_VEC(K) 
+        H[A[ℓ]] ← H[A[ℓ]] + 1 
+        return H 
+ 
+    n  ← r - ℓ + 1 
+    q1 ← ℓ + ⌊n/4⌋ - 1 
+    q2 ← ℓ + ⌊n/2⌋ - 1 
+    q3 ← ℓ + ⌊3n/4⌋ - 1 
+ 
+    H1 ← QUADHISTOGRAM(A, ℓ, q1, K) 
+    H2 ← QUADHISTOGRAM(A, q1+1, q2, K) 
+    H3 ← QUADHISTOGRAM(A, q2+1, q3, K) 
+    H4 ← QUADHISTOGRAM(A, q3+1, r, K) 
+ 
+    return ADD4(H1, H2, H3, H4)       
+// element-wise sum 
+END PROCEDURE 
+ 
+1. Algoritme TriMergeSort: Mengurutkan array dengan membaginya rekursif menjadi tiga bagian 
+berukuran ~n/3, mengurutkan tiap bagian, lalu menggabungkan tiga array terurut tersebut 
+secara linear. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+  
+2. Algoritme QuadHist: Menghitung frekuensi nilai 1..K pada larik dengan membaginya rekursif 
+menjadi empat sublarik dan menjumlahkan histogram dari tiap sublarik. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Selamat Mengerjakan 

@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 3,
+    "subbab": 9,
+    "judul": "Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa",
+    "heading_ref": "[[#9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa]]"
+  },
+  "questions": [
+    {
+      "id": "p03s09q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Dalam studi kasus sistem KRS mahasiswa, verifikasi bentrok jadwal antara k mata kuliah yang diajukan seorang mahasiswa melibatkan perbandingan pasangan mata kuliah berorde kompleksitas ...",
+      "options": [
+        {
+          "text": "Kompleksitas O(1) karena sistem basis data otomatis mengurutkan waktu secara instan tanpa iterasi komputasi.",
+          "correct": false,
+          "misconception": "Mengecek bentrok jadwal tetap membutuhkan verifikasi antar pasangan mata kuliah."
+        },
+        {
+          "text": "Kompleksitas O(2ᵏ) karena setiap jadwal perkuliahan terduplikasi secara eksponensial di memori server kampus.",
+          "correct": false,
+          "misconception": "Pemeriksaan jadwal adalah masalah pasangan C(k, 2) = O(k²), bukan eksponensial subset."
+        },
+        {
+          "text": "Kompleksitas O(k²) karena setiap pasang dari k mata kuliah harus saling diperiksa jadwal pertemuannya.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kompleksitas O(k!) karena jadwal kuliah harus diacak menggunakan permutasi faktorial sebelum disetujui dosen.",
+          "correct": false,
+          "misconception": "Tidak ada pengacakan faktorial dalam validasi bentrok jadwal perkuliahan."
+        }
+      ],
+      "explanation": "Jumlah pasangan mata kuliah yang harus diperiksa adalah C(k, 2) = k(k-1)/2, yang berorde kuadratik O(k²) (lihat [[#9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa]]).",
+      "ref": "[[#9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa]]",
+      "verified": true
+    },
+    {
+      "id": "p03s09q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.4",
+      "stem": "Variasi studi kasus KRS dan LKP P3 Soal 4: Sebuah server validasi kuadratik O(n²) memproses antrean n = 100 pengajuan KRS dalam waktu 2 detik. Jika pada jam puncak pengajuan melonjak menjadi n = 1000 mahasiswa serentak, berapa detik waktu yang dibutuhkan server?",
+      "options": [
+        {
+          "text": "Server membutuhkan waktu pemrosesan tepat 20 detik",
+          "correct": false,
+          "misconception": "Hanya mengalikan secara linier (faktor skala 10) dan lupa menguadratkannya."
+        },
+        {
+          "text": "Server membutuhkan waktu pemrosesan tepat 2000 detik",
+          "correct": false,
+          "misconception": "Keliru menghitung pemangkatan kubik alih-alih kuadratik."
+        },
+        {
+          "text": "Server membutuhkan waktu pemrosesan tepat 40 detik",
+          "correct": false,
+          "misconception": "Salah mengalikan waktu dasar dengan faktor dua secara tidak berdasar."
+        },
+        {
+          "text": "Server membutuhkan waktu pemrosesan tepat 200 detik",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Faktor skala n = 1000 / 100 = 10. Waktu bertambah 10² = 100 kali lipat. Waktu total = 100 * 2 detik = 200 detik (lihat [[#9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa]]).",
+      "ref": "[[#9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa]]",
+      "verified": true
+    },
+    {
+      "id": "p03s09q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Arsitek sistem KRS mengusulkan mengganti struktur pencarian kuota kelas dari larik tak terurut berwaktu O(m) menjadi tabel hash terindeks berwaktu O(1). Jika terdapat n pengajuan mahasiswa dan m kelas mata kuliah, bagaimanakah dampak efisiensinya?",
+      "options": [
+        {
+          "text": "Kompleksitas total pemrosesan antrean terpangkas drastis dari O(n · m) menjadi O(n), mencegah server mengalami downtime saat periode puncak.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kompleksitas memori server secara otomatis menyusut menjadi nol byte karena tabel hash tidak membutuhkan memori RAM fisik.",
+          "correct": false,
+          "misconception": "Tabel hash justru membutuhkan alokasi memori tambahan (trade-off space-time)."
+        },
+        {
+          "text": "Tidak ada dampak efisiensi sama sekali karena pencarian linier dan tabel hash memiliki kelas asimtotik yang selalu identik.",
+          "correct": false,
+          "misconception": "Pencarian linier O(m) sangat berbeda kecepatannya dibanding tabel hash O(1)."
+        },
+        {
+          "text": "Sistem menjadi tidak stabil karena tabel hash dilarang digunakan untuk memproses data transaksi mahasiswa oleh standar akademik.",
+          "correct": false,
+          "misconception": "Tabel hash adalah struktur data industri standar untuk pencarian cepat."
+        }
+      ],
+      "explanation": "Mengubah operasi pencarian dari O(m) ke O(1) mereduksi total waktu pemrosesan n mahasiswa dari O(n·m) menjadi O(n) (lihat [[#9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa]]).",
+      "ref": "[[#9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa]]",
+      "verified": true
+    },
+    {
+      "id": "p03s09q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.4",
+      "stem": "Variasi KRS LKP P3: Validasi jadwal kuadratik menghabiskan 4 detik untuk n = 200 mahasiswa. Berapa detik waktu yang dihabiskan jika antrean bertambah menjadi n = 600 mahasiswa?",
+      "answer": "36",
+      "accepted": [
+        "36",
+        "36 detik",
+        "36 s"
+      ],
+      "explanation": "Faktor kelipatan n = 600 / 200 = 3. Karena kuadratik O(n²), waktu bertambah 3² = 9 kali lipat. Total = 9 * 4 = 36 detik (lihat [[#9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa]]).",
+      "ref": "[[#9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa]]",
+      "verified": true
+    },
+    {
+      "id": "p03s09q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Struktur data pencarian efisien yang memungkinkan pengecekan ketersediaan kuota kelas mata kuliah dalam waktu asimtotik kasus rata-rata O(1) adalah ...",
+      "answer": "tabel hash",
+      "accepted": [
+        "tabel hash",
+        "hash table",
+        "hash",
+        "hashtable"
+      ],
+      "explanation": "Hash table menyediakan waktu pencarian rata-rata konstan O(1) (lihat [[#9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa]]).",
+      "ref": "[[#9. Latihan Terapan & Studi Kasus: Sistem Pengajuan KRS Mahasiswa]]",
+      "verified": true
+    }
+  ]
+}

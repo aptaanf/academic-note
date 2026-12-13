@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelajaran 01: Anatomi Learning Agent & Paradigma Induksi</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- KaTeX Local & Fast Math Rendering -->
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/render-math.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="lesson-tag">Pelajaran 01 / Seri Learning From Observations</div>
+      <h1>Anatomi Learning Agent & Paradigma Induksi</h1>
+      <div class="subtitle">Memahami dekomposisi fungsional agen pembelajar dan bias induktif Ockham's Razor</div>
+    </header>
+
+    <main>
+      <div class="epigraph">
+        "In which we describe agents that can improve their behavior through diligent study of their own experiences."
+        <span class="epigraph-author">— Stuart Russell & Peter Norvig, <em>Artificial Intelligence: A Modern Approach</em></span>
+      </div>
+
+      <h2>1. Mengapa Agen Cerdas Wajib Belajar?</h2>
+      <p>
+        Dalam perancangan kecerdasan buatan, kita dapat memprogram aturan pengetahuan secara manual (<em>handcrafted / expert systems</em>). Namun, pendekatan kaku ini runtuh ketika menghadapi dunia nyata karena dua alasan epistemologis:
+      </p>
+      <ul>
+        <li><strong>Lingkungan Bersifat Dinamis (Non-Stationary):</strong> Karakteristik lingkungan terus berubah seiring waktu. Sistem tanpa kemampuan adaptif akan segera usang begitu kondisi bergeser.</li>
+        <li><strong>Keterbatasan Perancang Manusia (Knowledge Bottleneck):</strong> Pemrogram tidak maha tahu dan mustahil mampu mengantisipasi seluruh kontinjensi serta aturan perkecualian dalam domain yang kompleks.</li>
+      </ul>
+
+      <h2>2. Dekomposisi 4 Komponen Learning Agent</h2>
+      <p>
+        Russell & Norvig merumuskan arsitektur agen pembelajar yang membagi tugas kognitif menjadi 4 modul modular:
+      </p>
+
+      <div class="diagram-container">
+        <img src="../attachments/ai-p12-learning-agent-architecture-02.png" alt="Arsitektur Kanonikal Learning Agent">
+        <div class="diagram-caption">Gambar 1.1: Interaksi sinyal antara Lingkungan, Sensor, Critic, Learning Element, Performance Element, dan Problem Generator.</div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Pembeda Kunci yang Sering Muncul di Ujian:</div>
+        <ul>
+          <li><strong>Critic:</strong> Mengamati sensor dan mengevaluasi hasil tindakan terhadap tolok ukur tetap eksternal (<em>Performance Standard</em>). Critic hanya menghasilkan sinyal umpan balik (<em>feedback</em>), <strong>tidak pernah menentukan aksi efektor</strong>.</li>
+          <li><strong>Performance Element:</strong> Komponen operasional aktif yang bertanggung jawab memilih aksi operasional harian berdasarkan persepsi saat ini (proses eksploitasi).</li>
+          <li><strong>Learning Element:</strong> Komponen perancang modifikasi. Elemen ini menerima umpan balik dari Critic dan merumuskan perbaikan model pengetahuan (<em>changes</em>) untuk disuntikkan ke Performance Element.</li>
+          <li><strong>Problem Generator:</strong> Pemicu <strong>eksplorasi</strong>. Jika agen hanya mengejar aksi terbaik saat ini, agen terjebak dalam kebiasaan lama. Problem Generator menyarankan eksperimen tindakan baru yang mungkin suboptimal dalam jangka pendek demi memperoleh data dan pengetahuan baru.</li>
+        </ul>
+      </div>
+
+      <h2>3. Landasan Inductive Learning & Kaidah Ockham's Razor</h2>
+      <p>
+        Dalam <em>Supervised Inductive Learning</em>, agen diberikan data latih pasangan masukan dan keluaran:
+      </p>
+      <div class="math-block">
+        $$\mathcal{D} = \{(x_1, y_1), (x_2, y_2), \dots, (x_N, y_N)\}$$
+      </div>
+      <p>
+        Tugas agen adalah mengekstrak fungsi hipotesis $h$ sehingga $h(x) \approx f(x)$. Namun, selalu ada banyak hipotesis berbeda yang sama-sama cocok pada data latih. Bagaimana agen memilih?
+      </p>
+
+      <div class="diagram-container">
+        <img src="../attachments/ai-p12-inductive-curve-fitting-comparison-03.png" alt="Perbandingan Curve-Fitting">
+        <div class="diagram-caption">Gambar 1.2: Spektrum pencocokan kurva: Underfitting (garis merah), Kompromi Optimal (kurva hijau), dan Overfitting (kurva biru).</div>
+      </div>
+
+      <p>
+        Prinsip filosofis <strong>Ockham's Razor</strong> menyatakan: <em>Pilihlah hipotesis yang paling sederhana di antara hipotesis-hipotesis yang konsisten</em>.
+      </p>
+      <ul>
+        <li><strong>Underfitting (Bias Tinggi):</strong> Model terlalu kaku (garis lurus merah) sehingga gagal menangkap pola data sesungguhnya.</li>
+        <li><strong>Overfitting (Varians Tinggi):</strong> Model terlalu rumit (kurva biru berderajat tinggi) yang memaksakan diri menyentuh semua titik termasuk derau acak. Akurasi data latih 100%, namun gagal total saat disajikan data baru (<em>unseen data</em>).</li>
+      </ul>
+
+      <!-- Interactive Quiz Section -->
+      <div class="quiz-widget" id="quiz-block-1">
+        <span class="quiz-badge">Uji Pemahaman Mandiri #1</span>
+        <div class="quiz-question">
+          Komponen manakah pada agen pembelajar yang bertugas menyarankan eksperimen eksplorasi tindakan baru agar agen tidak terjebak pada aksi monoton?
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="checkQuiz(1, 'A')">A. Elemen Problem Generator</button>
+          <button class="quiz-option" onclick="checkQuiz(1, 'B')">B. Elemen Evaluator Critic</button>
+          <button class="quiz-option" onclick="checkQuiz(1, 'C')">C. Elemen Performa Aktuator</button>
+          <button class="quiz-option" onclick="checkQuiz(1, 'D')">D. Elemen Knowledge Standar</button>
+        </div>
+        <div class="quiz-feedback" id="feedback-1"></div>
+      </div>
+
+      <div class="quiz-widget" id="quiz-block-2">
+        <span class="quiz-badge">Uji Pemahaman Mandiri #2</span>
+        <div class="quiz-question">
+          Menurut prinsip Ockham's Razor, mengapa kita harus memilih kurva polinomial berderajat rendah dibandingkan polinomial derajat sangat tinggi?
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="checkQuiz(2, 'A')">A. Mengurangi komputasi CPU</button>
+          <button class="quiz-option" onclick="checkQuiz(2, 'B')">B. Menjamin akurasi latih nol</button>
+          <button class="quiz-option" onclick="checkQuiz(2, 'C')">C. Generalisasi data tak tampak</button>
+          <button class="quiz-option" onclick="checkQuiz(2, 'D')">D. Menghilangkan fitur kontinu</button>
+        </div>
+        <div class="quiz-feedback" id="feedback-2"></div>
+      </div>
+
+      <h2>4. Rekomendasi Bacaan Primer & Langkah Lanjutan</h2>
+      <p>
+        Untuk memperdalam materi ini, baca <strong>Chapter 18 (Section 18.1 – 18.2)</strong> dari buku teks <em>Artificial Intelligence: A Modern Approach (Stuart Russell & Peter Norvig)</em>.
+      </p>
+      <div class="callout">
+        <div class="callout-title">Diskusi Interaktif dengan AI Mentor</div>
+        <p>Ada konsep yang masih mengganjal mengenai perbedaan tugas Critic dan Learning Element? Jangan ragu tanyakan langsung di ruang obrolan obrolan ini! Saya siap memberikan analogi konkret atau simulasi tambahan.</p>
+      </div>
+    </main>
+
+    <footer>
+      <div>Target: Persiapan Ujian KOM321 (Semester 5)</div>
+      <div class="nav-buttons">
+        <a href="../reference/0001-learning-agent-and-inductive-rules.html" class="btn">Lihat Lembar Referensi</a>
+        <a href="../MISSION.md" class="btn">Mission Tracker</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const explanations = {
+      1: {
+        correct: 'A',
+        text: 'Tepat sekali! Problem Generator adalah modul yang bertugas menyarankan eksperimen tindakan eksploratif baru agar sistem memperoleh pengalaman yang belum pernah dialami.',
+        wrong: 'Kurang tepat. Critic hanya menilai performa, Performance Element mengeksekusi aksi saat ini, dan Knowledge Base adalah media penyimpan data.'
+      },
+      2: {
+        correct: 'C',
+        text: 'Tepat sekali! Kurva berderajat rendah yang lebih sederhana menghindari penghafalan derau (noise) dan memberikan kapabilitas generalisasi terbaik pada data baru (unseen test data).',
+        wrong: 'Kurang tepat. Ockham\'s Razor dipedomani bukan sekadar efisiensi hitungan, melainkan demi memaksimalisasi ketepatan generalisasi pada unseen data dan mencegah overfitting.'
+      }
+    };
+
+    function checkQuiz(qNum, selected) {
+      const block = document.getElementById('quiz-block-' + qNum);
+      const feedback = document.getElementById('feedback-' + qNum);
+      const buttons = block.querySelectorAll('.quiz-option');
+      const data = explanations[qNum];
+
+      buttons.forEach(btn => {
+        btn.classList.remove('selected-correct', 'selected-wrong');
+        btn.disabled = true;
+      });
+
+      if (selected === data.correct) {
+        event.target.classList.add('selected-correct');
+        feedback.className = 'quiz-feedback show correct';
+        feedback.innerHTML = '<strong>Jawaban Benar!</strong> ' + data.text;
+      } else {
+        event.target.classList.add('selected-wrong');
+        feedback.className = 'quiz-feedback show wrong';
+        feedback.innerHTML = '<strong>Jawaban Belum Tepat.</strong> ' + data.wrong;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "pertemuan": 3,
+    "subbab": 7,
+    "judul": "Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis",
+    "heading_ref": "[[#7. Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis]]"
+  },
+  "questions": [
+    {
+      "id": "p03s07q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa algoritme seperti Quick Sort tetap menjadi pilihan utama dalam sistem perangkat lunak industri meskipun memiliki kompleksitas kasus terburuk O(n²)?",
+      "options": [
+        {
+          "text": "Karena kasus terburuk sangat jarang terjadi pada data nyata, sedangkan kinerja kasus rata-ratanya O(n log n) dengan konstanta pengali yang sangat kecil.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena sistem operasi modern secara otomatis melarang eksekusi perulangan saat kasus terburuk O(n²) mulai terjadi pada memori utama.",
+          "correct": false,
+          "misconception": "Sistem operasi mengeksekusi instruksi apa adanya tanpa mendeteksi kelas kompleksitas."
+        },
+        {
+          "text": "Karena kasus terburuk O(n²) pada Quick Sort dapat diubah menjadi O(1) cukup dengan menyalakan opsi optimasi compiler bahasa C++.",
+          "correct": false,
+          "misconception": "Optimasi compiler tidak dapat mengubah kelas kompleksitas kuadratik menjadi waktu konstan."
+        },
+        {
+          "text": "Karena notasi O(n²) pada Quick Sort hanya merupakan kesalahan penulisan teori lama yang telah dibantah oleh arsitektur prosesor 64-bit.",
+          "correct": false,
+          "misconception": "Worst-case Quick Sort secara matematis terbukti O(n²) saat pivot selalu elemen ekstrem."
+        }
+      ],
+      "explanation": "Rata-rata kinerja Quick Sort adalah O(n log n) dengan konstanta sangat efisien dan worst case sangat jarang terjadi pada praktik (lihat [[#7. Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis]]).",
+      "ref": "[[#7. Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis]]",
+      "verified": true
+    },
+    {
+      "id": "p03s07q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.3",
+      "stem": "Variasi perbandingan paket LKP P3 Soal 3: Algoritme X memiliki waktu TX(n) = 0,05 n log₂ n ms dan Algoritme Y memiliki TY(n) = 3n ms. Untuk basis data berukuran n = 10¹⁰ record, algoritme manakah yang memiliki kinerja lebih baik?",
+      "options": [
+        {
+          "text": "Algoritme Y lebih baik karena fungsi linier 3n selalu mengalahkan fungsi logaritmik n log n pada setiap ukuran data komputasi.",
+          "correct": false,
+          "misconception": "Miskonsepsi: pada n < n₀, koefisien kecil 0,05 membuat X jauh lebih cepat daripada Y."
+        },
+        {
+          "text": "Algoritme X lebih baik karena n = 10¹⁰ masih berada jauh di bawah ambang batas impas n₀ = 2⁶⁰ record",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kedua algoritme memiliki performa yang sama persis karena n = 10¹⁰ merupakan titik perpotongan kurva kedua fungsi tersebut.",
+          "correct": false,
+          "misconception": "Titik perpotongan terjadi pada n = 2⁶⁰ ≈ 1,15 * 10¹⁸, bukan pada 10¹⁰."
+        },
+        {
+          "text": "Algoritme X mengalami kegagalan komputasi karena logaritma dari 10¹⁰ menghasilkan bilangan imaginer pada prosesor komputer.",
+          "correct": false,
+          "misconception": "log₂(10¹⁰) = 10 * 3,32 = 33,22 yang merupakan bilangan riil positif biasa."
+        }
+      ],
+      "explanation": "Pada n = 10¹⁰: TX = 0,05 * 10¹⁰ * 33,22 ≈ 1,66 * 10¹⁰ ms, sedangkan TY = 3 * 10¹⁰ ms. Sehingga Algoritme X hampir dua kali lebih cepat (lihat lembar kerja LKP P3 Soal 3).",
+      "ref": "[[#7. Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis]]",
+      "verified": true
+    },
+    {
+      "id": "p03s07q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Manakah distingsi kritis yang sering disalahpahami antara skenario kasus masukan (Cases) dan notasi batas asimtotik (Bounds)?",
+      "options": [
+        {
+          "text": "Worst Case selalu identik dengan notasi Big-O, sedangkan Best Case secara mutlak selalu identik dengan notasi Big-Omega.",
+          "correct": false,
+          "misconception": "Miskonsepsi umum: Big-O dapat diterapkan pada best case, dan Big-Omega dapat diterapkan pada worst case."
+        },
+        {
+          "text": "Skenario kasus masukan hanya dapat dianalisis pada mesin fisik, sedangkan batas asimtotik khusus dianalisis pada memori kartu GPU.",
+          "correct": false,
+          "misconception": "Kedua konsep merupakan bagian tak terpisahkan dari analisis algoritme teoretis."
+        },
+        {
+          "text": "Kasus masukan (Worst/Best/Avg) merujuk pada variasi konfigurasi data input, sedangkan notasi batas (O/Ω/Θ) adalah fungsi batas pertumbuhan matematis.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Notasi batas asimtotik selalu berubah bergantung pada bahasa pemrograman yang dipilih oleh pengembang sistem.",
+          "correct": false,
+          "misconception": "Notasi asimtotik bersifat bebas bahasa dan bebas mesin."
+        }
+      ],
+      "explanation": "Cases merujuk pada distribusi input (worst, best, avg), sedangkan bounds adalah relasi matematis (O, Ω, Θ). Kita dapat menyatakan O dari Best Case atau Ω dari Worst Case (lihat [[#7. Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis]]).",
+      "ref": "[[#7. Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis]]",
+      "verified": true
+    },
+    {
+      "id": "p03s07q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P3 no.3",
+      "stem": "Berdasarkan fungsi LKP P3 TX(n) = 0,05 n log₂ n milidetik, berapakah nilai waktu pemrosesan TX(1024) dalam satuan milidetik (di mana log₂ 1024 = 10)?",
+      "answer": "512",
+      "accepted": [
+        "512",
+        "512 ms",
+        "512 milidetik"
+      ],
+      "explanation": "TX(1024) = 0,05 * 1024 * 10 = 512 milidetik (lihat lembar kerja LKP P3 Soal 3).",
+      "ref": "[[#7. Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis]]",
+      "verified": true
+    },
+    {
+      "id": "p03s07q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Analisis kinerja algoritme yang mengevaluasi nilai ekspektasi matematis dari seluruh variasi distribusi masukan yang mungkin disebut analisis kasus ...",
+      "answer": "rata-rata",
+      "accepted": [
+        "rata-rata",
+        "average case",
+        "kasus rata-rata",
+        "kasus rata rata"
+      ],
+      "explanation": "Average case analysis mengukur ekspektasi waktu pemrosesan berdasarkan distribusi probabilitas masukan (lihat [[#7. Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis]]).",
+      "ref": "[[#7. Konseptualisasi Batas Asimtotik: Mengetahui Kasus Terburuk Bukan Akhir Analisis]]",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "pertemuan": 6,
+    "subbab": 6,
+    "judul": "Sintesis & Framework Analisis Menyeluruh Masalah Pencarian",
+    "heading_ref": "[[#6. Sintesis & Framework Analisis Menyeluruh Masalah Pencarian]]"
+  },
+  "questions": [
+    {
+      "id": "p06s06q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Berdasarkan sintesis komparatif algoritme pencarian, dalam kondisi apakah Interpolation Search lebih direkomendasikan untuk digunakan dibandingkan Binary Search?",
+      "options": [
+        {
+          "text": "Saat data masukan tidak terurut dan disimpan di dalam struktur linked list berkepala ganda.",
+          "correct": false,
+          "misconception": "Interpolation search wajib pada array terurut dengan akses acak O(1)."
+        },
+        {
+          "text": "Saat data masukan berukuran sangat kecil (di bawah 10 elemen) untuk menghemat alokasi memori cache prosesor sistem komputer.",
+          "correct": false,
+          "misconception": "Pada data kecil, overhead rumus interpolasi justru lebih lambat dari linear/binary search."
+        },
+        {
+          "text": "Saat data terurut berukuran sangat masif dan diketahui memiliki distribusi nilai yang mendekati seragam (uniform).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Saat data masukan hanya memuat bilangan prima bertingkat yang tidak dapat dibagi dengan angka dua.",
+          "correct": false,
+          "misconception": "Tidak ada kaitan khusus dengan bilangan prima."
+        }
+      ],
+      "explanation": "Interpolation Search membutuhkan perhitungan aritmetika yang lebih berat (perkalian dan pembagian floating-point) daripada Binary Search. Keunggulannya (kompleksitas Θ(log log n)) baru terasa secara signifikan pada dataset yang sangat besar (jutaan elemen) dengan distribusi seragam (lihat [[#6. Sintesis & Framework Analisis Menyeluruh Masalah Pencarian]]).",
+      "ref": "[[#6. Sintesis & Framework Analisis Menyeluruh Masalah Pencarian]]",
+      "verified": true
+    },
+    {
+      "id": "p06s06q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P6 Bagian A no.3",
+      "stem": "Variasi LKP P6: Algoritme pemangkatan modulo cepat (Exponentiation by Squaring) membagi eksponen n menjadi n/2 secara berulang untuk menghitung aⁿ mod m. Manakah kelas kompleksitas waktu dan jumlah operasi perkalian modulonya?",
+      "options": [
+        {
+          "text": "Kompleksitas waktunya adalah Θ(n) karena perkalian harus dilakukan sebanyak n kali perulangan.",
+          "correct": false,
+          "misconception": "Itu adalah pemangkatan iteratif naif, bukan exponentiation by squaring."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(1) karena operasi modulo membatasi seluruh hasil perkalian di bawah konstanta m.",
+          "correct": false,
+          "misconception": "Modulo membatasi ukuran angka, bukan jumlah iterasi."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(√n) akibat pemanfaatan penarikan akar kuadrat pada eksponen modulo.",
+          "correct": false,
+          "misconception": "Pembagian eksponen n/2 menghasilkan logaritma, bukan akar n."
+        },
+        {
+          "text": "Kompleksitas waktunya adalah Θ(log n) karena eksponen n dibagi dua pada setiap langkah, membutuhkan maksimal 2 log₂ n perkalian.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Dengan prinsip divide and conquer: aⁿ = (a^(n/2))² jika genap, dan a * a^(n-1) jika ganjil. Eksponen n berkurang separuh di setiap langkah, sehingga perhitungannya selesai dalam Θ(log n) operasi perkalian modulo (lihat LKP P6 Bagian A no.3).",
+      "ref": "[[#6. Sintesis & Framework Analisis Menyeluruh Masalah Pencarian]]",
+      "verified": true
+    },
+    {
+      "id": "p06s06q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Meskipun Hash Table menawarkan pencarian berwaktu rata-rata konstan Θ(1), manakah keterbatasan mendasar Hash Table dibandingkan Binary Search pada array terurut?",
+      "options": [
+        {
+          "text": "Hash Table tidak mendukung operasi pencarian rentang (range queries), pencarian pendahulu (predecessor), atau nilai terdekat secara efisien.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Hash Table dilarang digunakan dalam pengembangan perangkat lunak skala industri menurut standar arsitektur IEEE.",
+          "correct": false,
+          "misconception": "Hash Table adalah struktur data industri yang sangat luas digunakan."
+        },
+        {
+          "text": "Hash Table selalu menghasilkan memori bocor (memory leak) karena fungsi hash tidak dapat membebaskan memori.",
+          "correct": false,
+          "misconception": "Hash Table tidak menyebabkan memory leak secara inheren."
+        },
+        {
+          "text": "Hash Table hanya dapat menyimpan data bertipe string karakter dan menolak seluruh tipe data numerik integer.",
+          "correct": false,
+          "misconception": "Hash Table dapat memetakan sembarang tipe data yang memiliki hash function."
+        }
+      ],
+      "explanation": "Hash Table mengaburkan hubungan urutan elemen melalui fungsi hash, sehingga operasi range search ('cari semua elemen antara 50 dan 100') atau predecessor/successor search ('cari elemen terbesar yang lebih kecil dari x') membutuhkan pemindaian seluruh tabel Θ(N). Sebaliknya, array terurut dapat menjawabnya dalam O(log N) (lihat [[#6. Sintesis & Framework Analisis Menyeluruh Masalah Pencarian]]).",
+      "ref": "[[#6. Sintesis & Framework Analisis Menyeluruh Masalah Pencarian]]",
+      "verified": true
+    },
+    {
+      "id": "p06s06q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P6 Bagian A no.3",
+      "stem": "Variasi LKP P6: Pada algoritme pemangkatan modulo cepat untuk menghitung a⁶⁴ mod m, berapa kalikah operasi pengkuadratan modulo (squaring: x = (x * x) mod m) dieksekusi tepatnya?",
+      "answer": "6",
+      "accepted": [
+        "6",
+        "enam"
+      ],
+      "explanation": "64 = 2⁶. Rantai pengkuadratan adalah: a¹ -> a² -> a⁴ -> a⁸ -> a¹⁶ -> a³² -> a⁶⁴. Tepat dibutuhkan 6 kali operasi pengkuadratan modulo.",
+      "ref": "[[#6. Sintesis & Framework Analisis Menyeluruh Masalah Pencarian]]",
+      "verified": true
+    },
+    {
+      "id": "p06s06q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Berapakah kelas kompleksitas waktu operasi pencarian pada struktur data Hash Table ideal dalam skenario ketiadaan tabrakan kunci (no collisions)?",
+      "answer": "Θ(1)",
+      "accepted": [
+        "Θ(1)",
+        "O(1)",
+        "theta(1)",
+        "1",
+        "konstan",
+        "Konstan",
+        "Waktu konstan"
+      ],
+      "explanation": "Pada Hash Table ideal tanpa tabrakan kunci (atau menggunakan universal hashing sempurna), pengindeksan array langsung dihitung dari fungsi hash dalam waktu konstan Θ(1) (lihat [[#6. Sintesis & Framework Analisis Menyeluruh Masalah Pencarian]]).",
+      "ref": "[[#6. Sintesis & Framework Analisis Menyeluruh Masalah Pencarian]]",
+      "verified": true
+    }
+  ]
+}

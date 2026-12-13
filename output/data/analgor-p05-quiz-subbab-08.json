@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "pertemuan": 5,
+    "subbab": 8,
+    "judul": "Studi Kasus Pembuktian Tiga Kasus Teorema Master",
+    "heading_ref": "[[#8. Studi Kasus Pembuktian Tiga Kasus Teorema Master]]"
+  },
+  "questions": [
+    {
+      "id": "p05s08q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Dalam pembuktian formal Kasus 3 Teorema Master, apakah makna operasional dari Kondisi Keteraturan (regularity condition) a f(n/b) ≤ c f(n) untuk c < 1?",
+      "options": [
+        {
+          "text": "Menjamin bahwa kedalaman pohon rekursi selalu bernilai bilangan bulat genap pada setiap pengujian.",
+          "correct": false,
+          "misconception": "Kondisi keteraturan tidak mengatur paritas bilangan genap kedalaman pohon."
+        },
+        {
+          "text": "Menjamin bahwa memori call stack prosesor tidak mengalami kebocoran data variabel lokal saat fungsi kembali.",
+          "correct": false,
+          "misconception": "Kondisi keteraturan adalah syarat konvergensi deret matematika, bukan proteksi stack memori."
+        },
+        {
+          "text": "Menjamin bahwa algoritme dapat dikompilasi secara efisien tanpa memerlukan instruksi percabangan bersyarat.",
+          "correct": false,
+          "misconception": "Mengaitkan syarat matematika dengan instruksi kompilasi."
+        },
+        {
+          "text": "Menjamin bahwa total biaya komputasi anak di level berikutnya menyusut dengan faktor c < 1 sehingga akar mendominasi deret.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Kondisi keteraturan a f(n/b) ≤ c f(n) menjamin bahwa biaya komputasi di setiap level ke bawah menyusut sebesar rasio c < 1 (membentuk deret geometri turun). Akibatnya, jumlah seluruh level di bawah akar terikat oleh konstanta (1 / (1 - c)) dan simpul akar f(n) mendominasi total biaya (lihat [[#8.3 Aplikasi Kasus 3 & Kondisi Keteraturan (Regularity Condition)]]).",
+      "ref": "[[#8.3 Aplikasi Kasus 3 & Kondisi Keteraturan (Regularity Condition)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s08q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian B no.2",
+      "stem": "Variasi LKP P5: Selesaikan relasi rekurens T(n) = 4T(n/2) + 5n dengan kondisi basis T(1) = Θ(1) menggunakan Teorema Master. Manakah kesimpulan asimtotik yang tepat?",
+      "options": [
+        {
+          "text": "T(n) ∈ Θ(n log n) karena penambahan suku linier 5n menyeimbangkan pembagian submasalah ukuran n/2 secara merata.",
+          "correct": false,
+          "misconception": "f(n) = 5n berorde lebih kecil dari n^2, bukan sama."
+        },
+        {
+          "text": "T(n) ∈ Θ(5n) karena biaya penggabungan lokal mendominasi simpul daun pada arsitektur prosesor.",
+          "correct": false,
+          "misconception": "Terbalik menganggap f(n) mendominasi padahal leaf-heavy."
+        },
+        {
+          "text": "T(n) ∈ Θ(n²) karena n^(log₂ 4) = n² mendominasi f(n) = 5n secara polinomial (Kasus 1: leaf-heavy).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "T(n) ∈ Θ(n³) akibat perkalian koefisien 4 dengan faktor pembagi 2 pada pohon komputasi.",
+          "correct": false,
+          "misconception": "Menduga n^3 tanpa dasar perbandingan log_b a."
+        }
+      ],
+      "explanation": "Dengan a = 4 dan b = 2, kita peroleh n^(log_b a) = n^(log₂ 4) = n². Fungsi f(n) = 5n = O(n^(2 - 1)) dengan ε = 1 > 0. Karena f(n) lebih kecil secara polinomial daripada n², berlaku Kasus 1 (leaf-heavy), sehingga T(n) ∈ Θ(n^(log_b a)) = Θ(n²) (lihat [[#8.1 Aplikasi Kasus 1: $T(n) = 8T(n/2) + n^2$]]).",
+      "ref": "[[#8.1 Aplikasi Kasus 1: $T(n) = 8T(n/2) + n^2$]]",
+      "verified": true
+    },
+    {
+      "id": "p05s08q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": "LKP P5 Bagian B no.1",
+      "stem": "Tinjau relasi LKP P5: T(n) = 2T(n/2) + n log n. Mengapa mahasiswa sering keliru mengklasifikasikan relasi ini ke dalam Kasus 3 Teorema Master standar?",
+      "options": [
+        {
+          "text": "Karena melihat bahwa n log n bertumbuh lebih cepat dari n, tetapi lupa bahwa perbedaannya bukan secara polinomial n^ε.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena mengira konstanta b bernilai nol sehingga pembagian ukuran masukan menghasilkan nilai tak hingga.",
+          "correct": false,
+          "misconception": "Konstanta b = 2 > 1, bukan nol."
+        },
+        {
+          "text": "Karena menganggap bahwa fungsi logaritma dilarang digunakan dalam persamaan rekursi divide-and-conquer.",
+          "correct": false,
+          "misconception": "Fungsi f(n) = n log n sepenuhnya sah."
+        },
+        {
+          "text": "Karena mengira bahwa algoritme tersebut secara otomatis diubah menjadi Merge Sort oleh sistem kompiler.",
+          "correct": false,
+          "misconception": "Analisis matematika tidak diubah oleh compiler."
+        }
+      ],
+      "explanation": "Di sini n^(log_b a) = n^(log₂ 2) = n. Fungsi f(n) = n log n memang secara asimtotik lebih besar dari n, namun rasio f(n) / n = log n, yang bertumbuh lebih lambat daripada sembarang n^ε untuk ε > 0. Karena tidak lebih besar secara polinomial, Kasus 3 standar TIDAK berlaku (harus diselesaikan dengan Teorema Master versi ekstensi Kasus 2b) (lihat [[#8. Studi Kasus Pembuktian Tiga Kasus Teorema Master]]).",
+      "ref": "[[#8. Studi Kasus Pembuktian Tiga Kasus Teorema Master]]",
+      "verified": true
+    },
+    {
+      "id": "p05s08q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian B no.1",
+      "stem": "Variasi LKP P5: Berdasarkan Teorema Master versi ekstensi, jika f(n) = Θ(n^(log_b a) · log^k n) dengan k ≥ 0, maka T(n) = Θ(n^(log_b a) · log^(k+1) n). Untuk relasi T(n) = 2T(n/2) + n log n (di mana k = 1), berapakah pangkat bilangan bulat dari logaritma pada solusi akhirnya?",
+      "answer": "2",
+      "accepted": [
+        "2",
+        "dua"
+      ],
+      "explanation": "Pada T(n) = 2T(n/2) + n log n, n^(log₂ 2) = n, dan f(n) = n log¹ n (k = 1). Solusinya adalah Θ(n · log^(1+1) n) = Θ(n log² n). Pangkat eksponen logaritma pada solusi akhir adalah 2.",
+      "ref": "[[#8.2 Aplikasi Kasus 2: $T(n) = 2T(n/2) + n$ (Merge Sort)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s08q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Tentukan kelas kompleksitas Big-Theta dari relasi rekurens perkalian matriks Strassen: T(n) = 7T(n/2) + Θ(n²)!",
+      "answer": "Θ(n^(log2 7))",
+      "accepted": [
+        "Θ(n^(log2 7))",
+        "Θ(n^log2(7))",
+        "O(n^(log2 7))",
+        "theta(n^(log2 7))",
+        "n^(log2 7)",
+        "n^log2(7)",
+        "n^log2 7",
+        "Θ(n^2.81)",
+        "O(n^2.81)",
+        "n^2.81"
+      ],
+      "explanation": "a = 7, b = 2 -> log₂ 7 ≈ 2,807. Karena f(n) = n² = O(n^(2,807 - 0,807)), berlaku Kasus 1 Teorema Master sehingga T(n) ∈ Θ(n^(log₂ 7)) ≈ Θ(n^2,81) (lihat [[#8.1 Aplikasi Kasus 1: $T(n) = 8T(n/2) + n^2$]]).",
+      "ref": "[[#8.1 Aplikasi Kasus 1: $T(n) = 8T(n/2) + n^2$]]",
+      "verified": true
+    }
+  ]
+}

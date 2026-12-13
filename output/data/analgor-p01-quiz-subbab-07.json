@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "pertemuan": 1,
+    "subbab": 7,
+    "judul": "Pemetaan Kebutuhan Analisis Algoritme ke Perangkat Matematika",
+    "heading_ref": "[[#7. Pemetaan Kebutuhan Analisis Algoritme ke Perangkat Matematika]]"
+  },
+  "questions": [
+    {
+      "id": "p01s07q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah strategi pemilihan perangkat matematika (toolbox) yang paling tepat ketika menganalisis perulangan bersarang di mana batas iterasi gelung dalam bergantung pada nilai variabel indeks gelung luar?",
+      "options": [
+        {
+          "text": "Menerapkan aturan perkalian MULTIPLY langsung dengan mengalikan kedua batas atas loop seolah-olah kedua gelung bersifat saling independen.",
+          "correct": false,
+          "misconception": "Miskonsepsi: aturan perkalian hanya berlaku jika batas gelung dalam independen dari gelung luar."
+        },
+        {
+          "text": "Menyelesaikan fungsi dengan rumus Teorema Master karena perulangan bersarang selalu identik dengan pohon dekomposisi rekursif biner.",
+          "correct": false,
+          "misconception": "Teorema Master hanya untuk relasi rekursif divide and conquer, bukan iterasi bersarang bertingkat."
+        },
+        {
+          "text": "Mengubah seluruh variabel perulangan menjadi matriks kofaktor determinan untuk mengeliminasi iterasi dalam menjadi kompleksitas konstan.",
+          "correct": false,
+          "misconception": "Metode determinan matriks tidak relevan untuk menentukan frekuensi eksekusi iterasi."
+        },
+        {
+          "text": "Menggunakan evaluasi deret aritmetika bertingkat melalui manipulasi notasi sigma, karena batas perulangan dalam berubah di setiap putaran gelung luar.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Gelung dependen diselesaikan dengan deret sigma bertingkat (misal Σ i = n(n+1)/2) karena aturan perkalian langsung tidak valid (lihat [[#7. Pemetaan Kebutuhan Analisis Algoritme ke Perangkat Matematika]]).",
+      "ref": "[[#7. Pemetaan Kebutuhan Analisis Algoritme ke Perangkat Matematika]]",
+      "verified": true
+    },
+    {
+      "id": "p01s07q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.4",
+      "stem": "Variasi Prinsip Inklusi-Eksklusi LKP P1: Dari 50 modul perangkat lunak, 28 modul lulus uji beban (A) dan 24 modul lulus uji keamanan (B). Jika 12 modul lulus kedua pengujian tersebut, berapa banyak modul yang lulus sedikitnya salah satu dari kedua pengujian?",
+      "options": [
+        {
+          "text": "Tepat 40 modul perangkat lunak",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Tepat 52 modul perangkat lunak",
+          "correct": false,
+          "misconception": "Menjumlahkan langsung 28 + 24 = 52 dan lupa mengurangkan irisan yang terhitung ganda."
+        },
+        {
+          "text": "Tepat 38 modul perangkat lunak",
+          "correct": false,
+          "misconception": "Salah melakukan pengurangan (mengurangkan 14 alih-alih 12)."
+        },
+        {
+          "text": "Tepat 24 modul perangkat lunak",
+          "correct": false,
+          "misconception": "Hanya mengambil jumlah modul keamanan tanpa menerapkan formula gabungan inklusi-eksklusi."
+        }
+      ],
+      "explanation": "Berdasarkan PIE, |A ∪ B| = |A| + |B| - |A ∩ B| = 28 + 24 - 12 = 40 modul (lihat [[#8.4 Soal 4: Prinsip Inklusi-Eksklusi (PIE) dan Analisis Himpunan Solusi]]).",
+      "ref": "[[#8.4 Soal 4: Prinsip Inklusi-Eksklusi (PIE) dan Analisis Himpunan Solusi]]",
+      "verified": true
+    },
+    {
+      "id": "p01s07q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Seorang analis berusaha menghitung kompleksitas gelung while di mana variabel i dimulai dari n dan dibagi dua (i = i / 2) pada setiap langkah hingga i ≤ 1. Mengapa memodelkannya sebagai deret aritmetika linier merupakan kesalahan analisis?",
+      "options": [
+        {
+          "text": "Karena nilai variabel i yang dibagi dua akan menghasilkan bilangan pecahan tak hingga yang menyebabkan sistem mengalami error komputasi.",
+          "correct": false,
+          "misconception": "Miskonsepsi floating point: perulangan integer division berhenti saat i mencapai 1 atau 0."
+        },
+        {
+          "text": "Karena deret nilai variabel i menyusut secara rasio geometri (eksponensial menurun), sehingga jumlah langkah adalah logaritma log₂ n dan bukan linier n.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena perulangan while secara otomatis digolongkan sebagai algoritme nondeterministik yang tidak dapat dianalisis dengan matematika pasti.",
+          "correct": false,
+          "misconception": "Mengira perulangan while selalu nondeterministik."
+        },
+        {
+          "text": "Karena deret aritmetika hanya berlaku khusus jika bahasa pemrograman yang digunakan adalah bahasa tingkat rendah perakitan (assembly).",
+          "correct": false,
+          "misconception": "Mengklaim penerapan konsep matematika dibatasi oleh level bahasa pemrograman."
+        }
+      ],
+      "explanation": "Langkah i = i / 2 membagi masalah dengan rasio tetap 1/2, membentuk deret pembagian yang menghasilkan jumlah iterasi log₂ n (lihat [[#7. Pemetaan Kebutuhan Analisis Algoritme ke Perangkat Matematika]]).",
+      "ref": "[[#7. Pemetaan Kebutuhan Analisis Algoritme ke Perangkat Matematika]]",
+      "verified": true
+    },
+    {
+      "id": "p01s07q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.4",
+      "stem": "Variasi Prinsip Inklusi-Eksklusi LKP P1: Dalam audit kode, 35 fungsi memanggil pustaka jaringan (N) dan 30 fungsi memanggil pustaka database (D). Jika terdapat 15 fungsi yang memanggil kedua pustaka tersebut, berapakah jumlah fungsi yang memanggil minimal salah satu pustaka?",
+      "answer": "50",
+      "accepted": [
+        "50",
+        "50 fungsi"
+      ],
+      "explanation": "|N ∪ D| = |N| + |D| - |N ∩ D| = 35 + 30 - 15 = 50 fungsi (lihat [[#8.4 Soal 4: Prinsip Inklusi-Eksklusi (PIE) dan Analisis Himpunan Solusi]]).",
+      "ref": "[[#8.4 Soal 4: Prinsip Inklusi-Eksklusi (PIE) dan Analisis Himpunan Solusi]]",
+      "verified": true
+    },
+    {
+      "id": "p01s07q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Notasi matematika standar bersimbol Σ yang digunakan untuk menyatakan penjumlahan formal frekuensi eksekusi instruksi perulangan dari indeks awal hingga akhir disebut notasi ...",
+      "answer": "sigma",
+      "accepted": [
+        "sigma",
+        "notasi sigma",
+        "penjumlahan sigma",
+        "deret sigma"
+      ],
+      "explanation": "Notasi sigma (Σ) digunakan secara universal untuk merumuskan total eksekusi instruksi dalam perulangan (lihat [[#7. Pemetaan Kebutuhan Analisis Algoritme ke Perangkat Matematika]]).",
+      "ref": "[[#7. Pemetaan Kebutuhan Analisis Algoritme ke Perangkat Matematika]]",
+      "verified": true
+    }
+  ]
+}

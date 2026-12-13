@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "pertemuan": 2,
+    "subbab": 2,
+    "judul": "Metodologi Justifikasi Klaim: Bukti Empiris vs Penalaran Deduktif",
+    "heading_ref": "[[#2. Metodologi Justifikasi Klaim: Bukti Empiris vs Penalaran Deduktif]]"
+  },
+  "questions": [
+    {
+      "id": "p02s02q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa dalam validasi algoritme, pengujian empiris pada ribuan kasus uji tidak pernah setara dengan pembuktian deduktif formal?",
+      "options": [
+        {
+          "text": "Karena pengujian empiris hanya mengonfirmasi ketiadaan bug pada kasus yang diuji, sedangkan penalaran deduktif menjamin kebenaran mutlak pada seluruh masukan.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena pengujian empiris dilarang oleh standar internasional rekayasa perangkat lunak untuk digunakan dalam validasi sistem produksi komputasi kritis.",
+          "correct": false,
+          "misconception": "Miskonsepsi regulasi: pengujian empiris sangat dianjurkan, namun secara logika teoretis tidak setara bukti deduktif."
+        },
+        {
+          "text": "Karena seluruh pengujian empiris otomatis menghasilkan galat pembagian dengan nol saat memproses larik bilangan prima pada sistem komputasi modern.",
+          "correct": false,
+          "misconception": "Klaim fiktif bahwa benchmarking empiris pasti menghasilkan crash."
+        },
+        {
+          "text": "Karena penalaran deduktif dianggap mampu mengukur waktu jam fisik mikrodetik secara eksak tanpa membutuhkan alat stopwatch di laboratorium komputasi.",
+          "correct": false,
+          "misconception": "Penalaran deduktif menghasilkan bukti logika, bukan pengukuran jam fisik."
+        }
+      ],
+      "explanation": "Uji empiris hanya membuktikan keberadaan bug pada masukan tertentu, tidak bisa membuktikan ketiadaan bug pada seluruh kemungkinan masukan (lihat [[#2. Metodologi Justifikasi Klaim: Bukti Empiris vs Penalaran Deduktif]]).",
+      "ref": "[[#2. Metodologi Justifikasi Klaim: Bukti Empiris vs Penalaran Deduktif]]",
+      "verified": true
+    },
+    {
+      "id": "p02s02q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.2a",
+      "stem": "Variasi perbandingan paket LKP P2: Paket A membutuhkan waktu TA(n) = 0,2 n log₂ n mikrodetik dan Paket B membutuhkan waktu TB(n) = 4n mikrodetik. Tentukan nilai titik potong ambang masukan n₀ saat kedua paket memiliki waktu pemrosesan yang sama persis!",
+      "options": [
+        {
+          "text": "Tepat pada nilai ukuran masukan n₀ = 2⁴⁰ record data",
+          "correct": false,
+          "misconception": "Salah membagi: 4 / 0,2 = 20, bukan 40."
+        },
+        {
+          "text": "Tepat pada nilai ukuran masukan n₀ = 2¹⁰ record data",
+          "correct": false,
+          "misconception": "Salah menghitung pembagian desimal (mengira 4 / 0,2 = 10)."
+        },
+        {
+          "text": "Tepat pada nilai ukuran masukan n₀ = 20² record data",
+          "correct": false,
+          "misconception": "Mencampuradukkan perpangkatan basis dua 2²⁰ dengan kuadratik 20²."
+        },
+        {
+          "text": "Tepat pada nilai ukuran masukan n₀ = 2²⁰ record data",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "0,2 n log₂ n = 4n -> 0,2 log₂ n = 4 -> log₂ n = 20 -> n₀ = 2²⁰ (lihat [[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]).",
+      "ref": "[[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]",
+      "verified": true
+    },
+    {
+      "id": "p02s02q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Seorang pengembang menguji algoritme prima pada 10.000 bilangan acak pertama dan seluruhnya menghasilkan output benar. Pengembang kemudian mengklaim algoritmenya terbukti 100% benar untuk seluruh bilangan bulat. Kesalahan epistemik apakah yang terjadi?",
+      "options": [
+        {
+          "text": "Kesalahan sintaks bahasa pemrograman tingkat tinggi yang menolak kompilasi berkas akibat ketiadaan fungsi pengujian unit test.",
+          "correct": false,
+          "misconception": "Mencampuradukkan kesalahan metodologi logika dengan error sintaks compiler."
+        },
+        {
+          "text": "Pelanggaran aturan Little-o asimtotik yang mensyaratkan fungsi batas atas harus bernilai mutlak nol pada limit n menuju sepuluh ribu.",
+          "correct": false,
+          "misconception": "Konsep Little-o tidak relevan untuk justifikasi kebenaran logika."
+        },
+        {
+          "text": "Generalisasi induktif terburu-buru (hasty generalization) dari sampel terhingga ke populasi tak terhingga tanpa pembuktian deduktif.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kegagalan alokasi memori fisik cache yang menyebabkan bilangan acak terduplikasi pada siklus register CPU komputer.",
+          "correct": false,
+          "misconception": "Menyalahkan cache hardware daripada kecacatan logika penarikan kesimpulan."
+        }
+      ],
+      "explanation": "Menggeneralisasi sampel terhingga untuk membuktikan kebenaran pada himpunan masukan tak terhingga adalah falasi induktif (lihat [[#2. Metodologi Justifikasi Klaim: Bukti Empiris vs Penalaran Deduktif]]).",
+      "ref": "[[#2. Metodologi Justifikasi Klaim: Bukti Empiris vs Penalaran Deduktif]]",
+      "verified": true
+    },
+    {
+      "id": "p02s02q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P2 no.2a",
+      "stem": "Berdasarkan formula perbandingan efisiensi LKP P2, jika 0,2 log₂ n = 4, berapakah nilai pangkat k dalam bentuk n = 2^k?",
+      "answer": "20",
+      "accepted": [
+        "20",
+        "k=20",
+        "k = 20"
+      ],
+      "explanation": "log₂ n = 4 / 0,2 = 20 sehingga k = 20 (lihat [[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]).",
+      "ref": "[[#10.2 Soal 2: Komparasi Efisiensi Paket Perangkat Lunak A vs B]]",
+      "verified": true
+    },
+    {
+      "id": "p02s02q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Metode pembuktian logika formal yang menarik kesimpulan pasti dari premis-premis umum yang sudah terbukti kebenarannya disebut penalaran ...",
+      "answer": "penalaran deduktif",
+      "accepted": [
+        "penalaran deduktif",
+        "deduktif",
+        "deduksi"
+      ],
+      "explanation": "Penalaran deduktif menjamin kebenaran kesimpulan jika premis-premisnya benar (lihat [[#2. Metodologi Justifikasi Klaim: Bukti Empiris vs Penalaran Deduktif]]).",
+      "ref": "[[#2. Metodologi Justifikasi Klaim: Bukti Empiris vs Penalaran Deduktif]]",
+      "verified": true
+    }
+  ]
+}

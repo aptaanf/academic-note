@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "pertemuan": 1,
+    "subbab": 2,
+    "judul": "Metodologi Analisis Bebas Mesin (Machine-Independent Analysis)",
+    "heading_ref": "[[#2. Metodologi Analisis Bebas Mesin (Machine-Independent Analysis)]]"
+  },
+  "questions": [
+    {
+      "id": "p01s02q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah karakteristik utama dari model komputasi teoritis Random Access Machine (RAM) yang digunakan dalam analisis algoritme standar?",
+      "options": [
+        {
+          "text": "Instruksi dasar seperti aritmetika dan pemanggilan nilai variabel dieksekusi secara sekuensial dengan biaya satu satuan waktu seragam.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Instruksi dijalankan secara paralel tak hingga pada seluruh inti prosesor fisik tanpa batasan antrean memori utama sistem.",
+          "correct": false,
+          "misconception": "Mencampuradukkan model RAM abstrak dengan arsitektur komputasi kuantum paralel."
+        },
+        {
+          "text": "Waktu eksekusi memori selalu bervariasi bergantung pada letak fisik piringan hard drive penyimpanan magnetik eksternal komputer.",
+          "correct": false,
+          "misconception": "Model RAM teoretis mengasumsikan akses memori acak seragam, bukan latency mekanik disk."
+        },
+        {
+          "text": "Setiap baris kode program secara otomatis membutuhkan waktu eksponensial terhadap kapasitas memori RAM terpasang di motherboard.",
+          "correct": false,
+          "misconception": "Asumsi keliru mengenai hubungan kompleksitas instruksi dengan kapasitas total RAM."
+        }
+      ],
+      "explanation": "Model RAM mengasumsikan eksekusi instruksi primitif standar secara sekuensial dengan biaya konstan satu satuan waktu (lihat [[#2. Metodologi Analisis Bebas Mesin (Machine-Independent Analysis)]]).",
+      "ref": "[[#2. Metodologi Analisis Bebas Mesin (Machine-Independent Analysis)]]",
+      "verified": true
+    },
+    {
+      "id": "p01s02q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.3",
+      "stem": "Variasi pohon keputusan LKP P1: Jika sebuah pohon analisis eksekusi memiliki faktor percabangan b = 3 dan kedalaman d = 2 (akar pada kedalaman 0), berapakah total seluruh simpul (node) dalam pohon tersebut?",
+      "options": [
+        {
+          "text": "Tepat 9 simpul pohon komputasi",
+          "correct": false,
+          "misconception": "Hanya menghitung simpul pada tingkat terbawah (3² = 9) dan melupakan simpul induk serta akar."
+        },
+        {
+          "text": "Tepat 27 simpul pohon komputasi",
+          "correct": false,
+          "misconception": "Salah menghitung pangkat kedalaman (menggunakan 3³ alih-alih jumlah deret hingga d=2)."
+        },
+        {
+          "text": "Tepat 13 simpul pohon komputasi",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Tepat 12 simpul pohon komputasi",
+          "correct": false,
+          "misconception": "Kesalahan penjumlahan deret geometri (mengabaikan simpul akar pada tingkat 0)."
+        }
+      ],
+      "explanation": "Total simpul pohon dengan b=3 dan d=2 adalah 3⁰ + 3¹ + 3² = 1 + 3 + 9 = 13 simpul (lihat [[#8.3 Soal 3: Pohon Keputusan Kombinatorial dan Analisis Percabangan]] dan [[#2. Metodologi Analisis Bebas Mesin (Machine-Independent Analysis)]]).",
+      "ref": "[[#8.3 Soal 3: Pohon Keputusan Kombinatorial dan Analisis Percabangan]]",
+      "verified": true
+    },
+    {
+      "id": "p01s02q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Mengapa membandingkan dua algoritme semata-mata dengan mencatat runtime milidetik pada laptop penguji sering kali menghasilkan simpulan yang bias dan tidak valid?",
+      "options": [
+        {
+          "text": "Karena seluruh bahasa pemrograman secara otomatis menghasilkan waktu eksekusi nol milidetik saat dieksekusi di lingkungan laptop modern.",
+          "correct": false,
+          "misconception": "Klaim mustahil bahwa kode selalu selesai dalam nol waktu di laptop."
+        },
+        {
+          "text": "Karena model RAM melarang pencatatan waktu fisik menggunakan sistem operasi komersial apapun dalam publikasi ilmiah komputasi.",
+          "correct": false,
+          "misconception": "Miskonsepsi aturan: mengira ada larangan legal sistem operasi daripada batasan validitas ilmiah."
+        },
+        {
+          "text": "Karena prosesor laptop tidak mampu mengeksekusi operasi aritmetika dasar biner dengan akurasi logika yang presisi dan stabil.",
+          "correct": false,
+          "misconception": "Menyalahkan keandalan fisis prosesor daripada faktor reliabilitas metodologi."
+        },
+        {
+          "text": "Karena hasil pencatatan waktu dipengaruhi oleh arsitektur CPU, teknik caching compiler, dan proses background sistem operasi.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Uji empiris mentah tidak reliabel karena dipengaruhi oleh cache CPU, penjadwalan OS, dan spesifikasi mesin (lihat [[#2. Metodologi Analisis Bebas Mesin (Machine-Independent Analysis)]]).",
+      "ref": "[[#2. Metodologi Analisis Bebas Mesin (Machine-Independent Analysis)]]",
+      "verified": true
+    },
+    {
+      "id": "p01s02q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.3b",
+      "stem": "Variasi LKP P1 Soal 3: Pada pohon percabangan biner (b = 2), berapakah banyaknya simpul daun (leaf nodes) yang terletak tepat pada kedalaman d = 5 (di mana akar berada pada kedalaman 0)?",
+      "answer": "32",
+      "accepted": [
+        "32",
+        "32 simpul",
+        "32 node"
+      ],
+      "explanation": "Banyaknya simpul pada kedalaman d untuk pohon dengan percabangan b adalah b^d = 2^5 = 32 simpul (lihat [[#8.3 Soal 3: Pohon Keputusan Kombinatorial dan Analisis Percabangan]]).",
+      "ref": "[[#8.3 Soal 3: Pohon Keputusan Kombinatorial dan Analisis Percabangan]]",
+      "verified": true
+    },
+    {
+      "id": "p01s02q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Singkatan standar untuk model komputasi teoretis sekuensial yang mengasumsikan memori dapat diakses secara seragam dalam waktu konstan tanpa hierarki cache adalah ...",
+      "answer": "RAM",
+      "accepted": [
+        "RAM",
+        "Random Access Machine"
+      ],
+      "explanation": "RAM (Random Access Machine) adalah model standar yang digunakan dalam analisis kompleksitas algoritme klasik (lihat [[#2. Metodologi Analisis Bebas Mesin (Machine-Independent Analysis)]]).",
+      "ref": "[[#2. Metodologi Analisis Bebas Mesin (Machine-Independent Analysis)]]",
+      "verified": true
+    }
+  ]
+}

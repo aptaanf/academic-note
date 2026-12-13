@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "pertemuan": 7,
+    "subbab": 6,
+    "judul": "Kriteria Pemilihan Algoritme Pengurutan",
+    "heading_ref": "[[#6. Kriteria Pemilihan Algoritme Pengurutan]]"
+  },
+  "questions": [
+    {
+      "id": "p07s06q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Algoritme pengurutan manakah di bawah ini yang tergolong in-place (O(1) memori tambahan) sekaligus menjamin batas waktu kasus terburuk (worst-case) tetap Θ(n log n)?",
+      "options": [
+        {
+          "text": "Merge Sort, karena membagi array menjadi dua bagian simetris secara rekursif murni.",
+          "correct": false,
+          "misconception": "Mengabaikan bahwa Merge Sort membutuhkan array buffer tambahan berukuran O(n)."
+        },
+        {
+          "text": "Quick Sort, karena mengeksekusi penukaran elemen langsung di dalam array masukan.",
+          "correct": false,
+          "misconception": "Mengabaikan bahwa kasus terburuk Quick Sort dapat merosot menjadi Θ(n²)."
+        },
+        {
+          "text": "Counting Sort, karena memetakan elemen masukan langsung ke alamat indeks array.",
+          "correct": false,
+          "misconception": "Mengabaikan bahwa Counting Sort membutuhkan memori tambahan O(n + k)."
+        },
+        {
+          "text": "Heap Sort, karena menyusun struktur binary heap langsung di dalam array asal.",
+          "correct": true
+        }
+      ],
+      "explanation": "Heap Sort memiliki keunggulan ganda: berjalan secara in-place dengan memori tambahan O(1) dan menjamin kompleksitas waktu Θ(n log n) di semua kasus (best, average, worst). Merge Sort membutuhkan buffer O(n), sedangkan Quick Sort memiliki kasus terburuk Θ(n²). Analisis matriks lengkap ada pada [[#6.3 Matriks Komparasi Komprehensif Seluruh Algoritme]].",
+      "ref": "[[#6.3 Matriks Komparasi Komprehensif Seluruh Algoritme]]",
+      "verified": true
+    },
+    {
+      "id": "p07s06q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P7 Bagian B(a) variasi",
+      "stem": "Tabel log transaksi sebesar 3.000.000 baris awalnya sudah terurut berdasarkan kolom sekunder userId. Perekayasa ingin mengurutkan tabel tersebut berdasarkan kolom utama timestamp tanpa merusak urutan userId. Algoritme manakah yang PALING tepat digunakan?",
+      "options": [
+        {
+          "text": "Merge Sort, karena mempertahankan urutan relatif elemen (stabil) dengan kompleksitas waktu Θ(n log n).",
+          "correct": true
+        },
+        {
+          "text": "Quick Sort, karena paling hemat memori (in-place) dan selalu menjamin urutan elemen duplikat tidak berubah.",
+          "correct": false,
+          "misconception": "Mengira Quick Sort adalah algoritme pengurutan yang stabil."
+        },
+        {
+          "text": "Heap Sort, karena memiliki konsistensi waktu kasus terburuk terbaik Θ(n log n) serta bersifat stabil murni.",
+          "correct": false,
+          "misconception": "Mengira Heap Sort mempertahankan stabilitas urutan elemen kembar."
+        },
+        {
+          "text": "Selection Sort, karena meminimalkan jumlah operasi pergeseran data pada memori sekunder disk basis data.",
+          "correct": false,
+          "misconception": "Mengabaikan kompleksitas waktu Θ(n²) dan fakta bahwa Selection Sort tidak stabil."
+        }
+      ],
+      "explanation": "Untuk pengurutan bertingkat (multi-level sorting), algoritme pengurutan wajib stabil agar urutan relatif elemen yang bernilai timestamp sama tetap mempertahankan urutan userId sebelumnya. Merge Sort bersifat stabil dan efisien dengan kompleksitas Θ(n log n). Rinciannya dijelaskan pada [[#6.1 Dimensi Stabilitas (Stability)]].",
+      "ref": "[[#6.1 Dimensi Stabilitas (Stability)]]",
+      "verified": true
+    },
+    {
+      "id": "p07s06q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Manakah pernyataan di bawah ini yang BENAR mengenai hubungan antara efisiensi memori (in-place) dan stabilitas pada algoritme pengurutan standar?",
+      "options": [
+        {
+          "text": "Semua algoritme pengurutan yang beroperasi in-place dipastikan memiliki karakteristik stabil.",
+          "correct": false,
+          "misconception": "Mengira in-place menjamin stabilitas (contoh penyangkal: Heap Sort dan Quick Sort)."
+        },
+        {
+          "text": "Algoritme pengurutan stabil dapat bersifat out-of-place seperti Merge Sort maupun in-place seperti Insertion Sort.",
+          "correct": true
+        },
+        {
+          "text": "Merge Sort dapat dengan mudah diimplementasikan secara in-place tanpa menambah kompleksitas waktu komputasinya.",
+          "correct": false,
+          "misconception": "Mengira varian Merge Sort in-place tidak menambah overhead komputasi secara drastis."
+        },
+        {
+          "text": "Counting Sort merupakan algoritme in-place karena hanya memerlukan array frekuensi kecil berukuran k.",
+          "correct": false,
+          "misconception": "Mengabaikan alokasi array B berukuran n dan array C berukuran k+1."
+        }
+      ],
+      "explanation": "Stabilitas dan in-place merupakan dua dimensi ortogonal yang terpisah. Algoritme stabil bisa in-place (seperti Insertion Sort dengan O(1) ruang) atau out-of-place (seperti Merge Sort dengan O(n) ruang). Sebaliknya, algoritme in-place seperti Quick Sort dan Heap Sort justru tidak stabil. Pelajari taksonomi ini pada [[#6.2 Dimensi Efisiensi Memori (In-Place vs Out-of-Place)]].",
+      "ref": "[[#6.2 Dimensi Efisiensi Memori (In-Place vs Out-of-Place)]]",
+      "verified": true
+    },
+    {
+      "id": "p07s06q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P7 Bagian B(a) variasi",
+      "stem": "Pada pengurutan data bertingkat (multi-level sorting), seperti menyortir record transaksi berdasarkan timestamp lalu userId, karakteristik algoritme pengurutan apakah yang MUTLAK diwajibkan agar urutan relatif elemen dengan kunci sama tidak berantakan?",
+      "answer": "Stabilitas",
+      "accepted": [
+        "Stabilitas",
+        "Stabil",
+        "Sorting stability",
+        "Stability"
+      ],
+      "explanation": "Stabilitas (stability) menjamin bahwa urutan relatif elemen-elemen yang memiliki nilai kunci setara tetap terjaga sebagaimana posisi awalnya, yang sangat esensial pada penyortiran multi-kunci. Penjelasannya tercatat pada [[#6.1 Dimensi Stabilitas (Stability)]].",
+      "ref": "[[#6.1 Dimensi Stabilitas (Stability)]]",
+      "verified": true
+    },
+    {
+      "id": "p07s06q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Jika Merge Sort standar dijalankan pada server untuk mengurutkan array berisi n = 1.048.576 bilangan integer 64-bit (8 byte per elemen), berapakah ukuran kapasitas memori buffer tambahan minimum yang wajib dialokasikan dalam satuan megabyte (MB, di mana 1 MB = 1.048.576 byte)?",
+      "answer": "8",
+      "accepted": [
+        "8",
+        "8 MB",
+        "8MB",
+        "8 megabyte"
+      ],
+      "explanation": "Merge Sort standar memerlukan array buffer tambahan berukuran n elemen. Dengan n = 1.048.576 elemen integer 64-bit (8 byte per elemen), total memori buffer tambahan adalah 1.048.576 × 8 byte = 8.388.608 byte = 8 MB. Analisis ini dibahas pada [[#6.2 Dimensi Efisiensi Memori (In-Place vs Out-of-Place)]].",
+      "ref": "[[#6.2 Dimensi Efisiensi Memori (In-Place vs Out-of-Place)]]",
+      "verified": true
+    }
+  ]
+}

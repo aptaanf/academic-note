@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "pertemuan": 5,
+    "subbab": 2,
+    "judul": "Tipologi Relasi Rekurens (Recurrence Relations)",
+    "heading_ref": "[[#2. Tipologi Relasi Rekurens (Recurrence Relations)]]"
+  },
+  "questions": [
+    {
+      "id": "p05s02q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah perbedaan konseptual paling mendasar antara relasi rekurens tipe Divide-and-Conquer dengan tipe Decrease-by-Constant?",
+      "options": [
+        {
+          "text": "Divide-and-Conquer mereduksi ukuran masukan secara fraksional (n/b), sedangkan Decrease-by-Constant mereduksi ukuran dengan pengurangan tetap (n - c).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Divide-and-Conquer selalu membutuhkan alokasi matriks dua dimensi, sedangkan Decrease-by-Constant hanya berjalan pada larik satu dimensi.",
+          "correct": false,
+          "misconception": "Struktur data matriks tidak menentukan klasifikasi relasi rekurens."
+        },
+        {
+          "text": "Divide-and-Conquer hanya dapat diselesaikan menggunakan loop while, sedangkan Decrease-by-Constant diselesaikan dengan loop for.",
+          "correct": false,
+          "misconception": "Keduanya adalah fungsi rekursif, bukan sintaks for/while."
+        },
+        {
+          "text": "Divide-and-Conquer selalu menghasilkan kompleksitas faktorial, sedangkan Decrease-by-Constant menghasilkan kompleksitas kuadratik.",
+          "correct": false,
+          "misconception": "Divide-and-Conquer umumnya berorde polinomial atau n log n, bukan faktorial."
+        }
+      ],
+      "explanation": "Pada Divide-and-Conquer, masalah dibagi menjadi submasalah berukuran n/b (fraksional/geometris). Pada Decrease-by-Constant, ukuran masukan berkurang sebesar nilai tetap konstan n - c (aritmetika) (lihat [[#2. Tipologi Relasi Rekurens (Recurrence Relations)]]).",
+      "ref": "[[#2. Tipologi Relasi Rekurens (Recurrence Relations)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s02q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian A no.1",
+      "stem": "Variasi LKP P5: Diberikan relasi rekurens T(n) = 3T(n/2) + n². Manakah identifikasi parameter a, b, dan fungsi biaya lokal f(n) yang benar berdasarkan bentuk standar T(n) = aT(n/b) + f(n)?",
+      "options": [
+        {
+          "text": "Nilai a = 2, nilai b = 3, dan f(n) = n² dengan pertumbuhan submasalah seimbang.",
+          "correct": false,
+          "misconception": "Terbalik menukar parameter a (jumlah cabang) dan b (faktor pembagi)."
+        },
+        {
+          "text": "Nilai a = 3, nilai b = n², dan f(n) = 2 sebagai koefisien konstanta pembagi.",
+          "correct": false,
+          "misconception": "Mengacaukan b dengan f(n)."
+        },
+        {
+          "text": "Nilai a = 3, nilai b = 2, dan f(n) = n² sebagai biaya penggabungan non-rekursif.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Nilai a = 1, nilai b = 2, dan f(n) = 3n² setelah mengalikan seluruh koefisien fungsi.",
+          "correct": false,
+          "misconception": "Mengalikan koefisien cabang ke dalam fungsi biaya f(n)."
+        }
+      ],
+      "explanation": "Dalam relasi standar T(n) = aT(n/b) + f(n), koefisien cabang a adalah 3, pembagi ukuran b adalah 2, dan biaya lokal di luar pemanggilan rekursif adalah f(n) = n² (lihat [[#2. Tipologi Relasi Rekurens (Recurrence Relations)]]).",
+      "ref": "[[#2. Tipologi Relasi Rekurens (Recurrence Relations)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s02q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Tinjau rekurensi perhitungan Fibonacci naif: T(n) = T(n - 1) + T(n - 2) + c. Mengapa rekurensi ini menghasilkan kompleksitas eksponensial Θ(2ⁿ) meskipun ukuran masukannya hanya berkurang dengan selisih konstan (Decrease-by-Constant)?",
+      "options": [
+        {
+          "text": "Karena setiap pemanggilan memicu perhitungan bilangan prima yang menuntut iterasi akar kuadrat pada prosesor.",
+          "correct": false,
+          "misconception": "Fibonacci tidak melibatkan pengujian prima."
+        },
+        {
+          "text": "Karena terjadi percabangan ganda pada setiap level sehingga jumlah pemanggilan berlipat dua secara geometris 2ⁿ.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena sistem operasi gagal mengalokasikan memori virtual sehingga program mengulang iterasi dari awal secara periodik.",
+          "correct": false,
+          "misconception": "Masalahnya ada pada struktur percabangan pohon rekursi, bukan kegagalan memori virtual OS."
+        },
+        {
+          "text": "Karena konstanta penambahan c bertumbuh kuadratik seiring peningkatan kedalaman level rekurensi.",
+          "correct": false,
+          "misconception": "Konstanta c tetap bernilai konstan, bukan kuadratik."
+        }
+      ],
+      "explanation": "Meskipun argumen berkurang konstan (n-1 dan n-2), setiap pemanggilan melahirkan dua pemanggilan anak baru. Pohon rekursi memiliki faktor percabangan 2 pada setiap kedalaman n, menghasilkan sekitar 2ⁿ total simpul pemanggilan (kompleksitas eksponensial) (lihat [[#2. Tipologi Relasi Rekurens (Recurrence Relations)]]).",
+      "ref": "[[#2. Tipologi Relasi Rekurens (Recurrence Relations)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s02q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian A no.1",
+      "stem": "Variasi LKP P5: Diberikan relasi rekurens Decrease-by-Constant: T(n) = T(n - 1) + 5 dengan basis T(1) = 3. Berapakah nilai eksak dari T(20)?",
+      "answer": "98",
+      "accepted": [
+        "98",
+        "sembilan puluh delapan"
+      ],
+      "explanation": "T(n) = T(1) + 5*(n - 1). Untuk n = 20: T(20) = 3 + 5*(19) = 3 + 95 = 98.",
+      "ref": "[[#2. Tipologi Relasi Rekurens (Recurrence Relations)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s02q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Tentukan kelas kompleksitas Big-Theta dari relasi rekurens Decrease-by-Factor linier: T(n) = T(n/2) + c dengan basis T(1) = c konstan (seperti pada Binary Search)!",
+      "answer": "Θ(log n)",
+      "accepted": [
+        "Θ(log n)",
+        "O(log n)",
+        "theta(log n)",
+        "n",
+        "Θ(logn)",
+        "O(logn)",
+        "theta(logn)",
+        "log n",
+        "logn"
+      ],
+      "explanation": "Setiap langkah membagi n menjadi n/2 dengan biaya konstan c. Jumlah langkah hingga mencapai n = 1 adalah log₂ n. Total waktu adalah c * log₂ n = Θ(log n) (lihat [[#2. Tipologi Relasi Rekurens (Recurrence Relations)]]).",
+      "ref": "[[#2. Tipologi Relasi Rekurens (Recurrence Relations)]]",
+      "verified": true
+    }
+  ]
+}

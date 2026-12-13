@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "pertemuan": 1,
+    "subbab": 8,
+    "judul": "Pembahasan Lengkap Lembar Kerja Responsi (LKP) Pertemuan 1",
+    "heading_ref": "[[#8. Pembahasan Lengkap Lembar Kerja Responsi (LKP) Pertemuan 1]]"
+  },
+  "questions": [
+    {
+      "id": "p01s08q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": "LKP P1 no.2b",
+      "stem": "Berdasarkan pembahasan formal LKP P1 Soal 2b, mengapa secara konseptual dan komputasi pemilihan 0 proyek dari n proyek yang tersedia menghasilkan tepat C(n, 0) = 1 cara?",
+      "options": [
+        {
+          "text": "Karena nilai faktorial dari 0! selalu didefinisikan sebagai tak hingga sehingga membatalkan seluruh pembagian variabel kombinasi.",
+          "correct": false,
+          "misconception": "Miskonsepsi: konvensi baku 0! = 1, bukan tak hingga."
+        },
+        {
+          "text": "Karena secara logika terdapat tepat satu keputusan tunggal yang sah, yaitu tindakan pasif untuk memilih himpunan kosong tanpa mengambil proyek apapun.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena sistem manajer proyek secara otomatis membatalkan seluruh anggaran saat tidak ada proyek yang dipilih oleh pengembang.",
+          "correct": false,
+          "misconception": "Membawa alasan manajerial fiktif alih-alih penalaran logika himpunan kombinasi."
+        },
+        {
+          "text": "Karena koefisien binomial selalu bernilai nol jika elemen yang dipilih lebih kecil dari satu satuan komputasi.",
+          "correct": false,
+          "misconception": "Miskonsepsi: C(n, 0) bernilai 1, bukan 0."
+        }
+      ],
+      "explanation": "C(n, 0) = n! / (0! * n!) = 1/1 = 1 cara, yang merepresentasikan pemilihan himpunan bagian kosong (lihat [[#8.2 Soal 2: Teori Kombinatorika dan Pencacahan Proyek]]).",
+      "ref": "[[#8.2 Soal 2: Teori Kombinatorika dan Pencacahan Proyek]]",
+      "verified": true
+    },
+    {
+      "id": "p01s08q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.1",
+      "stem": "Variasi Soal 1 LKP P1: Diberikan dua fungsi laju pertumbuhan f(n) = 3n - 5 dan g(n) = n + 11. Tentukan titik potong ambang efisiensi (crossover point) n saat kedua fungsi memiliki nilai yang identik!",
+      "options": [
+        {
+          "text": "Tepat pada absis ukuran n = 16",
+          "correct": false,
+          "misconception": "Lupa membagi 16 dengan koefisien (3 - 1 = 2)."
+        },
+        {
+          "text": "Tepat pada absis ukuran n = 6",
+          "correct": false,
+          "misconception": "Salah mengurangkan konstanta (mengira 11 - 5 = 6 lalu dibagi 1)."
+        },
+        {
+          "text": "Tepat pada absis ukuran n = 8",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Tepat pada absis ukuran n = 4",
+          "correct": false,
+          "misconception": "Salah membagi suku persamaan (16 dibagi 4 alih-alih 2)."
+        }
+      ],
+      "explanation": "Samakan 3n - 5 = n + 11 -> 2n = 16 -> n = 8 (lihat [[#8.1 Soal 1: Analisis Titik Potong Dua Fungsi (Persamaan Simultan)]]).",
+      "ref": "[[#8.1 Soal 1: Analisis Titik Potong Dua Fungsi (Persamaan Simultan)]]",
+      "verified": true
+    },
+    {
+      "id": "p01s08q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": "LKP P1 no.3b",
+      "stem": "Pada analisis pohon kombinatorial LKP P1 Soal 3b dengan percabangan b = 3 dan 4 level keputusan, mengapa muncul dua interpretasi berbeda untuk jumlah node pada level ke-2 (9 node vs 3 node)?",
+      "options": [
+        {
+          "text": "Karena perbedaan konvensi indeks: sistem berakar nol menempatkan akar pada level 0 sehingga level 2 memuat 3² = 9, sedangkan sistem berakar satu menempatkan akar di level 1 sehingga level 2 memuat 3¹ = 3.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena pohon keputusan secara otomatis memangkas separuh cabangnya menjadi 3 node jika dijalankan pada lingkungan sistem komputer berbasis cloud dengan arsitektur server paralel terdistribusi.",
+          "correct": false,
+          "misconception": "Alasan hardware/cloud fiktif yang tidak berhubungan dengan matematika pohon."
+        },
+        {
+          "text": "Karena faktor percabangan b = 3 selalu berkurang menjadi b = 1 pada level kedua akibat keterbatasan alokasi memori stack rekursif yang ditetapkan oleh sistem operasi pada lingkungan pengujian.",
+          "correct": false,
+          "misconception": "Mengklaim faktor percabangan berubah sendiri pada runtime."
+        },
+        {
+          "text": "Karena pada level genap seluruh simpul daun otomatis digabungkan kembali menjadi simpul induk tunggal oleh mekanisme pembersihan memori otomatis (garbage collector) saat program dijalankan.",
+          "correct": false,
+          "misconception": "Miskonsepsi struktur pohon hierarki."
+        }
+      ],
+      "explanation": "Perbedaan timbul dari konvensi indexing: 0-based root (level 2 = 3^2 = 9) vs 1-based root (level 2 = 3^1 = 3) (lihat [[#8.3 Soal 3: Pohon Keputusan Kombinatorial dan Analisis Percabangan]]).",
+      "ref": "[[#8.3 Soal 3: Pohon Keputusan Kombinatorial dan Analisis Percabangan]]",
+      "verified": true
+    },
+    {
+      "id": "p01s08q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P1 no.2a",
+      "stem": "Variasi LKP P1 Soal 2a: Berapakah banyaknya cara yang dapat dilakukan seorang manajer untuk memilih kombinasi 3 proyek dari 7 proyek yang tersedia tanpa memperhatikan urutan?",
+      "answer": "35",
+      "accepted": [
+        "35",
+        "35 cara",
+        "35 kombinasi"
+      ],
+      "explanation": "C(7, 3) = (7 * 6 * 5) / (3 * 2 * 1) = 35 cara (lihat [[#8.2 Soal 2: Teori Kombinatorika dan Pencacahan Proyek]]).",
+      "ref": "[[#8.2 Soal 2: Teori Kombinatorika dan Pencacahan Proyek]]",
+      "verified": true
+    },
+    {
+      "id": "p01s08q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": "LKP P1 no.1",
+      "stem": "Variasi titik potong LKP P1 Soal 1: Tentukan nilai absis masukan n positif terbesar yang menjadi titik temu antara fungsi kuadratik f(n) = n² - 6n + 5 dan garis linier g(n) = 2n - 2.",
+      "answer": "7",
+      "accepted": [
+        "7",
+        "n=7",
+        "n = 7"
+      ],
+      "explanation": "Persamaan n² - 6n + 5 = 2n - 2 disederhanakan menjadi n² - 8n + 7 = 0 -> (n - 7)(n - 1) = 0. Nilai positif terbesar adalah n = 7 (lihat [[#8.1 Soal 1: Analisis Titik Potong Dua Fungsi (Persamaan Simultan)]]).",
+      "ref": "[[#8.1 Soal 1: Analisis Titik Potong Dua Fungsi (Persamaan Simultan)]]",
+      "verified": true
+    }
+  ]
+}

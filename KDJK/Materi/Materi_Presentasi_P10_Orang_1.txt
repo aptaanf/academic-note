@@ -1,0 +1,106 @@
+================================================================================
+MATERI PRESENTASI & SKRIP BICARA - ORANG KE-1 (ISTILAH TEKNIS ASLI)
+MATA KULIAH : KOMUNIKASI DATA DAN JARINGAN KOMPUTER (KDJK)
+MODUL       : PERTEMUAN 10 - REVIEW CLASSFUL & KENAPA BUTUH SUBNETTING
+SLIDE ACUAN : SLIDE PDF 5 - 12
+================================================================================
+
+--------------------------------------------------------------------------------
+SLIDE 1: JUDUL & PENGANTAR
+--------------------------------------------------------------------------------
+[TEKS TAMPILAN SLIDE]
+Judul    : Review Classful Addressing & Mengapa Butuh Subnetting?
+Presenter: Orang ke-1
+
+Poin Bahasan:
+- Review Singkat: NetID, HostID, dan Special IP Addresses
+- Problem 1: Isu Performa pada Flat Network (Broadcast Storm)
+- Problem 2: Address Space Waste & Granularity Mismatch
+- Solution : Subnetting sebagai Solusi Mutlak
+
+[NASKAH PEMBICARA / SPEAKER NOTES]
+"Halo semuanya. Karena minggu lalu kita sudah belajar detail mengenai Classful Addressing, hari ini saya hanya me-review sekilas saja. 
+
+Fokus utama saya adalah membedah problem statement-nya: kenapa sistem Classful ini bermasalah di lapangan, dan kenapa kita mutlak membutuhkan teknik Subnetting."
+
+
+--------------------------------------------------------------------------------
+SLIDE 2: REVIEW SINGKAT CLASSFUL & SPECIAL IP ADDRESSES
+--------------------------------------------------------------------------------
+[TEKS TAMPILAN SLIDE]
+Judul: Review Singkat: Classful Architecture & Special Addresses
+
+1. Struktur 32-Bit IPv4:
+   - Terbagi 2 bagian: [NetID] + [HostID]
+
+2. 3 Kelas Utama (Default Prefix):
+   - Class A (/8)  : 1 - 126     | Kapasitas: ~16.7 Juta Hosts  (50% Total IPv4 Address Space)
+   - Class B (/16) : 128 - 191   | Kapasitas: 65.534 Hosts      (25% Total IPv4 Address Space)
+   - Class C (/24) : 192 - 223   | Kapasitas: 254 Hosts         (12.5% Total IPv4 Address Space)
+
+3. Aturan Special IP Addresses (Rumus 2^h - 2):
+   Setiap network selalu kehilangan 2 alamat untuk fungsi khusus:
+   - HostID all-0s = Network Address (identitas rute network)
+   - HostID all-1s = Directed Broadcast Address (broadcast ke seluruh host di network tersebut)
+   * Ditambah: 255.255.255.255 (Limited Broadcast) & 127.0.0.1 (Loopback)
+
+[NASKAH PEMBICARA / SPEAKER NOTES]
+"Mengingat materi minggu lalu, IPv4 dipecah menjadi NetID dan HostID. Class A menampung 16 juta hosts, Class B 65 ribu hosts, dan Class C hanya 254 hosts.
+
+Kita juga ingat kenapa kapasitas host selalu dikurangi 2 (rumus 2 pangkat h minus 2). Itu karena HostID all-0s dicadangkan untuk Network Address, dan HostID all-1s dicadangkan untuk Directed Broadcast Address. Nah, dengan aturan baku Classful ini, ada dua masalah besar yang muncul."
+
+
+--------------------------------------------------------------------------------
+SLIDE 3: DUA MASALAH UTAMA CLASSFUL (KENAPA BUTUH SUBNETTING?)
+--------------------------------------------------------------------------------
+[TEKS TAMPILAN SLIDE]
+Judul: Dua Masalah Utama Sistem Classful
+
+1. Problem 1: Performa Runtuh Akibat "Broadcast Storm" di Flat Network
+   - Jika ribuan host digabung ke dalam satu network besar tanpa router:
+   - Broadcast traffic (seperti ARP Request & DHCP) dikirim ke SELURUH host.
+   - Dampak: CPU overhead pada setiap host dan bandwidth habis karena collision & broadcast storm.
+   - Solusi: Network besar WAJIB dipecah menjadi multiple broadcast domains menggunakan router.
+
+2. Problem 2: Address Space Waste & Granularity Mismatch
+   - Ukuran alokasi kelas tidak fleksibel:
+     * Class C terlalu kecil (maksimal 254 hosts).
+     * Class B terlalu besar (65.534 hosts).
+   - Kasus Nyata: Organisasi butuh 1.000 hosts.
+     * Pakai Class C: Tidak cukup.
+     * Pakai Class B: Diberi 65.000 IP -> 64.000 IP terbuang sia-sia!
+   - Setiap router interface WAJIB memiliki NetID yang berbeda. Tanpa subnetting, organisasi terpaksa harus meminta multiple NetID baru ke ISP.
+
+[NASKAH PEMBICARA / SPEAKER NOTES]
+"Problem pertamanya adalah performa pada Flat Network. Kalau kita punya jaringan Class B dengan puluhan ribu host tanpa disekat router, jaringan akan lumpuh akibat Broadcast Storm. Setiap kali ada ARP Request, semua host akan menerima paket tersebut dan membebani CPU masing-masing. Solusinya: satu broadcast domain harus dibatasi dan disekat oleh router.
+
+Tapi begitu mau disekat, muncul Problem kedua: ukuran alokasi Classful sangat kaku atau Granularity Mismatch. Class C kekecilan cuma 254 hosts, sedangkan Class B kebesaran sampai 65 ribu. Kalau butuh 1.000 hosts lalu dikasih Class B, ada 64 ribu IP terbuang sia-sia. Ditambah lagi, setiap router interface wajib memiliki NetID yang berbeda. Di sistem Classful, kita terpaksa minta NetID baru terus-menerus ke ISP."
+
+
+--------------------------------------------------------------------------------
+SLIDE 4: KESIMPULAN: LAHIRNYA SUBNETTING
+--------------------------------------------------------------------------------
+[TEKS TAMPILAN SLIDE]
+Judul: Solusi: Kenapa Subnetting adalah Jawabannya?
+
+Definisi Subnetting:
+Teknik memecah satu Network Address besar menjadi beberapa sub-network (subnet) yang lebih kecil.
+
+Keuntungan Langsung Subnetting:
+1. Mengisolasi Broadcast Domain:
+   - Broadcast traffic terkungkung di masing-masing subnet -> jaringan lebih cepat dan stabil.
+2. Efisiensi IP Address Space:
+   - Alokasi IP presisi sesuai kebutuhan riil per departemen/gedung, tanpa membuang puluhan ribu IP kosong.
+3. Fleksibilitas Internal:
+   - Organisasi cukup punya 1 NetID publik, lalu network engineer bebas membaginya ke berbagai router interface secara mandiri.
+
+Transisi ke Orang ke-2:
+"Bagaimana cara teknis membentuk subnet dengan meminjam bits dari HostID?
+Materi ini akan dijelaskan oleh rekan saya, Orang ke-2."
+
+[NASKAH PEMBICARA / SPEAKER NOTES]
+"Karena dua masalah fundamental itulah Subnetting diciptakan. Inti dari Subnetting adalah: kita mengambil 1 NetID yang kita miliki, lalu kita pecah sendiri menjadi beberapa subnet yang lebih kecil.
+
+Dengan Subnetting, broadcast domain bisa diisolasi sehingga jaringan tidak macet, alokasi IP jadi sangat efisien, dan kita tidak perlu meminta NetID baru ke ISP setiap kali menambah router interface.
+
+Lalu bagaimana cara teknis memecah network tersebut dengan meminjam bit-bit HostID? Mekanisme subnetting ini akan dijelaskan langsung oleh rekan saya, Orang ke-2. Kepada [Nama Teman], dipersilakan."

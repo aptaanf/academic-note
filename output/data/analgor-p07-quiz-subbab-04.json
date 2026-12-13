@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "pertemuan": 7,
+    "subbab": 4,
+    "judul": "Quick Sort: Partisi Berbasis Pivot",
+    "heading_ref": "[[#4. Quick Sort: Partisi Berbasis Pivot]]"
+  },
+  "questions": [
+    {
+      "id": "p07s04q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah perbedaan mendasar antara Merge Sort dan Quick Sort dalam penerapan paradigma Divide and Conquer?",
+      "options": [
+        {
+          "text": "Merge Sort bekerja secara iteratif murni sedangkan Quick Sort wajib menggunakan struktur antrean prioritas heap.",
+          "correct": false,
+          "misconception": "Keduanya adalah algoritme rekursif divide and conquer."
+        },
+        {
+          "text": "Merge Sort tidak memerlukan basis rekursi sedangkan Quick Sort mewajibkan basis rekursi multi-level.",
+          "correct": false,
+          "misconception": "Kedua algoritme mewajibkan basis rekursi."
+        },
+        {
+          "text": "Merge Sort melakukan kerja utama pada fase penggabungan (Combine), sedangkan Quick Sort melakukan kerja utama pada fase pemecahan (Partition).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Merge Sort hanya dapat mengurutkan bilangan bulat positif sedangkan Quick Sort dapat mengurutkan karakter string.",
+          "correct": false,
+          "misconception": "Kedua algoritme dapat mengurutkan sembarang tipe data yang terdefinisi operator perbandingannya."
+        }
+      ],
+      "explanation": "Pada Merge Sort, tahap pemecahan (Divide) sangat murah (hanya membagi indeks di tengah O(1)), sedangkan kerja berat pengurutan terjadi saat menggabungkan kembali (Combine: O(n)). Sebaliknya, pada Quick Sort kerja berat terjadi saat partisi (Divide: O(n)), sedangkan tahap Combine tidak memerlukan pekerjaan apa pun (O(1)) (lihat [[#4. Quick Sort: Partisi Berbasis Pivot]]).",
+      "ref": "[[#4. Quick Sort: Partisi Berbasis Pivot]]",
+      "verified": true
+    },
+    {
+      "id": "p07s04q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P7 Bagian A no.1c",
+      "stem": "Variasi LKP P7: Kapan kasus terburuk (worst-case) berwaktu kuadratik Θ(n²) terjadi pada algoritme Quick Sort standar dengan pemilihan pivot elemen terakhir (Lomuto partition)?",
+      "options": [
+        {
+          "text": "Ketika array masukan memuat nilai-nilai yang terdistribusi secara acak seragam di sepanjang rentang indeks.",
+          "correct": false,
+          "misconception": "Distribusi acak justru menghasilkan kasus rata-rata optimal O(n log n)."
+        },
+        {
+          "text": "Ketika nilai pivot yang terpilih selalu membagi array menjadi dua sub-bagian yang sama persis ukurannya.",
+          "correct": false,
+          "misconception": "Pembagian seimbang menghasilkan kasus terbaik O(n log n)."
+        },
+        {
+          "text": "Ketika prosesor komputer membatasi eksekusi rekursif maksimal hingga kedalaman logaritma biner.",
+          "correct": false,
+          "misconception": "Pembatasan kedalaman rekursi adalah teknik introsort, bukan pemicu kasus terburuk."
+        },
+        {
+          "text": "Ketika array masukan sudah terurut (atau terurut terbalik) sehingga partisi selalu menghasilkan satu sub-larik kosong dan satu berukuran n-1.",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Jika array sudah terurut, pivot elemen terakhir selalu merupakan elemen terbesar. Akibatnya, partisi menghasilkan satu sub-larik berukuran n - 1 dan satu sub-larik berukuran 0. Pohon rekursi berdegenerasi menjadi rantai linier berkedalaman n, menghasilkan T(n) = T(n - 1) + Θ(n) = Θ(n²) (lihat [[#4. Quick Sort: Partisi Berbasis Pivot]]).",
+      "ref": "[[#4. Quick Sort: Partisi Berbasis Pivot]]",
+      "verified": true
+    },
+    {
+      "id": "p07s04q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Mengapa algoritme Quick Sort standar dengan skema partisi in-place (Lomuto maupun Hoare) diklasifikasikan sebagai algoritme TIDAK stabil (unstable)?",
+      "options": [
+        {
+          "text": "Karena pemanggilan fungsi rekursif secara acak dapat menghapus alokasi variabel lokal penampung dari call stack memori sistem operasi.",
+          "correct": false,
+          "misconception": "Call stack tidak menghapus variabel lokal secara acak."
+        },
+        {
+          "text": "Karena operasi pertukaran elemen (swap) pada fase partisi dapat melompati elemen-elemen lain yang memiliki nilai kunci identik.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena nilai pivot selalu diubah menjadi angka pecahan floating-point saat dievaluasi oleh unit logika CPU.",
+          "correct": false,
+          "misconception": "Pivot tetap bertipe integer."
+        },
+        {
+          "text": "Karena algoritme Quick Sort menolak memproses array yang memuat elemen duplikat pada pengujian sistem.",
+          "correct": false,
+          "misconception": "Quick Sort memproses elemen duplikat dengan benar, hanya saja urutan relatifnya dapat berubah."
+        }
+      ],
+      "explanation": "Pada prosedur partisi, elemen yang lebih kecil atau lebih besar dari pivot ditukar melompati jarak indeks yang jauh. Pertukaran jarak jauh ini dapat menempatkan elemen identik mendahului pasangannya yang semula berada lebih depan, sehingga stabilitas urutan relatif rusak (lihat [[#4. Quick Sort: Partisi Berbasis Pivot]]).",
+      "ref": "[[#4. Quick Sort: Partisi Berbasis Pivot]]",
+      "verified": true
+    },
+    {
+      "id": "p07s04q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P7 Bagian A no.1c",
+      "stem": "Variasi LKP P7: Diberikan array A = [9, 5, 6, 3, 3, 8, 1] dengan indeks 0 hingga 6. Jika pivot dipilih tepat sebagai elemen tengah pada indeks ⌊(0 + 6) / 2⌋ = 3, berapakah nilai dari elemen pivot tersebut?",
+      "answer": "3",
+      "accepted": [
+        "3",
+        "tiga"
+      ],
+      "explanation": "Indeks tengah adalah 3. Elemen pada indeks 3 dari array [9, 5, 6, 3, 3, 8, 1] adalah 3.",
+      "ref": "[[#4. Quick Sort: Partisi Berbasis Pivot]]",
+      "verified": true
+    },
+    {
+      "id": "p07s04q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Strategi pemilihan pivot acak (Randomized Quick Sort) atau Median-of-Three dirancang untuk mencegah Quick Sort jatuh ke dalam kasus terburuk dengan kelas kompleksitas...?",
+      "answer": "Θ(n^2)",
+      "accepted": [
+        "Θ(n^2)",
+        "Θ(n²)",
+        "O(n^2)",
+        "O(n²)",
+        "theta(n^2)",
+        "theta(n²)",
+        "n^2",
+        "n²",
+        "kuadratik"
+      ],
+      "explanation": "Pemilihan pivot acak atau median dari tiga elemen memastikan bahwa probabilitas terjadinya partisi paling timpang (0 vs n-1) sangat mendekati nol, sehingga menjamin performa waktu ekspektasi Θ(n log n) dan mencegah kasus terburuk Θ(n²) (lihat [[#4. Quick Sort: Partisi Berbasis Pivot]]).",
+      "ref": "[[#4. Quick Sort: Partisi Berbasis Pivot]]",
+      "verified": true
+    }
+  ]
+}

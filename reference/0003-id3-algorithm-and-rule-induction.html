@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lembar Referensi 03: Algoritma ID3 & Ekstraksi Aturan Produksi</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/render-math.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="lesson-tag">Lembar Referensi Cepat #0003</div>
+      <h1>Algoritma ID3 & Ekstraksi Aturan Produksi</h1>
+      <div class="subtitle">Pseudocode Formal, Kondisi Berhenti Rekursi, dan Sifat Himpunan Aturan — KOM321</div>
+    </header>
+
+    <main>
+      <h2>1. Pseudocode Algoritma ID3 (J. Ross Quinlan, 1986)</h2>
+      <div class="callout">
+        <p><strong>Fungsi ID3(Examples, Target_Attribute, Attributes):</strong></p>
+        <ol>
+          <li>Buat simpul $Root$.</li>
+          <li><strong>Jika</strong> semua sampel pada $Examples$ bernilai positif $\to$ kembalikan $Root$ sebagai daun dengan label <strong>Positive</strong>.</li>
+          <li><strong>Jika</strong> semua sampel pada $Examples$ bernilai negatif $\to$ kembalikan $Root$ sebagai daun dengan label <strong>Negative</strong>.</li>
+          <li><strong>Jika</strong> $Attributes$ kosong $\to$ kembalikan $Root$ sebagai daun dengan label <strong>Mayoritas(Examples)</strong>.</li>
+          <li><strong>Pilih</strong> atribut $A^* \in Attributes$ yang memaksimalisasi $\text{Gain}(Examples, A)$.</li>
+          <li>Tetapkan $A^*$ sebagai atribut pengujian pada simpul $Root$.</li>
+          <li><strong>Untuk setiap</strong> nilai unik $v$ dari $A^*$:
+            <ul>
+              <li>Tambahkan cabang baru di bawah $Root$ untuk kondisi $(A^* = v)$.</li>
+              <li>Bentuk subset $Examples_v = \{x \in Examples \mid A^*(x) = v\}$.</li>
+              <li>Jika $Examples_v$ kosong $\to$ buat simpul daun dengan label <strong>Mayoritas(Examples)</strong>.</li>
+              <li>Jika tidak kosong $\to$ bangun subpohon: $\text{ID3}(Examples_v, Target\_Attribute, Attributes \setminus \{A^*\})$.</li>
+            </ul>
+          </li>
+          <li>Kembalikan simpul $Root$.</li>
+        </ol>
+      </div>
+
+      <h2>2. Tiga Kriteria Penghentian Rekursi ID3</h2>
+      <ul>
+        <li><strong>Kondisi Murni:</strong> Seluruh data pada partisi saat ini memiliki kelas yang sama ($\text{Entropy} = 0.0\text{ bit}$).</li>
+        <li><strong>Atribut Habis:</strong> Seluruh atribut prediktor sudah digunakan di sepanjang jalur, namun data masih bercampur (tetapkan label kelas mayoritas).</li>
+        <li><strong>Subset Kosong:</strong> Nilai atribut tertentu tidak memiliki data sampel di himpunan pelatihan (tetapkan label kelas mayoritas simpul induk).</li>
+      </ul>
+
+      <h2>3. Karakteristik Logika Aturan Produksi (Production Rules)</h2>
+      <div class="callout">
+        <div class="callout-title">Dua Sifat Mutlak Himpunan Aturan Pohon Keputusan:</div>
+        <ul>
+          <li><strong>Mutually Exclusive (Saling Lepas):</strong> Setiap instance data sampel uji pasti mengaktifkan (<em>firing</em>) <strong>tepat satu aturan saja</strong>. Tidak akan pernah terjadi konflik antar-aturan karena percabangan pada setiap simpul saling bebas.</li>
+          <li><strong>Exhaustive (Lengkap Menyeluruh):</strong> Kombinasi seluruh aturan mencakup seluruh kemungkinan kombinasi nilai atribut valid pada domain diskrit. Tidak ada data yang tidak terpetakan.</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer>
+      <div>Mata Kuliah: Kecerdasan Buatan (KOM321)</div>
+      <div class="nav-buttons">
+        <a href="0002-entropy-and-information-gain-cheatsheet.html" class="btn">← Referensi 02</a>
+        <a href="../lessons/0003-id3-tree-construction-and-rules.html" class="btn btn-primary">Buka Pelajaran 03 →</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

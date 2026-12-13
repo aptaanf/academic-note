@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "pertemuan": 7,
+    "subbab": 5,
+    "judul": "Counting Sort: Paradigma Non-Comparison",
+    "heading_ref": "[[#5. Counting Sort: Paradigma Non-Comparison]]"
+  },
+  "questions": [
+    {
+      "id": "p07s05q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Mengapa algoritme Counting Sort mampu mematahkan batas bawah teoritis perbandingan Ω(n log n) dan mencapai kompleksitas waktu linier Θ(n + k)?",
+      "options": [
+        {
+          "text": "Counting Sort membagi data secara seimbang ke dalam k bucket terpisah lalu mengurutkannya dengan Insertion Sort.",
+          "correct": false,
+          "misconception": "Mengacaukan mekanisme Counting Sort dengan Bucket Sort."
+        },
+        {
+          "text": "Counting Sort mengeksekusi komparasi elemen secara paralel berbasis arsitektur GPU dengan struktur pohon biner lengkap.",
+          "correct": false,
+          "misconception": "Mengira Counting Sort melakukan komparasi biner secara paralel alih-alih pemetaan indeks diskret."
+        },
+        {
+          "text": "Counting Sort mengeliminasi separuh elemen yang tidak memenuhi syarat pivot pada setiap pemanggilan rekursifnya.",
+          "correct": false,
+          "misconception": "Mengacaukan Counting Sort dengan paradigma partisi Quick Sort."
+        },
+        {
+          "text": "Counting Sort sama sekali tidak membandingkan pasangan elemen, melainkan menghitung frekuensi nilai via indeks array.",
+          "correct": true
+        }
+      ],
+      "explanation": "Counting Sort menembus batas bawah Ω(n log n) milik Decision Tree Theorem karena merupakan algoritme non-komparasi. Algoritme ini memanfaatkan nilai elemen langsung sebagai indeks larik frekuensi tanpa melakukan perbandingan berpasangan. Penjelasan lengkap terdapat pada [[#5.1 Batasan Teoretis Algoritme Komparasi (Decision Tree Theorem)]].",
+      "ref": "[[#5.1 Batasan Teoretis Algoritme Komparasi (Decision Tree Theorem)]]",
+      "verified": true
+    },
+    {
+      "id": "p07s05q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P7 Bagian A variasi",
+      "stem": "Diberikan array nilai A = [4, 1, 3, 2, 2, 4, 1] dengan rentang nilai 0 ≤ v ≤ 4 (k = 4). Setelah tahap kedua (akumulasi prefix-sum pada array frekuensi C), berapakah nilai yang tersimpan pada indeks C[3]?",
+      "options": [
+        {
+          "text": "5, yang menyatakan terdapat 5 elemen masukan bernilai ≤ 3.",
+          "correct": true
+        },
+        {
+          "text": "1, karena nilai 3 hanya muncul satu kali pada array masukan.",
+          "correct": false,
+          "misconception": "Hanya menghitung frekuensi kemunculan murni tanpa melakukan akumulasi prefix-sum."
+        },
+        {
+          "text": "4, karena lupa menambahkan elemen bernilai 3 ke akumulasi.",
+          "correct": false,
+          "misconception": "Mengalami kesalahan off-by-one pada penjumlahan akumulasi frekuensi nilai 3."
+        },
+        {
+          "text": "7, yang merupakan total akumulasi seluruh elemen masukan data.",
+          "correct": false,
+          "misconception": "Mengambil nilai prefix-sum di akhir array frekuensi C[4] alih-alih C[3]."
+        }
+      ],
+      "explanation": "Frekuensi murni adalah C[0]=0, C[1]=2, C[2]=2, C[3]=1, C[4]=2. Setelah prefix-sum: C[0]=0, C[1]=2, C[2]=4, C[3]=5, C[4]=7. Nilai C[3] = 5 menandakan ada 5 elemen bernilai ≤ 3. Pembahasan detail terdapat pada [[#5.2 Mekanisme Tiga Tahap Counting Sort]].",
+      "ref": "[[#5.2 Mekanisme Tiga Tahap Counting Sort]]",
+      "verified": true
+    },
+    {
+      "id": "p07s05q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Pada tahap ketiga Counting Sort, penelusuran array input A dilakukan secara terbalik (for i <- n downto 1) saat menaruh elemen ke array output B. Apa akibatnya jika penelusuran diubah menjadi maju (for i <- 1 to n)?",
+      "options": [
+        {
+          "text": "Kompleksitas waktu melonjak menjadi Θ(n²) karena penempatan memicu pergeseran elemen memori.",
+          "correct": false,
+          "misconception": "Mengira penelusuran maju menambah kompleksitas waktu komputasi perulangan."
+        },
+        {
+          "text": "Array keluaran B menjadi terurut secara menurun (descending) bukannya menaik (ascending).",
+          "correct": false,
+          "misconception": "Mengira arah iterasi array input membalikkan arah keterurutan hasil akhir."
+        },
+        {
+          "text": "Array hasil tetap terurut menaik secara benar, namun sifat stabilitas pengurutan menjadi rusak.",
+          "correct": true
+        },
+        {
+          "text": "Array C akan mengalami index out of bounds karena nilai frekuensi tidak tereduksi tepat waktu.",
+          "correct": false,
+          "misconception": "Mengira loop maju menyebabkan galat batas indeks pada array prefix-sum C."
+        }
+      ],
+      "explanation": "Iterasi mundur (downto 1) menjamin elemen kembar yang muncul lebih belakangan ditempatkan pada indeks yang lebih tinggi di array B, mempertahankan urutan relatif (stabil). Jika diubah menjadi maju (1 to n), array tetap terurut namun urutan relatif elemen kembar terbalik sehingga stabilitas hilang. Pembahasan terdapat pada [[#5.3 Pseudocode Algoritme Counting Sort]].",
+      "ref": "[[#5.3 Pseudocode Algoritme Counting Sort]]",
+      "verified": true
+    },
+    {
+      "id": "p07s05q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P7 Bagian B(a) variasi",
+      "stem": "Sebuah sistem backend memproses n = 500.000 antrean berkas dengan skor urgensi integer 0 ≤ v ≤ 50 (k = 50). Berapakah total alokasi elemen memori tambahan (ukuran array buffer B ditambah ukuran array frekuensi C[0..k]) yang dibutuhkan oleh Counting Sort?",
+      "answer": "500051",
+      "accepted": [
+        "500051",
+        "500.051",
+        "500,051",
+        "500051 elemen"
+      ],
+      "explanation": "Array output B berukuran n = 500.000 elemen, sedangkan array frekuensi C mencakup indeks 0 hingga k sehingga berukuran k + 1 = 51 elemen. Total elemen alokasi tambahan adalah 500.000 + 51 = 500.051 elemen. Konsep ini diuraikan pada [[#5.4 Analisis Kompleksitas Waktu dan Ruang]].",
+      "ref": "[[#5.4 Analisis Kompleksitas Waktu dan Ruang]]",
+      "verified": true
+    },
+    {
+      "id": "p07s05q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Berdasarkan Teorema Pohon Keputusan (Decision Tree Theorem), jika sebuah algoritme pengurutan komparasi mengurutkan n = 4 elemen unik, berapakah batas bawah tinggi minimum pohon keputusan (h) yang dibutuhkan untuk mencakup seluruh permutasi masukan?",
+      "answer": "5",
+      "accepted": [
+        "5",
+        "h = 5",
+        "lima"
+      ],
+      "explanation": "Jumlah kemungkinan permutasi unik dari 4 elemen adalah L = 4! = 24. Karena pohon keputusan biner berkedalaman h memiliki maksimal 2^h daun, maka 2^h ≥ 24 ⇒ h ≥ ⌈log₂(24)⌉ = 5 (karena 2^4 = 16 < 24 dan 2^5 = 32 ≥ 24). Rincian matematisnya tercatat pada [[#5.1 Batasan Teoretis Algoritme Komparasi (Decision Tree Theorem)]].",
+      "ref": "[[#5.1 Batasan Teoretis Algoritme Komparasi (Decision Tree Theorem)]]",
+      "verified": true
+    }
+  ]
+}

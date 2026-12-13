@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "pertemuan": 5,
+    "subbab": 6,
+    "judul": "Asal-Muasal Matematis Teorema Master (Master Theorem)",
+    "heading_ref": "[[#6. Asal-Muasal Matematis Teorema Master (Master Theorem)]]"
+  },
+  "questions": [
+    {
+      "id": "p05s06q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Manakah bentuk matematis baku dari relasi rekurens Divide-and-Conquer yang dapat dianalisis secara langsung menggunakan Teorema Master?",
+      "options": [
+        {
+          "text": "T(n) = aT(n - b) + f(n) dengan konstanta a ≥ 1 dan b > 0.",
+          "correct": false,
+          "misconception": "Relasi T(n-b) adalah decrease-by-constant, bukan divide-and-conquer."
+        },
+        {
+          "text": "T(n) = aT(n/b) + f(n) dengan konstanta a ≥ 1, b > 1, dan f(n) fungsi non-negatif.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "T(n) = T(n/a) + T(n/b) + c dengan pembagian fraksional tak beraturan.",
+          "correct": false,
+          "misconception": "Pembagian fraksi tak beraturan diselesaikan dengan Akra-Bazzi, bukan Teorema Master."
+        },
+        {
+          "text": "T(n) = aⁿ T(n/2) + c dengan jumlah percabangan bertumbuh eksponensial.",
+          "correct": false,
+          "misconception": "Parameter a wajib berupa konstanta tetap, bukan fungsi eksponensial a^n."
+        }
+      ],
+      "explanation": "Bentuk kanonik Teorema Master adalah T(n) = aT(n/b) + f(n), di mana a ≥ 1 adalah banyaknya submasalah (cabang), b > 1 adalah faktor pembagian ukuran submasalah, dan f(n) adalah biaya pemecahan dan penggabungan di luar panggilan rekursif (lihat [[#6.1 Urgensi Teorema Master sebagai Shortcut Analitis]]).",
+      "ref": "[[#6.1 Urgensi Teorema Master sebagai Shortcut Analitis]]",
+      "verified": true
+    },
+    {
+      "id": "p05s06q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian B no.2",
+      "stem": "Variasi LKP P5: Dalam pembuktian Teorema Master, mengapa fungsi f(n) selalu dibandingkan secara langsung dengan suku kritis n^(log_b a)?",
+      "options": [
+        {
+          "text": "Karena n^(log_b a) merepresentasikan total beban kerja komputasi di seluruh simpul daun dasar pohon rekursi.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena suku n^(log_b a) mengukur alokasi memori virtual maksimum yang dibutuhkan prosesor pada level pertama.",
+          "correct": false,
+          "misconception": "n^(log_b a) adalah jumlah daun pada pohon rekursi, bukan memori virtual prosesor."
+        },
+        {
+          "text": "Karena n^(log_b a) adalah batas atas kapasitas transfer bus data antar register logika aritmetika CPU.",
+          "correct": false,
+          "misconception": "Mengaitkan fungsi matematis dengan hardware data bus CPU."
+        },
+        {
+          "text": "Karena rumus tersebut menyamakan kecepatan putaran kipas pendingin prosesor dengan laju pemanggilan fungsi.",
+          "correct": false,
+          "misconception": "Distraktor tak masuk akal."
+        }
+      ],
+      "explanation": "Jumlah simpul daun pada kedalaman k = log_b n adalah a^(log_b n) = n^(log_b a). Jika setiap daun membutuhkan biaya konstan Θ(1), total biaya pada daun adalah Θ(n^(log_b a)). Oleh karena itu, perbandingan antara f(n) (akar) dan n^(log_b a) (daun) menentukan apakah pohon bersifat root-heavy, leaf-heavy, atau seimbang (lihat [[#6.2 Penurunan Matematis Suku Kritis $n^{\\log_b a}$]]).",
+      "ref": "[[#6.2 Penurunan Matematis Suku Kritis $n^{\\log_b a}$]]",
+      "verified": true
+    },
+    {
+      "id": "p05s06q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Manakah pernyataan yang BENAR mengenai batasan sifat parameter a dan b dalam Teorema Master klasik?",
+      "options": [
+        {
+          "text": "Nilai a dan b dapat berupa fungsi variabel masukan n asalkan fungsi tersebut terdiferensiasi pada bilangan riil.",
+          "correct": false,
+          "misconception": "Parameter a dan b tidak boleh berupa fungsi n."
+        },
+        {
+          "text": "Nilai b boleh bernilai tepat sama dengan satu asalkan nilai koefisien cabang a lebih besar dari tiga.",
+          "correct": false,
+          "misconception": "Jika b = 1, ukuran submasalah n/1 = n tidak pernah mengecil sehingga memicu infinite recursion."
+        },
+        {
+          "text": "Nilai a wajib berupa konstanta integer atau riil a ≥ 1 dan b wajib berupa konstanta riil b > 1 yang independen dari n.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Nilai a dan b wajib bernilai bilangan genap pangkat dua agar kompatibel dengan arsitektur sistem operasi 64-bit.",
+          "correct": false,
+          "misconception": "Nilai a dan b tidak harus bilangan pangkat dua."
+        }
+      ],
+      "explanation": "Teorema Master mensyaratkan a dan b berupa konstanta tetap yang independen dari n, dengan a ≥ 1 (minimal ada 1 pemanggilan rekursif) dan b > 1 (ukuran submasalah harus mengecil di setiap langkah) (lihat [[#6.1 Urgensi Teorema Master sebagai Shortcut Analitis]]).",
+      "ref": "[[#6.1 Urgensi Teorema Master sebagai Shortcut Analitis]]",
+      "verified": true
+    },
+    {
+      "id": "p05s06q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian B no.2",
+      "stem": "Variasi LKP P5: Diberikan relasi rekurens T(n) = 16T(n/4) + n. Berapakah nilai eksponen kritis c_crit = log_b a dari relasi tersebut?",
+      "answer": "2",
+      "accepted": [
+        "2",
+        "dua"
+      ],
+      "explanation": "Parameter a = 16 dan b = 4. Eksponen kritis adalah log_b a = log₄ 16 = 2.",
+      "ref": "[[#6.2 Penurunan Matematis Suku Kritis $n^{\\log_b a}$]]",
+      "verified": true
+    },
+    {
+      "id": "p05s06q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Sebutkan nama ilmuwan komputer legendaris yang mempopulerkan Teorema Master dalam kolom 'Programming Pearls' pada tahun 1980!",
+      "answer": "Jon Bentley",
+      "accepted": [
+        "Jon Bentley",
+        "Bentley",
+        "Jon Louis Bentley"
+      ],
+      "explanation": "Teorema Master pertama kali dirumuskan dan dipopulerkan oleh Jon Bentley pada tahun 1980 sebagai alat bantu praktis untuk menyelesaikan relasi rekurens divide-and-conquer (lihat [[#6.1 Urgensi Teorema Master sebagai Shortcut Analitis]]).",
+      "ref": "[[#6.1 Urgensi Teorema Master sebagai Shortcut Analitis]]",
+      "verified": true
+    }
+  ]
+}

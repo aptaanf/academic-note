@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "pertemuan": 5,
+    "subbab": 10,
+    "judul": "Pembahasan Komprehensif Latihan Soal Teorema Master",
+    "heading_ref": "[[#10. Pembahasan Komprehensif Latihan Soal Teorema Master]]"
+  },
+  "questions": [
+    {
+      "id": "p05s10q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": "LKP P5 Bagian A no.4",
+      "stem": "Variasi LKP P5: Diberikan relasi rekurens T(n) = 7T(n/8) + n. Manakah kasus Teorema Master yang berlaku dan apa kelas kompleksitas asimtotik akhirnya?",
+      "options": [
+        {
+          "text": "Kasus 1 berlaku dengan kompleksitas Θ(n^(log₈ 7)) karena nilai cabang a = 7 mendominasi seluruh pohon komputasi.",
+          "correct": false,
+          "misconception": "log_8(7) < 1, sehingga n^(log_8 7) lebih kecil dari n^1 (bukan leaf-heavy)."
+        },
+        {
+          "text": "Kasus 2 berlaku dengan kompleksitas Θ(n log n) karena perbedaan pangkat berada di bawah ambang batas toleransi sistem komputasi.",
+          "correct": false,
+          "misconception": "Eksponen log_8 7 != 1, jadi Kasus 2 tidak berlaku."
+        },
+        {
+          "text": "Kasus 3 berlaku karena log₈ 7 < 1 sehingga f(n) = n mendominasi daun secara polinomial, menghasilkan solusi akhir Θ(n).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kasus 3 berlaku dengan kompleksitas Θ(n²) akibat perkalian pembagi 8 dengan penambahan n pada simpul akar.",
+          "correct": false,
+          "misconception": "Solusi kasus 3 adalah Theta(f(n)) = Theta(n), bukan n^2."
+        }
+      ],
+      "explanation": "Parameter a = 7, b = 8 -> log₈ 7 ≈ 0,9357 < 1. Suku kritis daun adalah n^(log₈ 7) ≈ n^0,936. Fungsi f(n) = n = Ω(n^(0,936 + ε)) dengan ε ≈ 0,064 > 0. Kondisi keteraturan: 7 · (n/8) = (7/8)n ≤ c n terpenuhi dengan c = 7/8 < 1. Maka berlaku Kasus 3 dengan solusi T(n) ∈ Θ(f(n)) = Θ(n) (lihat [[#10.1 Tabel Matriks Penyelesaian 5 Masalah Rekurens Klasik]]).",
+      "ref": "[[#10.1 Tabel Matriks Penyelesaian 5 Masalah Rekurens Klasik]]",
+      "verified": true
+    },
+    {
+      "id": "p05s10q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian B no.3",
+      "stem": "Variasi LKP P5: Tinjau baris ke-3 tabel LKP P5: T(n) = 9T(n/3) + n². Berapakah nilai dari suku kritis n^(log_b a) dan kesimpulan kasus Teorema Master-nya?",
+      "options": [
+        {
+          "text": "Nilai n^(log_b a) = n³ dan berlaku Kasus 1 dengan kompleksitas akhir Θ(n³).",
+          "correct": false,
+          "misconception": "log_3(9) = 2, bukan 3."
+        },
+        {
+          "text": "Nilai n^(log_b a) = n² dan berlaku Kasus 2 karena f(n) = Θ(n²), menghasilkan solusi akhir Θ(n² log n).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Nilai n^(log_b a) = n dan berlaku Kasus 3 dengan kompleksitas akhir Θ(n²).",
+          "correct": false,
+          "misconception": "log_3(9) = 2, bukan 1."
+        },
+        {
+          "text": "Nilai n^(log_b a) = n² log n dan berlaku Kasus 2 dengan kompleksitas akhir Θ(n³).",
+          "correct": false,
+          "misconception": "n^(log_b a) adalah n^2 murni, bukan n^2 log n."
+        }
+      ],
+      "explanation": "Dengan a = 9 dan b = 3, log₃ 9 = 2 sehingga n^(log_b a) = n². Fungsi f(n) = n² = Θ(n^(log_b a)). Karena laju pertumbuhannya setara, berlaku Kasus 2 (seimbang), sehingga kompleksitasnya adalah Θ(n^(log_b a) log n) = Θ(n² log n) (lihat [[#10.1 Tabel Matriks Penyelesaian 5 Masalah Rekurens Klasik]]).",
+      "ref": "[[#10.1 Tabel Matriks Penyelesaian 5 Masalah Rekurens Klasik]]",
+      "verified": true
+    },
+    {
+      "id": "p05s10q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": "LKP P5 Bagian C no.2",
+      "stem": "Variasi LKP P5: Algoritme QuadHistogram dari LKP P5 membagi array menjadi 4 bagian berukuran n/4 dan menggabungkan vektor ukuran konstan K: T(n) = 4T(n/4) + Θ(1). Manakah analisis kompleksitas yang tepat?",
+      "options": [
+        {
+          "text": "Kasus 1 berlaku karena n^(log₄ 4) = n mendominasi biaya penggabungan konstan Θ(1), sehingga kompleksitasnya adalah Θ(n).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Kasus 2 berlaku karena pembagian empat cabang menyeimbangkan alokasi memori vektor K, menghasilkan Θ(n log n).",
+          "correct": false,
+          "misconception": "f(n) = O(1) != Theta(n), jadi bukan kasus 2."
+        },
+        {
+          "text": "Kasus 3 berlaku karena konstanta K mendominasi seluruh simpul akar pohon, menghasilkan Θ(1).",
+          "correct": false,
+          "misconception": "K adalah konstan O(1) < n, jadi bukan root-heavy."
+        },
+        {
+          "text": "Teorema Master gagal karena konstanta vektor K tidak terikat dengan variabel masukan n.",
+          "correct": false,
+          "misconception": "f(n) = O(1) sepenuhnya valid dalam Teorema Master."
+        }
+      ],
+      "explanation": "a = 4, b = 4 -> n^(log₄ 4) = n¹ = n. Biaya lokal adalah f(n) = Θ(1) = O(n^(1 - 1)) dengan ε = 1 > 0. Karena f(n) lebih kecil secara polinomial daripada n, berlaku Kasus 1 (leaf-heavy), sehingga total kompleksitasnya adalah Θ(n^(log_b a)) = Θ(n) (lihat [[#10. Pembahasan Komprehensif Latihan Soal Teorema Master]]).",
+      "ref": "[[#10. Pembahasan Komprehensif Latihan Soal Teorema Master]]",
+      "verified": true
+    },
+    {
+      "id": "p05s10q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian B no.2",
+      "stem": "Variasi LKP P5: Diberikan relasi rekurens T(n) = 4T(n/2) + 3n. Solusi akhir relasi ini berada pada kelas efisiensi Θ(nᵖ). Berapakah nilai eksponen bilangan bulat p?",
+      "answer": "2",
+      "accepted": [
+        "2",
+        "dua"
+      ],
+      "explanation": "a = 4, b = 2 -> log_b a = log₂ 4 = 2. f(n) = 3n = O(n^(2 - 1)) dengan ε = 1. Karena berlaku Kasus 1, solusinya adalah Θ(n^(log_b a)) = Θ(n²). Jadi nilai p = 2.",
+      "ref": "[[#10.1 Tabel Matriks Penyelesaian 5 Masalah Rekurens Klasik]]",
+      "verified": true
+    },
+    {
+      "id": "p05s10q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": "LKP P5 Bagian C no.1",
+      "stem": "Variasi LKP P5: Tuliskan kelas kompleksitas Big-Theta akhir dari algoritme TriMergeSort dengan relasi rekurens T(n) = 3T(n/3) + cn!",
+      "answer": "Θ(n log n)",
+      "accepted": [
+        "Θ(n log n)",
+        "O(n log n)",
+        "theta(n log n)",
+        "n log n",
+        "Θ(nlogn)",
+        "O(nlogn)",
+        "theta(nlogn)",
+        "nlogn"
+      ],
+      "explanation": "a = 3, b = 3 -> n^(log₃ 3) = n. Fungsi penggabungan f(n) = cn = Θ(n). Karena f(n) = Θ(n^(log_b a)), berlaku Kasus 2 (seimbang), sehingga kompleksitas akhirnya adalah Θ(n log n) (lihat [[#10. Pembahasan Komprehensif Latihan Soal Teorema Master]]).",
+      "ref": "[[#10. Pembahasan Komprehensif Latihan Soal Teorema Master]]",
+      "verified": true
+    }
+  ]
+}

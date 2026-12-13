@@ -1,0 +1,43 @@
+--- Page 1 ---
+ Page 1 
+ 
+ 
+ 
+ 
+ 
+LEMBAR KERJA RESPONSI PERTEMUAN 6 
+MATA KULIAH ANALISIS ALGORITME 
+SEMESTER GANJIL 2026-2027 
+Tujuan : Setelah melaksanakan responsi minggu keempat mahasiswa dapat memahami dan menghitung 
+kompleksitas dari berbagai algoritme pencarian secara iteratif 
+ 
+Waktu Penyelesaian : 120 menit (langsung dikumpulkan pada jam praktikum) 
+ 
+A. Algoritme Pemangkatan Modulo 
+Diberikan nilai-nilai a, n dan m, tentukan nilai dari 𝑎𝑛𝑚𝑜𝑑 𝑚.  
+1. Kita dapat melakukan perhitungan secara iteratif, mulai dari 𝑎, 𝑎2, 𝑎3, … sampai 
+ditemukan nilai 𝑎𝑛kemudian hitung nilai 𝑎𝑛𝑚𝑜𝑑 𝑚. Tuliskan algoritme lengkapnya dan 
+tentukan kompleksitas waktunya!  
+Apa kelemahan dari algoritme ini?  
+2. Kita dapat juga melakukan perhitungan modulo pada setiap langkahnya sehingga pada 
+setiap langkah, tidak didapatkan nilai 𝑎𝑖 yang terlau besar: pertama hitung 𝑏 =
+𝑎 𝑚𝑜𝑑 𝑚, kemudian hitung 𝑐 = 𝑏𝑎 𝑚𝑜𝑑 𝑚 dst. Tuliskan algoritme lengkapnya!  
+Apakah kompleksitasnya sama dengan versi pertama tadi?  
+3. Perhatikan bahwa untuk menghitung nilai pangkat n dimana 𝑛 = 2𝑘 untuk sebuah 
+bilangan bulat k tertentu, kita cukup melakukan proses sebagai berikut:  
+Hitung 𝑏 = 𝑎 𝑚𝑜𝑑 𝑚 kemudian hitung 𝑐 = 𝑏2𝑚𝑜𝑑 𝑚 dst, sampai k kali. Ini tentunya 
+akan lebih cepat dati pada pendekatan sebelumnya. Tuliskan algoritme yang lebih 
+umum untuk melakukan pemangkatan seperti ini untuk sebarang nilai n, dan hitung 
+kompleksitas waktunya! 
+B. Pencarian Monoton 2D 
+Diberikan matriks 𝐴[𝑚 × 𝑛] sedemikian rupa sehingga  
+ 
+ 𝐴[𝑖][𝑛] ≤ 𝐴[𝑖 + 1][1],  1 ≤ 𝑖 ≤ 𝑚 − 1  (dengan kata lain, semua elemen terurut dari 
+pertama sampai terakhir) 
+Carilah algoritme pencarian pada matriks dengan kompleksitas terbaik.  
+ 
+C. Diberikan matriks 𝐴[𝑛 × 𝑛], buatlah algoritme untuk mencari submatriks 𝐵[𝑛 − 1 × 𝑛 − 1] 
+dari A dengan jumlah terbesar, dan lakukan analisis kompleksitas algoritme tersebut! 
+ 
+ 
+Selamat Mengerjakan 

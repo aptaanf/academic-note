@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal K11: Enhancing Decision Making (Salinan Kuis 4 &amp; Kuis 5 SI)</title>
+<style>
+:root {
+  --bg-primary: var(--obsidian-bg, #1e1e2e);
+  --bg-secondary: #252538;
+  --bg-card: #2a2a40;
+  --bg-hover: #333350;
+  --text-primary: var(--obsidian-text, #cdd6f4);
+  --text-muted: #a6adc8;
+  --accent: #89b4fa;
+  --accent-strong: #74c7ec;
+  --success: #a6e3a1;
+  --success-bg: rgba(166, 227, 161, 0.14);
+  --danger: #f38ba8;
+  --danger-bg: rgba(243, 139, 168, 0.14);
+  --mauve: #cba6f7;
+  --border: var(--obsidian-border, #45475a);
+  --btn-text: #11111b;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="light"] {
+  --bg-primary: #eff1f5;
+  --bg-secondary: #e6e9ef;
+  --bg-card: #ffffff;
+  --bg-hover: #dce0e8;
+  --text-primary: #4c4f69;
+  --text-muted: #6c6f85;
+  --accent: #1e66f5;
+  --accent-strong: #209fb5;
+  --success: #40a02b;
+  --success-bg: rgba(64, 160, 43, 0.12);
+  --danger: #d20f39;
+  --danger-bg: rgba(210, 15, 57, 0.12);
+  --mauve: #8839ef;
+  --border: #ccd0da;
+  --btn-text: #ffffff;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 18px;
+  line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container { max-width: 900px; margin: 0 auto; }
+
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+
+.badge {
+  display: inline-block;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge.source { color: var(--mauve); border-color: var(--mauve); }
+
+h1 { font-size: 1.36rem; margin-bottom: 4px; font-weight: 700; }
+p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+.theme-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 7px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.theme-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+
+.score-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.score-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.score-stats { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+.score-pill {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+
+.progress-text { font-size: 0.86rem; color: var(--text-muted); }
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-secondary);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  transition: width 0.25s ease;
+}
+
+.reset-btn {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+.tab-btn.active { background: var(--accent); color: var(--btn-text); border-color: var(--accent); }
+
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.question-card.hidden { display: none; }
+
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.q-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.q-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+.q-tag.k5 { color: var(--accent-strong); }
+.q-tag.ref { color: var(--mauve); border-color: var(--mauve); }
+
+.q-stem { font-size: 0.99rem; margin-bottom: 14px; font-weight: 500; }
+
+.options-list { display: flex; flex-direction: column; gap: 8px; }
+
+.opt-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.opt-btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--accent); }
+.opt-btn:disabled { cursor: default; }
+.opt-btn.correct { background: var(--success-bg); border-color: var(--success); }
+.opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+
+.feedback-box {
+  display: none;
+  margin-top: 14px;
+  background: var(--bg-secondary);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 13px 15px;
+  font-size: 0.9rem;
+}
+.feedback-box.visible { display: block; }
+.feedback-box.correct { border-left-color: var(--success); }
+.feedback-box.wrong { border-left-color: var(--danger); }
+
+.fb-status { font-weight: 700; margin-bottom: 6px; font-size: 0.94rem; }
+.fb-status.correct { color: var(--success); }
+.fb-status.wrong { color: var(--danger); }
+.fb-section { margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="badge-row">
+        <span class="badge">Sistem Informasi &bull; K11</span>
+        <span class="badge source">Sumber Asli: Kuis 4 SI &amp; Kuis 5 SI (46 Soal K11)</span>
+      </div>
+      <h1>Latihan Soal Evaluasi Bab: Enhancing Decision Making (Salinan Kuis 4 &amp; 5 SI)</h1>
+      <p class="subtitle">Salinan langsung 46 soal relevan bab K11 (Enhancing Decision Making, BI/BA, DSS, ESS, GDSS) dari arsip <code>Soal/Kuis 4 SI - K10, K11, &amp; K12.pdf</code> dan <code>Soal/Kuis 5 SI - K11 &amp; K12.pdf</code> tanpa variasi.</p>
+    </div>
+    <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">Mode Terang</button>
+  </header>
+
+  <section class="score-banner">
+    <div class="score-top">
+      <div class="score-stats">
+        <span class="score-pill" id="score-display">Skor: 0 / 46</span>
+        <span class="progress-text" id="progress-display">Terjawab: 0 / 46 soal</span>
+      </div>
+      <button class="reset-btn" onclick="resetQuiz()">Reset Latihan</button>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </section>
+
+  <nav class="filter-tabs" aria-label="Filter Sumber Soal">
+    <button class="tab-btn active" onclick="filterQuestions('all', this)">Semua (46)</button>
+    <button class="tab-btn" onclick="filterQuestions('kuis4', this)">Kuis 4 SI (25)</button>
+    <button class="tab-btn" onclick="filterQuestions('kuis5', this)">Kuis 5 SI (21)</button>
+  </nav>
+
+  <main id="quiz-container"></main>
+</div>
+
+<script>
+const questions = [
+  // === KUIS 4 SI - K10, K11, & K12.pdf (25 Soal K11) ===
+  {
+    id: "k4_1", number: 1, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 1 (Hal. 1)",
+    stem: "1. Keputusan yang membutuhkan judgment dan insight dari pengambil keputusan disebut keputusan...",
+    options: ["A. Strategis", "C. Semi-terstruktur", "E. Operasional", "D. Tidak terstruktur", "B. Terstruktur"],
+    answerIdx: 3,
+    explanation: "Keputusan tidak terstruktur (<em>unstructured decisions</em>) tidak memiliki prosedur baku yang disepakati sehingga menuntut penilaian (<em>judgment</em>), evaluasi, dan wawasan (<em>insight</em>) pengambil keputusan."
+  },
+  {
+    id: "k4_2", number: 2, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 2 (Hal. 1)",
+    stem: "2. Manajer operasional cenderung membuat keputusan yang...",
+    options: ["B. sangat tidak terstruktur", "E. sangat dipengaruhi politik organisasi", "D. penuh inovasi jangka panjang", "A. sepenuhnya strategis", "C. lebih rutin dan teratur"],
+    answerIdx: 4,
+    explanation: "Manajer operasional dan karyawan garis depan menghadapi aktivitas harian yang berulang sehingga keputusannya bersifat terstruktur, rutin, dan teratur."
+  },
+  {
+    id: "k4_3", number: 3, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 3 (Hal. 2)",
+    stem: "3. Tahap design dalam proses pengambilan keputusan berfokus pada...",
+    options: ["E. menyusun KPI", "B. menemukan masalah", "A. memilih alternatif", "C. mengevaluasi solusi yang mungkin", "D. memonitor hasil keputusan"],
+    answerIdx: 3,
+    explanation: "Tahap <em>Design</em> berfokus mengidentifikasi dan mengeksplorasi berbagai solusi yang mungkin atas masalah yang telah ditemukan pada tahap <em>Intelligence</em>."
+  },
+  {
+    id: "k4_4", number: 4, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 4 (Hal. 2)",
+    stem: "4. Menurut Mintzberg, peran spokesperson termasuk ke dalam kategori...",
+    options: ["A. interpersonal", "C. analitis", "E. operasional", "D. teknis", "B. informasional"],
+    answerIdx: 4,
+    explanation: "Dalam taksonomi 10 peran manajerial Mintzberg, kategori <em>Informational roles</em> terdiri atas <em>nerve center</em>, <em>disseminator</em>, dan <em>spokesperson</em>."
+  },
+  {
+    id: "k4_5", number: 5, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 5 (Hal. 3)",
+    stem: "5. Salah satu alasan investasi TI kadang tidak menghasilkan hasil optimal adalah...",
+    options: ["C. sistem TI tidak bisa diprogram", "A. kualitas informasi terlalu besar", "D. adanya penyaringan manajemen", "E. kurangnya sensor IoT", "B. manajer selalu objektif"],
+    answerIdx: 2,
+    explanation: "Tiga hambatan pengambilan keputusan di dunia nyata adalah kualitas informasi, penyaringan manajemen (<em>management filters</em> berupa atensi selektif & bias), serta inersia dan politik organisasi."
+  },
+  {
+    id: "k4_6", number: 6, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 6 (Hal. 3)",
+    stem: "6. Sistem yang mampu menghasilkan laporan, dashboard, dan drill-down termasuk bagian dari...",
+    options: ["D. IoT Framework", "E. Managerial Accounting", "B. Business Intelligence", "C. Planning System", "A. E-commerce"],
+    answerIdx: 2,
+    explanation: "<em>Production reports</em>, <em>dashboards/scorecards</em>, dan <em>drill-down</em> merupakan fungsionalitas analitik inti dalam sistem <em>Business Intelligence</em> (BI)."
+  },
+  {
+    id: "k4_7", number: 7, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 7 (Hal. 4)",
+    stem: "7. Analisis yang digunakan untuk memprediksi tren masa depan disebut...",
+    options: ["B. Predictive analytics", "C. Sensitivity analysis", "E. Root cause analysis", "D. Diagnostics modeling", "A. OLAP"],
+    answerIdx: 0,
+    explanation: "<em>Predictive analytics</em> memanfaatkan statistik, <em>data mining</em>, data historis, dan asumsi untuk memprediksi tren dan pola perilaku masa depan."
+  },
+  {
+    id: "k4_8", number: 8, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 8 (Hal. 4)",
+    stem: "8. GIS digunakan dalam konteks bisnis untuk...",
+    options: ["D. mengembangkan KPI", "B. menghitung korelasi variabel", "E. menentukan biaya tetap", "A. melakukan mining pada data transaksi", "C. memetakan data berbasis lokasi"],
+    answerIdx: 4,
+    explanation: "<em>Geographic Information Systems</em> (GIS) mengaitkan data terkait lokasi ke peta digital untuk mendukung <em>location analytics</em>."
+  },
+  {
+    id: "k4_9", number: 9, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 9 (Hal. 5)",
+    stem: "9. ESS terutama digunakan oleh...",
+    options: ["B. middle manager", "A. karyawan operasional", "D. eksekutif tingkat atas", "C. analis data", "E. teknisi jaringan"],
+    answerIdx: 2,
+    explanation: "<em>Executive Support Systems</em> (ESS) dirancang khusus untuk manajemen senior / eksekutif tingkat atas guna memantau informasi kinerja kunci perusahaan."
+  },
+  {
+    id: "k4_10", number: 10, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 10 (Hal. 5)",
+    stem: "10. Balanced Scorecard mengevaluasi kinerja organisasi dari beberapa perspektif, kecuali...",
+    options: ["C. Pelanggan", "B. Proses Bisnis", "A. Keuangan", "E. Pembelajaran & Pertumbuhan", "D. Lingkungan"],
+    answerIdx: 4,
+    explanation: "Empat perspektif baku dalam kerangka <em>Balanced Scorecard</em> adalah Keuangan (<em>Financial</em>), Pelanggan (<em>Customer</em>), Proses Bisnis (<em>Business Process</em>), serta Pembelajaran dan Pertumbuhan (<em>Learning and Growth</em>)."
+  },
+  {
+    id: "k4_11", number: 11, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 11 (Hal. 6)",
+    stem: "11. Dalam konteks BI, drill-down paling tepat digunakan ketika seorang manajer ingin...",
+    options: ["E. melakukan simulasi skenario", "C. menelusuri detail dari data agregat", "B. melihat ringkasan data tingkat tinggi", "A. mengurangi volume data dalam laporan", "D. membuat asumsi baru tanpa data historis"],
+    answerIdx: 1,
+    explanation: "<em>Drill-down</em> adalah kapabilitas berpindah dari ringkasan data tingkat tinggi ke rincian data yang lebih granular di bawahnya."
+  },
+  {
+    id: "k4_12", number: 12, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 12 (Hal. 6)",
+    stem: "12. Pada sistem DSS, sensitivity analysis digunakan untuk...",
+    options: ["D. membangun model prediksi otomatis", "C. mengelompokkan data ke dalam cluster", "E. menggabungkan database berbeda", "A. mencari pola data besar", "B. menguji perubahan output akibat perubahan variabel tertentu"],
+    answerIdx: 4,
+    explanation: "<em>Sensitivity analysis</em> menguji secara berulang bagaimana perubahan satu atau lebih variabel masukan memengaruhi keluaran model keputusan."
+  },
+  {
+    id: "k4_13", number: 13, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 13 (Hal. 7)",
+    stem: "13. Data yang berasal dari sensor IoT dan diproses secara real-time umumnya termasuk kategori...",
+    options: ["E. duplicate transactional data", "D. cold archives", "B. unstructured batch data", "A. static data", "C. high-velocity streaming data"],
+    answerIdx: 4,
+    explanation: "Dalam <em>Operational Intelligence</em>, perangkat IoT menghasilkan aliran data berkecepatan tinggi secara berkelanjutan (<em>high-velocity streaming data</em>)."
+  },
+  {
+    id: "k4_14", number: 14, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 14 (Hal. 7)",
+    stem: "14. Dalam predictive analytics, model biasanya dibangun menggunakan kombinasi...",
+    options: ["B. referensi manual tanpa data historis", "E. inspeksi visual berbasis gambar", "D. hanya data transaksi terkini", "C. statistik, data mining, dan variabel historis", "A. asumsi acak dan non-statistik"],
+    answerIdx: 3,
+    explanation: "Model <em>predictive analytics</em> dibangun dari perpaduan analisis statistik, teknik <em>data mining</em>, data historis, dan asumsi."
+  },
+  {
+    id: "k4_15", number: 15, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 15 (Hal. 8)",
+    stem: "15. Proses mining efektif digunakan ketika perusahaan ingin...",
+    options: ["D. mendesain KPI baru tanpa data", "C. menganalisis alur proses aktual berdasarkan log sistem", "E. melakukan filter manajemen secara otomatis", "B. memvisualisasi lokasi pelanggan", "A. menjalankan simulasi pasar"],
+    answerIdx: 1,
+    explanation: "Seperti studi kasus Siemens pada slide K11, perangkat lunak <em>process mining</em> merekonstruksi dan menganalisis alur proses bisnis aktual dari jejak log sistem informasi."
+  },
+  {
+    id: "k4_16", number: 16, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 16 (Hal. 8)",
+    stem: "16. Balanced Scorecard secara teknis membantu eksekutif dengan cara...",
+    options: ["B. menyajikan indikator kinerja lintas dimensi organisasi", "D. mencatat aktivitas operasional harian", "E. memproses sinyal IoT dalam milidetik", "C. menjalankan analisis regresi secara mandiri", "A. melakukan auto forecasting"],
+    answerIdx: 0,
+    explanation: "<em>Balanced Scorecard</em> memantau KPI di empat dimensi strategis (keuangan, proses bisnis, pelanggan, pembelajaran & pertumbuhan) sehingga eksekutif memperoleh pandangan kinerja yang seimbang."
+  },
+  {
+    id: "k4_17", number: 17, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 17 (Hal. 9)",
+    stem: "17. Pada ESS, salah satu fitur penting adalah kemampuan drill-through, yaitu...",
+    options: ["E. menghapus data yang tidak relevan", "A. memprediksi KPI secara otomatis", "B. langsung mengakses data mentah di balik laporan ringkas", "C. menggabungkan laporan antar departemen", "D. membuat OLAP cube baru"],
+    answerIdx: 2,
+    explanation: "<em>Drill-through</em> memungkinkan eksekutif melompat dari angka ringkasan KPI pada dasbor ESS langsung menuju data transaksi terperinci/mentah di sistem sumber."
+  },
+  {
+    id: "k4_18", number: 18, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 18 (Hal. 9)",
+    stem: "18. Pada big data analytics, salah satu tantangan teknis utama adalah...",
+    options: ["C. volume, kecepatan, dan variasi yang tinggi", "D. hanya bisa diproses pada komputer tunggal", "A. data terlalu sedikit untuk dianalisis", "B. data terlalu terstruktur", "E. tidak dapat diintegrasikan dengan BI"],
+    answerIdx: 0,
+    explanation: "Karakteristik utama <em>Big Data</em> (3V) adalah volume sangat besar, kecepatan aliran tinggi (<em>velocity</em>), dan variasi format yang beragam (<em>variety</em>)."
+  },
+  {
+    id: "k4_19", number: 19, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 19 (Hal. 10)",
+    stem: "19. GDSS dapat meningkatkan kualitas keputusan kelompok karena...",
+    options: ["C. menyediakan anonymity dan alat pengumpulan ide", "E. meniadakan kebutuhan rapat", "D. menggantikan peran manajer", "A. menghilangkan semua biaya operasional", "B. memaksa semua peserta memberi jawaban yang sama"],
+    answerIdx: 0,
+    explanation: "<em>Group Decision-Support Systems</em> (GDSS) menyediakan ruang kolaborasi terstruktur, perangkat pengumpulan/pemeringkatan ide, serta anonimitas agar peserta bebas menyumbangkan gagasan."
+  },
+  {
+    id: "k4_20", number: 20, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 20 (Hal. 10–11)",
+    stem: "20. Parameterized reports dalam BI terutama digunakan untuk...",
+    options: ["A. menjalankan analisis regresi otomatis", "E. mengekstrak data dari GIS", "C. memodifikasi desain database", "D. memproses data sensor secara real time", "B. menghasilkan laporan kustom berdasarkan input pengguna"],
+    answerIdx: 4,
+    explanation: "<em>Parameterized reports</em> memungkinkan pengguna memasukkan nilai parameter tertentu (misalnya wilayah, kategori, rentang waktu) untuk menyaring dan menghasilkan laporan kustom."
+  },
+  {
+    id: "k4_21", number: 21, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 21 (Hal. 11)",
+    stem: "21. Dalam implementasi BI enterprise, data latency terutama berpengaruh pada...",
+    options: ["A. kemampuan dashboard menampilkan warna yang konsisten", "B. akurasi laporan keuangan tahunan", "D. kemampuan pengguna mengedit metadata", "E. penyimpanan file presentasi", "C. kecepatan sistem mengubah data operasional menjadi informasi yang siap dianalisis"],
+    answerIdx: 4,
+    explanation: "<em>Data latency</em> mengukur jeda waktu sejak peristiwa transaksi operasional terjadi hingga data tersebut tersedia dan siap dianalisis di dalam platform BI."
+  },
+  {
+    id: "k4_22", number: 22, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 22 (Hal. 12)",
+    stem: "22. Ketika sebuah organisasi memakai OLAP cube, salah satu kelebihan teknis utamanya adalah...",
+    options: ["B. data tidak dapat dirotasi", "A. proses query harus dilakukan secara linear", "C. mendukung analisis multidimensi seperti slice, dice, dan pivoting", "D. hanya membaca data dari satu tabel", "E. tidak bisa digunakan untuk drill-down"],
+    answerIdx: 2,
+    explanation: "OLAP mendukung analisis data multidimensi secara cepat melalui operasi <em>slice</em>, <em>dice</em>, <em>pivoting</em> (rotasi dimensi), dan <em>drill-down</em>."
+  },
+  {
+    id: "k4_23", number: 23, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 23 (Hal. 12)",
+    stem: "23. Dalam arsitektur BI, ETL bottleneck biasanya terjadi ketika...",
+    options: ["B. terlalu banyak indikator kinerja", "C. transformasi data kompleks melebihi kapasitas pemrosesan pipeline", "D. database dibuat hanya untuk data real-time", "A. laporan tidak memiliki template", "E. pengguna tidak memahami dashboard"],
+    answerIdx: 1,
+    explanation: "Hambatan pada proses <em>Extract, Transform, Load</em> (ETL) muncul ketika beban pembersihan dan transformasi data melampaui kapasitas <em>pipeline</em> pemrosesan data."
+  },
+  {
+    id: "k4_24", number: 24, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 24 (Hal. 13)",
+    stem: "24. Model prediksi yang terlalu akurat pada data pelatihan namun buruk pada data baru menunjukkan...",
+    options: ["A. robust modeling", "C. balanced score alignment", "D. KPI drift", "B. overfitting", "E. parameter reduction yang baik"],
+    answerIdx: 3,
+    explanation: "<em>Overfitting</em> terjadi ketika model analitik menghafal pola/derau data pelatihan secara berlebihan sehingga gagal melakukan generalisasi pada data baru."
+  },
+  {
+    id: "k4_25", number: 25, src: "kuis4", srcLabel: "Kuis 4 SI",
+    ref: "Kuis 4 SI - K10, K11, & K12.pdf • No. 25 (Hal. 13–14)",
+    stem: "25. Ketika perusahaan menggunakan real-time operational intelligence, salah satu tantangan teknis yang sering terjadi adalah...",
+    options: ["D. laporan tidak bisa disimpan", "C. proses mining tidak memerlukan log", "B. kebutuhan pemrosesan streaming yang konsisten dengan latensi sangat rendah", "A. data sulit diubah menjadi bentuk analog", "E. semua data harus dihapus setiap 24 jam"],
+    answerIdx: 2,
+    explanation: "<em>Real-time operational intelligence</em> harus memproses aliran data sensor/event secara kontinu dengan latensi serendah mungkin agar pemantauan aktivitas bisnis tetap akurat."
+  },
+
+  // === KUIS 5 SI - K11 & K12.pdf (21 Soal K11 Relevan) ===
+  {
+    id: "k5_1", number: 26, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 1",
+    stem: "Ketua departemen ingin menentukan jadwal kuliah dan praktikum, namun data kehadiran dosen tahun lalu tidak digunakan dan bentrok jadwal masih sering terjadi. Tahap pengambilan keputusan yang gagal secara teoritis adalah:",
+    options: ["A. Choice", "B. Intelligence", "C. Design", "D. Implementation", "E. Feedback"],
+    answerIdx: 1,
+    explanation: "Tahap <em>Intelligence</em> bertugas menemukan dan memahami masalah beserta akar datanya; mengabaikan data historis kehadiran sehingga bentrok berulang merupakan kegagalan pada tahap <strong>Intelligence</strong>."
+  },
+  {
+    id: "k5_2", number: 27, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 1–2",
+    stem: "Lab penelitian IPB mencatat data IoT suhu ruang kultur dengan baik, tetapi kipas/humidifier dinyalakan manual sehingga sering terlambat. Secara teoritis ini adalah kegagalan pada:",
+    options: ["A. Automasi keputusan terstruktur", "B. Integrasi antara data dan aturan keputusan", "C. Penerapan model-driven DSS", "D. Kompleksitas keputusan yang tidak terstruktur", "E. Bias manajerial dalam interpretasi data"],
+    answerIdx: 1,
+    explanation: "Sensor sudah mengumpulkan data suhu dengan baik, namun data tersebut tidak dihubungkan ke aturan eksekusi aktuator sehingga terjadi kegagalan <strong>integrasi antara data dan aturan keputusan</strong>."
+  },
+  {
+    id: "k5_3", number: 28, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 2–3",
+    stem: "Dashboard capaian akreditasi fakultas menunjukkan semua indikator hijau, tetapi reviewer memberi catatan serius pada kunjungan lapangan. Ini paling tepat digolongkan sebagai:",
+    options: ["A. Rendahnya ketepatan waktu informasi (timeliness)", "B. Ketidakvalidan indikator/KPI terhadap realitas", "C. Ketidaklengkapan data yang dilaporkan", "D. Desain OLAP cube yang salah", "E. Kegagalan model prediktif untuk akreditasi"],
+    answerIdx: 1,
+    explanation: "Ketika KPI pada dasbor tampak hijau seluruhnya padahal kondisi lapangan bermasalah, berarti metrik/KPI yang dipilih tidak valid mencerminkan realitas kinerja sebenarnya."
+  },
+  {
+    id: "k5_4", number: 29, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 3–4",
+    stem: "Siapa yang boleh memberikan usulan terkait keputusan yang ada di sebuah organisasi kampus",
+    options: ["A. Alumni", "B. Dosen", "C. Mahasiswa", "D. Rektor", "E. Semua Benar"],
+    answerIdx: 4,
+    explanation: "Dalam tata kelola partisipatif dan pengambilan keputusan pemangku kepentingan di kampus, seluruh unsur sivitas dan pemangku kepentingan (alumni, dosen, mahasiswa, rektor) berhak memberi usulan."
+  },
+  {
+    id: "k5_5", number: 30, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 4–5",
+    stem: "Asisten praktikum hanya melaporkan data positif sehingga pimpinan mendapat gambaran keliru. Secara teori fenomena ini disebut:",
+    options: ["A. Organizational politics", "B. Management filters", "C. Selective reporting / information bias", "D. Inconsistent data granularity", "E. Distorsi akibat model-driven reporting"],
+    answerIdx: 2,
+    explanation: "Menyaring atau hanya melaporkan data positif sementara menyembunyikan data negatif merupakan bentuk <em>selective reporting / information bias</em> yang merusak kualitas informasi."
+  },
+  {
+    id: "k5_6", number: 31, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 5–6",
+    stem: "Model prediksi keterlambatan wisuda hanya memakai SKS dan IPK sehingga gagal memprediksi mahasiswa aktif organisasi. Masalah model ini adalah:",
+    options: ["A. Variabel penting hilang", "B. Overfitting terhadap data historis", "C. Ketidakakuratan data input", "D. Kesalahan parameterisasi model", "E. Aggregation bias dalam dataset"],
+    answerIdx: 0,
+    explanation: "Model analitik mengabaikan fitur krusial (aktivitas organisasi mahasiswa) sehingga masalah utamanya adalah <strong>variabel penting hilang</strong> (<em>omitted variable</em>)."
+  },
+  {
+    id: "k5_7", number: 32, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 6–7",
+    stem: "Kantin AHN punya catatan transaksi real-time, tetapi pengadaan bahan baku masih salah karena hanya mengandalkan rekap historis tanpa analitik. Kegagalan ini paling tepat disebut:",
+    options: ["A. Pemakaian production reports bukannya analytic models", "B. Inkonstistensi data antar shift", "C. Pemilihan KPI yang keliru", "D. Tidak tersedianya fitur drill-down", "E. Visualisasi yang tidak memadai"],
+    answerIdx: 0,
+    explanation: "Rekap transaksi historis hanya berfungsi sebagai <em>production reports</em> deskriptif, bukan model prediktif/analitik untuk merencanakan pengadaan."
+  },
+  {
+    id: "k5_8", number: 33, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 7–8",
+    stem: "Mahasiswa memilih dosen pembimbing berdasar preferensi pribadi meskipun ada data performa dosen di sistem. Secara teori fenomena ini menunjukkan:",
+    options: ["A. Keputusan tak terstruktur yang bergantung intuisi", "B. Kegagalan pemanfaatan DSS atau alat pendukung keputusan", "C. Ketidakakuratan metrik performa dosen", "D. Kegagalan rekomendasi berbasis model", "E. Antarmuka pengguna yang membingungkan"],
+    answerIdx: 1,
+    explanation: "Sistem pendukung keputusan (DSS) dan data sudah tersedia, namun pengambil keputusan mengabaikannya dan tetap memilih berdasar preferensi subjektif."
+  },
+  {
+    id: "k5_9", number: 34, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 9–10",
+    stem: "Seleksi beasiswa memakai IPK dan ranking ekonomi saja sehingga banyak mahasiswa berhak tidak terpilih. Secara teoritis masalah utama adalah:",
+    options: ["A. Model penilaian terlalu sederhana / oversimplified criteria", "B. Masalah validitas data ekonomi", "C. Aggregation error pada peringkat gabungan", "D. Keterlambatan input data survei", "E. Kegagalan model prediksi penerima manfaat"],
+    answerIdx: 0,
+    explanation: "Memakai hanya dua variabel untuk masalah kelayakan yang multifaktor membuat kriteria keputusan menjadi terlalu disederhanakan (<em>oversimplified criteria</em>)."
+  },
+  {
+    id: "k5_10", number: 35, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 10–11",
+    stem: "Operator Smart Farming menilai peta NDVI hanya dari warna tanpa melihat nilai indeks numerik sehingga salah keputusan pemupukan. Hal ini merupakan:",
+    options: ["A. Kesalahan interpretasi akibat ketergantungan visualisasi", "B. Rendahnya granularitas informasi", "C. Instabilitas model terhadap variabilitas lapangan", "D. Aggregation bias pada citra satelit", "E. Kegagalan pipeline transformasi data"],
+    answerIdx: 0,
+    explanation: "Mengambil keputusan semata dari tampilan warna visual tanpa memverifikasi nilai numerik indikator di baliknya memicu kesalahan interpretasi visual."
+  },
+  {
+    id: "k5_11", number: 36, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 11–12",
+    stem: "Dalam proses legislasi, data naskah akademik RUU sering tidak tersedia secara terbuka. Jika DPR mengambil keputusan tanpa akses publik terhadap dokumen tersebut, masalah secara teori adalah:",
+    options: ["A. Minimnya feedback dalam siklus keputusan formal", "B. Rendahnya information transparency sebagai komponen kualitas informasi", "C. Salahnya pemilihan indikator evaluasi kebijakan", "D. Ketidakselarasan model analitik dengan tahapan legislasi", "E. Keterlambatan tahapan implementation dalam proses keputusan"],
+    answerIdx: 1,
+    explanation: "Ketertutupan dokumen rujukan keputusan menunjukkan rendahnya transparansi informasi (<em>information transparency</em>) dalam tata kelola kualitas informasi."
+  },
+  {
+    id: "k5_12", number: 37, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 13",
+    stem: "Pada PPT halaman week 12, Enhancing Decision Making, Halaman 2 \u201cLearning Objective\u201d ada berapa jumlah tanda tanya di dalam slide",
+    options: ["A. 7", "B. 6", "C. 5", "D. 4", "E. 3"],
+    answerIdx: 2,
+    explanation: "Berdasarkan pemeriksaan langsung Slide 2 pada berkas <em>K11 - Peningkatan Pengambilan Keputusan.pdf</em> (Chapter 12: Enhancing Decision Making), terdapat 5 butir <em>Learning Objectives</em> dan kelima butir tersebut masing-masing diakhiri tanda tanya (<code>?</code>), sehingga jumlahnya adalah <strong>5 (C)</strong>. (Pada tangkapan layar PDF terpilih E. 3 yang belum tepat.)"
+  },
+  {
+    id: "k5_13", number: 38, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 13–14",
+    stem: "Jika sebuah komisi DPR menerima data analisis dampak kebijakan dari lembaga riset, namun anggota hanya mengacu pada argumen politik tanpa melihat data, maka fenomena teoritis yang terjadi adalah:",
+    options: ["A. Organizational inertia dalam struktur pemerintahan", "B. Management filters\u2014seleksi informasi berdasarkan preferensi", "C. Low decision structure karena konteksnya kompleks", "D. Inconsistent data granularity pada laporan", "E. Model incompleteness dari data riset"],
+    answerIdx: 1,
+    explanation: "Dalam teori <em>Real-World Decision Making</em> (Slide 14 K11), pengambil keputusan yang menolak atau mengabaikan data analitik karena tidak sesuai dengan konsepsi/preferensi awalnya merupakan fenomena <strong>Management filters</strong>."
+  },
+  {
+    id: "k5_14", number: 39, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 14–15",
+    stem: "Dalam rapat dengar pendapat, kementerian memberikan data statistik berbeda dari data versi DPR. Keputusan sulit diambil karena tidak ada standardisasi. Secara teori MIS, ini adalah contoh:",
+    options: ["A. Low data consistency", "B. High-velocity decision conflict", "C. Overstructured decision model", "D. Lack of sensitivity analysis", "E. Poor predictive alignment"],
+    answerIdx: 0,
+    explanation: "Perbedaan angka statistik antarinstansi akibat ketiadaan standardisasi definisi data secara langsung menunjukkan <strong>Low data consistency</strong>. (Pada tangkapan layar PDF terpilih E yang belum tepat.)"
+  },
+  {
+    id: "k5_15", number: 40, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 15–16",
+    stem: "Ketika RUU disahkan meski hasil uji publik menunjukkan mayoritas masyarakat tidak setuju, masalah utama dalam konteks decision-making publik adalah:",
+    options: ["A. Penilaian berbasis structured decision rules terlalu ketat", "B. Minimnya integrasi stakeholder input ke model keputusan", "C. Kelebihan data non-struktural yang membingungkan", "D. Penggunaan OLAP yang tidak sesuai konteks", "E. Kesalahan pada tahap monitoring proses hukum"],
+    answerIdx: 1,
+    explanation: "Mengabaikan hasil konsultasi/uji publik dalam penetapan keputusan menunjukkan kegagalan mengintegrasikan masukan pemangku kepentingan (<em>stakeholder input</em>)."
+  },
+  {
+    id: "k5_16", number: 41, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 17",
+    stem: "Sistem informasi legislasi Indonesia sering tidak menyediakan metadata lengkap (misalnya versi revisi RUU, catatan perubahan). Kondisi ini akan menurunkan:",
+    options: ["A. Timeliness data administratif", "B. Completeness dalam kualitas informasi", "C. Sensitivity pada saat proses analitik", "D. Model stability dalam evaluasi kebijakan", "E. Feedback accuracy dari proses legislasi"],
+    answerIdx: 1,
+    explanation: "Ketidaklengkapan metadata (riwayat revisi dan catatan perubahan) secara langsung menurunkan dimensi kelengkapan (<em>Completeness</em>) pada kualitas informasi. (Pada tangkapan layar PDF terpilih A yang belum tepat.)"
+  },
+  {
+    id: "k5_17", number: 42, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 17",
+    stem: "Apa Nama Materi Bab ini",
+    options: ["Enhanced Model Data", "Enhancing Data Making", "Enhancing Decision Making", "Enhanced Data Modeling"],
+    answerIdx: 2,
+    explanation: "Judul resmi Chapter 12 Laudon (materi K11) adalah <strong>Enhancing Decision Making</strong>."
+  },
+  {
+    id: "k5_18", number: 43, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 18",
+    stem: "Jika dalam proses anggaran DPR menggunakan laporan keuangan tahun-tahun sebelumnya tanpa memperbarui proyeksi ekonomi makro terbaru, maka kegagalan terjadi pada aspek:",
+    options: ["A. Parameterization of decision models", "B. Information timeliness dalam data keuangan", "C. Overaggregation dalam tabel anggaran", "D. Scenario modelling yang tidak dijalankan", "E. Decision automation yang tidak relevan"],
+    answerIdx: 1,
+    explanation: "Memakai data keuangan lama tanpa pembaruan proyeksi terkini membuat informasi menjadi usang sehingga gagal pada aspek ketepatan waktu (<em>Information timeliness</em>)."
+  },
+  {
+    id: "k5_19", number: 44, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 18–19",
+    stem: "Dalam rapat DPR, dokumen sering dibagikan mendadak menjelang sidang, membuat analisis substantif sulit dilakukan. Masalah ini terkait dengan:",
+    options: ["A. Low decision structure", "B. Information overload", "C. Inadequate processing time", "D. Organizational resilience yang rendah", "E. Model-driven conflict"],
+    answerIdx: 2,
+    explanation: "Waktu persiapan yang terlalu sempit menjelang pengambilan keputusan menyebabkan tidak memadainya waktu pemrosesan informasi (<em>Inadequate processing time</em>)."
+  },
+  {
+    id: "k5_20", number: 45, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 19–20",
+    stem: "Ketika pemerintah menyerahkan data perhitungan subsidi, DPR menggunakan model perhitungan alternatif sehingga terjadi angka berbeda. Secara teori ini disebut:",
+    options: ["A. Model conflict", "B. Data redundancy", "C. Overdifferentiation", "D. Information asymmetry", "E. Scenario divergence"],
+    answerIdx: 0,
+    explanation: "Penggunaan dua model analitik berbeda oleh dua pihak atas permasalahan yang sama sehingga menghasilkan keluaran bertentangan merupakan <strong>Model conflict</strong>."
+  },
+  {
+    id: "k5_21", number: 46, src: "kuis5", srcLabel: "Kuis 5 SI",
+    ref: "Kuis 5 SI - K11 & K12.pdf • Hal. 20",
+    stem: "Sebuah RUU yang sangat teknis disahkan meski sebagian besar anggota DPR tidak memahami dampak detailnya karena kekurangan analis ahli. Secara teori ini adalah:",
+    options: ["A. Unstructured decision scenario karena tingkat kompleksitas tinggi", "B. Model incompleteness akibat variabel kebijakan kurang", "C. Low analytical capacity dalam lingkungan pengambil keputusan", "D. Decision automation gap", "E. Information transformation error"],
+    answerIdx: 2,
+    explanation: "Minimnya tenaga analis ahli untuk membedah isu teknis di lingkungan pengambil keputusan mencerminkan <strong>Low analytical capacity</strong>."
+  }
+];
+
+let userAnswers = {};
+let activeFilter = "all";
+
+function initTheme() {
+  const saved = localStorage.getItem("k11-soal-theme");
+  if (saved === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  if (isLight) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem("k11-soal-theme", "dark");
+    document.getElementById("theme-toggle").textContent = "Mode Terang";
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem("k11-soal-theme", "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function renderQuestions() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+
+  questions.forEach((q) => {
+    const card = document.createElement("article");
+    card.className = "question-card";
+    card.dataset.src = q.src;
+
+    const srcClass = q.src === "kuis5" ? "k5" : "";
+    card.innerHTML = `
+      <div class="q-meta">
+        <div class="q-tags">
+          <span class="q-tag ${srcClass}">Soal ${q.number} &bull; ${q.srcLabel}</span>
+          <span class="q-tag ref">${q.ref}</span>
+        </div>
+      </div>
+      <div class="q-stem">${q.stem}</div>
+      <div class="options-list" id="opts-${q.id}">
+        ${q.options.map((opt, idx) => `
+          <button class="opt-btn" onclick="handleSelect('${q.id}', ${idx})">
+            <span>${opt}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="feedback-box" id="fb-${q.id}"></div>
+    `;
+
+    container.appendChild(card);
+  });
+
+  applyFilter();
+  updateScoreUI();
+}
+
+function handleSelect(qId, selectedIdx) {
+  if (userAnswers[qId] !== undefined) return;
+  const q = questions.find((item) => item.id === qId);
+  const isCorrect = selectedIdx === q.answerIdx;
+  userAnswers[qId] = { correct: isCorrect, value: selectedIdx };
+
+  const buttons = document.querySelectorAll(`#opts-${qId} .opt-btn`);
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.answerIdx) {
+      btn.classList.add("correct");
+    } else if (idx === selectedIdx && !isCorrect) {
+      btn.classList.add("wrong");
+    }
+  });
+
+  const fb = document.getElementById(`fb-${qId}`);
+  fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
+  fb.innerHTML = `
+    <div class="fb-status ${isCorrect ? "correct" : "wrong"}">
+      ${isCorrect ? "Benar!" : `Kurang Tepat (Kunci Terverifikasi: ${q.options[q.answerIdx]})`}
+    </div>
+    <div class="fb-section"><strong>Pembahasan:</strong> ${q.explanation}</div>
+  `;
+
+  updateScoreUI();
+}
+
+function updateScoreUI() {
+  const total = questions.length;
+  const answered = Object.keys(userAnswers).length;
+  const correct = Object.values(userAnswers).filter((a) => a.correct).length;
+
+  document.getElementById("score-display").textContent = `Skor: ${correct} / ${total}`;
+  document.getElementById("progress-display").textContent = `Terjawab: ${answered} / ${total} soal`;
+  document.getElementById("progress-fill").style.width = `${(answered / total) * 100}%`;
+}
+
+function filterQuestions(src, btn) {
+  activeFilter = src;
+  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+  applyFilter();
+}
+
+function applyFilter() {
+  document.querySelectorAll(".question-card").forEach((card) => {
+    if (activeFilter === "all" || card.dataset.src === activeFilter) {
+      card.classList.remove("hidden");
+    } else {
+      card.classList.add("hidden");
+    }
+  });
+}
+
+function resetQuiz() {
+  userAnswers = {};
+  renderQuestions();
+}
+
+initTheme();
+renderQuestions();
+</script>
+</body>
+</html>

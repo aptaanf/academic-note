@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "pertemuan": 5,
+    "subbab": 7,
+    "judul": "Tiga Kasus Utama Teorema Master (The Three Cases)",
+    "heading_ref": "[[#7. Tiga Kasus Utama Teorema Master (The Three Cases)]]"
+  },
+  "questions": [
+    {
+      "id": "p05s07q1",
+      "type": "mcq",
+      "level": "C2",
+      "lkp_source": null,
+      "stem": "Pada Kasus 2 Teorema Master di mana f(n) = Θ(n^(log_b a)), bagaimana distribusi beban komputasi di sepanjang tingkatan pohon rekursi?",
+      "options": [
+        {
+          "text": "Beban komputasi terpusat 99% pada simpul akar utama sehingga simpul daun di bawahnya dapat diabaikan sepenuhnya.",
+          "correct": false,
+          "misconception": "Itu adalah karakteristik Kasus 3 (root-heavy)."
+        },
+        {
+          "text": "Beban komputasi terdistribusi secara seimbang merata di setiap level pohon, menghasilkan solusi Θ(n^(log_b a) log n).",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Beban komputasi meningkat secara eksponensial di setiap level ke bawah sehingga didominasi oleh simpul daun.",
+          "correct": false,
+          "misconception": "Itu adalah karakteristik Kasus 1 (leaf-heavy)."
+        },
+        {
+          "text": "Beban komputasi bernilai konstan nol pada simpul internal dan hanya aktif saat pemanggilan basis fungsi tercapai.",
+          "correct": false,
+          "misconception": "Simpul internal mengeksekusi operasi lokal f(n) > 0."
+        }
+      ],
+      "explanation": "Pada Kasus 2, biaya lokal pada setiap level bernilai sama (seimbang). Karena terdapat log_b n level pohon dan masing-masing level berbiaya Θ(n^(log_b a)), total biayanya adalah perkalian keduanya: T(n) ∈ Θ(n^(log_b a) log n) (lihat [[#7. Tiga Kasus Utama Teorema Master (The Three Cases)]]).",
+      "ref": "[[#7. Tiga Kasus Utama Teorema Master (The Three Cases)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s07q2",
+      "type": "mcq",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian B no.3",
+      "stem": "Variasi LKP P5: Diberikan relasi rekurens T(n) = 9T(n/3) + n². Manakah kasus Teorema Master yang berlaku dan apa kelas kompleksitas asimtotik akhirnya?",
+      "options": [
+        {
+          "text": "Kasus 1 berlaku karena koefisien percabangan a = 9 mendominasi pembagi, dengan solusi akhir Θ(n³).",
+          "correct": false,
+          "misconception": "log_3(9) = 2, bukan 3. Jadi n^(log_b a) = n^2."
+        },
+        {
+          "text": "Kasus 3 berlaku karena f(n) = n² bertumbuh lebih cepat daripada logaritma, dengan solusi akhir Θ(n²).",
+          "correct": false,
+          "misconception": "f(n) sama persis dengan n^(log_b a), bukan lebih besar secara polinomial."
+        },
+        {
+          "text": "Kasus 1 berlaku dengan solusi akhir Θ(n² log² n) akibat efek akumulasi deret geometri ganda.",
+          "correct": false,
+          "misconception": "Solusi kasus 2 adalah n^2 log n, bukan n^2 log^2 n."
+        },
+        {
+          "text": "Kasus 2 berlaku karena n^(log₃ 9) = n² = Θ(f(n)), dengan solusi akhir seimbang T(n) ∈ Θ(n² log n).",
+          "correct": true,
+          "misconception": null
+        }
+      ],
+      "explanation": "Dengan a = 9 dan b = 3, kita peroleh n^(log_b a) = n^(log₃ 9) = n². Karena f(n) = n² = Θ(n²), kondisi Kasus 2 terpenuhi sempurna. Maka solusinya adalah T(n) ∈ Θ(n^(log_b a) log n) = Θ(n² log n) (lihat [[#7. Tiga Kasus Utama Teorema Master (The Three Cases)]]).",
+      "ref": "[[#7. Tiga Kasus Utama Teorema Master (The Three Cases)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s07q3",
+      "type": "mcq",
+      "level": "C4",
+      "lkp_source": null,
+      "stem": "Mengapa syarat Kasus 1 Teorema Master mewajibkan f(n) = O(n^(log_b a - ε)) untuk suatu konstanta ε > 0, dan BUKAN sekadar f(n) < n^(log_b a)?",
+      "options": [
+        {
+          "text": "Karena prosesor komputer tidak dapat mengevaluasi pertidaksamaan non-linier tanpa adanya toleransi floating-point ε.",
+          "correct": false,
+          "misconception": "Syarat epsilon adalah keketatan analitis matematis, bukan toleransi floating-point hardware."
+        },
+        {
+          "text": "Karena fungsi f(n) wajib berupa bilangan negatif agar dapat dieliminasi oleh suku dominan pada simpul daun.",
+          "correct": false,
+          "misconception": "Fungsi f(n) wajib bernilai non-negatif/positif."
+        },
+        {
+          "text": "Karena f(n) harus lebih kecil secara polinomial (faktor n^ε) agar deret geometri biaya level konvergen didominasi daun.",
+          "correct": true,
+          "misconception": null
+        },
+        {
+          "text": "Karena jika ε = 0, fungsi T(n) akan mengalami percabangan ganda tak terhingga pada pohon pemanggilan memori.",
+          "correct": false,
+          "misconception": "Jika epsilon = 0, itu masuk Kasus 2, bukan percabangan tak hingga."
+        }
+      ],
+      "explanation": "Untuk memastikan bahwa deret biaya per level membentuk deret geometri naik dengan rasio r > 1 (sehingga daun benar-benar mendominasi seluruh pohon), f(n) harus lebih lambat secara polinomial dengan selisih pangkat n^ε. Jika perbedaannya hanya faktor sub-polinomial (seperti log n), deret tidak konvergen ke daun murni (lihat [[#7. Tiga Kasus Utama Teorema Master (The Three Cases)]]).",
+      "ref": "[[#7. Tiga Kasus Utama Teorema Master (The Three Cases)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s07q4",
+      "type": "short",
+      "level": "C3",
+      "lkp_source": "LKP P5 Bagian B no.4",
+      "stem": "Variasi LKP P5: Diberikan relasi rekurens T(n) = 3T(n/3) + n^(3/2). Manakah kasus Teorema Master yang berlaku untuk relasi ini (tuliskan angka kasusnya saja: 1, 2, atau 3)?",
+      "answer": "3",
+      "accepted": [
+        "3",
+        "Kasus 3",
+        "Case 3",
+        "tiga"
+      ],
+      "explanation": "a = 3, b = 3 -> log_b a = log₃ 3 = 1 -> n^(log_b a) = n. Fungsi f(n) = n^(1,5). Karena 1,5 > 1 dengan selisih polinomial ε = 0,5 > 0, dan kondisi keteraturan 3*(n/3)^(1,5) = (1/√3) n^(1,5) ≤ c n^(1,5) terpenuhi dengan c = 1/√3 < 1, maka berlaku Kasus 3.",
+      "ref": "[[#7. Tiga Kasus Utama Teorema Master (The Three Cases)]]",
+      "verified": true
+    },
+    {
+      "id": "p05s07q5",
+      "type": "short",
+      "level": "C4",
+      "lkp_source": "LKP P5 Bagian B no.4",
+      "stem": "Tentukan kelas kompleksitas Big-Theta akhir dari relasi rekurens T(n) = 3T(n/3) + n^(3/2)!",
+      "answer": "Θ(n^(3/2))",
+      "accepted": [
+        "Θ(n^(3/2))",
+        "Θ(n^1.5)",
+        "Θ(n^{3/2})",
+        "O(n^(3/2))",
+        "O(n^1.5)",
+        "theta(n^(3/2))",
+        "theta(n^1.5)",
+        "n^(3/2)",
+        "n^1.5",
+        "n^{3/2}",
+        "n^(1.5)"
+      ],
+      "explanation": "Karena memenuhi Kasus 3 (root-heavy) di mana f(n) mendominasi simpul daun, solusinya ditentukan langsung oleh biaya simpul akar: T(n) ∈ Θ(f(n)) = Θ(n^(3/2)) (lihat [[#7. Tiga Kasus Utama Teorema Master (The Three Cases)]]).",
+      "ref": "[[#7. Tiga Kasus Utama Teorema Master (The Three Cases)]]",
+      "verified": true
+    }
+  ]
+}
