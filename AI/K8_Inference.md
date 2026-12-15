@@ -468,8 +468,11 @@ flowchart TD
 
 ## Latihan Soal Evaluasi Bab
 
-> [!info] Bank Soal Esai Interaktif (1 Bab = 1 Soal Esai)
-> Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **tepat 1 soal esai** yang disalin langsung (*copy-paste* persis) dari arsip soal UAS ([`UAS AI 2021.pdf`](UAS%20AI%202021.pdf), bagian **Inference FOL**).
+> [!info] Bank Soal Esai Interaktif (Arsip UAS AI 2021, UAS AI 2023, &amp; Latihan FC/BC)
+> Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **3 soal esai**:
+> 1. **Soal 1 (UAS 2021):** Translasi FOPL &amp; pembuktian resolusi pada basis pengetahuan *Ani &amp; Coklat* ([`UAS AI 2021.pdf`](Soal/UAS%20AI%202021.pdf), bagian **Inference FOL**).
+> 2. **Soal 2 (UAS 2023):** Pembuktian resolusi *Proof by Contradiction* pada **Wumpus World** untuk $\alpha = \neg P_{1,2}$ ([`UAS AI 2023.pdf`](Soal/UAS%20AI%202023.pdf), **Kode soal KPR** Soal No. 1).
+> 3. **Soal 3 (Latihan FC &amp; BC):** Penulisan *definite clause*, pembuktian *Forward Chaining* &amp; *Backward Chaining* pada kaidah *Ani &amp; Coklat*, serta perbedaan cara kerja keduanya.
 
 ![[K8_Inference_Soal.html]]
 

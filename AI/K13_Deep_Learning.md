@@ -229,8 +229,10 @@ Selain ketiga cabang tersebut, katalog arsitektur *Neural Network* modern (*Asim
 
 ## Latihan Soal Evaluasi Bab
 
-> [!info] Bank Soal Esai Interaktif (1 Bab = 1 Soal Esai)
-> Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **tepat 1 soal esai** yang disalin langsung (*copy-paste* persis) dari arsip soal UAS ([`UAS AI 2021.pdf`](UAS%20AI%202021.pdf), bagian **Neural Network dan Deep Learning** Soal No. 2).
+> [!info] Bank Soal Esai Interaktif (Arsip UAS AI 2021 &amp; UAS AI 2023)
+> Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **2 soal esai** salinan langsung (*copy-paste* persis) dari arsip soal UAS:
+> 1. **Soal 1 (UAS 2021):** Perbedaan Neural Network dan Deep Learning ([`UAS AI 2021.pdf`](Soal/UAS%20AI%202021.pdf), bagian **Neural Network dan Deep Learning** Soal No. 2).
+> 2. **Soal 2 (UAS 2023):** Soal gabungan *Neural Network &amp; Deep Learning* — khususnya poin **c** (*underfitting &amp; overfitting*) dan poin **d** (*perbedaan Machine Learning &amp; Deep Learning* beserta ilustrasi), serta poin **a&ndash;b** Perceptron ([`UAS AI 2023.pdf`](Soal/UAS%20AI%202023.pdf), **Kode soal KPR** Soal No. 4).
 
 ![[K13_Deep_Learning_Soal.html]]
 

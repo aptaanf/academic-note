@@ -158,6 +158,24 @@ Ketika objek uji dideskripsikan oleh banyak fitur $\mathbf{X} = (X_1, X_2, \dots
 
 $$P(X_1, X_2, \dots, X_n \mid Y = k) = \prod_{i=1}^{n} P(X_i \mid Y = k) = P(X_1 \mid Y = k) \cdot P(X_2 \mid Y = k) \cdots P(X_n \mid Y = k)$$
 
+> [!note] Definisi & Pembuktian Formal Independensi Bersyarat (*Conditional Independence*)
+> Peubah acak $X$ dikatakan **bebas bersyarat** terhadap $Y$ diberikan $Z$ ($X \perp Y \mid Z$) jika dan hanya jika:
+> $$P(X \mid Y, Z) = P(X \mid Z)$$
+> (Artinya, jika $Z$ sudah diketahui, informasi tambahan mengenai $Y$ tidak lagi mengubah peluang $X$.)
+>
+> **Pembuktian ekuivalensi bentuk perkalian ($P(XY \mid Z) = P(X \mid Z)\,P(Y \mid Z) \implies P(X \mid Y, Z) = P(X \mid Z)$):**
+> Dengan syarat $P(Y, Z) > 0$ (sehingga $P(Z) > 0$ dan $P(Y \mid Z) > 0$):
+> $$
+> \begin{aligned}
+> P(X \mid Y, Z) &= \frac{P(X, Y, Z)}{P(Y, Z)} && \text{(definisi probabilitas bersyarat)} \\
+> &= \frac{P(XY \mid Z)\,P(Z)}{P(Y \mid Z)\,P(Z)} && \text{(aturan perkalian: } P(A,B) = P(A\mid B)P(B)\text{)} \\
+> &= \frac{P(XY \mid Z)}{P(Y \mid Z)} && \text{(sederhanakan } P(Z)\text{)} \\
+> &= \frac{P(X \mid Z)\,P(Y \mid Z)}{P(Y \mid Z)} && \text{(substitusi } P(XY \mid Z) = P(X \mid Z)P(Y \mid Z)\text{)} \\
+> &= P(X \mid Z) && \text{(terbukti)}
+> \end{aligned}
+> $$
+> *(Sebaliknya, jika $P(X \mid Y, Z) = P(X \mid Z)$, maka $P(XY \mid Z) = P(X \mid Y, Z)\,P(Y \mid Z) = P(X \mid Z)\,P(Y \mid Z)$.)*
+
 Dengan memasukkan asumsi tersebut ke Teorema Bayes, diperoleh formulasi **Naïve Bayes**:
 
 $$P(Y = k \mid X_1, \dots, X_n) = \frac{P(X_1 \mid Y = k) \cdot P(X_2 \mid Y = k) \cdots P(X_n \mid Y = k) \cdot P(Y = k)}{P(X_1) \cdot P(X_2) \cdots P(X_n)}$$
@@ -370,10 +388,12 @@ $$\hat{P}(w_i \mid c) = \frac{\text{count}(w_i, c) + \alpha}{N_c + \alpha \lvert
 
 ## Latihan Soal Evaluasi Bab
 
-> [!info] Bank Soal Esai Interaktif (Arsip UAS AI 2021 & Tambahan UAS 2025)
-> Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **2 soal esai** salinan langsung dari naskah UAS:
-> 1. **Soal 1 (UAS 2021):** Probabilitas bersyarat & Teorema Bayes pada tabel pengujian ELISA HIV ([`UAS AI 2021.pdf`](Soal/UAS%20AI%202021.pdf), bagian **NAÏVE BAYES** Soal No. 2).
-> 2. **Soal 2 (UAS 2025):** Klasifikasi pertumbuhan tanaman jagung dengan **Naive Bayes & Laplace Smoothing ($\alpha = 1$)** (*SOAL UAS YHY*, Soal No. 1), lengkap dengan tabel *likelihood* terverifikasi dan kalkulator posterior interaktif.
+> [!info] Bank Soal Esai Interaktif (Arsip UAS AI 2021, 2023, &amp; 2025)
+> Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **4 soal esai** salinan langsung dari naskah UAS:
+> 1. **Soal 1 (UAS 2021):** Probabilitas bersyarat &amp; Teorema Bayes pada tabel pengujian ELISA HIV ([`UAS AI 2021.pdf`](Soal/UAS%20AI%202021.pdf), bagian **NAÏVE BAYES** Soal No. 2).
+> 2. **Soal 2 (UAS 2025):** Klasifikasi pertumbuhan tanaman jagung dengan **Naive Bayes &amp; Laplace Smoothing ($\alpha = 1$)** (*SOAL UAS YHY*, Soal No. 1), lengkap dengan tabel *likelihood* terverifikasi dan kalkulator posterior interaktif.
+> 3. **Soal 3 (UAS 2023):** Klasifikasi tabel biner ($a, b, c \to K$) dengan **Naive Bayes Classifier** untuk $P(K=1 \mid a=1 \land b=1 \land c=0)$ dan $P(K=0 \mid a=1 \land b=1)$ ([`UAS AI 2023.pdf`](Soal/UAS%20AI%202023.pdf), **Kode soal YHY** Soal No. 2).
+> 4. **Soal 4 (UAS 2021):** Pembuktian formal **independensi bersyarat (*conditional independence*)** dari $P(XY \mid Z) = P(X \mid Z)P(Y \mid Z)$ menjadi $P(X \mid Y, Z) = P(X \mid Z)$ ([`UAS AI 2021.pdf`](Soal/UAS%20AI%202021.pdf), bagian **NAÏVE BAYES** Soal No. 1).
 
 ![[K9_Naive_Bayes_Soal.html]]
 

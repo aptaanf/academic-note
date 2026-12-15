@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bank Soal K8 AI: Inference (Salinan UAS AI 2021)</title>
+<title>Bank Soal K8 AI: Inference (UAS AI 2021, UAS AI 2023, &amp; Latihan FC/BC)</title>
 <style>
 :root {
   --bg-primary: var(--obsidian-bg, #1e1e2e);
@@ -109,6 +109,51 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
   transition: all 0.2s ease;
 }
 .theme-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tab-btn:hover { color: var(--text-primary); border-color: var(--accent); }
+.tab-btn.active {
+  background: var(--accent);
+  color: var(--btn-text);
+  border-color: var(--accent);
+}
+
+.question-panel { display: none; }
+.question-panel.active { display: block; }
+
+.diagram-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin: 12px 0 14px;
+}
+.diagram-box {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  overflow-x: auto;
+}
+.diagram-box svg { max-width: 100%; height: auto; display: block; }
 
 .status-banner {
   background: var(--bg-card);
@@ -323,26 +368,34 @@ table.rubric-table th {
       <div class="badge-row">
         <span class="badge">Kecerdasan Buatan (KOM321)</span>
         <span class="badge">K8: Inference (PL &amp; FOL)</span>
-        <span class="badge format">1 Soal Esai</span>
-        <span class="badge source">Salinan UAS AI 2021</span>
+        <span class="badge format">3 Soal Esai</span>
+        <span class="badge source">UAS AI 2021, 2023, &amp; FC/BC</span>
       </div>
-      <h1>Evaluasi Bab K8: Inference First-Order Logic</h1>
-      <p class="subtitle">Salinan langsung 1 soal esai dari arsip UAS sesuai Protokol 02 (1 Bab = 1 Soal Esai).</p>
+      <h1>Evaluasi Bab K8: Inference (Resolusi, Forward Chaining, &amp; Backward Chaining)</h1>
+      <p class="subtitle">Arsip soal esai UAS AI 2021 (FOPL Resolusi), UAS AI 2023 (Wumpus World Resolusi), dan latihan FC/BC (Latihan AI UAS).</p>
     </div>
     <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">Mode Terang</button>
   </header>
+
+  <div class="tab-bar" role="tablist">
+    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)">Soal 1: UAS 2021 (Resolusi Ani &amp; Coklat)</button>
+    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)">Soal 2: UAS 2023 KPR (Wumpus World)</button>
+    <button class="tab-btn" id="tab-q3" onclick="switchTab(3)">Soal 3: Latihan FC &amp; BC (Ani &amp; Coklat)</button>
+  </div>
 
   <div class="status-banner">
     <div class="status-left">
       <span class="status-pill" id="status-pill">Status: Belum Dijawab</span>
       <span class="status-hint" id="status-hint">Tulis draf FOPL dan pembuktian resolusi Anda sebelum membuka kunci.</span>
     </div>
-    <button class="reset-btn" onclick="resetEssay()">Reset Jawaban</button>
+    <button class="reset-btn" onclick="resetCurrentEssay()">Reset Jawaban Soal Ini</button>
   </div>
 
+  <!-- PANEL 1: UAS 2021 -->
+  <section class="question-panel active" id="panel-1">
   <article class="question-card">
     <div class="q-meta">
-      <span class="q-tag">Soal Esai Bab K8 (Utuh Bagian A &amp; B)</span>
+      <span class="q-tag">Soal Esai 1 &bull; Utuh Bagian A &amp; B</span>
       <span class="q-tag ref">Sumber: UAS AI 2021.pdf &bull; Bagian Inference FOL</span>
     </div>
 
@@ -361,37 +414,56 @@ table.rubric-table th {
       </div>
     </div>
 
-    <label class="workspace-label" for="essay-draft">Draf Jawaban Esai Mandiri (FOPL, Konversi CNF, &amp; Langkah Resolusi):</label>
-    <textarea class="essay-input" id="essay-draft" placeholder="Tuliskan definisi predikat, kalimat FOPL (A), bentuk CNF + negasi goal, dan langkah resolusi hingga klausa kosong □ (B)..."></textarea>
+    <label class="workspace-label" for="essay-draft-1">Draf Jawaban Esai Mandiri Soal 1 (FOPL, Konversi CNF, &amp; Langkah Resolusi):</label>
+    <textarea class="essay-input" id="essay-draft-1" placeholder="Tuliskan definisi predikat, kalimat FOPL (A), bentuk CNF + negasi goal, dan langkah resolusi hingga klausa kosong □ (B)..."></textarea>
 
     <div class="action-row">
-      <button class="primary-btn" id="toggle-key-btn" onclick="toggleAnswerKey()">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
     </div>
 
-    <div class="feedback-box" id="feedback-box">
-      <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Rubrik Pembahasan</h2>
+    <div class="feedback-box" id="feedback-box-1">
+      <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Pembahasan Rinci (Soal 1)</h2>
 
       <div class="fb-block">
         <h3>Bagian A &mdash; Representasi First Order Predicate Logic (FOPL)</h3>
-        <p><strong>Definisi Predikat &amp; Konstanta:</strong></p>
+        <p><strong>1. Penentuan Predikat &amp; Konstanta:</strong></p>
         <ul>
           <li><code>Makanan(x)</code> : <em>x</em> adalah jenis makanan</li>
           <li><code>Suka(x, y)</code> : <em>x</em> menyukai <em>y</em></li>
           <li><code>Makan(x, y)</code> : <em>x</em> memakan <em>y</em></li>
           <li><code>Hidup(x)</code> : <em>x</em> masih hidup</li>
-          <li><strong>Konstanta:</strong> <code>Ani</code>, <code>Tempe</code>, <code>Tahu</code>, <code>Coklat</code></li>
+          <li><strong>Konstanta (objek spesifik):</strong> <code>Ani</code>, <code>Tempe</code>, <code>Tahu</code>, <code>Coklat</code></li>
+        </ul>
+        <p style="margin-top:8px;"><strong>2. Translasi Tiap Kaidah Pengetahuan &amp; Alasannya:</strong></p>
+        <ul>
+          <li><strong>Kaidah 1 (&ldquo;Ani menyukai seluruh jenis makanan&rdquo;):</strong> Menggunakan kuantor universal <code>&forall;x</code> berpasangan dengan <strong>implikasi <code>&rArr;</code></strong> (bukan konjungsi <code>&and;</code>, karena <code>&forall;x (Makanan(x) &and; Suka(Ani,x))</code> berarti segalanya di dunia adalah makanan).</li>
+          <li><strong>Kaidah 2 (&ldquo;Tempe dan Tahu adalah jenis makanan&rdquo;):</strong> Dua fakta atomik konstanta digabung dengan konjungsi <code>&and;</code>.</li>
+          <li><strong>Kaidah 3 (&ldquo;Ani makan Coklat dan masih hidup&rdquo;):</strong> Dua fakta spesifik tentang objek <code>Ani</code> dan <code>Coklat</code> digabung dengan <code>&and;</code>.</li>
+          <li><strong>Kaidah 4 (&ldquo;Apapun yang dimakan oleh siapa saja dan masih hidup adalah makanan&rdquo;):</strong> Membutuhkan dua variabel universal: <code>x</code> (pelaku/siapa saja) dan <code>y</code> (objek/apapun yang dimakan).</li>
         </ul>
         <pre class="math-block">1. ∀x (Makanan(x) ⇒ Suka(Ani, x))
 2. Makanan(Tempe) ∧ Makanan(Tahu)
 3. Makan(Ani, Coklat) ∧ Hidup(Ani)
 4. ∀x ∀y ((Makan(x, y) ∧ Hidup(x)) ⇒ Makanan(y))
 
-Target / Query (α): Suka(Ani, Coklat)</pre>
+Target / Query (α) yang ingin dibuktikan: Suka(Ani, Coklat)</pre>
       </div>
 
       <div class="fb-block">
         <h3>Bagian B &mdash; Pembuktian Menggunakan Teknik Inferensi Resolusi</h3>
-        <p><strong>Langkah 1: Konversi Basis Pengetahuan (KB) ke Bentuk CNF</strong> (eliminasi <code>⇒</code> menjadi <code>¬A ∨ B</code>, pecah konjungsi <code>∧</code> menjadi klausa terpisah, dan standardisasi nama variabel):</p>
+        <p>Metode resolusi bekerja dengan prinsip <strong><em>Proof by Contradiction</em> (<em>Refutation</em>)</strong>: untuk membuktikan <code>KB &models; &alpha;</code>, kita tambahkan negasi tujuan <code>&not;&alpha;</code> ke dalam basis pengetahuan lalu ubah seluruh kalimat ke bentuk <strong>CNF (<em>Conjunctive Normal Form</em>)</strong>—yakni konjungsi dari klausa-klausa disjungsi literal. Jika resolusi berulang menghasilkan <strong>klausa kosong (<code>&square;</code>)</strong>, berarti <code>KB &and; &not;&alpha;</code> kontradiktif (<em>unsatisfiable</em>), sehingga <code>&alpha;</code> pasti bernilai benar.</p>
+
+        <p style="margin-top:8px;"><strong>Langkah 1: Konversi Basis Pengetahuan (KB) ke Bentuk CNF (Langkah per Kaidah):</strong></p>
+        <ol>
+          <li>Kaidah 1: Hilangkan kuantor universal <code>&forall;x</code> &rarr; eliminasi implikasi <code>A &rArr; B &equiv; &not;A &or; B</code>:
+            <br><code>&not;Makanan(x₁) &or; Suka(Ani, x₁)</code> &rarr; disebut klausa <strong>(K1)</strong>.</li>
+          <li>Kaidah 2: Pecah konjungsi <code>&and;</code> menjadi dua klausa unit terpisah:
+            <br><code>Makanan(Tempe)</code> <strong>(K2a)</strong> dan <code>Makanan(Tahu)</code> <strong>(K2b)</strong>.</li>
+          <li>Kaidah 3: Pecah konjungsi <code>&and;</code> menjadi dua klausa unit terpisah:
+            <br><code>Makan(Ani, Coklat)</code> <strong>(K3a)</strong> dan <code>Hidup(Ani)</code> <strong>(K3b)</strong>.</li>
+          <li>Kaidah 4: Hilangkan <code>&forall;x &forall;y</code>, ubah nama variabel menjadi <code>x₂, y₂</code> (<em>standardizing variables apart</em> agar tidak bentrok dengan <code>x₁</code> pada K1), lalu eliminasi implikasi &amp; terapkan hukum De Morgan <code>&not;(A &and; B) &equiv; &not;A &or; &not;B</code>:
+            <br><code>&not;(Makan(x₂, y₂) &and; Hidup(x₂)) &or; Makanan(y₂) &equiv; &not;Makan(x₂, y₂) &or; &not;Hidup(x₂) &or; Makanan(y₂)</code> <strong>(K4)</strong>.</li>
+        </ol>
         <pre class="math-block">(K1)  ¬Makanan(x₁) ∨ Suka(Ani, x₁)
 (K2a) Makanan(Tempe)
 (K2b) Makanan(Tahu)
@@ -399,26 +471,33 @@ Target / Query (α): Suka(Ani, Coklat)</pre>
 (K3b) Hidup(Ani)
 (K4)  ¬Makan(x₂, y₂) ∨ ¬Hidup(x₂) ∨ Makanan(y₂)</pre>
 
-        <p><strong>Langkah 2: Negasikan Kalimat Tujuan (¬α) untuk Proof by Contradiction:</strong></p>
-        <pre class="math-block">(K5)  ¬Suka(Ani, Coklat)</pre>
+        <p><strong>Langkah 2: Negasikan Kalimat Tujuan (&not;&alpha;) untuk Proof by Contradiction:</strong></p>
+        <pre class="math-block">(K5)  ¬Suka(Ani, Coklat)   [mengasumsikan Ani TIDAK menyukai Coklat]</pre>
 
-        <p><strong>Langkah 3: Resolusi Bertahap dengan Unifikasi (MGU):</strong></p>
-        <pre class="math-block">1. Resolusi (K1) &amp; (K5) dengan substitusi {x₁ / Coklat}:
+        <p><strong>Langkah 3: Resolusi Bertahap dengan Unifikasi (MGU &mdash; <em>Most General Unifier</em>):</strong></p>
+        <pre class="math-block">1. Resolusi (K1) &amp; (K5) | Unifier θ₁ = {x₁ / Coklat}:
       [¬Makanan(x₁) ∨ Suka(Ani, x₁)]  +  [¬Suka(Ani, Coklat)]
+   • Literal Suka(Ani, Coklat) dan ¬Suka(Ani, Coklat) saling meniadakan (komplementer).
    ⇒ (K6) ¬Makanan(Coklat)
+   (Artinya: agar Ani tidak menyukai Coklat, Coklat tidak boleh berupa makanan.)
 
-2. Resolusi (K4) &amp; (K6) dengan substitusi {y₂ / Coklat}:
+2. Resolusi (K4) &amp; (K6) | Unifier θ₂ = {y₂ / Coklat}:
       [¬Makan(x₂, y₂) ∨ ¬Hidup(x₂) ∨ Makanan(y₂)]  +  [¬Makanan(Coklat)]
+   • Literal Makanan(Coklat) dan ¬Makanan(Coklat) saling meniadakan.
    ⇒ (K7) ¬Makan(x₂, Coklat) ∨ ¬Hidup(x₂)
+   (Artinya: tidak mungkin ada siapa pun x₂ yang memakan Coklat sekaligus hidup.)
 
-3. Resolusi (K3a) &amp; (K7) dengan substitusi {x₂ / Ani}:
+3. Resolusi (K3a) &amp; (K7) | Unifier θ₃ = {x₂ / Ani}:
       [Makan(Ani, Coklat)]  +  [¬Makan(x₂, Coklat) ∨ ¬Hidup(x₂)]
+   • Literal Makan(Ani, Coklat) dan ¬Makan(Ani, Coklat) saling meniadakan.
    ⇒ (K8) ¬Hidup(Ani)
+   (Artinya: karena Ani makan Coklat, Ani tidak mungkin masih hidup.)
 
-4. Resolusi (K3b) &amp; (K8):
+4. Resolusi (K3b) &amp; (K8) | Tanpa substitusi variabel { }:
       [Hidup(Ani)]  +  [¬Hidup(Ani)]
+   • Kontradiksi langsung terhadap fakta K3b bahwa Ani masih hidup!
    ⇒ □ (Empty Clause / Kontradiksi)</pre>
-        <p><strong>Kesimpulan:</strong> Karena <code>KB ∧ ¬Suka(Ani, Coklat)</code> menghasilkan klausa kosong (<code>□</code>), maka <code>KB ∧ ¬α</code> bersifat <em>unsatisfiable</em>. Dengan demikian terbukti bahwa <strong>KB ⊨ Suka(Ani, Coklat)</strong> (Ani menyukai Coklat).</p>
+        <p><strong>Catatan Penting:</strong> Klausa <code>(K2a) Makanan(Tempe)</code> dan <code>(K2b) Makanan(Tahu)</code> memang tidak digunakan dalam pembuktian karena tidak relevan dengan Coklat (berperan sebagai fakta pengalih di <em>KB</em>). Karena <code>KB &and; &not;Suka(Ani, Coklat)</code> menghasilkan klausa kosong (<code>&square;</code>), maka asumsi <code>&not;Suka(Ani, Coklat)</code> salah dan terbukti secara deduktif bahwa <strong>KB &models; Suka(Ani, Coklat)</strong> (Ani menyukai Coklat).</p>
       </div>
 
       <div class="fb-block">
@@ -452,12 +531,287 @@ Target / Query (α): Suka(Ani, Coklat)</pre>
       </div>
     </div>
   </article>
+  </section>
+
+  <!-- PANEL 2: UAS 2023 KPR -->
+  <section class="question-panel" id="panel-2">
+    <article class="question-card">
+      <div class="q-meta">
+        <span class="q-tag">Soal Esai 2 &bull; Propositional Logic Resolution</span>
+        <span class="q-tag ref">Sumber: UAS AI 2023.pdf &bull; Kode soal KPR &bull; Soal No. 1</span>
+      </div>
+
+      <div class="q-stem">
+        <h2 class="section-title">Kode soal KPR &mdash; Soal No. 1 (Wumpus World)</h2>
+        <p><strong>1.</strong> Perhatikan kondisi pada Wumpus World di bawah ini:</p>
+        <ul style="margin: 6px 0 10px 22px;">
+          <li>Agen mulai bergerak dari grid [1,1]</li>
+          <li>Agen tidak mendeteksi apa-apa di grid [1,1], tidak ada breeze dan tidak ada pits</li>
+        </ul>
+
+        <div class="diagram-row">
+          <div class="diagram-box" style="flex: 0 0 auto;">
+            <svg viewBox="0 0 210 210" width="190" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+              <rect x="10" y="10" width="180" height="180" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+              <line x1="55" y1="10" x2="55" y2="190" stroke="#111827" stroke-width="1.5"/>
+              <line x1="100" y1="10" x2="100" y2="190" stroke="#111827" stroke-width="1.5"/>
+              <line x1="145" y1="10" x2="145" y2="190" stroke="#111827" stroke-width="1.5"/>
+              <line x1="10" y1="55" x2="190" y2="55" stroke="#111827" stroke-width="1.5"/>
+              <line x1="10" y1="100" x2="190" y2="100" stroke="#111827" stroke-width="1.5"/>
+              <line x1="10" y1="145" x2="190" y2="145" stroke="#111827" stroke-width="1.5"/>
+              <!-- [1,2] -->
+              <text x="24" y="128" font-size="11" font-weight="bold" fill="#111827">OK</text>
+              <!-- [1,1] -->
+              <text x="24" y="164" font-size="11" font-weight="bold" fill="#111827">OK</text>
+              <rect x="23" y="169" width="18" height="16" fill="none" stroke="#111827" stroke-width="1.4"/>
+              <text x="32" y="181" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">A</text>
+              <!-- [2,1] -->
+              <text x="69" y="164" font-size="11" font-weight="bold" fill="#111827">OK</text>
+            </svg>
+          </div>
+          <div class="diagram-box" style="flex: 1 1 320px; font-size: 0.85rem; line-height: 1.5;">
+            <div style="font-weight:700; font-size:0.92rem; margin-bottom:4px;">Inference: Proof by Contradiction</div>
+            <div style="margin-bottom:6px;">to proof <em>KB</em> &models; &alpha;, show that <em>KB</em> &and; &not;&alpha; is unsatisfiable</div>
+            <div style="margin-bottom:4px;"><strong>Example in Wumpus world:</strong></div>
+            <ul style="margin:0 0 6px 18px;">
+              <li>when the agent is in [1,1], no breeze, no pits</li>
+              <li>Query: &alpha; = &not;<em>P</em><sub>1,2</sub>?</li>
+            </ul>
+            <div style="margin-bottom:6px;"><em>KB</em> = (<em>B</em><sub>1,1</sub> &hArr; (<em>P</em><sub>1,2</sub> &or; <em>P</em><sub>2,1</sub>)) &and; &not;<em>B</em><sub>1,1</sub></div>
+            <ol style="margin:0 0 0 18px;">
+              <li>Apply resolution to <em>KB</em> &and; &not;&alpha; in CNF</li>
+              <li>Resolve pairs with complementary literals</li>
+              <li>Repeat until the stop condition is met</li>
+            </ol>
+          </div>
+        </div>
+
+        <p><em>Jika dalam kasus ini, Knowledge Based yang dibuat hanya mempertimbangkan pits / lubang dan breeze saja tanpa mempertimbangkan Wumpus dan stench, buktikan bahwa tidak ada pits di grid [1,2] dengan menggunakan metode resolusi &ldquo;Proof by Contradiction&rdquo;.</em></p>
+      </div>
+
+      <label class="workspace-label" for="essay-draft-2">Draf Jawaban Esai Mandiri Soal 2 (Konversi CNF <em>KB</em> &and; &not;&alpha; &amp; Langkah Resolusi):</label>
+      <textarea class="essay-input" id="essay-draft-2" placeholder="Tuliskan konversi bi-implikasi ke CNF, negasi goal ¬α = P_{1,2}, serta pasangan klausa yang diresolusi hingga klausa kosong □..."></textarea>
+
+      <div class="action-row">
+        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      </div>
+
+      <div class="feedback-box" id="feedback-box-2">
+        <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Pembahasan Rinci (Soal 2)</h2>
+
+        <div class="fb-block">
+          <h3>Langkah 1 &mdash; Pemodelan Proposisi, Basis Pengetahuan (<em>KB</em>), dan Negasi Kueri (&not;&alpha;)</h3>
+          <p>Dalam kasus Wumpus World yang hanya meninjau <em>breeze</em> dan <em>pits</em>:</p>
+          <ul>
+            <li><code>B₁,₁</code> bernilai benar jika terasa angin (<em>breeze</em>) di sel <code>[1,1]</code>.</li>
+            <li><code>P₁,₂</code> dan <code>P₂,₁</code> masing-masing menyatakan ada lubang (<em>pit</em>) di sel tetangga <code>[1,2]</code> dan <code>[2,1]</code>.</li>
+            <li>Aturan fisika dunia Wumpus menyatakan bahwa sel <code>[1,1]</code> berangin <strong>jika dan hanya jika</strong> minimal satu sel tetangga langsungnya berisi <em>pit</em>: <code>B₁,₁ &hArr; (P₁,₂ &or; P₂,₁)</code>.</li>
+            <li>Fakta pengamatan agen di <code>[1,1]</code> adalah tidak ada <em>breeze</em>: <code>&not;B₁,₁</code>.</li>
+          </ul>
+          <pre class="math-block">KB               = (B₁,₁ ⇔ (P₁,₂ ∨ P₂,₁)) ∧ ¬B₁,₁
+Query (α)        = ¬P₁,₂       (membuktikan tidak ada pit di grid [1,2])
+Negasi Query (¬α) = ¬(¬P₁,₂) ≡ P₁,₂  (asumsi lawan: misalkan ADA pit di [1,2])</pre>
+        </div>
+
+        <div class="fb-block">
+          <h3>Langkah 2 &mdash; Konversi <em>KB</em> &and; &not;&alpha; ke Bentuk CNF (<em>Conjunctive Normal Form</em>)</h3>
+          <p>Agar aturan resolusi dapat diterapkan, seluruh kalimat proposisional harus diubah menjadi konjungsi (<code>&and;</code>) dari klausa disjungsi (<code>&or;</code>) literal:</p>
+          <ol>
+            <li><strong>Eliminasi bi-implikasi</strong> menggunakan ekuivalensi <code>X &hArr; Y &equiv; (X &rArr; Y) &and; (Y &rArr; X)</code>:
+              <pre class="math-block">(B₁,₁ ⇒ (P₁,₂ ∨ P₂,₁)) ∧ ((P₁,₂ ∨ P₂,₁) ⇒ B₁,₁)</pre>
+            </li>
+            <li><strong>Eliminasi implikasi</strong> menggunakan ekuivalensi <code>X &rArr; Y &equiv; &not;X &or; Y</code>:
+              <pre class="math-block">(¬B₁,₁ ∨ P₁,₂ ∨ P₂,₁) ∧ (¬(P₁,₂ ∨ P₂,₁) ∨ B₁,₁)</pre>
+            </li>
+            <li><strong>Hukum De Morgan</strong> untuk mendorong negasi ke dalam kurung (<code>&not;(P₁,₂ &or; P₂,₁) &equiv; &not;P₁,₂ &and; &not;P₂,₁</code>):
+              <pre class="math-block">(¬B₁,₁ ∨ P₁,₂ ∨ P₂,₁) ∧ ((¬P₁,₂ ∧ ¬P₂,₁) ∨ B₁,₁)</pre>
+            </li>
+            <li><strong>Hukum Distributif <code>&or;</code> atas <code>&and;</code></strong> (<code>(X &and; Y) &or; Z &equiv; (X &or; Z) &and; (Y &or; Z)</code>):
+              <pre class="math-block">(¬B₁,₁ ∨ P₁,₂ ∨ P₂,₁) ∧ (¬P₁,₂ ∨ B₁,₁) ∧ (¬P₂,₁ ∨ B₁,₁)</pre>
+            </li>
+            <li><strong>Himpunan Klausa CNF Lengkap untuk <code>KB &and; &not;&alpha;</code></strong> beserta makna intuitifnya:
+              <pre class="math-block">(C1) ¬B₁,₁ ∨ P₁,₂ ∨ P₂,₁   [Jika ada breeze di [1,1], ada pit di [1,2] atau [2,1]]
+(C2) ¬P₁,₂ ∨ B₁,₁          [Jika ada pit di [1,2], maka ada breeze di [1,1]]
+(C3) ¬P₂,₁ ∨ B₁,₁          [Jika ada pit di [2,1], maka ada breeze di [1,1]]
+(C4) ¬B₁,₁                 [Fakta: tidak ada breeze di [1,1]]
+(C5) P₁,₂                  [Negasi query ¬α: andaikan ada pit di [1,2]]</pre>
+            </li>
+          </ol>
+        </div>
+
+        <div class="fb-block">
+          <h3>Langkah 3 &mdash; Pembuktian Resolusi (<em>Proof by Contradiction</em>)</h3>
+          <p>Pilih pasangan klausa yang memiliki literal komplementer (satu positif dan satu negatif) lalu gabungkan sisa literalnya:</p>
+          <pre class="math-block">1. Resolusi (C2) dan (C4) dengan pasangan komplementer B₁,₁ dan ¬B₁,₁:
+      [¬P₁,₂ ∨ B₁,₁]  +  [¬B₁,₁]
+   ⇒ (C6) ¬P₁,₂
+   (Interpretasi: karena tak ada breeze di [1,1], maka tidak mungkin ada pit di [1,2].)
+
+2. Resolusi (C6) dan (C5) dengan pasangan komplementer ¬P₁,₂ dan P₁,₂:
+      [¬P₁,₂]  +  [P₁,₂]
+   ⇒ □ (Empty Clause / Kontradiksi)</pre>
+          <p><strong>Alternatif urutan yang sama validnya:</strong> Resolusi <code>(C2) [&not;P₁,₂ &or; B₁,₁]</code> dengan <code>(C5) [P₁,₂]</code> menghasilkan <code>B₁,₁</code> (jika ada <em>pit</em> di <code>[1,2]</code> pasti ada <em>breeze</em> di <code>[1,1]</code>), kemudian resolusi <code>B₁,₁</code> dengan fakta <code>(C4) [&not;B₁,₁]</code> langsung menghasilkan <code>&square;</code>.</p>
+          <p style="margin-top:8px;"><strong>Kesimpulan:</strong> Karena <code>KB &and; &not;&alpha;</code> menurunkan klausa kosong (<code>&square;</code>), maka himpunan klausa tersebut bersifat <em>unsatisfiable</em> (mustahil terpenuhi bersamaan). Dengan demikian terbukti secara sahih bahwa <strong>KB &models; &not;P₁,₂</strong> (sel <code>[1,2]</code> bebas <em>pit</em> / aman dengan status <code>OK</code>).</p>
+        </div>
+
+        <div class="fb-block">
+          <h3>Rubrik Penilaian Mandiri</h3>
+          <table class="rubric-table">
+            <thead>
+              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Formulasi <code>KB</code> &amp; Negasi Goal <code>&not;&alpha;</code></td><td>20%</td><td>Menuliskan <code>KB</code> serta menegasi target <code>&alpha; = &not;P₁,₂</code> menjadi <code>&not;&alpha; = P₁,₂</code>.</td></tr>
+              <tr><td>Konversi ke CNF (C1&ndash;C5)</td><td>45%</td><td>Menguraikan bi-implikasi, implikasi, De Morgan, dan distributif hingga menjadi klausa <code>(C1)&ndash;(C4)</code> plus <code>(C5)</code>.</td></tr>
+              <tr><td>Langkah Resolusi hingga Kontradiksi</td><td>35%</td><td>Memasangkan literal komplementer (<code>B₁,₁/&not;B₁,₁</code> dan <code>P₁,₂/&not;P₁,₂</code>) sampai muncul klausa kosong <code>&square;</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- PANEL 3: LATIHAN FC & BC (BAGIAN I INFERENSI) -->
+  <section class="question-panel" id="panel-3">
+    <article class="question-card">
+      <div class="q-meta">
+        <span class="q-tag">Soal Esai 3 &bull; Definite Clause, Forward &amp; Backward Chaining</span>
+        <span class="q-tag ref">Sumber: Latihan AI UAS (AI Quest 2 &bull; Bagian I &mdash; Inferensi)</span>
+      </div>
+
+      <div class="q-stem">
+        <h2 class="section-title">Bagian I &mdash; Inferensi (Forward Chaining &amp; Backward Chaining)</h2>
+        <p>Diketahui kaidah pengetahuan soal UAS 2020/2021 berikut:</p>
+        <ol>
+          <li>Ani menyukai seluruh jenis makanan</li>
+          <li>Tempe dan Tahu adalah jenis makanan</li>
+          <li>Ani makan Coklat dan masih hidup</li>
+          <li>Apapun yang dimakan oleh siapa saja dan masih hidup adalah makanan</li>
+        </ol>
+        <div class="subq-list">
+          <p><strong>A.</strong> Tuliskan kaidah di atas dalam FOL sebagai definite clause (aturan berbentuk premis &rArr; kesimpulan dan fakta).</p>
+          <p><strong>B.</strong> Buktikan Suka(Ani, Coklat) dengan forward chaining. Tuliskan fakta baru di setiap iterasi beserta substitusinya.</p>
+          <p><strong>C.</strong> Buktikan hal yang sama dengan backward chaining. Tuliskan goal dan subgoal-nya.</p>
+          <p><strong>D.</strong> Jelaskan satu perbedaan cara kerja kedua teknik yang terlihat pada soal ini.</p>
+        </div>
+      </div>
+
+      <label class="workspace-label" for="essay-draft-3">Draf Jawaban Esai Mandiri Soal 3 (Definite Clause, Forward Chaining, Backward Chaining, &amp; Perbedaan):</label>
+      <textarea class="essay-input" id="essay-draft-3" placeholder="Tuliskan definite clauses (A), iterasi fakta baru Forward Chaining (B), pohon goal/subgoal Backward Chaining (C), dan perbandingan keduanya (D)..."></textarea>
+
+      <div class="action-row">
+        <button class="primary-btn" id="toggle-key-btn-3" onclick="toggleAnswerKey(3)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      </div>
+
+      <div class="feedback-box" id="feedback-box-3">
+        <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Pembahasan Rinci (Soal 3)</h2>
+
+        <div class="fb-block">
+          <h3>Bagian A &mdash; Representasi FOL dalam Bentuk <em>Definite Clause</em></h3>
+          <p><strong>Apa itu <em>Definite Clause</em>?</strong> Berbeda dari bentuk CNF umum yang memakai simbol <code>&or;</code> dan negasi <code>&not;</code>, sebuah <em>definite clause</em> (klausa Horn dengan tepat 1 literal positif) ditulis sebagai <strong>fakta atomik tunggal</strong> atau <strong>aturan implikasi</strong> berbentuk <code>Premis<sub>1</sub> &and; &hellip; &and; Premis<sub>n</sub> &rArr; Kesimpulan</code> tanpa tanda negasi. Konjungsi pada fakta harus dipecah menjadi fakta-fakta terpisah.</p>
+          <p style="margin-top:6px;"><strong>Definisi Predikat &amp; Konstanta:</strong> <code>Makanan(x)</code>, <code>Suka(x, y)</code>, <code>Makan(x, y)</code>, <code>Hidup(x)</code>; Konstanta: <code>Ani</code>, <code>Tempe</code>, <code>Tahu</code>, <code>Coklat</code>.</p>
+          <pre class="math-block">&bull; Fakta Atomik (dari kaidah 2 dan 3):
+  (F1) Makanan(Tempe)
+  (F2) Makanan(Tahu)
+  (F3) Makan(Ani, Coklat)
+  (F4) Hidup(Ani)
+
+&bull; Aturan Implikasi / Rules (dari kaidah 1 dan 4; variabel bebas berkuantor universal implisit):
+  (R1) Makanan(x) ⇒ Suka(Ani, x)
+  (R2) Makan(x, y) ∧ Hidup(x) ⇒ Makanan(y)</pre>
+        </div>
+
+        <div class="fb-block">
+          <h3>Bagian B &mdash; Pembuktian <code>Suka(Ani, Coklat)</code> dengan <em>Forward Chaining</em></h3>
+          <p><em>Forward Chaining</em> bekerja secara <strong><em>data-driven</em> (<em>bottom-up</em>)</strong>: berangkat dari kumpulan fakta awal di <em>KB</em>, mencocokkan seluruh premis aturan yang terpenuhi, menurunkan fakta baru pada tiap iterasi, dan berhenti saat target <code>Suka(Ani, Coklat)</code> tercapai.</p>
+          <pre class="math-block">Fakta Awal (Iterasi 0):
+  KB₀ = { Makanan(Tempe), Makanan(Tahu), Makan(Ani, Coklat), Hidup(Ani) }
+
+Iterasi 1 (evaluasi semua aturan terhadap fakta yang tersedia di KB₀):
+  1. Aturan (R1) Makanan(x) ⇒ Suka(Ani, x) dipicu oleh (F1) dengan substitusi {x / Tempe}:
+     ⇒ Fakta baru: Suka(Ani, Tempe)
+  2. Aturan (R1) Makanan(x) ⇒ Suka(Ani, x) dipicu oleh (F2) dengan substitusi {x / Tahu}:
+     ⇒ Fakta baru: Suka(Ani, Tahu)
+  3. Aturan (R2) Makan(x, y) ∧ Hidup(x) ⇒ Makanan(y) dipicu oleh (F3) &amp; (F4) dengan {x / Ani, y / Coklat}:
+     ⇒ Fakta baru: Makanan(Coklat)
+
+  KB₁ = KB₀ ∪ { Suka(Ani, Tempe), Suka(Ani, Tahu), Makanan(Coklat) }
+  (Target Suka(Ani, Coklat) belum ditemukan → lanjut ke Iterasi 2)
+
+Iterasi 2 (evaluasi aturan terhadap fakta baru di KB₁):
+  4. Aturan (R1) Makanan(x) ⇒ Suka(Ani, x) dipicu oleh fakta baru Makanan(Coklat) dengan substitusi {x / Coklat}:
+     ⇒ Fakta baru: Suka(Ani, Coklat)
+
+  KB₂ = KB₁ ∪ { Suka(Ani, Coklat) }
+  → Goal Suka(Ani, Coklat) TERBUKTI! Pencarian berhenti.</pre>
+        </div>
+
+        <div class="fb-block">
+          <h3>Bagian C &mdash; Pembuktian <code>Suka(Ani, Coklat)</code> dengan <em>Backward Chaining</em></h3>
+          <p><em>Backward Chaining</em> bekerja secara <strong><em>goal-driven</em> (<em>top-down</em>)</strong>: berangkat dari <strong>goal</strong> utama, mencari aturan yang kepalanya cocok dengan goal tersebut, lalu memecah premisnya menjadi <strong>subgoal</strong> hingga seluruh daun subgoal cocok langsung dengan fakta di <em>KB</em>.</p>
+          <pre class="math-block">1. Goal Awal: Suka(Ani, Coklat)
+   • Cek fakta langsung: tidak ada.
+   • Cocokkan dengan kepala aturan (R1): Makanan(x) ⇒ Suka(Ani, x)
+     Unifikasi / Substitusi: {x / Coklat}
+   ⇒ Turunkan Subgoal 1: Makanan(Coklat)
+
+2. Evaluasi Subgoal 1: Makanan(Coklat)
+   • Cek fakta langsung: hanya ada Makanan(Tempe) dan Makanan(Tahu) (tidak cocok).
+   • Cocokkan dengan kepala aturan (R2): Makan(x, y) ∧ Hidup(x) ⇒ Makanan(y)
+     Unifikasi / Substitusi: {y / Coklat}
+   ⇒ Turunkan 2 Subgoal baru (keduanya harus terpenuhi / AND):
+     - Subgoal 2a: Makan(x, Coklat)
+     - Subgoal 2b: Hidup(x)
+
+3. Evaluasi Subgoal 2a: Makan(x, Coklat)
+   • Cocok langsung dengan fakta (F3) Makan(Ani, Coklat) dengan substitusi {x / Ani} → TERPENUHI!
+   • Teruskan ikatan variabel {x / Ani} ke Subgoal 2b.
+
+4. Evaluasi Subgoal 2b: Hidup(Ani)
+   • Cocok langsung dengan fakta (F4) Hidup(Ani) dengan substitusi { } → TERPENUHI!
+
+Kesimpulan:
+  Karena Subgoal 2a dan 2b terpenuhi dengan substitusi konsisten {x / Ani, y / Coklat},
+  maka Subgoal 1 Makanan(Coklat) terbukti, dan Goal utama Suka(Ani, Coklat) TERBUKTI!</pre>
+        </div>
+
+        <div class="fb-block">
+          <h3>Bagian D &mdash; Satu Perbedaan Cara Kerja Kedua Teknik pada Soal Ini</h3>
+          <p><strong>Arah Pencarian &amp; Efisiensi terhadap Fakta Pengalih (<code>Tempe</code> dan <code>Tahu</code>):</strong></p>
+          <ul>
+            <li><strong>Forward Chaining (<em>Data-Driven / Bottom-Up</em>):</strong> Mulai dari seluruh fakta yang diketahui sehingga <strong>ikut menurunkan fakta baru yang tidak relevan dengan tujuan</strong>—pada Iterasi 1 ia tetap memproses <code>Tempe</code> dan <code>Tahu</code> untuk menghasilkan <code>Suka(Ani, Tempe)</code> dan <code>Suka(Ani, Tahu)</code> sebelum menemukan <code>Suka(Ani, Coklat)</code>.</li>
+            <li><strong>Backward Chaining (<em>Goal-Driven / Top-Down</em>):</strong> Mulai mundur dari tujuan <code>Suka(Ani, Coklat)</code> sehingga <strong>hanya menelusuri aturan dan fakta yang relevan dengan <code>Coklat</code></strong> dan <strong>sama sekali tidak menyentuh <code>Tempe</code> maupun <code>Tahu</code></strong>. Oleh karena itu, ketika fakta tak relevan di <em>KB</em> banyak, <em>Backward Chaining</em> jauh lebih fokus dan efisien.</li>
+          </ul>
+        </div>
+
+        <div class="fb-block">
+          <h3>Rubrik Penilaian Mandiri</h3>
+          <table class="rubric-table">
+            <thead>
+              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bagian A: <em>Definite Clause</em></td><td>25%</td><td>Menulis 4 fakta atomik terpisah (<code>Tempe, Tahu, Makan, Hidup</code>) dan 2 aturan implikasi <code>Premis &rArr; Kesimpulan</code> tanpa negasi/disjungsi.</td></tr>
+              <tr><td>Bagian B: <em>Forward Chaining</em></td><td>30%</td><td>Mencatat iterasi 1 (<code>Suka(Ani,Tempe)</code>, <code>Suka(Ani,Tahu)</code>, <code>Makanan(Coklat)</code>) dan iterasi 2 (<code>Suka(Ani,Coklat)</code>) beserta substitusinya.</td></tr>
+              <tr><td>Bagian C: <em>Backward Chaining</em></td><td>30%</td><td>Menuliskan alur <em>Goal &rarr; Subgoal 1 &rarr; Subgoal 2a &amp; 2b</em> hingga cocok dengan fakta <code>F3</code> &amp; <code>F4</code> beserta binding <code>{x/Ani, y/Coklat}</code>.</td></tr>
+              <tr><td>Bagian D: Perbedaan Kerja</td><td>15%</td><td>Menjelaskan <em>data-driven</em> (menurunkan fakta tak relevan <code>Tempe/Tahu</code>) vs <em>goal-driven</em> (fokus hanya ke <code>Coklat</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+  </section>
 </div>
 
 <script>
-const STORAGE_DRAFT_KEY = "k8-inference-essay-draft";
+const STORAGE_DRAFT_KEYS = {
+  1: "k8-inference-essay-draft",
+  2: "k8-inference-uas2023-draft",
+  3: "k8-inference-fc-bc-draft"
+};
 const STORAGE_THEME_KEY = "k8-inference-soal-theme";
-let keyVisible = false;
+let activeTab = 1;
+const keyVisible = { 1: false, 2: false, 3: false };
 
 function initTheme() {
   const saved = localStorage.getItem(STORAGE_THEME_KEY);
@@ -480,62 +834,80 @@ function toggleTheme() {
   }
 }
 
+function switchTab(idx) {
+  activeTab = idx;
+  [1, 2, 3].forEach((n) => {
+    document.getElementById(`tab-q${n}`).classList.toggle("active", idx === n);
+    document.getElementById(`panel-${n}`).classList.toggle("active", idx === n);
+  });
+  updateStatus();
+}
+
 function updateStatus() {
-  const draft = document.getElementById("essay-draft").value.trim();
+  const draft = document.getElementById(`essay-draft-${activeTab}`).value.trim();
   const pill = document.getElementById("status-pill");
   const hint = document.getElementById("status-hint");
 
   pill.classList.remove("saved", "opened");
-  if (keyVisible) {
-    pill.textContent = "Status: Kunci Dibuka";
+  if (keyVisible[activeTab]) {
+    pill.textContent = `Soal ${activeTab}: Kunci Dibuka`;
     pill.classList.add("opened");
     hint.textContent = "Bandingkan jawaban Anda dengan kunci terverifikasi dan rubrik di bawah.";
   } else if (draft.length > 0) {
-    pill.textContent = "Status: Draf Tersimpan";
+    pill.textContent = `Soal ${activeTab}: Draf Tersimpan`;
     pill.classList.add("saved");
     hint.textContent = "Draf jawaban tersimpan otomatis di browser. Buka kunci jika sudah siap.";
   } else {
-    pill.textContent = "Status: Belum Dijawab";
-    hint.textContent = "Tulis draf FOPL dan pembuktian resolusi Anda sebelum membuka kunci.";
+    pill.textContent = `Soal ${activeTab}: Belum Dijawab`;
+    if (activeTab === 1) {
+      hint.textContent = "Tulis draf FOPL dan pembuktian resolusi Anda sebelum membuka kunci.";
+    } else if (activeTab === 2) {
+      hint.textContent = "Ubah KB ∧ ¬α ke CNF dan lakukan resolusi hingga klausa kosong □.";
+    } else {
+      hint.textContent = "Tuliskan definite clause (A), iterasi Forward Chaining (B), Backward Chaining (C), & perbedaan (D).";
+    }
   }
 }
 
-function toggleAnswerKey() {
-  keyVisible = !keyVisible;
-  const box = document.getElementById("feedback-box");
-  const btn = document.getElementById("toggle-key-btn");
-  box.classList.toggle("visible", keyVisible);
-  btn.textContent = keyVisible
+function toggleAnswerKey(idx) {
+  keyVisible[idx] = !keyVisible[idx];
+  const box = document.getElementById(`feedback-box-${idx}`);
+  const btn = document.getElementById(`toggle-key-btn-${idx}`);
+  box.classList.toggle("visible", keyVisible[idx]);
+  btn.textContent = keyVisible[idx]
     ? "Sembunyikan Kunci & Rubrik Pembahasan"
     : "Tampilkan Kunci & Rubrik Pembahasan";
-  updateStatus();
+  if (idx === activeTab) updateStatus();
 }
 
-function resetEssay() {
-  document.getElementById("essay-draft").value = "";
-  localStorage.removeItem(STORAGE_DRAFT_KEY);
-  if (keyVisible) {
-    toggleAnswerKey();
+function resetCurrentEssay() {
+  const idx = activeTab;
+  document.getElementById(`essay-draft-${idx}`).value = "";
+  localStorage.removeItem(STORAGE_DRAFT_KEYS[idx]);
+  if (keyVisible[idx]) {
+    toggleAnswerKey(idx);
   } else {
     updateStatus();
   }
 }
 
-function initEssay() {
-  const textarea = document.getElementById("essay-draft");
-  const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEY);
-  if (savedDraft) {
-    textarea.value = savedDraft;
-  }
-  textarea.addEventListener("input", () => {
-    localStorage.setItem(STORAGE_DRAFT_KEY, textarea.value);
-    updateStatus();
+function initEssays() {
+  [1, 2, 3].forEach((idx) => {
+    const textarea = document.getElementById(`essay-draft-${idx}`);
+    const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEYS[idx]);
+    if (savedDraft) {
+      textarea.value = savedDraft;
+    }
+    textarea.addEventListener("input", () => {
+      localStorage.setItem(STORAGE_DRAFT_KEYS[idx], textarea.value);
+      if (idx === activeTab) updateStatus();
+    });
   });
   updateStatus();
 }
 
 initTheme();
-initEssay();
+initEssays();
 </script>
 </body>
 </html>

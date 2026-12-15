@@ -535,7 +535,7 @@ flowchart TD
 
 - `#kecerdasan-buatan` `#kuliah-ai` `#aima` `#russell-norvig` `#turing-test` `#rational-agents` `#cognitive-modeling` `#laws-of-thought` `#deep-blue` `#alphago` `#generative-ai` `#llm` `#gpt-4` `#dalle-2` `#ai-ethics` `#bias-algoritma` `#unesco-ai` `#asilomar`
 - Catatan modul perkuliahan: [[#📑 Navigasi Modul Perkuliahan|Navigasi Utama Modul AI]], [[#📚 Kuliah 02: Intelligent Agents (Agen Cerdas)|Kuliah 02: Intelligent Agents (Agen Cerdas)]], [[#📚 Kuliah 03: Penelusuran (Uninformed / Blind Search)|Kuliah 03: Penelusuran (Uninformed Search)]], [[#📚 Kuliah 04: Penelusuran Terbimbing (Informed / Heuristic Search)|Kuliah 04: Penelusuran Terbimbing]], [[#📚 Kuliah 05: Masalah Kepuasan Kendala (Constraint Satisfaction Problems - CSP)|Kuliah 05: Masalah Kepuasan Kendala (CSP)]], [[#📚 Kuliah 07: Logika Predikat Orde Pertama (First-Order Logic - FOL)|Kuliah 07: Logika Predikat Orde Pertama (FOL)]], [[#📚 Kuliah 06: Agen Berbasis Logika dan Logika Proposisi (Logical Agents & Propositional Logic)|Kuliah 06: Logical Agents dan Propositional Logic]], [[#📚 Kuliah 07: Logika Predikat Orde Pertama (First-Order Logic - FOL)|Kuliah 07: Logika Predikat Orde Pertama (FOL)]]
-- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Analgor|Catatan Analisis Algoritma]], [[KDJK|Catatan Jaringan Komputer]]
+- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Sesi UTS_Analgor|Catatan Analisis Algoritma]], [[Sesi UTS_KDJK|Catatan Jaringan Komputer]]
 
 ---
 # **📚 Kuliah 02: Intelligent Agents (Agen Cerdas)**
@@ -1140,7 +1140,7 @@ flowchart TD
 
 - `#kecerdasan-buatan` `#kuliah-ai` `#intelligent-agents` `#rational-agents` `#peas` `#task-environments` `#simple-reflex` `#model-based` `#goal-based` `#utility-based` `#learning-agents` `#aima` `#russell-norvig`
 - Catatan modul perkuliahan: [[#📑 Navigasi Modul Perkuliahan|Navigasi Utama Modul AI]], [[#📚 Kuliah 01: Pengenalan Kecerdasan Buatan (Introduction to Artificial Intelligence)|Kuliah 01: Pengenalan AI]], [[#📚 Kuliah 03: Penelusuran (Uninformed / Blind Search)|Kuliah 03: Penelusuran (Uninformed Search)]], [[#📚 Kuliah 04: Penelusuran Terbimbing (Informed / Heuristic Search)|Kuliah 04: Penelusuran Terbimbing]], [[#📚 Kuliah 05: Masalah Kepuasan Kendala (Constraint Satisfaction Problems - CSP)|Kuliah 05: Masalah Kepuasan Kendala (CSP)]], [[#📚 Kuliah 07: Logika Predikat Orde Pertama (First-Order Logic - FOL)|Kuliah 07: Logika Predikat Orde Pertama (FOL)]], [[#📚 Kuliah 06: Agen Berbasis Logika dan Logika Proposisi (Logical Agents & Propositional Logic)|Kuliah 06: Logical Agents dan Propositional Logic]], [[#📚 Kuliah 07: Logika Predikat Orde Pertama (First-Order Logic - FOL)|Kuliah 07: Logika Predikat Orde Pertama (FOL)]]
-- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Analgor|Catatan Analisis Algoritma]], [[KDJK|Catatan Jaringan Komputer]]
+- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Sesi UTS_Analgor|Catatan Analisis Algoritma]], [[Sesi UTS_KDJK|Catatan Jaringan Komputer]]
 
 ---
 # **📚 Kuliah 03: Penelusuran (Uninformed / Blind Search)**
@@ -1949,7 +1949,7 @@ flowchart TD
 
 - `#kecerdasan-buatan` `#kuliah-ai` `#uninformed-search` `#blind-search` `#problem-solving-agents` `#dfs` `#bfs` `#iterative-deepening` `#uniform-cost-search` `#state-space` `#search-trees` `#the-one-queue` `#aima` `#cs188`
 - Catatan modul perkuliahan: [[#📑 Navigasi Modul Perkuliahan|Navigasi Utama Modul AI]], [[#📚 Kuliah 01: Pengenalan Kecerdasan Buatan (Introduction to Artificial Intelligence)|Kuliah 01: Pengenalan AI]], [[#📚 Kuliah 02: Intelligent Agents (Agen Cerdas)|Kuliah 02: Intelligent Agents]], [[#📚 Kuliah 04: Penelusuran Terbimbing (Informed / Heuristic Search)|Kuliah 04: Penelusuran Terbimbing]], [[#📚 Kuliah 05: Masalah Kepuasan Kendala (Constraint Satisfaction Problems - CSP)|Kuliah 05: Masalah Kepuasan Kendala (CSP)]], [[#📚 Kuliah 07: Logika Predikat Orde Pertama (First-Order Logic - FOL)|Kuliah 07: Logika Predikat Orde Pertama (FOL)]], [[#📚 Kuliah 06: Agen Berbasis Logika dan Logika Proposisi (Logical Agents & Propositional Logic)|Kuliah 06: Logical Agents dan Propositional Logic]], [[#📚 Kuliah 07: Logika Predikat Orde Pertama (First-Order Logic - FOL)|Kuliah 07: Logika Predikat Orde Pertama (FOL)]]
-- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Analgor|Catatan Analisis Algoritma]], [[KDJK|Catatan Jaringan Komputer]]
+- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Sesi UTS_Analgor|Catatan Analisis Algoritma]], [[Sesi UTS_KDJK|Catatan Jaringan Komputer]]
 
 ---
 # **📚 Kuliah 04: Penelusuran Terbimbing (Informed / Heuristic Search)**
@@ -2842,7 +2842,7 @@ flowchart TD
 
 - `#kecerdasan-buatan` `#kuliah-ai` `#informed-search` `#heuristic-search` `#greedy-search` `#astar` `#admissibility` `#consistency` `#relaxed-problems` `#pancake-problem` `#aima` `#cs188`
 - Catatan modul perkuliahan: [[#📑 Navigasi Modul Perkuliahan|Navigasi Utama Modul AI]], [[#📚 Kuliah 01: Pengenalan Kecerdasan Buatan (Introduction to Artificial Intelligence)|Kuliah 01: Pengenalan AI]], [[#📚 Kuliah 02: Intelligent Agents (Agen Cerdas)|Kuliah 02: Intelligent Agents]], [[#📚 Kuliah 03: Penelusuran (Uninformed / Blind Search)|Kuliah 03: Penelusuran Buta]], [[#📚 Kuliah 05: Masalah Kepuasan Kendala (Constraint Satisfaction Problems - CSP)|Kuliah 05: Masalah Kepuasan Kendala (CSP)]], [[#📚 Kuliah 07: Logika Predikat Orde Pertama (First-Order Logic - FOL)|Kuliah 07: Logika Predikat Orde Pertama (FOL)]], [[#📚 Kuliah 06: Agen Berbasis Logika dan Logika Proposisi (Logical Agents & Propositional Logic)|Kuliah 06: Logical Agents dan Propositional Logic]], [[#📚 Kuliah 07: Logika Predikat Orde Pertama (First-Order Logic - FOL)|Kuliah 07: Logika Predikat Orde Pertama (FOL)]]
-- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Analgor|Catatan Analisis Algoritma]], [[KDJK|Catatan Jaringan Komputer]]
+- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Sesi UTS_Analgor|Catatan Analisis Algoritma]], [[Sesi UTS_KDJK|Catatan Jaringan Komputer]]
 
 ---
 # **📚 Kuliah 05: Masalah Kepuasan Kendala (Constraint Satisfaction Problems - CSP)**
@@ -4138,7 +4138,7 @@ flowchart TD
 
 - `#kecerdasan-buatan` `#kuliah-ai` `#csp` `#constraint-satisfaction` `#backtracking` `#forward-checking` `#arc-consistency` `#ac3` `#mrv` `#lcv` `#map-coloring` `#n-queens` `#sudoku` `#aima` `#cs188`
 - Catatan modul perkuliahan: [[#📑 Navigasi Modul Perkuliahan|Navigasi Utama Modul AI]], [[#📚 Kuliah 01: Pengenalan Kecerdasan Buatan (Introduction to Artificial Intelligence)|Kuliah 01: Pengenalan AI]], [[#📚 Kuliah 02: Intelligent Agents (Agen Cerdas)|Kuliah 02: Intelligent Agents]], [[#📚 Kuliah 03: Penelusuran (Uninformed / Blind Search)|Kuliah 03: Penelusuran Buta]], [[#📚 Kuliah 04: Penelusuran Terbimbing (Informed / Heuristic Search)|Kuliah 04: Penelusuran Terbimbing]], [[#📚 Kuliah 05: Masalah Kepuasan Kendala (Constraint Satisfaction Problems - CSP)|Kuliah 05: Masalah Kepuasan Kendala (CSP)]], [[#📚 Kuliah 07: Logika Predikat Orde Pertama (First-Order Logic - FOL)|Kuliah 07: Logika Predikat Orde Pertama (FOL)]], [[#📚 Kuliah 06: Agen Berbasis Logika dan Logika Proposisi (Logical Agents & Propositional Logic)|Kuliah 06: Logical Agents dan Propositional Logic]], [[#📚 Kuliah 07: Logika Predikat Orde Pertama (First-Order Logic - FOL)|Kuliah 07: Logika Predikat Orde Pertama (FOL)]]
-- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Analgor|Catatan Analisis Algoritma]], [[KDJK|Catatan Jaringan Komputer]]
+- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Sesi UTS_Analgor|Catatan Analisis Algoritma]], [[Sesi UTS_KDJK|Catatan Jaringan Komputer]]
 
 ---
 
@@ -5375,7 +5375,7 @@ flowchart TD
 
 - `#kecerdasan-buatan` `#kuliah-ai` `#logical-agents` `#propositional-logic` `#knowledge-based-agents` `#wumpus-world` `#entailment` `#model-checking` `#soundness` `#completeness` `#truth-tables` `#inference-rules` `#resolution` `#dpll` `#satisfiability` `#aima` `#cs188`
 - Catatan modul perkuliahan: [[#📑 Navigasi Modul Perkuliahan|Navigasi Utama Modul AI]], [[#📚 Kuliah 01: Pengenalan Kecerdasan Buatan (Introduction to Artificial Intelligence)|Kuliah 01: Pengenalan AI]], [[#📚 Kuliah 02: Intelligent Agents (Agen Cerdas)|Kuliah 02: Intelligent Agents]], [[#📚 Kuliah 03: Penelusuran (Uninformed / Blind Search)|Kuliah 03: Penelusuran Buta]], [[#📚 Kuliah 04: Penelusuran Terbimbing (Informed / Heuristic Search)|Kuliah 04: Penelusuran Terbimbing]], [[#📚 Kuliah 05: Masalah Kepuasan Kendala (Constraint Satisfaction Problems - CSP)|Kuliah 05: Masalah Kepuasan Kendala (CSP)]], [[#📚 Kuliah 07: Logika Predikat Orde Pertama (First-Order Logic - FOL)|Kuliah 07: Logika Predikat Orde Pertama (FOL)]]
-- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Analgor|Catatan Analisis Algoritma]], [[KDJK|Catatan Jaringan Komputer]]
+- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Sesi UTS_Analgor|Catatan Analisis Algoritma]], [[Sesi UTS_KDJK|Catatan Jaringan Komputer]]
 
 ---
 
@@ -6507,4 +6507,4 @@ flowchart TD
 
 - `#kecerdasan-buatan` `#kuliah-ai` `#first-order-logic` `#fol` `#predicate-logic` `#quantification` `#universal-quantifier` `#existential-quantifier` `#model-theory` `#knowledge-engineering` `#kinship-domain` `#skolemization` `#logical-equivalence` `#aima` `#cs188`
 - Catatan modul perkuliahan: [[#📑 Navigasi Modul Perkuliahan|Navigasi Utama Modul AI]], [[#📚 Kuliah 01: Pengenalan Kecerdasan Buatan (Introduction to Artificial Intelligence)|Kuliah 01: Pengenalan AI]], [[#📚 Kuliah 02: Intelligent Agents (Agen Cerdas)|Kuliah 02: Intelligent Agents]], [[#📚 Kuliah 03: Penelusuran (Uninformed / Blind Search)|Kuliah 03: Penelusuran Buta]], [[#📚 Kuliah 04: Penelusuran Terbimbing (Informed / Heuristic Search)|Kuliah 04: Penelusuran Terbimbing]], [[#📚 Kuliah 05: Masalah Kepuasan Kendala (Constraint Satisfaction Problems - CSP)|Kuliah 05: Masalah Kepuasan Kendala (CSP)]], [[#📚 Kuliah 06: Agen Berbasis Logika dan Logika Proposisi (Logical Agents & Propositional Logic)|Kuliah 06: Logical Agents dan Propositional Logic]]
-- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Analgor|Catatan Analisis Algoritma]], [[KDJK|Catatan Jaringan Komputer]]
+- Catatan lintas mata kuliah: [[K1-K7|Catatan Sistem Informasi]], [[Sistem Operasi|Catatan Sistem Operasi]], [[Sesi UTS_Analgor|Catatan Analisis Algoritma]], [[Sesi UTS_KDJK|Catatan Jaringan Komputer]]

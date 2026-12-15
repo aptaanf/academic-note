@@ -1,91 +1,59 @@
-# Protokol 02: Bank Latihan Soal & Evaluasi Ujian (1 Bab = 1 Soal Esai Interaktif)
+# Protokol 02 — Bank Latihan Soal dan Evaluasi Ujian
 
-Modul protokol ini mengatur penyajian latihan evaluasi ujian dalam bentuk **berkas HTML interaktif terpisah untuk setiap bab** (`[Kode_Pertemuan]_[Nama_Bab]_Soal.html`) dengan ketentuan **1 bab hanya berisi tepat 1 (satu) soal esai saja**, yang disalin langsung (**copy-paste persis**) dari **arsip soal UAS** milik mata kuliah bersangkutan apabila tersedia.
-
----
-
-## 1. Lokasi Output, Penamaan File, & Integrasi ke Catatan
-
-1. **Direktori Output File HTML Soal:**  
-   `C:\Users\adiap\Documents\Obsidian Vault\Semester 5\[Nama Mata Kuliah]\Soal\`  
-   *(Jika folder `Soal\` pada mata kuliah tersebut belum ada, buat folder `Soal\` secara otomatis agar struktur antar-mata kuliah seragam.)*
-2. **Konvensi Penamaan File HTML:**  
-   `[Kode_Pertemuan]_[Nama_Bab]_Soal.html`  
-   *(Harus selaras dengan nama berkas catatan Markdown `[Kode_Pertemuan]_[Nama_Bab].md`.)*  
-   *Contoh:*  
-   - Catatan: `AI\Materi\K10_Bayesian_Network.md`  
-   - HTML Soal: `AI\Soal\K10_Bayesian_Network_Soal.html`
-3. **Penempatan di Dalam Catatan Markdown (`.md`):**  
-   Di dalam berkas catatan `.md`, bagian evaluasi diletakkan setelah seluruh subbab pembahasan materi dan tepat sebelum *Peta Konsep Holistik*, di bawah heading tingkat 2:  
-   `## Latihan Soal Evaluasi Bab`
-
-   Isi bagian ini di berkas `.md` tidak menuliskan soal panjang secara inline, melainkan memuat ringkasan sumber soal serta transklusi dan tautan menuju berkas HTML terpisah bab tersebut:
-   ```markdown
-   ## Latihan Soal Evaluasi Bab
-
-   > [!info] Bank Soal Esai Interaktif (1 Bab = 1 Soal Esai)
-   > Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi 1 soal esai (salinan langsung dari arsip soal UAS apabila tersedia untuk bab terkait).
-
-   ![[Kode_Pertemuan_Nama_Bab_Soal.html]]
-
-   > [!tip] Buka di Browser
-   > Untuk tampilan layar penuh, buka berkas [`Kode_Pertemuan_Nama_Bab_Soal.html`](../Soal/Kode_Pertemuan_Nama_Bab_Soal.html).
-
-   > [!navigasi] Navigasi Subbab
-   > [[#Nama Subbab Terakhir|Sebelumnya: Nama Subbab Terakhir]] | [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] | [[#Peta Konsep Holistik|Selanjutnya: Peta Konsep Holistik]]
-
-   ---
-   ```
+Buat satu berkas HTML interaktif per bab. Salin persis **semua soal yang relevan** dari arsip soal UAS mata kuliah tersebut, mencakup **pilihan ganda, isian singkat, dan esai** sesuai jenis yang tersedia di arsip.
 
 ---
 
-## 2. Prinsip Salin-Tempel dari Arsip Soal UAS (1 Bab = 1 Soal Esai)
+## 1. Lokasi, Penamaan, dan Integrasi ke Catatan
 
-1. **Rujukan Folder Soal & Arsip UAS Lokal Mata Kuliah:**  
-   Sebelum menyusun HTML soal, agen **wajib** memeriksa dan membaca seluruh arsip soal UAS/ujian yang tersedia pada lokasi berikut:  
-   - `C:\Users\adiap\Documents\Obsidian Vault\Semester 5\[Nama Mata Kuliah]\Soal\` *(atau folder `Latsol\` jika ada)*  
-   - `C:\Users\adiap\Documents\Semester 5\UAS\[Nama Mata Kuliah atau Singkatan]\Soal\` *(misalnya `UAS\AI\Soal\UAS AI 2021.pdf`)*  
-   *(Ekstrak teks/baca langsung apabila berkas rujukan berformat `.pdf` atau `.docx`, termasuk gambar/diagram/tabel di dalamnya.)*
-2. **Aturan Ketat 1 Bab = 1 Soal Esai Saja:**
-   - Setiap berkas `[Kode_Pertemuan]_[Nama_Bab]_Soal.html` **wajib hanya berisi tepat 1 (satu) soal esai** untuk bab/pertemuan tersebut.
-   - **Dilarang** memasukkan lebih dari 1 nomor soal, dan **dilarang** menggunakan format Pilihan Ganda (A–E), Benar/Salah, atau Isian Singkat terpisah.
-   - Apabila di dalam berkas arsip UAS terdapat lebih dari satu nomor soal pada topik/bab yang sama (misalnya pada bagian topik tersebut terdapat Soal 1 konseptual dan Soal 2 kasus/hitungan), **pilih tepat 1 (satu) soal esai yang paling utuh dan representatif** (prioritaskan soal analisis/hitungan/pembuktian beranak a, b, c, d yang masih merupakan satu kesatuan nomor soal).
-3. **Salin-Tempel Persis (*Exact Copy-Paste*, Tanpa Variasi):**  
-   - Jika soal UAS untuk bab tersebut tersedia di arsip, agen **wajib menyalin langsung (*copy-paste* persis)** redaksi pertanyaan, sub-pertanyaan (a, b, c, dst. bila bagian dari satu nomor soal yang dipilih), data angka/tabel, gambar/diagram (disematkan atau direkonstruksi persis), potongan kode, dan bahasa asli soalnya.
-   - **Dilarang membuat variasi soal, mengubah angka, memparafrasekan ulang pertanyaan, atau mengarang soal baru** selama soal UAS untuk bab tersebut tersedia di arsip.
-4. **Penyusunan Kunci Jawaban & Pembahasan:**  
-   Meskipun teks soal disalin persis tanpa variasi, agen tetap **wajib melengkapi soal esai tersebut dengan kunci jawaban yang terverifikasi, langkah pengerjaan bertahap, serta rubrik/pembahasan ringkas** di kotak umpan balik HTML.
-5. **Penandaan Sumber & Fallback Jika Arsip Soal UAS Kosong:**  
-   - Soal pada HTML wajib mencantumkan label sumber asli berkas, bagian topik, dan nomor soalnya (contoh: `Sumber: UAS AI 2021.pdf • Bagian BAYESIAN NETWORK • Soal No. 4`).
-   - **Hanya apabila** arsip soal UAS tidak memiliki soal sama sekali untuk bab terkait (atau soal UAS untuk bab tersebut belum tersedia), agen menyusun **1 (satu) soal esai** evaluasi kasus/hitungan/desain setara UAS dan mencantumkan label `Sumber: Standar Evaluasi Bab — 1 Soal Esai (Arsip Soal UAS Belum Tersedia)`.
+- Simpan berkas HTML di folder `[Nama Mata Kuliah]/Soal/` dalam vault Semester 5. Buat folder `Soal/` bila belum tersedia.
+- Gunakan nama `[Kode_Pertemuan]_[Nama_Bab]_Soal.html` yang selaras dengan nama catatan `[Kode_Pertemuan]_[Nama_Bab].md`. Contoh pasangan berkasnya adalah `AI/Materi/K10_Bayesian_Network.md` dan `AI/Soal/K10_Bayesian_Network_Soal.html`.
+- Tempatkan bagian `Latihan Soal Evaluasi Bab` setelah pembahasan materi dan sebelum `Peta Konsep Holistik`. Ringkas sumber dan jenis soal yang tersedia, lalu sematkan dan tautkan berkas HTML untuk dibuka di browser.
+
+```markdown
+## Latihan Soal Evaluasi Bab
+
+> [!info] Bank Soal Interaktif
+> [Cantumkan sumber dan jenis soal yang tersedia.]
+
+![[Kode_Pertemuan_Nama_Bab_Soal.html]]
+
+> [!tip] Buka di Browser
+> [Buka latihan soal evaluasi bab](../Soal/Kode_Pertemuan_Nama_Bab_Soal.html).
+
+> [!navigasi] Navigasi Subbab
+> [[#Nama Subbab Terakhir|Sebelumnya ke Nama Subbab Terakhir]] · [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] · [[#Peta Konsep Holistik|Selanjutnya ke Peta Konsep Holistik]]
+
+---
+```
 
 ---
 
-## 3. Struktur Soal pada HTML
+## 2. Pemilihan dan Penyalinan Soal dari Arsip
 
-1. **Jika Arsip Soal UAS Tersedia (Mode Salin-Tempel):**
-   - Jumlah dan format soal tetap **1 Soal Esai** (satu nomor soal utuh beserta sub-poin a, b, c, dst. jika memang satu kesatuan nomor di naskah UAS).
-   - Bahasa teks soal dipertahankan persis seperti pada arsip UAS asli, sementara label antarmuka dan pembahasan menggunakan bahasa Indonesia yang jelas.
-2. **Jika Arsip Soal UAS Belum Tersedia (Mode Fallback):**
-   - Buat tepat **1 Soal Esai** komprehensif yang menguji pemahaman konsep inti sekaligus analisis kasus atau perhitungan/tracing dari bab terkait (dilengkapi kunci jawaban dan rubrik pembahasan).
+1. **Periksa arsip mata kuliah.** Baca arsip UAS yang tersedia di `[Nama Mata Kuliah]/Soal/` atau `[Nama Mata Kuliah]/Latsol/` dalam vault, serta di `C:\Users\adiap\Documents\Semester 5\UAS\[Nama Mata Kuliah atau Singkatan]\Soal\`. Periksa tabel, gambar, dan kode yang menjadi bagian soal, termasuk pada halaman hasil pindai.
+2. **Salin soal yang sesuai dengan bab.** Ambil soal dari setiap jenis yang ditemukan. Jika arsip hanya memuat sebagian jenis, tampilkan jenis yang tersedia. Pertahankan nomor asli dan keutuhan setiap soal, termasuk subsoal a, b, c, dan seterusnya. Daftar soal dari satu arsip mengikuti urutan aslinya.
+3. **Pertahankan isi dan format asli.** Salin redaksi, bahasa, instruksi pengerjaan, angka, rumus, tabel, potongan kode, dan gambar atau diagram yang dirujuk. Untuk pilihan ganda, pertahankan seluruh pilihan beserta label dan urutannya. Untuk isian singkat, pertahankan jumlah dan posisi bagian yang harus diisi. Gunakan elemen HTML yang sesuai untuk menyajikan isi tersebut.
+4. **Cantumkan sumber per soal.** Tulis nama berkas arsip dan nomor asli. Sertakan nama bagian atau topik jika tercantum. Contohnya `UAS AI 2021.pdf · Bayesian Network · Soal No. 4`.
+5. **Gunakan satu soal esai buatan hanya jika arsip belum memuat soal untuk bab tersebut.** Susun soal kasus, hitungan, atau desain setara UAS. Beri label `Soal buatan untuk evaluasi bab · Belum ada soal arsip yang sesuai`. Jika sudah ada soal arsip yang relevan, jenis soal yang tersedia menentukan isi berkas latihan.
 
 ---
 
-## 4. Standar Teknis & UI File HTML Interaktif
+## 3. Pengerjaan dan Pembahasan Interaktif
 
-Setiap berkas `[Kode_Pertemuan]_[Nama_Bab]_Soal.html` wajib memenuhi spesifikasi berikut:
+| Jenis soal | Kontrol jawaban | Kunci dan pembahasan |
+|---|---|---|
+| Pilihan ganda | Gunakan tombol radio untuk satu pilihan, atau kotak centang jika instruksi asli mengizinkan beberapa pilihan. | Tampilkan pilihan yang benar beserta alasan. |
+| Isian singkat | Sediakan kolom jawaban pada setiap posisi isian sesuai naskah. | Tampilkan jawaban yang benar, bentuk ekuivalen yang diterima jika ada, dan langkah perhitungan bila relevan. |
+| Esai | Gunakan `<textarea>` agar pengguna dapat menulis draf jawaban. | Tampilkan contoh jawaban, langkah penyelesaian, dan rubrik penilaian. |
 
-1. **Mandiri (*Self-Contained*):**  
-   Seluruh `<style>` CSS dan `<script>` JavaScript harus tertanam langsung di dalam satu berkas `.html` (tanpa bergantung pada internet/CDN) agar dapat dirender langsung di dalam Obsidian (`html-docs`) maupun dibuka di peramban web.
-2. **Dukungan Tema Visual:**  
-   Menyediakan palet tema gelap/terang yang kompatibel dengan Obsidian (`--obsidian-bg`, `--obsidian-text`, `--obsidian-border` dengan nilai fallback rapi) beserta tombol alih tema (*theme toggle*) jika dibuka di browser.
-3. **Header & Status Pengerjaan:**  
-   - Header memuat identitas mata kuliah, kode pertemuan, judul bab, label sumber arsip UAS (atau label fallback), dan penanda **1 Soal Esai**.
-   - Menyediakan indikator status pengerjaan sederhana (*Belum Dijawab* / *Draf Tersimpan* / *Kunci Dibuka*) serta tombol **Reset Jawaban** (tidak memerlukan bilah skor pilihan ganda `X / N` maupun tab filter banyak soal).
-4. **Mekanisme Pengerjaan & Kunci Pembahasan Esai:**  
-   - Menyediakan area `<textarea>` yang memadai untuk menulis draf jawaban esai mandiri pengguna.
-   - Menyediakan tombol **"Tampilkan Kunci & Rubrik Pembahasan"** (tersembunyi secara *default*, dapat dibuka/tutup untuk menguji diri sendiri terlebih dahulu).
-   - Kotak pembahasan menampilkan jawaban terverifikasi, langkah penyelesaian matematis/logis bertahap, serta poin rubrik penilaian.
-5. **Keterbacaan Tabel, Diagram, Rumus, & Kode:**  
-   - Gunakan elemen `<table>` HTML yang bersih apabila soal UAS memuat tabel data, `<pre><code>` untuk potongan kode/pseudocode, serta salinan gambar/diagram/SVG apabila soal UAS merujuk pada gambar (misalnya graf Bayesian Network).
-   - Tulis rumus matematis secara bersih menggunakan pemformatan HTML (`<sup>`, `<sub>`, simbol Unicode matematika) atau muat skrip KaTeX lokal (`../../assets/katex/`) dengan fallback teks yang tetap terbaca apabila dirender dalam kontainer terisolasi.
+Verifikasi kunci setiap soal. Sembunyikan kunci dan pembahasan saat halaman dibuka, lalu sediakan tombol untuk menampilkan atau menyembunyikannya. Untuk esai, gunakan label tombol **Tampilkan Kunci & Rubrik Pembahasan**.
+
+---
+
+## 4. Standar Teknis Berkas HTML
+
+1. **Berkas mandiri.** Sematkan CSS dan JavaScript dalam HTML. Gunakan aset lokal atau sematkan gambar agar soal dapat digunakan tanpa koneksi internet di peramban maupun di Obsidian dengan `html-docs`.
+2. **Tema gelap dan terang.** Gunakan variabel tema yang kompatibel dengan Obsidian (`--obsidian-bg`, `--obsidian-text`, dan `--obsidian-border`) beserta nilai bawaan dan tombol alih tema di peramban.
+3. **Identitas dan status pengerjaan.** Cantumkan mata kuliah, kode pertemuan, judul bab, dan jumlah soal menurut jenis yang tersedia. Sediakan status *Belum Dijawab*, *Draf Tersimpan*, dan *Kunci Dibuka* per soal, serta tombol **Reset Jawaban**.
+4. **Tabel, kode, gambar, dan rumus.** Gunakan `<table>` untuk data, `<pre><code>` untuk potongan kode, serta salinan gambar atau rekonstruksi diagram yang setia pada arsip. Sajikan rumus dengan HTML atau KaTeX lokal (`../../assets/katex/`) dan teks cadangan yang tetap terbaca.

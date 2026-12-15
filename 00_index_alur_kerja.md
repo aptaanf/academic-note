@@ -11,7 +11,7 @@ Alur kerja ini terdiri dari 3 protokol mandiri yang dapat dijalankan secara terp
 1. **[`01_protokol_catatan_inti.md`](file:///C:/Users/adiap/Documents/Obsidian%20Vault/Semester%205/01_protokol_catatan_inti.md)**  
    *Fondasi Catatan:* Konfigurasi direktori, YAML frontmatter, Daftar Isi (TOC) interaktif berbasis internal heading link, standardisasi rumus matematis dalam LaTeX, ekstraksi dan analisis teknis aset gambar/grafik, serta diagram Mermaid alur logika.
 2. **[`02_protokol_bank_soal.md`](file:///C:/Users/adiap/Documents/Obsidian%20Vault/Semester%205/02_protokol_bank_soal.md)**  
-   *Evaluasi Ujian:* Standar penyajian latihan evaluasi ujian dalam **file HTML interaktif terpisah per bab** di folder `[Nama Mata Kuliah]/Soal/` berisi **tepat 1 soal esai per bab** dengan **menyalin langsung (*copy-paste* persis, tanpa variasi)** soal dari arsip soal UAS mata kuliah bersangkutan jika tersedia (atau 1 soal esai fallback jika belum ada arsip), lalu disematkan/ditautkan ke dalam catatan Markdown.
+   *Evaluasi Ujian:* Satu berkas HTML interaktif per bab di folder `[Nama Mata Kuliah]/Soal/`. Salin persis soal pilihan ganda, isian singkat, dan esai yang relevan sesuai jenis yang tersedia di arsip UAS. Jika belum ada soal arsip untuk bab tersebut, gunakan satu soal esai buatan. Sematkan dan tautkan berkas HTML di catatan Markdown.
 3. **[`03_protokol_peta_konsep.md`](file:///C:/Users/adiap/Documents/Obsidian%20Vault/Semester%205/03_protokol_peta_konsep.md)**  
    *Sintesis Visual:* Standar diagram alur konseptual menyeluruh menggunakan `mermaid flowchart TD` dengan kartu konsep berpenjelas di bagian akhir catatan.
 
@@ -36,7 +36,7 @@ Jika pengguna menginstruksikan pembuatan catatan lengkap, dokumen Markdown dan b
 │       ├── ##  Latihan Soal Evaluasi Bab         (Mengacu pada Protokol 02 - Embed & Tautan ke HTML Soal)
 │       └── ##  Peta Konsep Holistik              (Mengacu pada Protokol 03)
 └── Soal/
-    └── [Kode_Pertemuan]_[Nama_Bab]_Soal.html       (File HTML interaktif terpisah berisi tepat 1 soal esai: copy-paste arsip soal UAS jika tersedia)
+    └── [Kode_Pertemuan]_[Nama_Bab]_Soal.html       (Bank soal HTML interaktif berisi salinan soal UAS yang relevan)
 ```
 
 ---

@@ -323,8 +323,10 @@ Pada contoh klasik *Russell & Norvig*, agen belajar memprediksi apakah pelanggan
 
 ## Latihan Soal Evaluasi Bab
 
-> [!info] Bank Soal Esai Interaktif (1 Bab = 1 Soal Esai)
-> Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **tepat 1 soal esai** yang disalin langsung (*copy-paste* persis) dari arsip soal UAS ([`UAS AI 2021.pdf`](UAS%20AI%202021.pdf), bagian **Decision Tree** Soal No. 2).
+> [!info] Bank Soal Esai Interaktif (Arsip UAS AI 2021 &amp; UAS AI 2023)
+> Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **2 soal esai** salinan langsung (*copy-paste* persis) dari arsip soal UAS:
+> 1. **Soal 1 (UAS 2021):** Pembangunan pohon keputusan **ID3** lengkap pada dataset *Inflated?* ([`UAS AI 2021.pdf`](Soal/UAS%20AI%202021.pdf), bagian **Decision Tree** Soal No. 2).
+> 2. **Soal 2 (UAS 2023):** Penentuan atribut **root** (*Entropy* &amp; *Information Gain*) pada dataset risiko pengemudi mobil ([`UAS AI 2023.pdf`](Soal/UAS%20AI%202023.pdf), **Kode soal SHW** Soal No. 5).
 
 ![[K11_Learning_from_Observation_Soal.html]]
 

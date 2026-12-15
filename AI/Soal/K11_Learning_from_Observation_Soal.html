@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bank Soal K11 AI: Decision Tree ID3 (Salinan UAS AI 2021)</title>
+<title>Bank Soal K11 AI: Decision Tree ID3 (UAS AI 2021 &amp; UAS AI 2023)</title>
 <style>
 :root {
   --bg-primary: var(--obsidian-bg, #1e1e2e);
@@ -102,6 +102,47 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
   transition: all 0.2s ease;
 }
 .theme-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tab-btn:hover { color: var(--text-primary); border-color: var(--accent); }
+.tab-btn.active {
+  background: var(--accent);
+  color: var(--btn-text);
+  border-color: var(--accent);
+}
+
+.question-panel { display: none; }
+.question-panel.active { display: block; }
+
+.formula-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 10px 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.98rem;
+  text-align: center;
+}
+.formula-box p { margin-bottom: 6px; }
+.formula-box p:last-child { margin-bottom: 0; }
 
 .status-banner {
   background: var(--bg-card);
@@ -343,26 +384,33 @@ table.rubric-table th {
       <div class="badge-row">
         <span class="badge">Kecerdasan Buatan (KOM321)</span>
         <span class="badge">K11: Learning from Observation &amp; ID3</span>
-        <span class="badge format">1 Soal Esai</span>
-        <span class="badge source">Salinan UAS AI 2021</span>
+        <span class="badge format">2 Soal Esai UAS</span>
+        <span class="badge source">UAS AI 2021 &amp; UAS AI 2023</span>
       </div>
-      <h1>Evaluasi Bab K11: Algoritme Decision Tree ID3</h1>
-      <p class="subtitle">Salinan langsung 1 soal esai dari arsip UAS sesuai Protokol 02 (1 Bab = 1 Soal Esai).</p>
+      <h1>Evaluasi Bab K11: Algoritme Decision Tree (Entropy &amp; Information Gain)</h1>
+      <p class="subtitle">Salinan arsip soal esai UAS AI 2021 (Inflated?) dan UAS AI 2023 Kode SHW (Risiko Pengemudi Mobil).</p>
     </div>
     <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">Mode Terang</button>
   </header>
+
+  <div class="tab-bar" role="tablist">
+    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)">Soal 1: UAS 2021 (Inflated?)</button>
+    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)">Soal 2: UAS 2023 SHW (Root Risk Pengemudi)</button>
+  </div>
 
   <div class="status-banner">
     <div class="status-left">
       <span class="status-pill" id="status-pill">Status: Belum Dijawab</span>
       <span class="status-hint" id="status-hint">Hitung Entropy, Information Gain tiap atribut, dan gambarkan pohon keputusan ID3.</span>
     </div>
-    <button class="reset-btn" onclick="resetEssay()">Reset Jawaban</button>
+    <button class="reset-btn" onclick="resetCurrentEssay()">Reset Jawaban Soal Ini</button>
   </div>
 
+  <!-- PANEL 1: UAS 2021 -->
+  <section class="question-panel active" id="panel-1">
   <article class="question-card">
     <div class="q-meta">
-      <span class="q-tag">Soal Esai Bab K11 (Utuh)</span>
+      <span class="q-tag">Soal Esai 1 &bull; Utuh</span>
       <span class="q-tag ref">Sumber: UAS AI 2021.pdf &bull; Bagian Decision Tree &bull; Soal No. 2</span>
     </div>
 
@@ -407,62 +455,70 @@ table.rubric-table th {
       </div>
     </div>
 
-    <label class="workspace-label" for="essay-draft">Draf Jawaban Esai Mandiri (Entropy Root, Information Gain, Rekursi Cabang, &amp; Pohon Keputusan):</label>
-    <textarea class="essay-input" id="essay-draft" placeholder="Tuliskan perhitungan Entropy(S), Gain(Color), Gain(Size), Gain(Act), Gain(Age), langkah cabang ke-2, dan struktur pohon keputusan ID3..."></textarea>
+    <label class="workspace-label" for="essay-draft-1">Draf Jawaban Esai Mandiri Soal 1 (Entropy Root, Information Gain, Rekursi Cabang, &amp; Pohon Keputusan):</label>
+    <textarea class="essay-input" id="essay-draft-1" placeholder="Tuliskan perhitungan Entropy(S), Gain(Color), Gain(Size), Gain(Act), Gain(Age), langkah cabang ke-2, dan struktur pohon keputusan ID3..."></textarea>
 
     <div class="action-row">
-      <button class="primary-btn" id="toggle-key-btn" onclick="toggleAnswerKey()">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
     </div>
 
-    <div class="feedback-box" id="feedback-box">
-      <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Rubrik Pembahasan</h2>
+    <div class="feedback-box" id="feedback-box-1">
+      <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Pembahasan Rinci (Soal 1)</h2>
 
       <div class="fb-block">
         <h3>Langkah 1 &mdash; Entropy Simpul Akar (S, N = 20 Data)</h3>
-        <p>Dari 20 baris data, terdapat <strong>12 kelas <code>T</code></strong> dan <strong>8 kelas <code>F</code></strong>:</p>
-        <pre class="math-block">Entropy(S) = &minus;(12/20) log2(12/20) &minus; (8/20) log2(8/20)
-           = &minus;(0,6) log2(0,6) &minus; (0,4) log2(0,4)
-           &approx; 0,442179 + 0,528771
+        <p><strong>Prinsip Dasar:</strong> <em>Entropy</em> mengukur ketidakpastian/ketidakmurnian kelas pada suatu himpunan data (<code>0</code> jika homogen sempurna, mendekati <code>1</code> jika kelas seimbang). Dari 20 baris data, terdapat <strong>12 baris kelas <code>T</code></strong> dan <strong>8 baris kelas <code>F</code></strong>:</p>
+        <pre class="math-block">Entropy(S) = &minus;p(T) log2 p(T) &minus; p(F) log2 p(F)
+           = &minus;(12/20) log2(12/20) &minus; (8/20) log2(8/20)
+           = &minus;(0,6)(&minus;0,736966) &minus; (0,4)(&minus;1,321928)
+           = 0,442179 + 0,528771
            = 0,970951 &approx; 0,971 bits</pre>
       </div>
 
       <div class="fb-block">
         <h3>Langkah 2 &mdash; Information Gain Keempat Atribut di Root</h3>
-        <pre class="math-block">1. Atribut Color (YELLOW: 6T, 4F; PURPLE: 6T, 4F):
-   Entropy(YELLOW) = Entropy(PURPLE) = 0,971 bits
-   Gain(S, Color)  = 0,971 &minus; [(10/20)(0,971) + (10/20)(0,971)] = 0,000 bits
+        <p>Algoritme <strong>ID3</strong> memilih atribut pemecah yang menghasilkan <strong>penurunan entropi terbesar</strong> (<code>Gain(S, A) = Entropy(S) &minus; &sum; (|S_v|/|S|) Entropy(S_v)</code>):</p>
+        <pre class="math-block">1. Atribut Color (YELLOW: 10 data = 6T, 4F; PURPLE: 10 data = 6T, 4F):
+   • Perhatikan bahwa distribusi (6T, 4F) di YELLOW dan PURPLE persis sama dengan proporsi awal (12T, 8F).
+   • Entropy(YELLOW) = &minus;(6/10)log2(6/10) &minus; (4/10)log2(4/10) = 0,970951 bits
+   • Entropy(PURPLE) = 0,970951 bits
+   • Gain(S, Color)  = 0,970951 &minus; [(10/20)(0,970951) + (10/20)(0,970951)] = 0,000 bits
 
-2. Atribut Size (SMALL: 6T, 4F; LARGE: 6T, 4F):
-   Entropy(SMALL) = Entropy(LARGE) = 0,971 bits
-   Gain(S, Size)  = 0,971 &minus; [(10/20)(0,971) + (10/20)(0,971)] = 0,000 bits
+2. Atribut Size (SMALL: 10 data = 6T, 4F; LARGE: 10 data = 6T, 4F):
+   • Distribusinya juga identik dengan proporsi awal (60% T, 40% F).
+   • Entropy(SMALL) = Entropy(LARGE) = 0,970951 bits
+   • Gain(S, Size)  = 0,970951 &minus; [(10/20)(0,970951) + (10/20)(0,970951)] = 0,000 bits
 
-3. Atribut Act (STRETCH: 8T, 0F; DIP: 4T, 8F):
-   Entropy(STRETCH) = 0,000 bits (daun murni T)
-   Entropy(DIP)     = &minus;(4/12) log2(4/12) &minus; (8/12) log2(8/12) = 0,918296 &approx; 0,918 bits
-   Gain(S, Act)     = 0,970951 &minus; [(8/20)(0) + (12/20)(0,918296)]
-                    = 0,970951 &minus; 0,550978 = 0,419973 &approx; 0,420 bits
+3. Atribut Act (STRETCH: 8 data = 8T, 0F; DIP: 12 data = 4T, 8F):
+   • Entropy(STRETCH) = &minus;(8/8)log2(8/8) &minus; 0 = 0,000 bits (daun murni T!)
+   • Entropy(DIP)     = &minus;(4/12)log2(4/12) &minus; (8/12)log2(8/12)
+                      = &minus;(0,3333)(&minus;1,584963) &minus; (0,6667)(&minus;0,584963)
+                      = 0,528321 + 0,389975 = 0,918296 &approx; 0,918 bits
+   • Gain(S, Act)     = 0,970951 &minus; [(8/20)(0) + (12/20)(0,918296)]
+                      = 0,970951 &minus; 0,550978 = 0,419973 &approx; 0,420 bits
 
-4. Atribut Age (ADULT: 8T, 0F; CHILD: 4T, 8F):
-   Entropy(ADULT)   = 0,000 bits (daun murni T)
-   Entropy(CHILD)   = &minus;(4/12) log2(4/12) &minus; (8/12) log2(8/12) = 0,918296 &approx; 0,918 bits
-   Gain(S, Age)     = 0,970951 &minus; [(8/20)(0) + (12/20)(0,918296)]
-                    = 0,970951 &minus; 0,550978 = 0,419973 &approx; 0,420 bits</pre>
-        <p><strong>Hasil Pemilihan Root:</strong> Atribut <code>Act</code> dan <code>Age</code> memiliki <em>Information Gain</em> tertinggi yang sama besar (<strong>0,420 bits</strong>), sehingga salah satu dapat dipilih sebagai simpul akar (keduanya menghasilkan pohon keputusan yang ekuivalen secara logis).</p>
+4. Atribut Age (ADULT: 8 data = 8T, 0F; CHILD: 12 data = 4T, 8F):
+   • Entropy(ADULT)   = 0,000 bits (daun murni T!)
+   • Entropy(CHILD)   = &minus;(4/12)log2(4/12) &minus; (8/12)log2(8/12) = 0,918296 &approx; 0,918 bits
+   • Gain(S, Age)     = 0,970951 &minus; [(8/20)(0) + (12/20)(0,918296)]
+                      = 0,970951 &minus; 0,550978 = 0,419973 &approx; 0,420 bits</pre>
+        <p><strong>Hasil Pemilihan Root:</strong> Atribut <code>Act</code> dan <code>Age</code> menghasilkan <em>Information Gain</em> tertinggi yang sama besar (<strong><code>0,420 bits</code></strong>). Pada kondisi seri (<em>tie</em>), salah satunya dapat dipilih sebagai <em>root</em> karena keduanya membangun pohon keputusan yang ekuivalen secara logis.</p>
       </div>
 
       <div class="fb-block">
         <h3>Langkah 3 &mdash; Rekursi Cabang Level 2 (12 Data Tersisa)</h3>
-        <pre class="math-block">&bull; Jika Root = Act:
-  - Cabang Act = STRETCH (8T, 0F) &rarr; Daun T (murni).
-  - Cabang Act = DIP (4T, 8F; Entropy = 0,918 bits):
-    &rsaquo; Color &amp; Size tetap menghasilkan Gain = 0,000 bits (masing-masing 2T, 4F).
-    &rsaquo; Age memecah sempurna menjadi ADULT (4T, 0F &rarr; Ent=0) dan CHILD (0T, 8F &rarr; Ent=0).
-    &rsaquo; Gain(S_DIP, Age) = 0,918 &minus; 0 = 0,918 bits (Maksimal!).
-    &rsaquo; Sehingga Act = DIP bercabang ke Age: ADULT &rarr; T, CHILD &rarr; F.
+        <pre class="math-block">&bull; Opsi 1 &mdash; Jika Root = Act:
+  - Cabang Act = STRETCH (8T, 0F) &rarr; Entropy = 0 &rarr; langsung berhenti menjadi Daun T.
+  - Cabang Act = DIP (12 data: 4T, 8F; Entropy = 0,918 bits):
+    &rsaquo; Color (YELLOW: 2T, 4F; PURPLE: 2T, 4F) &rarr; Gain = 0,000 bits.
+    &rsaquo; Size  (SMALL: 2T, 4F; LARGE: 2T, 4F)   &rarr; Gain = 0,000 bits.
+    &rsaquo; Age   memecah sempurna: ADULT (4T, 0F &rarr; Ent=0) dan CHILD (0T, 8F &rarr; Ent=0).
+    &rsaquo; Gain(S_DIP, Age) = 0,918 &minus; [(4/12)(0) + (8/12)(0)] = 0,918 bits (Maksimal!).
+    &rsaquo; Sehingga Act = DIP bercabang ke Age: ADULT &rarr; Daun T (4), CHILD &rarr; Daun F (8).
 
-&bull; Ekuivalen jika Root = Age:
-  - Cabang Age = ADULT (8T, 0F) &rarr; Daun T.
-  - Cabang Age = CHILD &rarr; bercabang ke Act: STRETCH &rarr; T, DIP &rarr; F.</pre>
+&bull; Opsi 2 &mdash; Ekuivalen Jika Root = Age:
+  - Cabang Age = ADULT (8T, 0F) &rarr; Daun T (8).
+  - Cabang Age = CHILD (4T, 8F) &rarr; bercabang ke Act: STRETCH &rarr; Daun T (4), DIP &rarr; Daun F (8).</pre>
       </div>
 
       <div class="fb-block">
@@ -562,12 +618,175 @@ table.rubric-table th {
       </div>
     </div>
   </article>
+  </section>
+
+  <!-- PANEL 2: UAS 2023 SHW -->
+  <section class="question-panel" id="panel-2">
+    <article class="question-card">
+      <div class="q-meta">
+        <span class="q-tag">Soal Esai 2 &bull; Penentuan Root Decision Tree</span>
+        <span class="q-tag ref">Sumber: UAS AI 2023.pdf &bull; Kode soal SHW &bull; Soal No. 5</span>
+      </div>
+
+      <div class="q-stem">
+        <h2 class="section-title">Kode soal SHW &mdash; 5. Decision Tree</h2>
+        <p>Diketahui sampel data terkait risiko pengemudi mobil (risk) berdasarkan tiga buah parameter: <em>time</em> (periode waktu sejak memperoleh SIM), <em>gender</em> (jenis kelamin), dan <em>area</em> (area tempat tinggal).</p>
+
+        <p style="font-weight:600; margin-bottom:6px;">Keterangan atribut pada dataset</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Description</th>
+                <th>Values</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>time</td><td>time since obtaining a drivers license in years</td><td>{1-2, 2-7, &gt;7}</td></tr>
+              <tr><td>gender</td><td>gender</td><td>{male, female}</td></tr>
+              <tr><td>area</td><td>residential area</td><td>{urban, rural}</td></tr>
+              <tr><td>risk</td><td>the risk class</td><td>{low, high}</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="font-weight:600; margin-bottom:6px;">Dataset training:</p>
+        <div class="table-wrap" style="max-width:440px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>time</th>
+                <th>gender</th>
+                <th>area</th>
+                <th>risk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>1-2</td><td>m</td><td>urban</td><td>low</td></tr>
+              <tr><td>2</td><td>2-7</td><td>m</td><td>rural</td><td>high</td></tr>
+              <tr><td>3</td><td>&gt;7</td><td>f</td><td>rural</td><td>low</td></tr>
+              <tr><td>4</td><td>1-2</td><td>f</td><td>rural</td><td>high</td></tr>
+              <tr><td>5</td><td>&gt;7</td><td>m</td><td>rural</td><td>high</td></tr>
+              <tr><td>6</td><td>1-2</td><td>m</td><td>rural</td><td>high</td></tr>
+              <tr><td>7</td><td>2-7</td><td>f</td><td>urban</td><td>low</td></tr>
+              <tr><td>8</td><td>2-7</td><td>m</td><td>urban</td><td>low</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Tentukan <strong>root</strong> (hanya root saja/1 atribut teratas) dari Decision Tree yang akan dibangun berdasarkan dataset training di atas. Proses splitting untuk menentukan atribut terbaik menggunakan <strong>Information Gain</strong> dan <strong>Entropy</strong>.</p>
+
+        <div class="formula-box">
+          <p><em>Entropy</em>(<em>t</em>) = &minus;&sum;<sub><em>j</em></sub> <em>p</em>(<em>j</em> | <em>t</em>) log<sub>2</sub> <em>p</em>(<em>j</em> | <em>t</em>)</p>
+          <p><em>GAIN</em><sub>split</sub> = <em>Entropy</em>(<em>p</em>) &minus; ( &sum;<sub><em>i</em>=1..<em>k</em></sub> (<em>n<sub>i</sub></em> / <em>n</em>) <em>Entropy</em>(<em>i</em>) )</p>
+        </div>
+      </div>
+
+      <label class="workspace-label" for="essay-draft-2">Draf Jawaban Esai Mandiri Soal 2 (Entropy Induk, Entropy &amp; GAIN tiap Atribut, &amp; Penentuan Root):</label>
+      <textarea class="essay-input" id="essay-draft-2" placeholder="Tuliskan Entropy(p), Entropy tiap cabang serta GAIN untuk time, gender, dan area, lalu simpulkan atribut root..."></textarea>
+
+      <div class="action-row">
+        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      </div>
+
+      <div class="feedback-box" id="feedback-box-2">
+        <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Pembahasan Rinci (Soal 2)</h2>
+
+        <div class="fb-block">
+          <h3>Langkah 1 &mdash; Entropy Simpul Induk <em>Entropy</em>(<em>p</em>) (n = 8 Data)</h3>
+          <p><strong>Tujuan:</strong> Mengukur derajat ketidakpastian awal kelas target <code>risk &isin; {low, high}</code> sebelum dilakukan pemecahan (<em>splitting</em>). Dari 8 baris dataset training:</p>
+          <ul>
+            <li>Kelas <code>high</code> berjumlah <strong>4 data</strong> (ID: 2, 4, 5, 6) &rarr; <code>p(high) = 4/8 = 0,5</code>.</li>
+            <li>Kelas <code>low</code> berjumlah <strong>4 data</strong> (ID: 1, 3, 7, 8) &rarr; <code>p(low) = 4/8 = 0,5</code>.</li>
+          </ul>
+          <pre class="math-block">Entropy(p) = &minus;(4/8) log2(4/8) &minus; (4/8) log2(4/8)
+           = &minus;0,5(&minus;1) &minus; 0,5(&minus;1)
+           = 0,5 + 0,5 = 1,0000 bits   (ketidakpastian maksimal karena seimbang 50:50)</pre>
+        </div>
+
+        <div class="fb-block">
+          <h3>Langkah 2 &mdash; Perhitungan Entropy Cabang &amp; <em>GAIN</em><sub>split</sub> Tiap Atribut</h3>
+          <p>Untuk setiap atribut kandidat (<code>time</code>, <code>gender</code>, <code>area</code>), kelompokkan ID baris menurut nilai cabangnya, hitung <code>Entropy(i)</code> tiap cabang, hitung rata-rata entropi berbobot <code>&sum; (n<sub>i</sub>/n) Entropy(i)</code>, lalu kurangkan dari <code>Entropy(p) = 1,0000</code>:</p>
+          <pre class="math-block">1. Atribut time (n = 8, terbagi atas 3 cabang):
+   &bull; time = 1-2  [ID 1(low), 4(high), 6(high) &rArr; 2 high, 1 low; n₁ = 3]:
+     Entropy(1-2) = &minus;(2/3)log2(2/3) &minus; (1/3)log2(1/3)
+                  = &minus;(0,6667)(&minus;0,5850) &minus; (0,3333)(&minus;1,5850) = 0,3900 + 0,5283 = 0,9183 bits
+   &bull; time = 2-7  [ID 2(high), 7(low), 8(low)  &rArr; 1 high, 2 low; n₂ = 3]:
+     Entropy(2-7) = &minus;(1/3)log2(1/3) &minus; (2/3)log2(2/3) = 0,9183 bits
+   &bull; time = &gt;7   [ID 3(low), 5(high)          &rArr; 1 high, 1 low; n₃ = 2]:
+     Entropy(&gt;7)  = &minus;(1/2)log2(1/2) &minus; (1/2)log2(1/2) = 1,0000 bits
+
+   Entropy_split(time) = (3/8)(0,918296) + (3/8)(0,918296) + (2/8)(1,000000)
+                       = 0,344361 + 0,344361 + 0,250000 = 0,938722 bits
+   GAIN(time)          = 1,000000 &minus; 0,938722 = 0,061278 &approx; 0,0613 bits
+
+2. Atribut gender (n = 8, terbagi atas 2 cabang):
+   &bull; gender = f  [ID 3(low), 4(high), 7(low)             &rArr; 1 high, 2 low; n₁ = 3]:
+     Entropy(f) = &minus;(1/3)log2(1/3) &minus; (2/3)log2(2/3) = 0,9183 bits
+   &bull; gender = m  [ID 1(low), 2(high), 5(high), 6(high), 8(low) &rArr; 3 high, 2 low; n₂ = 5]:
+     Entropy(m) = &minus;(3/5)log2(3/5) &minus; (2/5)log2(2/5)
+                = &minus;(0,6)(&minus;0,7370) &minus; (0,4)(&minus;1,3219) = 0,4422 + 0,5288 = 0,9710 bits
+
+   Entropy_split(gender) = (3/8)(0,918296) + (5/8)(0,970951)
+                         = 0,344361 + 0,606844 = 0,951205 bits
+   GAIN(gender)          = 1,000000 &minus; 0,951205 = 0,048795 &approx; 0,0488 bits
+
+3. Atribut area (n = 8, terbagi atas 2 cabang):
+   &bull; area = rural [ID 2(high), 3(low), 4(high), 5(high), 6(high) &rArr; 4 high, 1 low; n₁ = 5]:
+     Entropy(rural) = &minus;(4/5)log2(4/5) &minus; (1/5)log2(1/5)
+                    = &minus;(0,8)(&minus;0,3219) &minus; (0,2)(&minus;2,3219) = 0,2575 + 0,4644 = 0,7219 bits
+   &bull; area = urban [ID 1(low), 7(low), 8(low)                      &rArr; 0 high, 3 low; n₂ = 3]:
+     Entropy(urban) = &minus;(0/3)log2(0/3) &minus; (3/3)log2(3/3) = 0,0000 bits  (cabang murni low!)
+
+   Entropy_split(area) = (5/8)(0,721928) + (3/8)(0)
+                       = 0,451205 + 0 = 0,451205 bits
+   GAIN(area)          = 1,000000 &minus; 0,451205 = 0,548795 &approx; 0,5488 bits</pre>
+        </div>
+
+        <div class="fb-block">
+          <h3>Langkah 3 &mdash; Ringkasan Perbandingan &amp; Kesimpulan Pemilihan Root</h3>
+          <table class="rubric-table" style="margin-bottom:10px;">
+            <thead>
+              <tr><th>Atribut Kandidat</th><th>Entropy Anak Berbobot</th><th>Information Gain (<code>GAIN<sub>split</sub></code>)</th><th>Peringkat</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><code>area</code></strong></td><td><code>0,4512 bits</code></td><td><strong><code>0,5488 bits</code></strong></td><td><strong>#1 (Tertinggi &rarr; Root)</strong></td></tr>
+              <tr><td><code>time</code></td><td><code>0,9387 bits</code></td><td><code>0,0613 bits</code></td><td>#2</td></tr>
+              <tr><td><code>gender</code></td><td><code>0,9512 bits</code></td><td><code>0,0488 bits</code></td><td>#3</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Kesimpulan:</strong> Karena atribut <strong><code>area</code></strong> menghasilkan <em>Information Gain</em> terbesar (<strong><code>0,5488 bits</code></strong>) dan langsung memisahkan cabang <code>urban</code> menjadi daun murni <code>low</code> (3 data), maka simpul <strong>root</strong> Decision Tree adalah <strong><code>area</code></strong>.</p>
+          <p style="margin-top:6px;"><em>(Catatan tambahan untuk pemahaman: apabila pohon dilanjutkan ke level 2, cabang <code>area = urban</code> langsung selesai sebagai daun <code>low</code>, sedangkan cabang <code>area = rural</code> menyisakan 5 data dengan 4 <code>high</code> dan 1 <code>low</code> pada ID 3.)</em></p>
+        </div>
+
+        <div class="fb-block">
+          <h3>Rubrik Penilaian Mandiri</h3>
+          <table class="rubric-table">
+            <thead>
+              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Entropy(p)</code> Induk</td><td>20%</td><td>Proporsi 4 <code>high</code> &amp; 4 <code>low</code> menghasilkan <code>1,0000 bit</code>.</td></tr>
+              <tr><td><code>GAIN(time)</code> &amp; <code>GAIN(gender)</code></td><td>35%</td><td>Perhitungan berbobot tepat: <code>GAIN(time) &approx; 0,0613</code> dan <code>GAIN(gender) &approx; 0,0488</code>.</td></tr>
+              <tr><td><code>GAIN(area)</code> &amp; Simpulan Root</td><td>45%</td><td>Menghitung <code>Entropy(urban)=0</code>, <code>GAIN(area) &approx; 0,5488</code>, dan menyimpulkan <strong><code>area</code></strong> sebagai <em>root</em>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+  </section>
 </div>
 
 <script>
-const STORAGE_DRAFT_KEY = "k11-decision-tree-essay-draft";
+const STORAGE_DRAFT_KEYS = {
+  1: "k11-decision-tree-essay-draft",
+  2: "k11-decision-tree-uas2023-draft"
+};
 const STORAGE_THEME_KEY = "k11-decision-tree-soal-theme";
-let keyVisible = false;
+let activeTab = 1;
+const keyVisible = { 1: false, 2: false };
 
 function initTheme() {
   const saved = localStorage.getItem(STORAGE_THEME_KEY);
@@ -590,62 +809,76 @@ function toggleTheme() {
   }
 }
 
+function switchTab(idx) {
+  activeTab = idx;
+  document.getElementById("tab-q1").classList.toggle("active", idx === 1);
+  document.getElementById("tab-q2").classList.toggle("active", idx === 2);
+  document.getElementById("panel-1").classList.toggle("active", idx === 1);
+  document.getElementById("panel-2").classList.toggle("active", idx === 2);
+  updateStatus();
+}
+
 function updateStatus() {
-  const draft = document.getElementById("essay-draft").value.trim();
+  const draft = document.getElementById(`essay-draft-${activeTab}`).value.trim();
   const pill = document.getElementById("status-pill");
   const hint = document.getElementById("status-hint");
 
   pill.classList.remove("saved", "opened");
-  if (keyVisible) {
-    pill.textContent = "Status: Kunci Dibuka";
+  if (keyVisible[activeTab]) {
+    pill.textContent = `Soal ${activeTab}: Kunci Dibuka`;
     pill.classList.add("opened");
-    hint.textContent = "Bandingkan perhitungan Gain dan struktur pohon ID3 Anda dengan kunci terverifikasi.";
+    hint.textContent = "Bandingkan perhitungan Gain Anda dengan kunci terverifikasi.";
   } else if (draft.length > 0) {
-    pill.textContent = "Status: Draf Tersimpan";
+    pill.textContent = `Soal ${activeTab}: Draf Tersimpan`;
     pill.classList.add("saved");
     hint.textContent = "Draf jawaban tersimpan otomatis di browser. Buka kunci jika sudah siap.";
   } else {
-    pill.textContent = "Status: Belum Dijawab";
-    hint.textContent = "Hitung Entropy, Information Gain tiap atribut, dan gambarkan pohon keputusan ID3.";
+    pill.textContent = `Soal ${activeTab}: Belum Dijawab`;
+    hint.textContent = activeTab === 1
+      ? "Hitung Entropy, Information Gain tiap atribut, dan gambarkan pohon keputusan ID3."
+      : "Hitung Entropy(p) serta GAIN untuk time, gender, dan area guna menentukan root.";
   }
 }
 
-function toggleAnswerKey() {
-  keyVisible = !keyVisible;
-  const box = document.getElementById("feedback-box");
-  const btn = document.getElementById("toggle-key-btn");
-  box.classList.toggle("visible", keyVisible);
-  btn.textContent = keyVisible
+function toggleAnswerKey(idx) {
+  keyVisible[idx] = !keyVisible[idx];
+  const box = document.getElementById(`feedback-box-${idx}`);
+  const btn = document.getElementById(`toggle-key-btn-${idx}`);
+  box.classList.toggle("visible", keyVisible[idx]);
+  btn.textContent = keyVisible[idx]
     ? "Sembunyikan Kunci & Rubrik Pembahasan"
     : "Tampilkan Kunci & Rubrik Pembahasan";
-  updateStatus();
+  if (idx === activeTab) updateStatus();
 }
 
-function resetEssay() {
-  document.getElementById("essay-draft").value = "";
-  localStorage.removeItem(STORAGE_DRAFT_KEY);
-  if (keyVisible) {
-    toggleAnswerKey();
+function resetCurrentEssay() {
+  const idx = activeTab;
+  document.getElementById(`essay-draft-${idx}`).value = "";
+  localStorage.removeItem(STORAGE_DRAFT_KEYS[idx]);
+  if (keyVisible[idx]) {
+    toggleAnswerKey(idx);
   } else {
     updateStatus();
   }
 }
 
-function initEssay() {
-  const textarea = document.getElementById("essay-draft");
-  const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEY);
-  if (savedDraft) {
-    textarea.value = savedDraft;
-  }
-  textarea.addEventListener("input", () => {
-    localStorage.setItem(STORAGE_DRAFT_KEY, textarea.value);
-    updateStatus();
+function initEssays() {
+  [1, 2].forEach((idx) => {
+    const textarea = document.getElementById(`essay-draft-${idx}`);
+    const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEYS[idx]);
+    if (savedDraft) {
+      textarea.value = savedDraft;
+    }
+    textarea.addEventListener("input", () => {
+      localStorage.setItem(STORAGE_DRAFT_KEYS[idx], textarea.value);
+      if (idx === activeTab) updateStatus();
+    });
   });
   updateStatus();
 }
 
 initTheme();
-initEssay();
+initEssays();
 </script>
 </body>
 </html>

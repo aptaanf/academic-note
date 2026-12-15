@@ -905,9 +905,9 @@ mindmap
 - [[Sistem Operasi#📚 Bab 5: Manajemen Proses - Penjadwalan CPU (CPU Scheduling)|Bab 5: Manajemen Proses - Penjadwalan CPU (CPU Scheduling)]]
 - [[Sistem Operasi#📚 Bab 6: Manajemen Proses - Penjadwalan Proses (Process & Advanced Scheduling)|Bab 6: Manajemen Proses - Penjadwalan Proses (Process & Advanced Scheduling)]]
 - [[Sistem Operasi#📚 Bab 7: Sinkronisasi Proses – Synchronization Tools dan Deadlock (Process Synchronization & Deadlocks)|Bab 7: Sinkronisasi Proses – Synchronization Tools dan Deadlock (Process Synchronization & Deadlocks)]]
-- [[KDJK#📚 Pertemuan 1: Pengantar Layanan & Jaringan Komunikasi (Communication Services and Networks)|Catatan Jaringan Komputer KDJK]]
+- [[Sesi UTS_KDJK#📚 Pertemuan 1: Pengantar Layanan & Jaringan Komunikasi (Communication Services and Networks)|Catatan Jaringan Komputer KDJK]]
 - [[AI#📚 Kuliah 1: Pengenalan Kecerdasan Buatan (Artificial Intelligence)|Catatan Kecerdasan Buatan]]
-- [[Analgor|Catatan Analisis Algoritme]]
+- [[Sesi UTS_Analgor|Catatan Analisis Algoritme]]
 
 ---
 
@@ -1982,9 +1982,9 @@ mindmap
 - [[#📚 Bab 5: Manajemen Proses - Penjadwalan CPU (CPU Scheduling)|Bab 5: Manajemen Proses - Penjadwalan CPU (CPU Scheduling)]]
 - [[#📚 Bab 6: Manajemen Proses - Penjadwalan Proses (Process & Advanced Scheduling)|Bab 6: Manajemen Proses - Penjadwalan Proses (Process & Advanced Scheduling)]]
 - [[#📚 Bab 7: Sinkronisasi Proses – Synchronization Tools dan Deadlock (Process Synchronization & Deadlocks)|Bab 7: Sinkronisasi Proses – Synchronization Tools dan Deadlock (Process Synchronization & Deadlocks)]]
-- [[KDJK|Catatan Komunikasi Data dan Jaringan Komputer]]
+- [[Sesi UTS_KDJK|Catatan Komunikasi Data dan Jaringan Komputer]]
 - [[AI|Catatan Kecerdasan Buatan]]
-- [[Analgor|Catatan Analisis Algoritme]]
+- [[Sesi UTS_Analgor|Catatan Analisis Algoritme]]
 
 ---
 
@@ -2923,9 +2923,9 @@ mindmap
 - [[#📚 Bab 5: Manajemen Proses - Penjadwalan CPU (CPU Scheduling)|Bab 5: Manajemen Proses - Penjadwalan CPU (CPU Scheduling)]]
 - [[#📚 Bab 6: Manajemen Proses - Penjadwalan Proses (Process & Advanced Scheduling)|Bab 6: Manajemen Proses - Penjadwalan Proses (Process & Advanced Scheduling)]]
 - [[#📚 Bab 7: Sinkronisasi Proses – Synchronization Tools dan Deadlock (Process Synchronization & Deadlocks)|Bab 7: Sinkronisasi Proses – Synchronization Tools dan Deadlock (Process Synchronization & Deadlocks)]]
-- [[KDJK|Catatan Komunikasi Data dan Jaringan Komputer]]
+- [[Sesi UTS_KDJK|Catatan Komunikasi Data dan Jaringan Komputer]]
 - [[AI|Catatan Kecerdasan Buatan]]
-- [[Analgor|Catatan Analisis Algoritme]]
+- [[Sesi UTS_Analgor|Catatan Analisis Algoritme]]
 
 ---
 
@@ -3703,9 +3703,9 @@ mindmap
 - [[#📚 Bab 5: Manajemen Proses - Penjadwalan CPU (CPU Scheduling)|Bab 5: Manajemen Proses - Penjadwalan CPU (CPU Scheduling)]]
 - [[#📚 Bab 6: Manajemen Proses - Penjadwalan Proses (Process & Advanced Scheduling)|Bab 6: Manajemen Proses - Penjadwalan Proses (Process & Advanced Scheduling)]]
 - [[#📚 Bab 7: Sinkronisasi Proses – Synchronization Tools dan Deadlock (Process Synchronization & Deadlocks)|Bab 7: Sinkronisasi Proses – Synchronization Tools dan Deadlock (Process Synchronization & Deadlocks)]]
-- [[KDJK|Catatan Komunikasi Data dan Jaringan Komputer]]
+- [[Sesi UTS_KDJK|Catatan Komunikasi Data dan Jaringan Komputer]]
 - [[AI|Catatan Kecerdasan Buatan]]
-- [[Analgor|Catatan Analisis Algoritme]]
+- [[Sesi UTS_Analgor|Catatan Analisis Algoritme]]
 
 ---
 
@@ -4199,9 +4199,9 @@ mindmap
 - [[#📚 Bab 4: Thread dan Konkurensi (Threads & Concurrency)|Bab 4: Thread dan Konkurensi (Threads & Concurrency)]]
 - [[#📚 Bab 6: Manajemen Proses - Penjadwalan Proses (Process & Advanced Scheduling)|Bab 6: Manajemen Proses - Penjadwalan Proses (Process & Advanced Scheduling)]]
 - [[#📚 Bab 7: Sinkronisasi Proses – Synchronization Tools dan Deadlock (Process Synchronization & Deadlocks)|Bab 7: Sinkronisasi Proses – Synchronization Tools dan Deadlock (Process Synchronization & Deadlocks)]]
-- [[KDJK|Catatan Komunikasi Data dan Jaringan Komputer]]
+- [[Sesi UTS_KDJK|Catatan Komunikasi Data dan Jaringan Komputer]]
 - [[AI|Catatan Kecerdasan Buatan]]
-- [[Analgor|Catatan Analisis Algoritme]]
+- [[Sesi UTS_Analgor|Catatan Analisis Algoritme]]
 
 ---
 
@@ -4731,9 +4731,9 @@ mindmap
 - [[#📚 Bab 3: Manajemen Proses (Processes)|Bab 3: Manajemen Proses (Processes)]]
 - [[#📚 Bab 4: Thread dan Konkurensi (Threads & Concurrency)|Bab 4: Thread dan Konkurensi (Threads & Concurrency)]]
 - [[#📚 Bab 5: Manajemen Proses - Penjadwalan CPU (CPU Scheduling)|Bab 5: Manajemen Proses - Penjadwalan CPU (CPU Scheduling)]]
-- [[KDJK|Catatan Komunikasi Data dan Jaringan Komputer]]
+- [[Sesi UTS_KDJK|Catatan Komunikasi Data dan Jaringan Komputer]]
 - [[AI|Catatan Kecerdasan Buatan]]
-- [[Analgor|Catatan Analisis Algoritme]]
+- [[Sesi UTS_Analgor|Catatan Analisis Algoritme]]
 
 ---
 
@@ -5934,6 +5934,6 @@ mindmap
 - [[#📚 Bab 4: Thread dan Konkurensi (Threads & Concurrency)|Bab 4: Thread dan Konkurensi (Threads & Concurrency)]]
 - [[#📚 Bab 5: Manajemen Proses - Penjadwalan CPU (CPU Scheduling)|Bab 5: Manajemen Proses - Penjadwalan CPU (CPU Scheduling)]]
 - [[#📚 Bab 6: Manajemen Proses - Penjadwalan Proses (Process & Advanced Scheduling)|Bab 6: Manajemen Proses - Penjadwalan Proses (Process & Advanced Scheduling)]]
-- [[KDJK|Catatan Komunikasi Data dan Jaringan Komputer]]
+- [[Sesi UTS_KDJK|Catatan Komunikasi Data dan Jaringan Komputer]]
 - [[AI|Catatan Kecerdasan Buatan]]
-- [[Analgor|Catatan Analisis Algoritme]]
+- [[Sesi UTS_Analgor|Catatan Analisis Algoritme]]
