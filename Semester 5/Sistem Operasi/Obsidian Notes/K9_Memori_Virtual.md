@@ -326,7 +326,7 @@ $$\text{Ukuran Blok Buddy} = 2^{\lceil \log_2 r \rceil}$$
 ![[K9_Memori_Virtual_Soal.html]]
 
 > [!tip] Buka di Browser
-> [Buka latihan soal evaluasi bab](K9_Memori_Virtual_Soal.html).
+> [Buka latihan soal evaluasi bab](../Soal/K9_Memori_Virtual_Soal.html).
 
 > [!navigasi] Navigasi Subbab
 > [[#5. Alokasi Memori Kernel: Buddy System dan Slab Allocator|Sebelumnya ke Alokasi Memori Kernel: Buddy System dan Slab Allocator]] · [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] · [[#Peta Konsep Holistik|Selanjutnya ke Peta Konsep Holistik]]

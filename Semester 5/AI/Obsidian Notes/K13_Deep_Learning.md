@@ -231,13 +231,13 @@ Selain ketiga cabang tersebut, katalog arsitektur *Neural Network* modern (*Asim
 
 > [!info] Bank Soal Esai Interaktif (Arsip UAS AI 2021 &amp; UAS AI 2023)
 > Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **2 soal esai** salinan langsung (*copy-paste* persis) dari arsip soal UAS:
-> 1. **Soal 1 (UAS 2021):** Perbedaan Neural Network dan Deep Learning ([`UAS AI 2021.pdf`](Soal/UAS%20AI%202021.pdf), bagian **Neural Network dan Deep Learning** Soal No. 2).
-> 2. **Soal 2 (UAS 2023):** Soal gabungan *Neural Network &amp; Deep Learning* — khususnya poin **c** (*underfitting &amp; overfitting*) dan poin **d** (*perbedaan Machine Learning &amp; Deep Learning* beserta ilustrasi), serta poin **a&ndash;b** Perceptron ([`UAS AI 2023.pdf`](Soal/UAS%20AI%202023.pdf), **Kode soal KPR** Soal No. 4).
+> 1. **Soal 1 (UAS 2021):** Perbedaan Neural Network dan Deep Learning ([`UAS AI 2021.pdf`](../Soal/UAS%20AI%202021.pdf), bagian **Neural Network dan Deep Learning** Soal No. 2).
+> 2. **Soal 2 (UAS 2023):** Soal gabungan *Neural Network &amp; Deep Learning* — khususnya poin **c** (*underfitting &amp; overfitting*) dan poin **d** (*perbedaan Machine Learning &amp; Deep Learning* beserta ilustrasi), serta poin **a&ndash;b** Perceptron ([`UAS AI 2023.pdf`](../Soal/UAS%20AI%202023.pdf), **Kode soal KPR** Soal No. 4).
 
 ![[K13_Deep_Learning_Soal.html]]
 
 > [!tip] Buka di Browser
-> Untuk tampilan layar penuh, buka berkas [`K13_Deep_Learning_Soal.html`](K13_Deep_Learning_Soal.html).
+> Untuk tampilan layar penuh, buka berkas [`K13_Deep_Learning_Soal.html`](../Soal/K13_Deep_Learning_Soal.html).
 
 > [!navigasi] Navigasi Subbab
 > [[#4. Taksonomi Teknik, Aplikasi, & Ekosistem Deep Learning|Sebelumnya: 4. Taksonomi, Aplikasi, & Framework]] | [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] | [[#Peta Konsep Holistik|Selanjutnya: Peta Konsep Holistik]]

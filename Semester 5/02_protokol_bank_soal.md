@@ -6,8 +6,8 @@ Buat satu berkas HTML interaktif per bab. Salin persis **semua soal yang relevan
 
 ## 1. Lokasi, Penamaan, dan Integrasi ke Catatan
 
-- Simpan berkas HTML di folder `[Nama Mata Kuliah]/Soal/` dalam vault Semester 5. Buat folder `Soal/` bila belum tersedia.
-- Gunakan nama `[Kode_Pertemuan]_[Nama_Bab]_Soal.html` yang selaras dengan nama catatan `[Kode_Pertemuan]_[Nama_Bab].md`. Contoh pasangan berkasnya adalah `AI/Materi/K10_Bayesian_Network.md` dan `AI/Soal/K10_Bayesian_Network_Soal.html`.
+- Simpan berkas HTML di folder `[Nama Mata Kuliah]/Soal/` dalam folder semester aktif (mis. `Semester 5`, `Semester 6`, dst.). Buat folder `Soal/` bila belum tersedia.
+- Gunakan nama `[Kode_Pertemuan]_[Nama_Bab]_Soal.html` yang selaras dengan nama catatan `[Kode_Pertemuan]_[Nama_Bab].md` di `[Nama Mata Kuliah]/Obsidian Notes/`. Contoh pasangan berkasnya adalah `AI/Obsidian Notes/K10_Bayesian_Network.md` dan `AI/Soal/K10_Bayesian_Network_Soal.html`, sehingga tautan relatif dari catatan ke bank soal selalu `../Soal/[Kode_Pertemuan]_[Nama_Bab]_Soal.html`.
 - Tempatkan bagian `Latihan Soal Evaluasi Bab` setelah pembahasan materi dan sebelum `Peta Konsep Holistik`. Ringkas sumber dan jenis soal yang tersedia, lalu sematkan dan tautkan berkas HTML untuk dibuka di browser.
 
 ```markdown

@@ -390,15 +390,15 @@ $$\hat{P}(w_i \mid c) = \frac{\text{count}(w_i, c) + \alpha}{N_c + \alpha \lvert
 
 > [!info] Bank Soal Esai Interaktif (Arsip UAS AI 2021, 2023, &amp; 2025)
 > Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **4 soal esai** salinan langsung dari naskah UAS:
-> 1. **Soal 1 (UAS 2021):** Probabilitas bersyarat &amp; Teorema Bayes pada tabel pengujian ELISA HIV ([`UAS AI 2021.pdf`](Soal/UAS%20AI%202021.pdf), bagian **NAÏVE BAYES** Soal No. 2).
+> 1. **Soal 1 (UAS 2021):** Probabilitas bersyarat &amp; Teorema Bayes pada tabel pengujian ELISA HIV ([`UAS AI 2021.pdf`](../Soal/UAS%20AI%202021.pdf), bagian **NAÏVE BAYES** Soal No. 2).
 > 2. **Soal 2 (UAS 2025):** Klasifikasi pertumbuhan tanaman jagung dengan **Naive Bayes &amp; Laplace Smoothing ($\alpha = 1$)** (*SOAL UAS YHY*, Soal No. 1), lengkap dengan tabel *likelihood* terverifikasi dan kalkulator posterior interaktif.
-> 3. **Soal 3 (UAS 2023):** Klasifikasi tabel biner ($a, b, c \to K$) dengan **Naive Bayes Classifier** untuk $P(K=1 \mid a=1 \land b=1 \land c=0)$ dan $P(K=0 \mid a=1 \land b=1)$ ([`UAS AI 2023.pdf`](Soal/UAS%20AI%202023.pdf), **Kode soal YHY** Soal No. 2).
-> 4. **Soal 4 (UAS 2021):** Pembuktian formal **independensi bersyarat (*conditional independence*)** dari $P(XY \mid Z) = P(X \mid Z)P(Y \mid Z)$ menjadi $P(X \mid Y, Z) = P(X \mid Z)$ ([`UAS AI 2021.pdf`](Soal/UAS%20AI%202021.pdf), bagian **NAÏVE BAYES** Soal No. 1).
+> 3. **Soal 3 (UAS 2023):** Klasifikasi tabel biner ($a, b, c \to K$) dengan **Naive Bayes Classifier** untuk $P(K=1 \mid a=1 \land b=1 \land c=0)$ dan $P(K=0 \mid a=1 \land b=1)$ ([`UAS AI 2023.pdf`](../Soal/UAS%20AI%202023.pdf), **Kode soal YHY** Soal No. 2).
+> 4. **Soal 4 (UAS 2021):** Pembuktian formal **independensi bersyarat (*conditional independence*)** dari $P(XY \mid Z) = P(X \mid Z)P(Y \mid Z)$ menjadi $P(X \mid Y, Z) = P(X \mid Z)$ ([`UAS AI 2021.pdf`](../Soal/UAS%20AI%202021.pdf), bagian **NAÏVE BAYES** Soal No. 1).
 
 ![[K9_Naive_Bayes_Soal.html]]
 
 > [!tip] Buka di Browser
-> Untuk tampilan layar penuh, buka berkas [`K9_Naive_Bayes_Soal.html`](Soal/K9_Naive_Bayes_Soal.html).
+> Untuk tampilan layar penuh, buka berkas [`K9_Naive_Bayes_Soal.html`](../Soal/K9_Naive_Bayes_Soal.html).
 
 > [!navigasi] Navigasi Subbab
 > [[#4. Studi Kasus 2: Klasifikasi Teks (Spam Filtering) & Laplace Smoothing|Sebelumnya: 4. Spam Filtering & Laplace Smoothing]] | [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] | [[#Peta Konsep Holistik|Selanjutnya: Peta Konsep Holistik]]

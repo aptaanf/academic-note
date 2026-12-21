@@ -298,7 +298,7 @@ $$TCO_{\text{outsourcing}} = C_{\text{contract}} + \sum_{k=1}^{6} H_k, \qquad \%
 ![[K12_Membangun_Sistem_Informasi_Soal.html]]
 
 > [!tip] Buka di Browser
-> Untuk tampilan layar penuh, buka berkas [`K12_Membangun_Sistem_Informasi_Soal.html`](Soal/K12_Membangun_Sistem_Informasi_Soal.html).
+> Untuk tampilan layar penuh, buka berkas [`K12_Membangun_Sistem_Informasi_Soal.html`](../Soal/K12_Membangun_Sistem_Informasi_Soal.html).
 
 > [!navigasi] Navigasi Subbab
 > [[#5. Pendekatan Modern Era Digital: RAD, DevOps, Low-Code, & Mobile|Sebelumnya: 5. Pendekatan Modern Era Digital]] | [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] | [[#Peta Konsep Holistik|Selanjutnya: Peta Konsep Holistik]]

@@ -265,13 +265,13 @@ Salah satu aplikasi klasik MLP adalah prediksi risiko penyakit jantung menggunak
 
 > [!info] Bank Soal Esai Interaktif (Arsip UAS AI 2021 &amp; UAS AI 2023)
 > Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **2 soal esai** salinan langsung (*copy-paste* persis) dari arsip soal UAS:
-> 1. **Soal 1 (UAS 2021):** Ide dasar algoritme &amp; penggambaran arsitektur Neural Network ([`UAS AI 2021.pdf`](Soal/UAS%20AI%202021.pdf), bagian **Neural Network dan Deep Learning** Soal No. 1).
-> 2. **Soal 2 (UAS 2023):** Klasifikasi tabel boolean $y = \neg x_1 \cup x_2$ dengan **Perceptron** &amp; penentuan bobot $\mathbf{w}$, *underfitting/overfitting*, serta perbedaan ML vs DL ([`UAS AI 2023.pdf`](Soal/UAS%20AI%202023.pdf), **Kode soal KPR** Soal No. 4).
+> 1. **Soal 1 (UAS 2021):** Ide dasar algoritme &amp; penggambaran arsitektur Neural Network ([`UAS AI 2021.pdf`](../Soal/UAS%20AI%202021.pdf), bagian **Neural Network dan Deep Learning** Soal No. 1).
+> 2. **Soal 2 (UAS 2023):** Klasifikasi tabel boolean $y = \neg x_1 \cup x_2$ dengan **Perceptron** &amp; penentuan bobot $\mathbf{w}$, *underfitting/overfitting*, serta perbedaan ML vs DL ([`UAS AI 2023.pdf`](../Soal/UAS%20AI%202023.pdf), **Kode soal KPR** Soal No. 4).
 
 ![[K12_Neural_Network_Soal.html]]
 
 > [!tip] Buka di Browser
-> Untuk tampilan layar penuh, buka berkas [`K12_Neural_Network_Soal.html`](K12_Neural_Network_Soal.html).
+> Untuk tampilan layar penuh, buka berkas [`K12_Neural_Network_Soal.html`](../Soal/K12_Neural_Network_Soal.html).
 
 > [!navigasi] Navigasi Subbab
 > [[#4. Perspektif Decision Boundary & Studi Kasus Klasifikasi|Sebelumnya: 4. Decision Boundary & Studi Kasus]] | [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] | [[#Peta Konsep Holistik|Selanjutnya: Peta Konsep Holistik]]

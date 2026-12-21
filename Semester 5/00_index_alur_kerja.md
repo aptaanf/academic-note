@@ -25,7 +25,7 @@ Jika pengguna menginstruksikan pembuatan catatan lengkap, dokumen Markdown dan b
 
 ```text
 [Nama Mata Kuliah]/
-├── Materi/
+├── Obsidian Notes/
 │   └── [Kode_Pertemuan]_[Nama_Bab].md
 │       ├── YAML Frontmatter Metadata               (Mengacu pada Protokol 01)
 │       ├── # [Judul Bab / Modul Kuliah]
@@ -37,8 +37,10 @@ Jika pengguna menginstruksikan pembuatan catatan lengkap, dokumen Markdown dan b
 │       │   └── Diagram Mermaid terstruktur
 │       ├── ##  Latihan Soal Evaluasi Bab         (Mengacu pada Protokol 02 - Embed & Tautan ke HTML Soal)
 │       └── ##  Peta Konsep Holistik              (Mengacu pada Protokol 03)
+├── Materi/
+│   └── [Slide / PDF / PPTX sumber kuliah]
 └── Soal/
-    └── [Kode_Pertemuan]_[Nama_Bab]_Soal.html       (Bank soal HTML interaktif berisi salinan soal UAS yang relevan)
+    └── [Kode_Pertemuan]_[Nama_Bab]_Soal.html       (Bank soal HTML interaktif tema Obsidian Atom + KaTeX lokal)
 ```
 
 ---

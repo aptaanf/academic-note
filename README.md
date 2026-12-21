@@ -6,10 +6,15 @@ Kumpulan catatan perkuliahan lintas semester berbasis **Obsidian (Markdown)** le
 
 ## Struktur Repositori
 
+Setiap folder mata kuliah dipisahkan rapi menjadi:
+- **`Obsidian Notes/`** — catatan Markdown Obsidian (`.md`)
+- **`Materi/`** — slide & modul sumber kuliah (PDF/PPTX)
+- **`Soal/`** — bank soal interaktif HTML (`*_Soal.html`) & arsip UAS
+
 ```text
 academic-note/
-├── Semester 4/          # Catatan persiapan UAS Semester 4
-├── Semester 5/          # Catatan inti, cheatsheet, protokol, & 24 bank soal HTML
+├── Semester 4/          # Catatan persiapan UAS Semester 4 (masing-masing di Obsidian Notes/)
+├── Semester 5/          # Catatan inti (Obsidian Notes/), cheatsheet, protokol, & 24 bank soal HTML
 ├── .gitignore           # Mengecualikan .obsidian/, cache lokal, & folder non-akademik
 └── README.md
 ```

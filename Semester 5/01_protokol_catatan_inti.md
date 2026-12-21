@@ -15,9 +15,9 @@ Modul protokol ini mengatur peran agen, konfigurasi jalur penyimpanan, format me
 ---
 
 ## 2. Konfigurasi Jalur & Target Direktori
-- **Direktori Output Catatan:**  
-  `C:\Users\adiap\Documents\Obsidian Vault\Semester 5\[Nama Mata Kuliah]\Materi\`  
-  *(Sesuaikan folder mata kuliah, contoh: `Sistem Operasi`, `Analgor`, `KDJK`, `AI`, `Sistem Informasi`).*
+- **Direktori Output Catatan (Wajib untuk Semua Mata Kuliah & Semester Berikutnya):**  
+  `C:\Users\adiap\Documents\Obsidian Vault\Semester [X]\[Nama Mata Kuliah]\Obsidian Notes\`  
+  *(Contoh: `Semester 5\Analgor\Obsidian Notes\`, `Semester 6\[Matkul]\Obsidian Notes\`. Seluruh catatan Markdown Obsidian `.md` **wajib** ditempatkan di subfolder `Obsidian Notes\` pada masing-masing mata kuliah — buat folder tersebut bila belum ada. Folder `Materi\` dikhususkan untuk slide PDF/PPTX sumber kuliah.)*
 - **Direktori Rujukan & Output HTML Soal:**  
   `C:\Users\adiap\Documents\Obsidian Vault\Semester 5\[Nama Mata Kuliah]\Soal\`  
   *(Berisi arsip bank soal mata kuliah dan berkas `[Kode_Pertemuan]_[Nama_Bab]_Soal.html` yang dihasilkan sesuai Protokol 02.)*

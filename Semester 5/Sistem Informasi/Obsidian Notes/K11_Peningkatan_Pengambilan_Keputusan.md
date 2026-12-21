@@ -262,12 +262,12 @@ Pada skenario karir di **Western Well Health** untuk posisi **Entry-Level Data A
 ## Latihan Soal Evaluasi Bab
 
 > [!info] Bank Soal Interaktif Terpisah
-> Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **salinan langsung 46 soal K11** (tanpa variasi) dari arsip di folder `Soal/` mata kuliah Sistem Informasi: **25 soal** dari [`Kuis 4 SI - K10, K11, & K12.pdf`](Soal/Kuis%204%20SI%20-%20K10,%20K11,%20&%20K12.pdf) dan **21 soal K11 relevan** dari [`Kuis 5 SI - K11 & K12.pdf`](Soal/Kuis%205%20SI%20-%20K11%20&%20K12.pdf).
+> Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **salinan langsung 46 soal K11** (tanpa variasi) dari arsip di folder `Soal/` mata kuliah Sistem Informasi: **25 soal** dari [`Kuis 4 SI - K10, K11, & K12.pdf`](../Soal/Kuis%204%20SI%20-%20K10,%20K11,%20&%20K12.pdf) dan **21 soal K11 relevan** dari [`Kuis 5 SI - K11 & K12.pdf`](../Soal/Kuis%205%20SI%20-%20K11%20&%20K12.pdf).
 
 ![[K11_Peningkatan_Pengambilan_Keputusan_Soal.html]]
 
 > [!tip] Buka di Browser
-> Untuk tampilan layar penuh, buka berkas [`K11_Peningkatan_Pengambilan_Keputusan_Soal.html`](Soal/K11_Peningkatan_Pengambilan_Keputusan_Soal.html).
+> Untuk tampilan layar penuh, buka berkas [`K11_Peningkatan_Pengambilan_Keputusan_Soal.html`](../Soal/K11_Peningkatan_Pengambilan_Keputusan_Soal.html).
 
 > [!navigasi] Navigasi Subbab
 > [[#5. Bagaimana SIM Membantu Pengembangan Karir|Sebelumnya: 5. Bagaimana SIM Membantu Karir]] | [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] | [[#Peta Konsep Holistik|Selanjutnya: Peta Konsep Holistik]]

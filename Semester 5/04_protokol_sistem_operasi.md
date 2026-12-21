@@ -9,7 +9,7 @@ Modul protokol ini mengatur spesialisasi dan penyesuaian atas Protokol 01–03 k
 - **Berlaku Otomatis:** Setiap kali pengguna meminta pembuatan, ringkasan, atau pembaruan catatan maupun bank soal HTML untuk mata kuliah **Sistem Operasi**, agen **wajib** menerapkan protokol ini di atas Protokol 01, 02, dan 03.
 - **Sifat Pengesampingan (*Override*):** Untuk mata kuliah Sistem Operasi, aturan pemadatan dan format ringkas-presisi pada dokumen ini mengesampingkan instruksi uraian panjang pada Protokol 01, aturan soal fallback tunggal pada Protokol 02, serta cakupan cabang bebas pada Protokol 03. Mata kuliah lain tetap mengikuti Protokol 01–03 standar.
 - **Konfigurasi Jalur & Penamaan:**
-  - **Direktori Catatan:** `C:\Users\adiap\Documents\Obsidian Vault\Semester 5\Sistem Operasi\Materi\`
+  - **Direktori Catatan:** `C:\Users\adiap\Documents\Obsidian Vault\Semester 5\Sistem Operasi\Obsidian Notes\`
   - **Direktori HTML Soal:** `C:\Users\adiap\Documents\Obsidian Vault\Semester 5\Sistem Operasi\Soal\`
   - **Direktori Attachment:** `C:\Users\adiap\Documents\Obsidian Vault\Semester 5\attachments\`
   - **Konvensi Nama Berkas (UAS K8–K14):**

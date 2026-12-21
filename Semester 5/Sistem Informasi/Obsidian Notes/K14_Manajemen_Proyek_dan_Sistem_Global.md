@@ -444,7 +444,7 @@ Dari sisi rekayasa teknis, pembangunan sistem global menghadapi empat isu krusia
 > [!question]+ Bank Soal Interaktif & Evaluasi K14 (Manajemen Proyek & Sistem Global)
 > **Sumber Soal:** Standar Evaluasi Bab (Arsip Folder Soal Belum Tersedia — mencakup 4 soal konsep & terminologi, 4 soal hitungan/tracing *Scoring Model*, *NPV/Payback*, *PERT Critical Path*, dan *Global Strategy Configuration*, serta 2 soal studi kasus desain esai lengkap dengan rubrik).
 >
-> 👉 **[Buka Bank Soal Interaktif K14 (HTML)](Soal/K14_Manajemen_Proyek_dan_Sistem_Global_Soal.html)**
+> 👉 **[Buka Bank Soal Interaktif K14 (HTML)](../Soal/K14_Manajemen_Proyek_dan_Sistem_Global_Soal.html)**
 
 ![[K14_Manajemen_Proyek_dan_Sistem_Global_Soal.html]]
 

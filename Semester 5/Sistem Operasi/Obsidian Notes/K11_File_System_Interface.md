@@ -204,7 +204,7 @@ $$\text{Digit Oktal per Kelas} = 4 \cdot b_r + 2 \cdot b_w + 1 \cdot b_x \qquad 
 ![[K11_File_System_Interface_Soal.html]]
 
 > [!tip] Buka di Browser
-> [Buka latihan soal evaluasi bab](K11_File_System_Interface_Soal.html).
+> [Buka latihan soal evaluasi bab](../Soal/K11_File_System_Interface_Soal.html).
 
 > [!navigasi] Navigasi Subbab
 > [[#4. File Locking, Consistency Semantics, dan Proteksi UNIX|Sebelumnya ke File Locking, Consistency Semantics, dan Proteksi UNIX]] · [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] · [[#Peta Konsep Holistik|Selanjutnya ke Peta Konsep Holistik]]

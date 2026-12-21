@@ -319,14 +319,14 @@ Sekarang ditambahkan variabel induk bersama **Cloudy ($C$)** dengan asumsi bahwa
 
 > [!info] Bank Soal Esai Interaktif (Arsip UAS AI 2021 &amp; UAS AI 2023)
 > Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **3 soal esai** salinan langsung (*copy-paste* persis) dari arsip soal UAS:
-> 1. **Soal 1 (UAS 2021):** Inferensi probabilistik pada jaringan *Exercise–Diet–Heart Disease–Chest Pain* ([`UAS AI 2021.pdf`](Soal/UAS%20AI%202021.pdf), bagian **BAYESIAN NETWORK** Soal No. 4).
-> 2. **Soal 2 (UAS 2023 KPR):** Perhitungan $P(A \mid B)$ dan $P(B \mid D)$ pada graf 4 simpul $A \to B, A \to C \to D$ ([`UAS AI 2023.pdf`](Soal/UAS%20AI%202023.pdf), **Kode soal KPR**).
-> 3. **Soal 3 (UAS 2023 YHY):** Analisis *conditional independence* (*d-separation*) pada graf 7 simpul $A\text{–}G$ ([`UAS AI 2023.pdf`](Soal/UAS%20AI%202023.pdf), **Kode soal YHY** Soal No. 3).
+> 1. **Soal 1 (UAS 2021):** Inferensi probabilistik pada jaringan *Exercise–Diet–Heart Disease–Chest Pain* ([`UAS AI 2021.pdf`](../Soal/UAS%20AI%202021.pdf), bagian **BAYESIAN NETWORK** Soal No. 4).
+> 2. **Soal 2 (UAS 2023 KPR):** Perhitungan $P(A \mid B)$ dan $P(B \mid D)$ pada graf 4 simpul $A \to B, A \to C \to D$ ([`UAS AI 2023.pdf`](../Soal/UAS%20AI%202023.pdf), **Kode soal KPR**).
+> 3. **Soal 3 (UAS 2023 YHY):** Analisis *conditional independence* (*d-separation*) pada graf 7 simpul $A\text{–}G$ ([`UAS AI 2023.pdf`](../Soal/UAS%20AI%202023.pdf), **Kode soal YHY** Soal No. 3).
 
 ![[K10_Bayesian_Network_Soal.html]]
 
 > [!tip] Buka di Browser
-> Untuk tampilan layar penuh, buka berkas [`K10_Bayesian_Network_Soal.html`](K10_Bayesian_Network_Soal.html).
+> Untuk tampilan layar penuh, buka berkas [`K10_Bayesian_Network_Soal.html`](../Soal/K10_Bayesian_Network_Soal.html).
 
 > [!navigasi] Navigasi Subbab
 > [[#4. Studi Kasus Latihan: Rain, Sprinkler, Wet Grass, & Cloudy|Sebelumnya: 4. Studi Kasus Rain–Sprinkler–Wet Grass]] | [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] | [[#Peta Konsep Holistik|Selanjutnya: Peta Konsep Holistik]]

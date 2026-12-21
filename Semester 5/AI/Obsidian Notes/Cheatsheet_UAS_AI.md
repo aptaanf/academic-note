@@ -14,12 +14,12 @@ date_created: 2026-12-13
 
 > [!abstract] Navigasi Cepat Antar-Bab
 > - [[#Peta Cepat Soal Ujian → Teknik & Rumus|Peta Cepat Soal Ujian]]
-> - [[#K8: Inference (PL, FOL, Resolusi, FC & BC)|K8: Inference]] (`[[K8_Inference|Catatan]]` · [`Soal HTML`](Soal/K8_Inference_Soal.html))
-> - [[#K9: Naïve Bayes & Laplace Smoothing|K9: Naïve Bayes]] (`[[K9_Naive_Bayes|Catatan]]` · [`Soal HTML`](Soal/K9_Naive_Bayes_Soal.html))
-> - [[#K10: Bayesian Network & d-Separation|K10: Bayesian Network]] (`[[K10_Bayesian_Network|Catatan]]` · [`Soal HTML`](Soal/K10_Bayesian_Network_Soal.html))
-> - [[#K11: Learning from Observation & Decision Tree (ID3)|K11: Decision Tree ID3]] (`[[K11_Learning_from_Observation|Catatan]]` · [`Soal HTML`](Soal/K11_Learning_from_Observation_Soal.html))
-> - [[#K12: Artificial Neural Network (Perceptron, MLP, & Backpropagation)|K12: Neural Network]] (`[[K12_Neural_Network|Catatan]]` · [`Soal HTML`](Soal/K12_Neural_Network_Soal.html))
-> - [[#K13: Deep Learning, Bias–Variance, & Taksonomi Model|K13: Deep Learning]] (`[[K13_Deep_Learning|Catatan]]` · [`Soal HTML`](Soal/K13_Deep_Learning_Soal.html))
+> - [[#K8: Inference (PL, FOL, Resolusi, FC & BC)|K8: Inference]] (`[[K8_Inference|Catatan]]` · [`Soal HTML`](../Soal/K8_Inference_Soal.html))
+> - [[#K9: Naïve Bayes & Laplace Smoothing|K9: Naïve Bayes]] (`[[K9_Naive_Bayes|Catatan]]` · [`Soal HTML`](../Soal/K9_Naive_Bayes_Soal.html))
+> - [[#K10: Bayesian Network & d-Separation|K10: Bayesian Network]] (`[[K10_Bayesian_Network|Catatan]]` · [`Soal HTML`](../Soal/K10_Bayesian_Network_Soal.html))
+> - [[#K11: Learning from Observation & Decision Tree (ID3)|K11: Decision Tree ID3]] (`[[K11_Learning_from_Observation|Catatan]]` · [`Soal HTML`](../Soal/K11_Learning_from_Observation_Soal.html))
+> - [[#K12: Artificial Neural Network (Perceptron, MLP, & Backpropagation)|K12: Neural Network]] (`[[K12_Neural_Network|Catatan]]` · [`Soal HTML`](../Soal/K12_Neural_Network_Soal.html))
+> - [[#K13: Deep Learning, Bias–Variance, & Taksonomi Model|K13: Deep Learning]] (`[[K13_Deep_Learning|Catatan]]` · [`Soal HTML`](../Soal/K13_Deep_Learning_Soal.html))
 
 ---
 

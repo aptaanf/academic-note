@@ -339,7 +339,7 @@ Karena *page table* flat pada ruang alamat besar ($32\text{-bit}$ / $64\text{-bi
 ![[K8_Memori_Utama_Soal.html]]
 
 > [!tip] Buka di Browser
-> [Buka latihan soal evaluasi bab](K8_Memori_Utama_Soal.html).
+> [Buka latihan soal evaluasi bab](../Soal/K8_Memori_Utama_Soal.html).
 
 > [!navigasi] Navigasi Subbab
 > [[#5. Struktur Page Table dan Analisis Dampak Ukuran Page|Sebelumnya ke Struktur Page Table dan Analisis Dampak Ukuran Page]] · [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] · [[#Peta Konsep Holistik|Selanjutnya ke Peta Konsep Holistik]]

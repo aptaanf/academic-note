@@ -220,7 +220,7 @@ Dengan $N$ buah disk identik berkapasitas masing-masing $C$:
 ![[K10_Mass_Storage_Structure_Soal.html]]
 
 > [!tip] Buka di Browser
-> [Buka latihan soal evaluasi bab](K10_Mass_Storage_Structure_Soal.html).
+> [Buka latihan soal evaluasi bab](../Soal/K10_Mass_Storage_Structure_Soal.html).
 
 > [!navigasi] Navigasi Subbab
 > [[#4. Struktur RAID dan Pemilihan Level RAID|Sebelumnya ke Struktur RAID dan Pemilihan Level RAID]] · [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] · [[#Peta Konsep Holistik|Selanjutnya ke Peta Konsep Holistik]]

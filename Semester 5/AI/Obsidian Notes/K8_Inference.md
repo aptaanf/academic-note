@@ -470,14 +470,14 @@ flowchart TD
 
 > [!info] Bank Soal Esai Interaktif (Arsip UAS AI 2021, UAS AI 2023, &amp; Latihan FC/BC)
 > Latihan evaluasi bab ini tersedia dalam berkas HTML interaktif mandiri berisi **3 soal esai**:
-> 1. **Soal 1 (UAS 2021):** Translasi FOPL &amp; pembuktian resolusi pada basis pengetahuan *Ani &amp; Coklat* ([`UAS AI 2021.pdf`](Soal/UAS%20AI%202021.pdf), bagian **Inference FOL**).
-> 2. **Soal 2 (UAS 2023):** Pembuktian resolusi *Proof by Contradiction* pada **Wumpus World** untuk $\alpha = \neg P_{1,2}$ ([`UAS AI 2023.pdf`](Soal/UAS%20AI%202023.pdf), **Kode soal KPR** Soal No. 1).
+> 1. **Soal 1 (UAS 2021):** Translasi FOPL &amp; pembuktian resolusi pada basis pengetahuan *Ani &amp; Coklat* ([`UAS AI 2021.pdf`](../Soal/UAS%20AI%202021.pdf), bagian **Inference FOL**).
+> 2. **Soal 2 (UAS 2023):** Pembuktian resolusi *Proof by Contradiction* pada **Wumpus World** untuk $\alpha = \neg P_{1,2}$ ([`UAS AI 2023.pdf`](../Soal/UAS%20AI%202023.pdf), **Kode soal KPR** Soal No. 1).
 > 3. **Soal 3 (Latihan FC &amp; BC):** Penulisan *definite clause*, pembuktian *Forward Chaining* &amp; *Backward Chaining* pada kaidah *Ani &amp; Coklat*, serta perbedaan cara kerja keduanya.
 
 ![[K8_Inference_Soal.html]]
 
 > [!tip] Buka di Browser
-> Untuk tampilan layar penuh, buka berkas [`K8_Inference_Soal.html`](K8_Inference_Soal.html).
+> Untuk tampilan layar penuh, buka berkas [`K8_Inference_Soal.html`](../Soal/K8_Inference_Soal.html).
 
 > [!navigasi] Navigasi Subbab
 > [[#4. Inferensi pada First-Order Logic (FOL)|Sebelumnya: 4. Inferensi pada FOL]] | [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] | [[#Peta Konsep Holistik|Selanjutnya: Peta Konsep Holistik]]
