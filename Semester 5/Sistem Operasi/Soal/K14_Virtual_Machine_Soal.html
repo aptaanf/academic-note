@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K14 Virtualization | Bank Soal Sistem Operasi</title>
+    <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --obsidian-bg: light-dark(#fafafa, #272b34);
+      --obsidian-text: light-dark(#383a42, #dcddde);
+      --obsidian-border: light-dark(#dbdbdc, #424958);
+      --surface: light-dark(#ffffff, #20242b);
+      --surface-alt: light-dark(#eaeaeb, #1a1e24);
+      --accent: light-dark(#1592ff, #61afef);
+      --accent-hover: light-dark(#097add, #70bdfc);
+      --on-accent: light-dark(#ffffff, #1a1e24);
+      --muted: light-dark(#696c77, #abb2bf);
+      --interactive-hover: light-dark(#dbdbdc, #353b47);
+      --success: light-dark(#2e7d32, #98c379);
+      --error: light-dark(#c9372c, #e06c75);
+      --warning: light-dark(#986800, #e5c07b);
+      --warn-bg: light-dark(#fff6e5, #2b2720);
+      --warn-border: light-dark(#d49a2a, #e5c07b);
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main { width: min(100% - 2rem, 50rem); margin: 2.2rem auto 3rem; }
+    header { border-bottom: 1px solid var(--obsidian-border); padding-bottom: 1.25rem; }
+    .header-row, .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    h1, h2 { line-height: 1.25; }
+    h1 { font-size: clamp(1.75rem, 5.5vw, 2.55rem); margin: .45rem 0; letter-spacing: -.03em; }
+    h2 { font-size: 1.05rem; margin: 0 0 .45rem; }
+    p { margin: .55rem 0; }
+    .course, .source, .muted { color: var(--muted); }
+    .course { margin: 0; font-weight: 600; }
+    .source { font-size: .88rem; margin-bottom: .75rem; }
+    article, .solution, .summary-box {
+      padding: clamp(1rem, 3vw, 1.4rem);
+      margin-top: 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .75rem;
+    }
+    .summary-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+    .solution { background: var(--obsidian-bg); margin-top: .95rem; }
+    .notice {
+      padding: .65rem .85rem;
+      border-radius: .5rem;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      font-size: .9rem;
+      margin: .65rem 0;
+    }
+    .quiz-nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .85rem; font-size: .92rem; }
+    a { color: var(--accent); }
+    ol, ul { padding-inline-start: 1.4rem; margin: .5rem 0 0; }
+    li + li { margin-top: .35rem; }
+    .choices { border: 0; margin: .75rem 0 0; padding: 0; }
+    .choices label {
+      display: flex;
+      gap: .65rem;
+      align-items: baseline;
+      font-weight: 400;
+      margin-bottom: .45rem;
+      cursor: pointer;
+    }
+    .choices input { accent-color: var(--accent); flex: none; }
+    input[type="text"], input[type="number"], select {
+      padding: .45rem .65rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .45rem;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: inherit;
+    }
+    input[type="text"], input[type="number"] { width: min(100%, 16rem); }
+    .match-grid { display: grid; gap: .6rem; margin-top: .8rem; }
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .75rem;
+      align-items: center;
+      padding: .55rem .75rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      background: var(--obsidian-bg);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .92em;
+      padding: .1rem .3rem;
+      border-radius: .25rem;
+      background: var(--obsidian-bg);
+    }
+    .actions { margin-top: .85rem; }
+    button {
+      background: var(--surface);
+      color: var(--obsidian-text);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .45rem;
+      font: inherit;
+      font-weight: 600;
+      padding: .42rem .78rem;
+      cursor: pointer;
+    }
+    .primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    [role="status"] { color: var(--muted); margin: 0; font-size: .93rem; }
+    article[data-result="correct"] { --feedback-color: var(--accent); border-color: var(--accent); }
+    article[data-result="incorrect"] { --feedback-color: light-dark(#a2212a, #ffb4b8); border-color: var(--feedback-color); }
+    article[data-result="partial"] { --feedback-color: light-dark(#7a5900, #f2d88a); border-color: var(--feedback-color); }
+    article[data-result] [role="status"],
+    article[data-result] .choices label:has(input:checked) {
+      color: var(--feedback-color);
+      font-weight: 650;
+    }
+    @media (max-width: 36rem) {
+      .match-row { grid-template-columns: 1fr; }
+    }
+
+    .katex { font-size: 1.04em; color: var(--obsidian-text); }
+    .katex-display { margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+    .solution {
+      background: color-mix(in srgb, var(--accent) 5%, var(--surface-alt));
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--obsidian-border));
+      border-radius: .5rem;
+    }
+    .course {
+      display: inline-block;
+      padding: .18rem .6rem;
+      border-radius: .35rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      color: var(--warning);
+      font-size: .84rem;
+    }
+    .quiz-nav a {
+      padding: .24rem .65rem;
+      border-radius: .45rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      text-decoration: none;
+    }
+    .quiz-nav a:hover { background: var(--interactive-hover); border-color: var(--accent); }
+    article[data-result="correct"] { --feedback-color: var(--success); border-color: color-mix(in srgb, var(--success) 55%, var(--obsidian-border)); }
+    article[data-result="incorrect"] { --feedback-color: var(--error); border-color: color-mix(in srgb, var(--error) 55%, var(--obsidian-border)); }
+    article[data-result="partial"] { --feedback-color: var(--warning); border-color: color-mix(in srgb, var(--warning) 55%, var(--obsidian-border)); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="header-row">
+        <p class="course">Sistem Operasi (KOM1313) · Pertemuan K14</p>
+        <button id="theme" type="button">Tema gelap</button>
+      </div>
+      <h1>K14: Virtualization — Latihan Kisi-Kisi UAS</h1>
+      <p class="muted">
+        Komposisi <strong>8 soal terarah Kisi-Kisi UAS</strong>:
+        1 Menjodohkan · 3 Pilihan Ganda Tunggal (Jalur I/O, Kegagalan vMotion, DRS/Maintenance) · 1 Multi-Jawaban (Penalti) · 2 Isian Angka (P2V Rightsizing &amp; Reservation) · 1 Mengurutkan (<em>Live Migration</em>).
+      </p>
+      <div class="summary-box">
+        <span id="global-progress">Progress: 0/8 soal dijawab</span>
+        <button id="reset-all" type="button">Reset Semua Jawaban</button>
+      </div>
+      <nav class="quiz-nav" aria-label="Navigasi soal">
+        <a href="#soal-1">Soal 1 (Komponen VM)</a>
+        <a href="#soal-2">Soal 2 (Jalur I/O)</a>
+        <a href="#soal-3">Soal 3 (CPU &amp; Memori)</a>
+        <a href="#soal-4">Soal 4 (P2V Rightsizing)</a>
+        <a href="#soal-5">Soal 5 (Reservation)</a>
+        <a href="#soal-6">Soal 6 (Gagal vMotion)</a>
+        <a href="#soal-7">Soal 7 (DRS/Maintenance)</a>
+        <a href="#soal-8">Soal 8 (Live Migration)</a>
+      </nav>
+    </header>
+
+    <!-- SOAL 1: MENJODOHKAN - KOMPONEN BERKAS & LIVE STATE VM -->
+    <article id="soal-1" data-type="matching" data-storage-key="so-k14-q1">
+      <h2>Soal 1 — Menjodohkan (Berkas &amp; Live State Mesin Virtual)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K14 · Menjodohkan komponen VM dengan fungsinya</p>
+      <p>Jodohkan setiap komponen berkas/state VM berikut dengan fungsi yang tepat dari daftar <code>A</code>–<code>D</code>:</p>
+      <ul>
+        <li><strong>A.</strong> Berkas citra penyimpanan persisten di <em>datastore</em> tempat OS tamu, partisi, dan berkas aplikasi disimpan.</li>
+        <li><strong>B.</strong> Berkas teks spesifikasi perangkat keras virtual VM (jumlah <code>vCPU</code>, kapasitas RAM, daftar <code>vNIC</code>/<code>vSCSI</code>).</li>
+        <li><strong>C.</strong> Rekaman isi RAM aktif dan isi register <code>vCPU</code> ketika VM sedang berjalan atau berada dalam kondisi <em>suspended</em>.</li>
+        <li><strong>D.</strong> Titik pembekuan kondisi disk (dan opsional memori) agar VM bisa dikembalikan cepat (<em>rollback</em>) bila perubahan/pembaruan gagal.</li>
+      </ul>
+      <div class="match-grid">
+        <div class="match-row" data-correct="B">
+          <span><strong>1. File Konfigurasi (<code>.vmx</code>)</strong></span>
+          <select aria-label="Fungsi File Konfigurasi">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="A">
+          <span><strong>2. Virtual Disk (<code>.vmdk</code>)</strong></span>
+          <select aria-label="Fungsi Virtual Disk">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="C">
+          <span><strong>3. Live State Memori (<code>.vmem</code> / <code>.vmss</code>)</strong></span>
+          <select aria-label="Fungsi Live State">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="D">
+          <span><strong>4. Snapshot</strong></span>
+          <select aria-label="Fungsi Snapshot">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q1-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q1-sol" hidden>
+        <p><strong>Kunci:</strong> 1 &rarr; <strong>B</strong>; 2 &rarr; <strong>A</strong>; 3 &rarr; <strong>C</strong>; 4 &rarr; <strong>D</strong>.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 2: PILIHAN GANDA TUNGGAL - JALUR I/O JARINGAN & STORAGE VM -->
+    <article id="soal-2" data-type="single" data-storage-key="so-k14-q2" data-correct="C">
+      <h2>Soal 2 — Pilihan Ganda Tunggal (Menelusuri Jalur I/O Jaringan &amp; Storage VM)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K14 · Menelusuri jalur I/O jaringan dan storage VM</p>
+      <p id="q2-prompt">Sebuah aplikasi web di dalam VM mengirim paket HTTP keluar ke jaringan sekaligus menulis log transaksi ke disk persisten bersama. Manakah penelusuran jalur I/O <strong>jaringan</strong> dan <strong>storage</strong> yang berurutan secara benar dari dalam <em>Guest OS</em> hingga perangkat keras/eksternal?</p>
+      <fieldset class="choices" aria-labelledby="q2-prompt">
+        <label><input type="radio" name="q2" value="A"><span>A. Jaringan: <code>vSCSI &rarr; vSwitch &rarr; Shared Storage</code>; Storage: <code>vNIC &rarr; Virtual Disk &rarr; VLAN &rarr; Uplink</code>.</span></label>
+        <label><input type="radio" name="q2" value="B"><span>B. Jaringan: <code>Uplink &rarr; vSwitch &rarr; vNIC</code> (dari Guest OS keluar); Storage: <code>Shared Storage &rarr; vSCSI &rarr; Virtual Disk</code>.</span></label>
+        <label><input type="radio" name="q2" value="C"><span>C. Jaringan: <code>Guest OS &rarr; vNIC &rarr; Port Group/VLAN pada vSwitch &rarr; Uplink (pNIC) &rarr; Switch Fisik</code>; Storage: <code>Guest OS &rarr; vSCSI Controller &rarr; Virtual Disk (.vmdk) &rarr; Datastore &rarr; Shared Storage</code>.</span></label>
+        <label><input type="radio" name="q2" value="D"><span>D. Jaringan: <code>Guest OS &rarr; Virtual BIOS &rarr; vSCSI &rarr; Uplink</code>; Storage: <code>Guest OS &rarr; vNIC &rarr; vSwitch &rarr; SAN</code>.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q2-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q2-sol" hidden>
+        <p><strong>Kunci: C</strong></p>
+        <ul>
+          <li><strong>Jalur Jaringan:</strong> Aplikasi/OS tamu menulis ke kartu jaringan virtual (<code>vNIC</code>) &rarr; diteruskan ke <code>vSwitch</code> (yang memisahkan lalu lintas antar-<code>VLAN</code> lewat <em>port group</em>) &rarr; keluar lewat <code>uplink</code> (<code>pNIC</code> fisik).</li>
+          <li><strong>Jalur Storage:</strong> OS tamu mengirim I/O blok ke <code>vSCSI</code> controller &rarr; dipetakan ke berkas <code>virtual disk</code> di atas <em>datastore</em> &rarr; disimpan pada <code>shared storage</code> (SAN/NAS) atau disk host.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 3: MULTI-JAWABAN DENGAN PENALTI - CPU, MEMORI, & HYPERVISOR -->
+    <article id="soal-3" data-type="multi" data-storage-key="so-k14-q3" data-correct="A C D">
+      <h2>Soal 3 — Pilihan Ganda Multi-Jawaban (Pengelolaan CPU, Memori, &amp; Hypervisor)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K14 · Menilai pernyataan tentang pengelolaan CPU dan memori VM</p>
+      <div class="notice">
+        <strong>Aturan Multi-Jawaban Kisi-Kisi:</strong> Centang semua pernyataan yang benar (opsi salah mengurangi nilai).
+      </div>
+      <p id="q3-prompt">Manakah pernyataan yang <strong>BENAR</strong> mengenai arsitektur hypervisor serta pengelolaan CPU dan memori pada virtualisasi?</p>
+      <fieldset class="choices" aria-labelledby="q3-prompt">
+        <label><input type="checkbox" name="q3" value="A"><span>A. Pada reklamasi memori, <em>ballooning</em> meminta bantuan <em>balloon driver</em> di guest OS untuk membebaskan halaman memori secara terkendali sebelum hypervisor terpaksa memakai <em>hypervisor swapping / double-paging</em> yang jauh lebih lambat.</span></label>
+        <label><input type="checkbox" name="q3" value="B"><span>B. Memberikan jumlah <code>vCPU</code> sebanyak mungkin jauh di atas kebutuhan aplikasi (<em>over-allocating vCPU</em>) selalu meningkatkan kecepatan VM karena mengabaikan penjadwalan <code>pCPU</code>.</span></label>
+        <label><input type="checkbox" name="q3" value="C"><span>C. <em>Memory reservation</em> menjamin jumlah RAM fisik minimum bagi sebuah VM sehingga porsi tersebut tidak dapat diambil oleh mekanisme reklamasi memori hypervisor.</span></label>
+        <label><input type="checkbox" name="q3" value="D"><span>D. <em>Thin provisioning</em> mengalokasikan kapasitas penyimpanan/memori fisik secara bertahap sesuai pemakaian aktual (<em>on-demand</em>), bukan langsung mengunci seluruh kapasitas maksimal di awal.</span></label>
+        <label><input type="checkbox" name="q3" value="E"><span>E. Hypervisor Tipe 2 (seperti VirtualBox dan VMware Workstation) berjalan langsung di atas perangkat keras fisik (<em>bare metal</em>) tanpa memerlukan Host OS.</span></label>
+      </fieldset>
+      <div class="actions">
+        <button class="check-multi" type="button">Periksa Multi-Jawaban</button>
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q3-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q3-sol" hidden>
+        <p><strong>Kunci: A, C, dan D</strong></p>
+        <ul>
+          <li><strong>A benar:</strong> Urutan reklamasi memori: <em>page sharing/de-duplication &rarr; ballooning &rarr; memory compression / hypervisor swap</em>.</li>
+          <li><strong>C benar:</strong> <em>Reservation</em> adalah jaminan minimum RAM fisik yang dilindungi untuk VM.</li>
+          <li><strong>D benar:</strong> <em>Thin provisioning</em> mencegah pemborosan kapasitas fisik di awal.</li>
+          <li><strong>B salah:</strong> <code>vCPU</code> berlebih meningkatkan <em>CPU ready time</em> dan beban penjadwalan (<em>co-scheduling</em>); prinsip yang benar adalah <strong>rightsizing</strong>.</li>
+          <li><strong>E salah:</strong> Hypervisor yang berjalan langsung di atas <em>bare metal</em> adalah <strong>Tipe 1</strong>, sedangkan Tipe 2 berjalan di atas Host OS.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 4: ISIAN ANGKA - KONSOLIDASI & RIGHTSIZING VM HASIL P2V -->
+    <article id="soal-4" data-type="numeric" data-storage-key="so-k14-q4" data-correct="24">
+      <h2>Soal 4 — Isian Angka (Konsolidasi &amp; Rightsizing VM Hasil P2V)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K14 · Analisis konsolidasi dan rightsizing VM hasil P2V</p>
+      <p>Sebuah perusahaan mengonsolidasikan <strong>6 server fisik lama</strong> ke infrastruktur virtual memakai konversi <strong>P2V</strong>. Spesifikasi tiap server fisik lama adalah <code>16 core CPU</code> dan <code>64 GB RAM</code>, namun audit beban puncak membuktikan rata-rata/puncak pemakaian nyata tiap server hanya <strong>25%</strong> (cukup <code>4 core CPU</code> dan <code>16 GB RAM</code> per server).</p>
+      <p><label for="q4-input">Agar efisiensi konsolidasi optimal pada cluster 2 host (masing-masing <code>24 pCPU, 128 GB RAM</code>) dan tetap menyisakan redundansi <code>N+1</code> bila 1 host di-<em>maintenance</em>, berapakah <strong>total <code>vCPU</code> gabungan seluruh 6 VM</strong> setelah dilakukan <strong>rightsizing</strong>? (Isi bilangan bulat tanpa satuan)</label></p>
+      <input id="q4-input" type="number" inputmode="numeric" placeholder="Contoh: 24">
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q4-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q4-sol" hidden>
+        <p><strong>Kunci: <code>24</code></strong></p>
+        <ul>
+          <li>Tanpa <em>rightsizing</em>, 6 VM mewarisi spesifikasi fisik <code>6 &times; 16 = 96 vCPU</code> dan <code>384 GB RAM</code>—terlalu boros dan merusak efisiensi konsolidasi.</li>
+          <li>Dengan <strong>rightsizing P2V</strong> (disesuaikan ke <code>4 vCPU</code> dan <code>16 GB RAM</code> per VM), total kebutuhan seluruh 6 VM menjadi <strong><code>6 &times; 4 = 24 vCPU</code></strong> dan <code>96 GB RAM</code>.</li>
+          <li>Hasil ini bahkan sanggup ditampung seluruhnya di atas <strong>1 host</strong> (<code>24 pCPU, 128 GB RAM</code>) ketika host pasangannya sedang menjalani <em>maintenance</em> (<code>N+1</code>).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 5: ISIAN ANGKA - MEMORY RESERVATION & BATAS HOST -->
+    <article id="soal-5" data-type="numeric" data-storage-key="so-k14-q5" data-correct="60">
+      <h2>Soal 5 — Isian Angka (Evaluasi Memory Reservation saat Migrasi VM)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K14 · Pengelolaan memori (reservation) &amp; kapasitas migrasi</p>
+      <p>Host-B memiliki RAM fisik total <code>64 GB</code>, di mana <code>8 GB</code> dicadangkan untuk <em>overhead</em> hypervisor (tersisa <code>56 GB</code> tersedia bagi VM). Di Host-B saat ini sudah berjalan 3 VM dengan <strong>memory reservation</strong> berturut-turut <code>16 GB</code>, <code>12 GB</code>, dan <code>8 GB</code> (total pemakaian RAM aktif ketiga VM sebenarnya hanya <code>40 GB</code>).</p>
+      <p><label for="q5-input">Administrator mencoba memigrasikan <strong>VM-D</strong> yang memiliki <code>memory reservation = 24 GB</code> ke Host-B. Berapakah <strong>total <em>memory reservation</em> (dalam GB)</strong> apabila VM-D digabungkan ke Host-B (yang menyebabkan migrasi ditolak karena melebihi batas <code>56 GB</code>)? (Isi bilangan bulat tanpa satuan)</label></p>
+      <input id="q5-input" type="number" inputmode="numeric" placeholder="Contoh: 60">
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q5-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q5-sol" hidden>
+        <p><strong>Kunci: <code>60</code></strong></p>
+        <ul>
+          <li>Total reservasi eksisting di Host-B = \(16 + 12 + 8 = 36 \text{GB}\).</li>
+          <li>Jika VM-D (<code>24 GB</code>) ikut masuk, total <em>memory reservation</em> menjadi <strong>\(36 + 24 = 60 \text{GB}\)</strong>.</li>
+          <li>Karena <code>60 GB &gt; 56 GB</code> (kapasitas RAM tersedia untuk VM di Host-B), sistem menolak migrasi VM-D meskipun RAM aktif sebelumnya masih di angka <code>40 GB</code>—karena <em>reservation</em> adalah kontrak jaminan fisik eksklusif yang tidak boleh dilanggar.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 6: PILIHAN GANDA TUNGGAL - ANALISIS KEGAGALAN LIVE MIGRATION -->
+    <article id="soal-6" data-type="single" data-storage-key="so-k14-q6" data-correct="B">
+      <h2>Soal 6 — Pilihan Ganda Tunggal (Analisis Kegagalan Live Migration / vMotion)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K14 · Menganalisis kegagalan live migration dan prasyaratnya</p>
+      <p id="q6-prompt">Dalam sebuah cluster virtualisasi beranggotakan Host-1 dan Host-2, 4 VM berhasil dipindahkan dengan <em>live migration</em> (vMotion) dari Host-1 ke Host-2 tanpa kendala, namun migrasi <strong>VM-Legacy</strong> selalu gagal dengan keterangan bahwa Host-2 tidak dapat mengakses berkas disk VM tersebut. Penyebab paling mungkin pada kasus ini adalah...</p>
+      <fieldset class="choices" aria-labelledby="q6-prompt">
+        <label><input type="radio" name="q6" value="A"><span>A. VM-Legacy memakai <em>thin provisioning</em> pada memori virtualnya sehingga vMotion terblokir otomatis.</span></label>
+        <label><input type="radio" name="q6" value="B"><span>B. Berkas <em>virtual disk</em> (<code>.vmdk</code>) VM-Legacy masih tersimpan di <strong>disk lokal Host-1</strong>, bukan pada <strong>shared storage</strong> (SAN/NAS) yang terhubung ke Host-1 maupun Host-2.</span></label>
+        <label><input type="radio" name="q6" value="C"><span>C. VM-Legacy memakai sistem operasi Linux, sedangkan <em>live migration</em> hanya mendukung OS Windows.</span></label>
+        <label><input type="radio" name="q6" value="D"><span>D. Host-1 menjalankan <em>hypervisor Tipe 1</em>, padahal vMotion hanya berfungsi pada <em>hypervisor Tipe 2</em>.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q6-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q6-sol" hidden>
+        <p><strong>Kunci: B</strong></p>
+        <ul>
+          <li>Salah satu prasyarat utama <em>live migration</em> (vMotion) agar cepat tanpa menyalin seluruh disk adalah keberadaan <strong>shared storage</strong> bersama.</li>
+          <li>Selain penyimpanan lokal, penyebab kegagalan vMotion lainnya antara lain ketidakcocokan instruksi CPU tanpa EVC, terputusnya jaringan migrasi / perbedaan VLAN <em>port group</em>, terpasangnya ISO/perangkat PCI lokal, atau RAM host target tak cukup memenuhi <em>reservation</em>.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 7: PILIHAN GANDA TUNGGAL - DRS & RENCANA MAINTENANCE -->
+    <article id="soal-7" data-type="single" data-storage-key="so-k14-q7" data-correct="D">
+      <h2>Soal 7 — Pilihan Ganda Tunggal (Rencana Maintenance Cluster &amp; DRS)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K14 · Analisis rencana maintenance dan DRS</p>
+      <p id="q7-prompt">Cluster produksi memiliki 3 host Hypervisor Tipe 1 dengan <em>shared storage</em> dan fitur <strong>DRS (Distributed Resource Scheduler)</strong> aktif. Host-2 perlu dimatikan untuk pembaruan <em>firmware</em> malam ini tanpa menghentikan layanan pengguna (<em>zero downtime</em>). Langkah perencanaan mana yang paling tepat?</p>
+      <fieldset class="choices" aria-labelledby="q7-prompt">
+        <label><input type="radio" name="q7" value="A"><span>A. Mematikan seluruh VM pada Host-2 terlebih dahulu agar berkas <code>.vmem</code> terhapus sebelum Host-2 di-<em>reboot</em>.</span></label>
+        <label><input type="radio" name="q7" value="B"><span>B. Langsung menekan tombol <em>reboot</em> pada Host-2 karena <em>snapshot</em> otomatis menjaga VM tetap berjalan di Host-2.</span></label>
+        <label><input type="radio" name="q7" value="C"><span>C. Mengubah seluruh hypervisor dari Tipe 1 ke Tipe 2 sebelum melakukan migrasi.</span></label>
+        <label><input type="radio" name="q7" value="D"><span>D. Memastikan kapasitas Host-1 dan Host-3 mencukupi untuk beban dan <em>memory reservation</em> (<code>N+1</code>), melepas kaitan media/perangkat lokal, lalu memasukkan Host-2 ke <strong>Maintenance Mode</strong> agar <strong>DRS memicu vMotion</strong> mengevakuasi semua VM aktif.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q7-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q7-sol" hidden>
+        <p><strong>Kunci: D</strong></p>
+        <ul>
+          <li>DRS menyeimbangkan beban cluster dan mengotomatiskan <em>live migration</em> saat sebuah host masuk ke <em>Maintenance Mode</em> sehingga seluruh VM dievakuasi tanpa mematikan layanan.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 8: MENGURUTKAN (ORDERING) - LINTAS PERTEMUAN: LIVE MIGRATION -->
+    <article id="soal-8" data-type="ordering" data-storage-key="so-k14-q8">
+      <h2>Soal 8 — Mengurutkan Langkah Mekanisme (<em>Live Migration</em> Antar-Host)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K14 &amp; Lintas Pertemuan · Mengurutkan langkah live migration</p>
+      <p>Urutkan secara kronologis 6 langkah kerja <strong>live migration</strong> dari saat inisiasi hingga penghentian VM sumber dengan memilih kode langkah dari daftar <code>A</code>–<code>F</code>:</p>
+      <ul>
+        <li><strong>A.</strong> VMM target menciptakan rangka VM baru (mengalokasikan <code>vCPU</code>, struktur memori target, dsb.).</li>
+        <li><strong>B.</strong> Ketika siklus halaman kotor sangat singkat, VMM sumber membekukan (<em>freeze</em>) guest sesaat, mengirim state akhir <code>vCPU</code> &amp; sisa <em>dirty pages</em>, memerintahkan target menjalankan VM, lalu menghentikan (<em>terminate</em>) VM sumber setelah target konfirmasi.</li>
+        <li><strong>C.</strong> VMM sumber mengirim seluruh halaman memori <em>read-write</em> ke target sambil menandainya bersih (<em>clean</em>).</li>
+        <li><strong>D.</strong> VMM sumber membangun koneksi dengan VMM target.</li>
+        <li><strong>E.</strong> VMM sumber mengulangi pengiriman halaman yang kembali dimodifikasi (<em>dirty pages</em>) oleh guest selama langkah sebelumnya.</li>
+        <li><strong>F.</strong> VMM sumber mengirim seluruh halaman memori <em>read-only</em> milik guest ke target.</li>
+      </ul>
+      <div class="match-grid">
+        <div class="match-row" data-correct="D">
+          <span><strong>Langkah ke-1</strong></span>
+          <select aria-label="Pilihan Langkah ke-1">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="A">
+          <span><strong>Langkah ke-2</strong></span>
+          <select aria-label="Pilihan Langkah ke-2">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="F">
+          <span><strong>Langkah ke-3</strong></span>
+          <select aria-label="Pilihan Langkah ke-3">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="C">
+          <span><strong>Langkah ke-4</strong></span>
+          <select aria-label="Pilihan Langkah ke-4">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="E">
+          <span><strong>Langkah ke-5</strong></span>
+          <select aria-label="Pilihan Langkah ke-5">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="B">
+          <span><strong>Langkah ke-6</strong></span>
+          <select aria-label="Pilihan Langkah ke-6">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q8-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q8-sol" hidden>
+        <p><strong>Kunci Urutan: D &rarr; A &rarr; F &rarr; C &rarr; E &rarr; B</strong></p>
+        <p>Skema <em>pre-copy</em> mengirim halaman statis (<code>R/O</code>) lalu halaman <code>R/W</code> beserta iterasi <em>dirty pages</em> selagi VM tetap menyala; barulah saat sisa <em>dirty pages</em> mengecil, VM dibekukan singkat untuk serah-terima state <code>vCPU</code> final.</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById("theme");
+    const themeKey = "so-k14-vm-theme";
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const progressEl = document.getElementById("global-progress");
+    const resetAllBtn = document.getElementById("reset-all");
+
+    function read(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function save(key, value) {
+      try {
+        if (value) localStorage.setItem(key, value);
+        else localStorage.removeItem(key);
+      } catch {}
+    }
+    function applyTheme(choice) {
+      if (choice === "light" || choice === "dark") {
+        root.dataset.theme = choice;
+      } else {
+        delete root.dataset.theme;
+      }
+      const isDark = choice === "dark" || (!choice && systemTheme.matches);
+      themeButton.textContent = isDark ? "Tema terang" : "Tema gelap";
+    }
+    applyTheme(read(themeKey));
+    themeButton.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" || (!root.dataset.theme && systemTheme.matches) ? "light" : "dark";
+      save(themeKey, next);
+      applyTheme(next);
+    });
+    systemTheme.addEventListener("change", () => { if (!read(themeKey)) applyTheme(null); });
+
+    const articles = [...document.querySelectorAll("article[data-type]")];
+    const updaters = [];
+
+    function refreshGlobalProgress() {
+      const answered = articles.filter((q) => Boolean(q.dataset.result)).length;
+      progressEl.textContent = `Progress: ${answered}/${articles.length} soal dijawab`;
+    }
+
+    for (const q of articles) {
+      const type = q.dataset.type;
+      const key = q.dataset.storageKey;
+      const status = q.querySelector('[role="status"]');
+      const resetBtn = q.querySelector(".reset");
+      const solBtn = q.querySelector(".primary");
+      const solEl = document.getElementById(solBtn.getAttribute("aria-controls"));
+
+      const setSolution = (open) => {
+        solBtn.setAttribute("aria-expanded", String(open));
+        solEl.hidden = !open;
+        solBtn.textContent = open ? "Sembunyikan Kunci & Pembahasan" : "Tampilkan Kunci & Pembahasan";
+      };
+      solBtn.addEventListener("click", () => setSolution(solEl.hidden));
+
+      const updateNeutralStatus = () => {
+        status.textContent = "Belum Dijawab";
+      };
+
+      if (type === "numeric") {
+        const input = q.querySelector("input");
+        const saved = read(key);
+        if (saved !== null) input.value = saved;
+        const evalNumeric = () => {
+          const val = input.value.trim();
+          save(key, val);
+          if (!val) {
+            delete q.dataset.result;
+            updateNeutralStatus();
+          } else if (Number(val) === Number(q.dataset.correct)) {
+            q.dataset.result = "correct";
+            status.textContent = "Benar.";
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = "Kurang tepat.";
+          }
+          refreshGlobalProgress();
+        };
+        input.addEventListener("input", evalNumeric);
+        evalNumeric();
+        updaters.push(() => {
+          input.value = "";
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "single") {
+        const radios = [...q.querySelectorAll('input[type="radio"]')];
+        const saved = read(key);
+        for (const r of radios) r.checked = r.value === saved;
+        const evalSingle = () => {
+          const checked = radios.find((r) => r.checked)?.value || "";
+          save(key, checked);
+          if (!checked) {
+            delete q.dataset.result;
+            updateNeutralStatus();
+          } else if (checked === q.dataset.correct) {
+            q.dataset.result = "correct";
+            status.textContent = "Benar.";
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = "Kurang tepat.";
+          }
+          refreshGlobalProgress();
+        };
+        for (const r of radios) r.addEventListener("change", evalSingle);
+        evalSingle();
+        updaters.push(() => {
+          for (const r of radios) r.checked = false;
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "multi") {
+        const boxes = [...q.querySelectorAll('input[type="checkbox"]')];
+        const checkBtn = q.querySelector(".check-multi");
+        const correctSet = new Set((q.dataset.correct || "").split(" ").filter(Boolean));
+        const saved = (read(key) || "").split(" ").filter(Boolean);
+        for (const b of boxes) b.checked = saved.includes(b.value);
+
+        const saveBoxes = () => {
+          const chosen = boxes.filter((b) => b.checked).map((b) => b.value);
+          save(key, chosen.join(" "));
+          delete q.dataset.result;
+          updateNeutralStatus();
+          refreshGlobalProgress();
+        };
+        const evalMulti = () => {
+          const chosen = boxes.filter((b) => b.checked).map((b) => b.value);
+          if (chosen.length === 0) {
+            delete q.dataset.result;
+            status.textContent = "Pilih minimal satu opsi terlebih dahulu.";
+            refreshGlobalProgress();
+            return;
+          }
+          let hits = 0;
+          let penalties = 0;
+          for (const val of chosen) {
+            if (correctSet.has(val)) hits++;
+            else penalties++;
+          }
+          const rawScore = Math.max(0, hits - penalties);
+          if (hits === correctSet.size && penalties === 0) {
+            q.dataset.result = "correct";
+            status.textContent = `Benar sempurna (${rawScore}/${correctSet.size} poin).`;
+          } else if (rawScore > 0) {
+            q.dataset.result = "partial";
+            status.textContent = `Parsial: ${hits} benar, ${penalties} salah (penalti) -> skor ${rawScore}/${correctSet.size}.`;
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = `Skor 0/${correctSet.size} (${hits} benar, ${penalties} salah terkena penalti).`;
+          }
+          refreshGlobalProgress();
+        };
+        for (const b of boxes) b.addEventListener("change", saveBoxes);
+        checkBtn.addEventListener("click", evalMulti);
+        if (saved.length > 0) status.textContent = "Draf Tersimpan (klik Periksa Multi-Jawaban)";
+        updaters.push(() => {
+          for (const b of boxes) b.checked = false;
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "matching" || type === "ordering") {
+        const rows = [...q.querySelectorAll(".match-row")];
+        const selects = rows.map((r) => r.querySelector("select"));
+        let saved = [];
+        try {
+          saved = read(key) ? JSON.parse(read(key)) : [];
+        } catch { saved = []; }
+        selects.forEach((s, i) => { if (saved[i]) s.value = saved[i]; });
+
+        const evalGrid = () => {
+          const vals = selects.map((s) => s.value);
+          save(key, vals.some(Boolean) ? JSON.stringify(vals) : "");
+          if (vals.some((v) => !v)) {
+            delete q.dataset.result;
+            updateNeutralStatus();
+          } else {
+            const hasDup = new Set(vals).size !== vals.length;
+            const correctCount = rows.filter((r, i) => r.dataset.correct === vals[i]).length;
+            if (correctCount === rows.length && !hasDup) {
+              q.dataset.result = "correct";
+              status.textContent = `Benar semua (${correctCount}/${rows.length}).`;
+            } else if (correctCount > 0) {
+              q.dataset.result = "partial";
+              status.textContent = `Parsial: ${correctCount}/${rows.length} tepat${hasDup ? " (ada pilihan huruf ganda)" : ""}.`;
+            } else {
+              q.dataset.result = "incorrect";
+              status.textContent = `Belum tepat (0/${rows.length})${hasDup ? " (ada pilihan huruf ganda)" : ""}.`;
+            }
+          }
+          refreshGlobalProgress();
+        };
+        for (const s of selects) s.addEventListener("change", evalGrid);
+        evalGrid();
+        updaters.push(() => {
+          for (const s of selects) s.value = "";
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      }
+
+      resetBtn.addEventListener("click", () => {
+        const idx = articles.indexOf(q);
+        if (idx >= 0) updaters[idx]();
+        refreshGlobalProgress();
+      });
+    }
+
+    resetAllBtn.addEventListener("click", () => {
+      for (const u of updaters) u();
+      refreshGlobalProgress();
+    });
+    refreshGlobalProgress();
+  </script>
+
+  <script>
+    (function () {
+      let mathTimer = null;
+      function renderMath(target) {
+        if (typeof renderMathInElement !== "function") return;
+        renderMathInElement(target || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\[", right: "\]", display: true },
+            { left: "\(", right: "\)", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+          throwOnError: false
+        });
+      }
+      window.renderMath = renderMath;
+      function scheduleMath() {
+        clearTimeout(mathTimer);
+        mathTimer = setTimeout(() => renderMath(document.body), 25);
+      }
+      function startObserver() {
+        renderMath(document.body);
+        const obs = new MutationObserver((muts) => {
+          for (const m of muts) {
+            if (m.type === "attributes" && (m.attributeName === "hidden" || m.attributeName === "class")) {
+              scheduleMath();
+              return;
+            }
+            if (m.addedNodes && m.addedNodes.length) {
+              for (const n of m.addedNodes) {
+                if (n.nodeType === 1 && !n.classList.contains("katex") && !n.closest?.(".katex")) {
+                  scheduleMath();
+                  return;
+                }
+              }
+            }
+          }
+        });
+        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startObserver);
+      } else {
+        startObserver();
+      }
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>

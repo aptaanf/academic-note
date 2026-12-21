@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal K12: Building Information Systems</title>
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+:root {
+  --bg-primary: var(--obsidian-bg, #272b34);
+  --bg-secondary: #20242b;
+  --bg-card: #20242b;
+  --bg-hover: #353b47;
+  --text-primary: var(--obsidian-text, #dcddde);
+  --text-muted: #abb2bf;
+  --accent: #61afef;
+  --accent-strong: #56b6c2;
+  --success: #98c379;
+  --success-bg: rgba(152, 195, 121, 0.14);
+  --danger: #e06c75;
+  --danger-bg: rgba(224, 108, 117, 0.14);
+  --warning: #e5c07b;
+  --warning-bg: rgba(229, 192, 123, 0.14);
+  --mauve: #c678dd;
+  --border: var(--obsidian-border, #424958);
+  --btn-text: #1a1e24;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="light"] {
+  --bg-primary: #fafafa;
+  --bg-secondary: #eaeaeb;
+  --bg-card: #ffffff;
+  --bg-hover: #dbdbdc;
+  --text-primary: #383a42;
+  --text-muted: #696c77;
+  --accent: #1592ff;
+  --accent-strong: #0084bc;
+  --success: #2e7d32;
+  --success-bg: rgba(46, 125, 50, 0.10);
+  --danger: #c9372c;
+  --danger-bg: rgba(201, 55, 44, 0.10);
+  --warning: #986800;
+  --warning-bg: rgba(152, 104, 0, 0.10);
+  --mauve: #a625a4;
+  --border: #dbdbdc;
+  --btn-text: #ffffff;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 18px;
+  line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container { max-width: 900px; margin: 0 auto; }
+
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+
+.badge {
+  display: inline-block;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge.source { color: var(--mauve); border-color: var(--mauve); }
+
+h1 { font-size: 1.38rem; margin-bottom: 4px; font-weight: 700; }
+p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+.theme-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 7px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.theme-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+
+.score-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.score-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.score-stats { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+.score-pill {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+
+.progress-text { font-size: 0.86rem; color: var(--text-muted); }
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-secondary);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  transition: width 0.25s ease;
+}
+
+.reset-btn {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+.tab-btn.active { background: var(--accent); color: var(--btn-text); border-color: var(--accent); }
+
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.question-card.hidden { display: none; }
+
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.q-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.q-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+.q-tag.calc { color: var(--accent-strong); }
+.q-tag.case { color: var(--warning); }
+.q-tag.ref { color: var(--mauve); border-color: var(--mauve); }
+
+.q-stem { font-size: 0.98rem; margin-bottom: 14px; font-weight: 500; }
+
+.options-list { display: flex; flex-direction: column; gap: 8px; }
+
+.opt-btn {
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.opt-btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--accent); }
+.opt-btn:disabled { cursor: default; }
+.opt-btn.correct { background: var(--success-bg); border-color: var(--success); }
+.opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+
+.opt-key { font-weight: 700; min-width: 22px; color: var(--accent); }
+.opt-btn.correct .opt-key { color: var(--success); }
+.opt-btn.wrong .opt-key { color: var(--danger); }
+
+.sa-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.sa-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  outline: none;
+}
+.sa-input:focus { border-color: var(--accent); }
+.sa-input.correct { border-color: var(--success); background: var(--success-bg); }
+.sa-input.wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+.action-btn {
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.action-btn:hover { opacity: 0.92; }
+.action-btn.secondary {
+  background: var(--bg-secondary);
+  color: var(--warning);
+  border: 1px solid var(--warning);
+}
+
+.essay-area {
+  width: 100%;
+  min-height: 115px;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+.essay-area:focus { border-color: var(--accent); outline: none; }
+
+.feedback-box {
+  display: none;
+  margin-top: 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 13px 15px;
+  font-size: 0.9rem;
+}
+.feedback-box.visible { display: block; }
+.feedback-box.correct { border-left-color: var(--success); }
+.feedback-box.wrong { border-left-color: var(--danger); }
+.feedback-box.rubric { border-left-color: var(--warning); }
+
+.fb-status { font-weight: 700; margin-bottom: 6px; font-size: 0.94rem; }
+.fb-status.correct { color: var(--success); }
+.fb-status.wrong { color: var(--danger); }
+.fb-status.rubric { color: var(--warning); }
+.fb-section { margin-top: 8px; }
+.fb-section ul { margin-left: 18px; margin-top: 4px; }
+.fb-section li { margin-bottom: 4px; }
+
+.formula {
+  font-family: "Cambria Math", "Times New Roman", serif;
+  background: rgba(137, 180, 250, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.katex { font-size: 1.03em; }
+.katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="badge-row">
+        <span class="badge">Sistem Informasi &bull; K12</span>
+        <span class="badge source">Sumber: Standar Evaluasi Bab (Arsip Folder Soal Belum Tersedia)</span>
+      </div>
+      <h1>Latihan Soal Evaluasi Bab: Building Information Systems (K12)</h1>
+      <p class="subtitle">10 Soal Evaluasi Standar (4 Konsep &amp; Terminologi, 4 Hitungan &amp; Prosedural/Tracing, 2 Evaluasi Kasus &amp; Desain).</p>
+    </div>
+    <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">Mode Terang</button>
+  </header>
+
+  <section class="score-banner">
+    <div class="score-top">
+      <div class="score-stats">
+        <span class="score-pill" id="score-display">Skor Objektif: 0 / 8</span>
+        <span class="progress-text" id="progress-display">Terjawab: 0 / 8 soal objektif &bull; 2 soal studi kasus</span>
+      </div>
+      <button class="reset-btn" onclick="resetQuiz()">Reset Latihan</button>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </section>
+
+  <nav class="filter-tabs" aria-label="Filter Kategori Soal">
+    <button class="tab-btn active" onclick="filterQuestions('all', this)">Semua (10)</button>
+    <button class="tab-btn" onclick="filterQuestions('konsep', this)">Konsep &amp; Terminologi (4)</button>
+    <button class="tab-btn" onclick="filterQuestions('hitungan', this)">Hitungan &amp; Tracing (4)</button>
+    <button class="tab-btn" onclick="filterQuestions('kasus', this)">Studi Kasus &amp; Desain (2)</button>
+  </nav>
+
+  <main id="quiz-container"></main>
+</div>
+
+<script>
+const questions = [
+  {
+    id: "q1",
+    number: 1,
+    category: "konsep",
+    categoryLabel: "Kategori 1: Konsep & Terminologi",
+    type: "mc",
+    ref: "Standar Evaluasi Bab (Arsip Folder Soal Belum Tersedia)",
+    stem: "Di dalam spektrum perubahan organisasi berbasis TI (Figure 13.1), perubahan yang berfokus merampingkan Standard Operating Procedures (SOP) untuk menghilangkan kemacetan dan sering dipadukan dengan program TQM atau Six Sigma disebut...",
+    options: [
+      { key: "A", text: "Automation" },
+      { key: "B", text: "Rationalization of procedures" },
+      { key: "C", text: "Business process redesign" },
+      { key: "D", text: "Paradigm shift" }
+    ],
+    answer: "B",
+    explanation: "<strong>Rationalization of procedures</strong> adalah penyederhanaan prosedur operasi standar guna menyingkirkan kemacetan (<em>bottlenecks</em>) agar otomatisasi berjalan efektif, dan lazim diterapkan dalam program <em>Total Quality Management</em> (TQM) serta <em>Six Sigma</em>.",
+    trap: "<em>Automation</em> (A) sekadar mempercepat tugas manual yang ada tanpa menyederhanakan SOP. <em>Business process redesign</em> (C) dan <em>Paradigm shift</em> (D) berada pada tingkat perubahan yang jauh lebih radikal."
+  },
+  {
+    id: "q2",
+    number: 2,
+    category: "konsep",
+    categoryLabel: "Kategori 1: Konsep & Terminologi",
+    type: "mc",
+    ref: "Standar Evaluasi Bab (Arsip Folder Soal Belum Tersedia)",
+    stem: "Manakah perbedaan PALING MENDASAR antara Metodologi Terstruktur (Structured Methodologies) dengan Pengembangan Berorientasi Objek (Object-Oriented Development)?",
+    options: [
+      { key: "A", text: "Metodologi terstruktur tidak memiliki diagram pemodelan, sedangkan berorientasi objek hanya menggunakan DFD." },
+      { key: "B", text: "Metodologi terstruktur memisahkan data dari proses, sedangkan berorientasi objek menggabungkan data dan proses di dalam satu unit objek." },
+      { key: "C", text: "Metodologi terstruktur tidak memerlukan analisis kebutuhan, sedangkan berorientasi objek meniadakan fase desain." },
+      { key: "D", text: "Metodologi terstruktur hanya cocok untuk aplikasi seluler, sedangkan berorientasi objek hanya untuk sistem mainframe." }
+    ],
+    answer: "B",
+    explanation: "Metodologi terstruktur bersifat <em>process-oriented</em> dan memisahkan data (ERD) dari proses (DFD, Structure Chart), sedangkan <em>Object-Oriented Development</em> menyatukan data beserta operasi yang bekerja pada data tersebut ke dalam <strong>Object</strong> yang terstruktur lewat kelas dan pewarisan.",
+    trap: "DFD (A) justru milik metodologi terstruktur, bukan OOP."
+  },
+  {
+    id: "q3",
+    number: 3,
+    category: "konsep",
+    categoryLabel: "Kategori 1: Konsep & Terminologi",
+    type: "mc",
+    ref: "Standar Evaluasi Bab (Arsip Folder Soal Belum Tersedia)",
+    stem: "Pada tahap Conversion (Cutover), strategi peralihan yang langsung mematikan sistem lama pada tanggal tertentu dan menggantinya seketika dengan sistem baru—sehingga paling berisiko tinggi apabila terdapat cacat sistem tersembunyi—adalah...",
+    options: [
+      { key: "A", text: "Parallel strategy" },
+      { key: "B", text: "Pilot study" },
+      { key: "C", text: "Phased approach" },
+      { key: "D", text: "Direct cutover" }
+    ],
+    answer: "D",
+    explanation: "<strong>Direct cutover</strong> mengganti sistem lama secara langsung dan serentak pada tanggal target tanpa sistem cadangan paralel, sehingga meminimalkan biaya operasi ganda namun membawa risiko kegagalan operasional paling tinggi jika terjadi bug kritis.",
+    trap: "<em>Parallel</em> (A) paling aman karena kedua sistem berjalan bersamaan. <em>Pilot study</em> (B) membatasi uji coba ke satu unit/area, dan <em>Phased approach</em> (C) mengaktifkan modul secara bertahap."
+  },
+  {
+    id: "q4",
+    number: 4,
+    category: "konsep",
+    categoryLabel: "Kategori 1: Konsep & Terminologi",
+    type: "mc",
+    ref: "Standar Evaluasi Bab (Arsip Folder Soal Belum Tersedia)",
+    stem: "Perusahaan memberi kebebasan penuh kepada pengguna divisi bisnis untuk membangun aplikasi sendiri menggunakan platform No-Code Development. Risiko tata kelola utama yang paling mungkin muncul dari pendekatan ini menurut materi K12 adalah...",
+    options: [
+      { key: "A", text: "Aplikasi memiliki keterbatasan fungsionalitas dan dibuat tanpa pengawasan manajemen yang memadai" },
+      { key: "B", text: "Aplikasi membutuhkan waktu penulisan kode manual yang jauh lebih lama dibanding Waterfall" },
+      { key: "C", text: "Pengembang harus menulis ulang seluruh infrastruktur menggunakan Infrastructure-as-Code" },
+      { key: "D", text: "Pengguna tidak dapat memanfaatkan antarmuka visual sama sekali" }
+    ],
+    answer: "A",
+    explanation: "Sesuai Slide 57 materi K12, dua kelemahan utama <em>No-code development</em> adalah keterbatasan fungsionalitas dan risiko pengguna menciptakan aplikasi secara sepihak tanpa pengawasan manajemen TI yang semestinya (<em>shadow IT</em>).",
+    trap: "Opsi B, C, dan D justru bertentangan dengan sifat no-code yang cepat, visual, dan tanpa penulisan kode."
+  },
+  {
+    id: "q5",
+    number: 5,
+    category: "hitungan",
+    categoryLabel: "Kategori 2: Hitungan & Tracing",
+    type: "sa",
+    ref: "Standar Evaluasi Bab (Arsip Folder Soal Belum Tersedia)",
+    stem: "Sebuah perusahaan menandatangani kontrak offshore outsourcing senilai C_contract = $5.000.000. Berdasarkan struktur persentase Worst Case pada Figure 13.11 (Vendor selection 2%, Transition 3%, Layoffs/retention 5%, Lost productivity/cultural issues 27%, Improving dev processes 10%, Managing contract 10%), berapakah Total Cost of Ownership (TCO) dalam juta dolar AS? (Tulis angka desimalnya saja, misal 7.85)",
+    accepted: ["7.85", "7,85", "$7.85", "7850000"],
+    displayAnswer: "$7,85 juta ($7.850.000)",
+    explanation: "Langkah perhitungan:<br/>1. Total persentase biaya tersembunyi (<em>Worst Case</em>) = <span class='formula'>2% + 3% + 5% + 27% + 10% + 10% = 57%</span>.<br/>2. Total biaya tersembunyi = <span class='formula'>57% &times; $5.000.000 = $2.850.000</span>.<br/>3. <span class='formula'>TCO = $5.000.000 + $2.850.000 = $7.850.000</span> ($7,85 juta).",
+    trap: "Jangan lupa menjumlahkan seluruh 6 kategori biaya tersembunyi (57%) dan menambahkannya ke nilai kontrak awal ($5 juta)."
+  },
+  {
+    id: "q6",
+    number: 6,
+    category: "hitungan",
+    categoryLabel: "Kategori 2: Hitungan & Tracing",
+    type: "mc",
+    ref: "Standar Evaluasi Bab (Arsip Folder Soal Belum Tersedia)",
+    stem: "Mengacu pada tabel Test Plan (Figure 13.5) prosedur Record Change Series, apa Expected Results apabila penguji menjalankan Test Ref 2.2 (mengubah field non-key pada rekaman yang tidak ada / nonexistent record) dan pada tingkat pengujian mana integrasi antarseluruh modul sistem diverifikasi secara utuh?",
+    options: [
+      { key: "A", text: "Not allowed; Unit testing" },
+      { key: "B", text: "\"Invalid key\" message; System testing" },
+      { key: "C", text: "\"Deleted\" message; Acceptance testing" },
+      { key: "D", text: "OK if valid; Unit testing" }
+    ],
+    answer: "B",
+    explanation: "Pada <strong>Figure 13.5</strong>: Test Ref 2.2 (<em>Change nonexistent record</em> pada <em>Other fields</em>) menghasilkan <code>\"Invalid key\" message</code>. Sementara itu, pengujian yang memverifikasi berfungsinya seluruh modul sistem sebagai satu kesatuan terintegrasi adalah <strong>System testing</strong>.",
+    trap: "<code>Not allowed</code> muncul pada Test Ref 2.1 (mengubah <em>key field</em> rekaman yang ada), <code>\"Deleted\"</code> pada Test Ref 2.3, dan <em>Unit testing</em> hanya menguji satu program/modul secara terpisah."
+  },
+  {
+    id: "q7",
+    number: 7,
+    category: "hitungan",
+    categoryLabel: "Kategori 2: Hitungan & Tracing",
+    type: "mc",
+    ref: "Standar Evaluasi Bab (Arsip Folder Soal Belum Tersedia)",
+    stem: "Perhatikan diagram Class and Inheritance (Figure 13.8) serta V-Model (Slide 17). Jika dibuat objek bertipe <code>Hourly</code> yang merupakan turunan dari superclass <code>Employee</code>, operasi/metode apa saja yang dapat dipanggil pada objek tersebut, dan pada tahap pengujian mana kesalahan fase <code>Requirements</code> baru terdeteksi pada V-Model?",
+    options: [
+      { key: "A", text: "Hanya calcOvertime(); terdeteksi di Unit testing" },
+      { key: "B", text: "pay() dan calcOvertime(); terdeteksi di Acceptance tests" },
+      { key: "C", text: "pay(), calcBonus(), dan calcOvertime(); terdeteksi di Integration" },
+      { key: "D", text: "Hanya pay(); terdeteksi di Acceptance tests" }
+    ],
+    answer: "B",
+    explanation: "Karena konsep <strong>Inheritance</strong>, subclass <code>Hourly</code> mewarisi atribut dan metode <code>pay()</code> dari kelas induk <code>Employee</code> serta memiliki metode spesifiknya sendiri <code>calcOvertime()</code> (tidak mewarisi <code>calcBonus()</code> milik saudara kelas <code>Salaried</code>). Pada V-Model, pasangan horizontal fase <em>Requirements</em> di sisi kiri adalah <strong>Acceptance tests</strong> di sisi kanan.",
+    trap: "Opsi C keliru mencampurkan metode milik sibling class <code>Salaried</code> (<code>calcBonus()</code>)."
+  },
+  {
+    id: "q8",
+    number: 8,
+    category: "hitungan",
+    categoryLabel: "Kategori 2: Hitungan & Tracing",
+    type: "sa",
+    ref: "Standar Evaluasi Bab (Arsip Folder Soal Belum Tersedia)",
+    stem: "Menggunakan rasio tambahan biaya tersembunyi Figure 13.11 (Best Case = +15,2% dan Worst Case = +57,0%), jika sebuah korporasi menganggarkan kontrak outsourcing senilai $8.000.000, berapakah selisih total biaya (dalam dolar AS, angka penuh tanpa titik/koma) antara skenario Worst Case dan Best Case?",
+    accepted: ["3344000", "$3344000", "3.344.000", "3,344,000"],
+    displayAnswer: "$3.344.000",
+    explanation: "Langkah perhitungan:<br/>1. Tambahan biaya <em>Best Case</em> = <span class='formula'>15,2% &times; $8.000.000 = $1.216.000</span> (Total = $9.216.000).<br/>2. Tambahan biaya <em>Worst Case</em> = <span class='formula'>57,0% &times; $8.000.000 = $4.560.000</span> (Total = $12.560.000).<br/>3. Selisih biaya = <span class='formula'>$4.560.000 - $1.216.000 = $3.344.000</span> (setara <span class='formula'>41,8% &times; $8.000.000</span>).",
+    trap: "Pastikan tidak salah mengalikan persentase tambahan (57,0% - 15,2% = 41,8%)."
+  },
+  {
+    id: "q9",
+    number: 9,
+    category: "kasus",
+    categoryLabel: "Kategori 3: Evaluasi Kasus & Desain",
+    type: "essay",
+    ref: "Standar Evaluasi Bab (Arsip Folder Soal Belum Tersedia)",
+    stem: "Sebuah perusahaan konstruksi dengan 40 lokasi proyek masih mencatat laporan jam kerja teknisi di formulir kertas lalu merekapnya ulang di Excel kantor pusat, menyebabkan keterlambatan penggajian dan kesalahan penagihan klien. Rancanglah transformasi sistem mereka menggunakan kerangka 5 langkah BPM, tentukan pendekatan pengembangan yang paling sesuai (Waterfall vs Agile/RAD/Mobile), serta pilih strategi konversi terbaik beserta analisis trade-off-nya!",
+    rubricPoints: [
+      "<strong>1. Pemetaan 5 Langkah BPM &amp; Tingkat Perubahan:</strong> Mengidentifikasi proses pelaporan <em>timesheet</em> manual, menganalisis hambatan rekap ganda, merancang ulang alur seluler berbasis awan (seperti kasus <em>Vinci Energies MOBTIME</em> di atas SAP S/4HANA/Cloud), mengimplementasikan aplikasi, dan mengukur efisiensi siklus penggajian secara kontinu (level <em>Business Process Redesign</em>).",
+      "<strong>2. Pemilihan Metodologi &amp; Desain Seluler:</strong> Memilih pendekatan <em>Agile / RAD</em> dengan pelibatan aktif pengguna akhir (teknisi lapangan &amp; staf HR) ketimbang <em>Waterfall</em> yang kaku agar antarmuka seluler cepat tervalidasi dan masalah kebutuhan segera terdeteksi dini.",
+      "<strong>3. Strategi Konversi &amp; Trade-Off:</strong> Memilih <strong>Pilot Study</strong> (uji coba di 2–3 proyek terlebih dahulu) dilanjutkan <strong>Phased Approach</strong> antarwilayah—menghindari risiko fatal <em>Direct Cutover</em> sekaligus menekan biaya operasional ganda dari <em>Parallel Strategy</em> di 40 lokasi sekaligus."
+    ]
+  },
+  {
+    id: "q10",
+    number: 10,
+    category: "kasus",
+    categoryLabel: "Kategori 3: Evaluasi Kasus & Desain",
+    type: "essay",
+    ref: "Standar Evaluasi Bab (Arsip Folder Soal Belum Tersedia)",
+    stem: "Untuk memangkas biaya TI, direktur keuangan mengusulkan dua opsi bagi sistem akuntansi dan portal pelanggan baru: (1) menyerahkan proyek kepada vendor offshore outsourcing yang menawarkan harga kontrak termurah, atau (2) membiarkan staf administrasi membangun aplikasi sendiri lewat platform no-code tanpa tim TI. Berikan evaluasi kritis terhadap kedua usulan tersebut dan ajukan rekomendasi arsitektur pembangunan yang aman dan berkelanjutan!",
+    rubricPoints: [
+      "<strong>1. Evaluasi Risiko Offshore Outsourcing Kontrak Termurah:</strong> Mengacu <em>Figure 13.11</em>, kontrak murah berisiko membengkak oleh <em>hidden costs</em> hingga +57% (terutama penurunan produktivitas/isu budaya hingga 27%, biaya transisi, dan pengelolaan kontrak), serta membahayakan kerahasiaan proses bisnis proprietari.",
+      "<strong>2. Evaluasi Risiko No-Code Tanpa Pengawasan TI:</strong> Untuk sistem inti akuntansi dan portal pelanggan bervolume besar, platform <em>no-code</em> memiliki keterbatasan fungsionalitas serta berisiko menciptakan aplikasi rentan tanpa kontrol keamanan, integrasi basis data, atau audit pasca-implementasi (<em>shadow IT</em>).",
+      "<strong>3. Rekomendasi Seimbang &amp; Trade-Off:</strong> Untuk sistem akuntansi inti yang kompleks, gunakan paket perangkat lunak/SaaS teruji yang dievaluasi lewat <strong>RFP</strong> (menghemat waktu pengembangan dengan kontrol keamanan ketat); untuk portal pelanggan, terapkan pengembangan <strong>Agile + DevOps CI/CD + Automated Software Testing</strong> serta <strong>Responsive Web Design</strong> agar rilis cepat tetap terjamin kualitas regresinya."
+    ]
+  }
+];
+
+let userAnswers = {};
+let activeFilter = "all";
+
+function initTheme() {
+  const saved = localStorage.getItem("k12-soal-theme");
+  if (saved === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  if (isLight) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem("k12-soal-theme", "dark");
+    document.getElementById("theme-toggle").textContent = "Mode Terang";
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem("k12-soal-theme", "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function renderQuestions() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+
+  questions.forEach((q) => {
+    const card = document.createElement("article");
+    card.className = "question-card";
+    card.dataset.category = q.category;
+
+    const catClass = q.category === "hitungan" ? "calc" : q.category === "kasus" ? "case" : "";
+    let bodyHTML = "";
+
+    if (q.type === "mc") {
+      bodyHTML = `
+        <div class="options-list" id="opts-${q.id}">
+          ${q.options.map((opt) => `
+            <button class="opt-btn" onclick="handleMC('${q.id}', '${opt.key}')">
+              <span class="opt-key">${opt.key}.</span>
+              <span>${opt.text}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="feedback-box" id="fb-${q.id}"></div>
+      `;
+    } else if (q.type === "sa") {
+      bodyHTML = `
+        <div class="sa-row">
+          <input type="text" class="sa-input" id="input-${q.id}" placeholder="Ketik jawaban angka Anda..." onkeydown="if(event.key==='Enter') handleSA('${q.id}')">
+          <button class="action-btn" onclick="handleSA('${q.id}')">Periksa Jawaban</button>
+        </div>
+        <div class="feedback-box" id="fb-${q.id}"></div>
+      `;
+    } else if (q.type === "essay") {
+      bodyHTML = `
+        <textarea class="essay-area" id="essay-${q.id}" placeholder="Tuliskan analisis rancangan dan trade-off Anda di sini sebelum membuka rubrik..."></textarea>
+        <button class="action-btn secondary" onclick="toggleRubric('${q.id}', this)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <div class="feedback-box rubric" id="fb-${q.id}">
+          <div class="fb-status rubric">Kunci &amp; Rubrik Pembahasan Soal ${q.number}</div>
+          <div class="fb-section">
+            <ul>
+              ${q.rubricPoints.map((pt) => `<li>${pt}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    card.innerHTML = `
+      <div class="q-meta">
+        <div class="q-tags">
+          <span class="q-tag ${catClass}">Soal ${q.number} &bull; ${q.categoryLabel}</span>
+          <span class="q-tag ref">${q.ref}</span>
+        </div>
+      </div>
+      <div class="q-stem">${q.stem}</div>
+      ${bodyHTML}
+    `;
+
+    container.appendChild(card);
+  });
+
+  applyFilter();
+  updateScoreUI();
+}
+
+function handleMC(qId, selectedKey) {
+  if (userAnswers[qId] !== undefined) return;
+  const q = questions.find((item) => item.id === qId);
+  const isCorrect = selectedKey === q.answer;
+  userAnswers[qId] = { correct: isCorrect, value: selectedKey };
+
+  const buttons = document.querySelectorAll(`#opts-${qId} .opt-btn`);
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    const key = q.options[idx].key;
+    if (key === q.answer) {
+      btn.classList.add("correct");
+    } else if (key === selectedKey && !isCorrect) {
+      btn.classList.add("wrong");
+    }
+  });
+
+  const fb = document.getElementById(`fb-${qId}`);
+  fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
+  fb.innerHTML = `
+    <div class="fb-status ${isCorrect ? "correct" : "wrong"}">
+      ${isCorrect ? "Jawaban Benar!" : `Kurang Tepat (Kunci: ${q.answer})`}
+    </div>
+    <div class="fb-section"><strong>Langkah Pengerjaan &amp; Landasan Teori:</strong><br/>${q.explanation}</div>
+    <div class="fb-section"><strong>Analisis Jebakan &amp; Opsi Lain:</strong><br/>${q.trap}</div>
+  `;
+
+  updateScoreUI();
+}
+
+function normalizeAnswer(val) {
+  return val.trim().toLowerCase().replace(/\s+/g, "");
+}
+
+function handleSA(qId) {
+  if (userAnswers[qId] !== undefined) return;
+  const input = document.getElementById(`input-${qId}`);
+  const raw = input.value.trim();
+  if (!raw) return;
+
+  const q = questions.find((item) => item.id === qId);
+  const norm = normalizeAnswer(raw);
+  const isCorrect = q.accepted.map(normalizeAnswer).includes(norm);
+
+  userAnswers[qId] = { correct: isCorrect, value: raw };
+  input.disabled = true;
+  input.classList.add(isCorrect ? "correct" : "wrong");
+
+  const fb = document.getElementById(`fb-${qId}`);
+  fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
+  fb.innerHTML = `
+    <div class="fb-status ${isCorrect ? "correct" : "wrong"}">
+      ${isCorrect ? `Jawaban Benar! (${q.displayAnswer})` : `Kurang Tepat (Kunci: ${q.displayAnswer})`}
+    </div>
+    <div class="fb-section"><strong>Langkah Pengerjaan &amp; Landasan Teori:</strong><br/>${q.explanation}</div>
+    <div class="fb-section"><strong>Analisis Jebakan:</strong><br/>${q.trap}</div>
+  `;
+
+  updateScoreUI();
+}
+
+function toggleRubric(qId, btn) {
+  const fb = document.getElementById(`fb-${qId}`);
+  const isShown = fb.classList.contains("visible");
+  if (isShown) {
+    fb.classList.remove("visible");
+    btn.textContent = "Tampilkan Kunci & Rubrik Pembahasan";
+  } else {
+    fb.classList.add("visible");
+    btn.textContent = "Sembunyikan Kunci & Rubrik Pembahasan";
+  }
+}
+
+function updateScoreUI() {
+  const objectiveTotal = questions.filter((q) => q.type !== "essay").length;
+  const answeredCount = Object.keys(userAnswers).length;
+  const correctCount = Object.values(userAnswers).filter((a) => a.correct).length;
+
+  document.getElementById("score-display").textContent = `Skor Objektif: ${correctCount} / ${objectiveTotal}`;
+  document.getElementById("progress-display").textContent = `Terjawab: ${answeredCount} / ${objectiveTotal} soal objektif • 2 soal studi kasus`;
+  document.getElementById("progress-fill").style.width = `${(answeredCount / objectiveTotal) * 100}%`;
+}
+
+function filterQuestions(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+  applyFilter();
+}
+
+function applyFilter() {
+  document.querySelectorAll(".question-card").forEach((card) => {
+    if (activeFilter === "all" || card.dataset.category === activeFilter) {
+      card.classList.remove("hidden");
+    } else {
+      card.classList.add("hidden");
+    }
+  });
+}
+
+function resetQuiz() {
+  userAnswers = {};
+  renderQuestions();
+}
+
+initTheme();
+renderQuestions();
+</script>
+
+  <script>
+    (function () {
+      let mathTimer = null;
+      function renderMath(target) {
+        if (typeof renderMathInElement !== "function") return;
+        renderMathInElement(target || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\[", right: "\]", display: true },
+            { left: "\(", right: "\)", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+          throwOnError: false
+        });
+      }
+      window.renderMath = renderMath;
+      function scheduleMath() {
+        clearTimeout(mathTimer);
+        mathTimer = setTimeout(() => renderMath(document.body), 25);
+      }
+      function startObserver() {
+        renderMath(document.body);
+        const obs = new MutationObserver((muts) => {
+          for (const m of muts) {
+            if (m.type === "attributes" && (m.attributeName === "hidden" || m.attributeName === "class")) {
+              scheduleMath();
+              return;
+            }
+            if (m.addedNodes && m.addedNodes.length) {
+              for (const n of m.addedNodes) {
+                if (n.nodeType === 1 && !n.classList.contains("katex") && !n.closest?.(".katex")) {
+                  scheduleMath();
+                  return;
+                }
+              }
+            }
+          }
+        });
+        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startObserver);
+      } else {
+        startObserver();
+      }
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>

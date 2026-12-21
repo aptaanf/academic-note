@@ -1,0 +1,1754 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K13 P, NP, NP-Complete, &amp; Reduksi Polinomial | Bank Soal</title>
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+    /* Obsidian Atom Theme (synced with .obsidian/themes/Atom/theme.css) */
+    :root {
+      color-scheme: light dark;
+      --obsidian-bg: light-dark(#fafafa, #272b34);
+      --obsidian-text: light-dark(#383a42, #dcddde);
+      --obsidian-border: light-dark(#dbdbdc, #424958);
+      --surface: light-dark(#ffffff, #20242b);
+      --surface-alt: light-dark(#eaeaeb, #1a1e24);
+      --accent: light-dark(#1592ff, #61afef);
+      --accent-hover: light-dark(#097add, #70bdfc);
+      --on-accent: light-dark(#ffffff, #1a1e24);
+      --muted: light-dark(#696c77, #abb2bf);
+      --interactive-hover: light-dark(#dbdbdc, #353b47);
+      --success: light-dark(#2e7d32, #98c379);
+      --error: light-dark(#c9372c, #e06c75);
+      --warning: light-dark(#986800, #e5c07b);
+      --code-bg: light-dark(#eaeaeb, #1a1e24);
+      --shadow: light-dark(0 1px 3px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .28));
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: 1rem/1.65 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(100% - 2rem, 52rem); margin: 2.25rem auto 3.5rem; }
+    header {
+      border-bottom: 1px solid var(--obsidian-border);
+      padding-bottom: 1.35rem;
+    }
+    .header-row, .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    h1, h2, h3, h4 { line-height: 1.25; color: var(--obsidian-text); }
+    h1 { font-size: clamp(1.85rem, 6vw, 2.75rem); margin: .6rem 0 .45rem; letter-spacing: -.03em; font-weight: 700; }
+    h2 {
+      font-size: 1.32rem;
+      margin: 0 0 .85rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid var(--obsidian-border);
+    }
+    h3 { font-size: 1.06rem; margin: 1.4rem 0 .5rem; }
+    h4 { font-size: .96rem; margin: 1.15rem 0 .45rem; color: var(--accent); }
+    p { margin: .65rem 0; }
+    .course {
+      margin: 0;
+      display: inline-block;
+      padding: .18rem .6rem;
+      border-radius: .35rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      color: var(--warning);
+      font-size: .84rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+    }
+    .source, #status { color: var(--muted); font-size: .9rem; }
+    #status { margin: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    .quiz-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem .55rem;
+      margin-top: .85rem;
+    }
+    .quiz-nav a {
+      padding: .28rem .7rem;
+      border-radius: .45rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      font-size: .88rem;
+      font-weight: 500;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .quiz-nav a:hover {
+      background: var(--interactive-hover);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    article {
+      padding: clamp(1rem, 3vw, 1.5rem);
+      margin-top: 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .65rem;
+      box-shadow: var(--shadow);
+    }
+    .solution {
+      padding: clamp(1rem, 3vw, 1.35rem);
+      margin-top: 1.15rem;
+      background: color-mix(in srgb, var(--accent) 5%, var(--surface-alt));
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--obsidian-border));
+      border-radius: .5rem;
+    }
+    .solution > :first-child { margin-top: 0; }
+    .solution > :last-child { margin-bottom: 0; }
+    ol, ul { padding-inline-start: 1.45rem; margin: .6rem 0 0; }
+    li + li { margin-top: .38rem; }
+    code {
+      font-family: var(--font-mono);
+      font-size: .88em;
+      padding: .12rem .34rem;
+      border-radius: .3rem;
+      background: var(--code-bg);
+      border: 1px solid color-mix(in srgb, var(--obsidian-border) 55%, transparent);
+    }
+    pre {
+      overflow-x: auto;
+      padding: .9rem 1.05rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      font-family: var(--font-mono);
+      font-size: .88rem;
+      line-height: 1.5;
+    }
+    pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+    }
+    .formula, .math-block {
+      display: block;
+      overflow-x: auto;
+      overflow-y: hidden;
+      margin: .85rem 0;
+      padding: .75rem 1rem;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--obsidian-border));
+      border-radius: .45rem;
+    }
+    .katex { font-size: 1.04em; color: var(--obsidian-text); }
+    .katex-display {
+      margin: .55rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: .2rem 0;
+    }
+    .diagram-frame {
+      margin: .9rem 0;
+      padding: .75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      overflow-x: auto;
+    }
+    .diagram-frame svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin-inline: auto;
+    }
+    .answer { margin-top: 1.35rem; }
+    label { display: block; margin-bottom: .4rem; font-weight: 600; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 10.5rem;
+      padding: .8rem 1rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: inherit;
+      resize: vertical;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+    .actions { margin-top: .85rem; }
+    button {
+      background: var(--surface-alt);
+      color: var(--obsidian-text);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .45rem;
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 600;
+      padding: .45rem .85rem;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    button:hover { background: var(--interactive-hover); }
+    .primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+    .primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .table-wrap { overflow-x: auto; margin: .7rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { text-align: left; padding: .48rem .65rem; border-bottom: 1px solid var(--obsidian-border); }
+    th { color: var(--muted); font-weight: 600; background: color-mix(in srgb, var(--surface) 65%, transparent); }
+    .matrix { width: auto; margin-block: .65rem; }
+    .matrix th, .matrix td { min-width: 2.35rem; border: 1px solid var(--obsidian-border); text-align: center; }
+    .input-values { width: auto; margin-bottom: .85rem; }
+    .input-values td, .input-values th { text-align: center; border: 1px solid var(--obsidian-border); }
+    .question-group { margin-top: 2.25rem; }
+    .question-group > h2 { margin-bottom: .35rem; }
+    .question-group article { margin-top: 1rem; }
+    .question-group article > h3 { margin-top: 0; }
+    .choices { border: 0; margin: .85rem 0 0; min-inline-size: 0; padding: 0; }
+    .choices label {
+      display: flex;
+      gap: .65rem;
+      align-items: baseline;
+      font-weight: 400;
+      padding: .4rem .55rem;
+      margin: .2rem -.55rem;
+      border-radius: .4rem;
+      cursor: pointer;
+      transition: background .12s ease;
+    }
+    .choices label:hover { background: var(--interactive-hover); }
+    .choices input { accent-color: var(--accent); flex: none; cursor: pointer; }
+    .choices .unavailable { color: var(--muted); margin: .65rem 0; font-style: italic; }
+    [role="status"] { color: var(--muted); margin: 0; font-size: .92rem; }
+    article[data-result="correct"] { --feedback-color: var(--success); border-color: color-mix(in srgb, var(--success) 55%, var(--obsidian-border)); }
+    article[data-result="incorrect"] { --feedback-color: var(--error); border-color: color-mix(in srgb, var(--error) 55%, var(--obsidian-border)); }
+    article[data-result="partial"] { --feedback-color: var(--warning); border-color: color-mix(in srgb, var(--warning) 55%, var(--obsidian-border)); }
+    article[data-result] [role="status"],
+    article[data-result] .choices label:has(input:checked) {
+      color: var(--feedback-color);
+      font-weight: 650;
+    }
+    article[data-result] .choices input:checked { accent-color: var(--feedback-color); }
+    @media (max-width: 33rem) {
+      main { margin-top: 1rem; }
+      .actions button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="header-row">
+        <p class="course">Analisis Algoritme · K13</p>
+        <button id="theme" type="button">Ganti tema</button>
+      </div>
+      <h1>P, NP, NP-Complete, &amp; Reduksi Polinomial</h1>
+      <nav class="quiz-nav" aria-label="Bagian bank soal">
+        <a href="#pilihan-ganda">7 pilihan ganda UAS</a>
+        <a href="#sat-clique-esai">2 esai 3-SAT ≤_P Clique</a>
+        <a href="#reduksi-esai">3 esai Vertex Cover ↔ Clique</a>
+        <a href="#tambahan">30 soal latihan K13</a>
+      </nav>
+      <p class="source">Pilih jawaban untuk melihat koreksi langsung pada pilihan ganda, atau tulis draf pada soal esai.</p>
+    </header>
+
+    <section class="question-group" aria-labelledby="pilihan-ganda">
+      <h2 id="pilihan-ganda">Pilihan Ganda · UAS 2021</h2>
+
+      <article aria-labelledby="uas21-29-title" data-storage-key="analgor-k13-uas21-29" data-correct="3">
+        <h3 id="uas21-29-title">Soal 29</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=8">UAS Analisis Algoritme 2021.pdf</a> · Halaman 8 · Nomor 29</p>
+        <p id="uas21-29-prompt">Diketahui persoalan Hamiltonian Circuit Problem (HCP) sebagai berikut: &ldquo;Diberikan sebuah graf G dengan n buah simpul, tentukan apakah graf tersebut mengandung sirkuit Hamilton. Sirkuit Hamilton adalah sirkuit yang melalui setiap simpul di dalam graf G tepat satu kali.&rdquo; Diinginkan untuk menunjukkan bahwa HCP termasuk ke dalam NP Complete dengan mereduksi HCP ke dalam persoalan Traveling Salesman Problem (TSP). Dituliskan HCP --&gt; TSP. Kita tahu bahwa Traveling Salesman Problem (TSP) adalah masalah yang sudah dikenal sebagai NP Complete. Reduksi tersebut bisa dilakukan dengan mentransformasikan instans HCP menjadi instans TSP. Untuk mentransformasikan instans HCP menjadi instans TSP, maka algoritma transformasi yang sederhana adalah</p>
+        <fieldset class="choices" aria-labelledby="uas21-29-prompt" aria-describedby="uas21-29-status">
+          <label><input type="radio" name="uas21-29" value="1"><span>setiap edge diberi bobot sembarang, lakukan penelusuran seperi pada TSP dengan total bobot &le; n (jumlah node)</span></label>
+          <label><input type="radio" name="uas21-29" value="2"><span>setiap edge diberi bobot sembarang, lakukan penelusuran seperi pada TSP dengan total bobot &le; 2*n (jumlah node)</span></label>
+          <label><input type="radio" name="uas21-29" value="3"><span>setiap edge diberi bobot 1 (satu), lakukan penelusuran seperi pada TSP dengan total bobot &le; n (jumlah node)</span></label>
+          <label><input type="radio" name="uas21-29" value="4"><span>setiap edge diberi bobot 1 (satu), lakukan penelusuran seperi pada TSP dengan total bobot &le; 2*n (jumlah node)</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-29-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-29-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-29-solution" hidden>
+          <p><strong>setiap edge diberi bobot 1 (satu), lakukan penelusuran seperi pada TSP dengan total bobot &le; n (jumlah node)</strong></p>
+          <p>Tur TSP pada graf dengan <code>n</code> simpul tepat melewati <code>n</code> buah sisi. Apabila setiap sisi asli di graf G diberi bobot 1 (dan pasangan bukan sisi di graf lengkapnya diberi bobot &gt; 1, misalnya 2), maka sebuah tur TSP memiliki total bobot &le; <code>n</code> jika dan hanya jika seluruh <code>n</code> sisi tur tersebut berasal dari G &mdash; yakni membentuk sirkuit Hamilton pada G.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="uas21-30-title" data-storage-key="analgor-k13-uas21-30" data-correct="2">
+        <h3 id="uas21-30-title">Soal 30</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=9">UAS Analisis Algoritme 2021.pdf</a> · Halaman 9 · Nomor 30</p>
+        <p id="uas21-30-prompt">Sebuah persoalan X dikatakan NP Complete jika:</p>
+        <ol>
+          <li>X termasuk ke dalam kelas NP</li>
+          <li>X termasuk ke dalam kelas P</li>
+          <li>Setiap persoalan di dalam NP dapat direduksi dalam waktu polinom menjadi X</li>
+          <li>X termasuk ke dalam kelas Non Polynomial Time</li>
+        </ol>
+        <fieldset class="choices" aria-labelledby="uas21-30-prompt" aria-describedby="uas21-30-status">
+          <label><input type="radio" name="uas21-30" value="1"><span>1, 2, 3 benar</span></label>
+          <label><input type="radio" name="uas21-30" value="2"><span>1 dan 3 benar</span></label>
+          <label><input type="radio" name="uas21-30" value="3"><span>2 dan 4 benar</span></label>
+          <label><input type="radio" name="uas21-30" value="4"><span>4 benar</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-30-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-30-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-30-solution" hidden>
+          <p><strong>1 dan 3 benar</strong></p>
+          <p>Dua syarat definisi <strong>NP-Complete</strong>: (1) X adalah anggota <strong>NP</strong>, dan (3) setiap persoalan Y di dalam NP dapat direduksi secara polinomial ke X (Y &le;<sub>P</sub> X). Pernyataan (2) salah karena masalah NP-Complete tidak diketahui berada di P, dan (4) bukan definisi kelas NP-Complete.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="uas21-31-title" data-storage-key="analgor-k13-uas21-31" data-correct="2">
+        <h3 id="uas21-31-title">Soal 31</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=9">UAS Analisis Algoritme 2021.pdf</a> · Halaman 9 · Nomor 31</p>
+        <p id="uas21-31-prompt">Karakteristik dari persoalan yang tergolong dalam kelas P adalah</p>
+        <ol>
+          <li>Solusinya dapat dilakukan dalam waktu polinomial</li>
+          <li>Solusinya tidak dapat dilakukan dalam waktu polinomial</li>
+          <li>Tahap verifikasinya dapat dilakukan dalam waktu polinomial</li>
+          <li>Tahap verifikasinya tidak dapat dilakukan dalam waktu polinomial</li>
+        </ol>
+        <fieldset class="choices" aria-labelledby="uas21-31-prompt" aria-describedby="uas21-31-status">
+          <label><input type="radio" name="uas21-31" value="1"><span>1, 2, 3 benar</span></label>
+          <label><input type="radio" name="uas21-31" value="2"><span>1, 3 benar</span></label>
+          <label><input type="radio" name="uas21-31" value="3"><span>2, 4 benar</span></label>
+          <label><input type="radio" name="uas21-31" value="4"><span>4 benar</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-31-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-31-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-31-solution" hidden>
+          <p><strong>1, 3 benar</strong></p>
+          <p>Masalah di kelas P dapat <strong>diselesaikan</strong> dalam waktu polinomial (1). Karena P &sube; NP, tahap <strong>verifikasinya</strong> juga pasti dapat dilakukan dalam waktu polinomial (3).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="uas21-32-title" data-storage-key="analgor-k13-uas21-32" data-correct="3">
+        <h3 id="uas21-32-title">Soal 32</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=10">UAS Analisis Algoritme 2021.pdf</a> · Halaman 10 · Nomor 32</p>
+        <p id="uas21-32-prompt">Karakteristik persoalan yang masuk ke dalam kelas NP adalah :</p>
+        <fieldset class="choices" aria-labelledby="uas21-32-prompt" aria-describedby="uas21-32-status">
+          <label><input type="radio" name="uas21-32" value="1"><span>tidak ada solusi polinomialnya</span></label>
+          <label><input type="radio" name="uas21-32" value="2"><span>solusi polinomialnya dapat diketahui</span></label>
+          <label><input type="radio" name="uas21-32" value="3"><span>tahap verifikasi dari solusinya dapat dilakukan dalam waktu polinomial</span></label>
+          <label><input type="radio" name="uas21-32" value="4"><span>semua jawaban salah</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-32-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-32-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-32-solution" hidden>
+          <p><strong>tahap verifikasi dari solusinya dapat dilakukan dalam waktu polinomial</strong></p>
+          <p>Sesuai definisi kelas NP pada slide kuliah: apabila diberikan sebuah kandidat solusi (<em>certificate</em>), kompleksitas algoritme untuk memeriksa apakah solusi tersebut benar berada di kelas P (polinomial).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="uas21-33-title" data-storage-key="analgor-k13-uas21-33" data-correct="4">
+        <h3 id="uas21-33-title">Soal 33</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=10">UAS Analisis Algoritme 2021.pdf</a> · Halaman 10 · Nomor 33</p>
+        <p id="uas21-33-prompt">Urutan kelas persoalan berikut dilihat dari tingkat kesulitannya adalah</p>
+        <fieldset class="choices" aria-labelledby="uas21-33-prompt" aria-describedby="uas21-33-status">
+          <label><input type="radio" name="uas21-33" value="1"><span>NP, P, NP Complete, NP Hard</span></label>
+          <label><input type="radio" name="uas21-33" value="2"><span>NP, P, NP Hard, NP Complete</span></label>
+          <label><input type="radio" name="uas21-33" value="3"><span>P, NP, NP Hard, NP Complete</span></label>
+          <label><input type="radio" name="uas21-33" value="4"><span>P, NP, NP Complete, NP Hard</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-33-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-33-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-33-solution" hidden>
+          <p><strong>P, NP, NP Complete, NP Hard</strong></p>
+          <p>Urutan dari yang paling mudah hingga paling sulit: <strong>P</strong> (dapat diselesaikan secara polinomial) &rarr; <strong>NP</strong> (dapat diverifikasi secara polinomial) &rarr; <strong>NP-Complete</strong> (tersulit di dalam NP) &rarr; <strong>NP-Hard</strong> (minimal sekeras NP-Complete, tidak harus berada di NP).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="uas21-34-title" data-storage-key="analgor-k13-uas21-34" data-correct="1">
+        <h3 id="uas21-34-title">Soal 34</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=10">UAS Analisis Algoritme 2021.pdf</a> · Halaman 10 · Nomor 34</p>
+        <p id="uas21-34-prompt">Algoritme non deterministik adalah algoritme yang mengandung operasi yang berhadapan dengan beberapa opsi pilihan, dan algoritme tersebut memiliki kemampuan untuk menerka opsi pilihan yang tepat.</p>
+        <fieldset class="choices" aria-labelledby="uas21-34-prompt" aria-describedby="uas21-34-status">
+          <label><input type="radio" name="uas21-34" value="1"><span>True</span></label>
+          <label><input type="radio" name="uas21-34" value="2"><span>False</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-34-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-34-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-34-solution" hidden>
+          <p><strong>True</strong></p>
+          <p>Pada model komputasi nondeterministik, setiap langkah percabangan dapat memilih beberapa kemungkinan secara serentak (dikonseptualisasikan sebagai kemampuan menerka pilihan yang benar jika ada jalur menuju <em>YES</em>).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="uas21-35-title" data-storage-key="analgor-k13-uas21-35" data-correct="1">
+        <h3 id="uas21-35-title">Soal 35</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=11">UAS Analisis Algoritme 2021.pdf</a> · Halaman 11 · Nomor 35</p>
+        <p id="uas21-35-prompt">Apakah algoritme di bawah ini termasuk algoritme non deterministik?</p>
+        <pre><code>Algoritma Search(A, x)
+  k = Pilih(1, n) //pilih secara random bilangan 1 sampai dengan n
+  if (A[k] = x) then
+      write(k); Sukses()
+  end
+  write(-1); Gagal()</code></pre>
+        <fieldset class="choices" aria-labelledby="uas21-35-prompt" aria-describedby="uas21-35-status">
+          <label><input type="radio" name="uas21-35" value="1"><span>True</span></label>
+          <label><input type="radio" name="uas21-35" value="2"><span>False</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-35-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-35-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-35-solution" hidden>
+          <p><strong>True</strong></p>
+          <p>Algoritme tersebut menggunakan struktur baku algoritme nondeterministik (gaya Horowitz&ndash;Sahni) yang terdiri atas dua fase: fase <em>guessing</em>/menerka lewat primitif <code>Pilih(1, n)</code> dan fase <em>verification</em> lewat <code>if (A[k] = x)</code> diikuti sinyal <code>Sukses()</code> atau <code>Gagal()</code>.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="question-group" aria-labelledby="sat-clique-esai">
+      <h2 id="sat-clique-esai">Esai Latihan · Reduksi 3-SAT &le;<sub>P</sub> CLIQUE</h2>
+      <p class="source">2 soal esai prioritas ujian susulan K13 · Konstruksi graf klaster, pencarian Clique ukuran k, &amp; pembuktian formal</p>
+
+      <article aria-labelledby="sat-esai-1-title" data-storage-key="analgor-k13-3sat-clique-1">
+        <h3 id="sat-esai-1-title">Esai 3-SAT ke Clique 1 (Formula 3 Klausa — Konstruksi Graf &amp; Solusi Boolean)</h3>
+        <p class="source">Latihan Esai K13 · Format Standar Ujian (3 Klausa, 9 Simpul)</p>
+        <p>Diberikan formula Boolean dalam bentuk 3-CNF dengan <code>k = 3</code> klausa berikut:</p>
+        <p><strong><code>&Phi; = (x<sub>1</sub> &or; &not;x<sub>2</sub> &or; &not;x<sub>3</sub>) &and; (&not;x<sub>1</sub> &or; x<sub>2</sub> &or; x<sub>3</sub>) &and; (x<sub>1</sub> &or; x<sub>2</sub> &or; x<sub>3</sub>)</code></strong></p>
+        <ol type="a">
+          <li>Jelaskan aturan konstruksi graf <code>G = (V, E)</code> untuk mereduksi <code>&Phi;</code> menjadi instans <code>CLIQUE(G, k)</code>: berapa jumlah simpul, bagaimana pengelompokannya, dan <strong>dua syarat</strong> agar dua simpul boleh dihubungkan garis?</li>
+          <li>Sebutkan seluruh pasangan lintas klausa yang <strong>dilarang</strong> (tidak dihubungkan garis), lalu hitung total sisi <code>|E|</code> pada graf <code>G</code>.</li>
+          <li>Temukan satu <strong>Clique berukuran <code>k = 3</code></strong> pada graf <code>G</code>, lalu terjemahkan simpul-simpul Clique tersebut menjadi penugasan nilai Boolean <code>(x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>)</code> dan verifikasi bahwa <code>&Phi;</code> bernilai <code>TRUE</code>!</li>
+        </ol>
+        <div class="answer">
+          <label for="sat-esai-1-draft">Draf jawaban</label>
+          <textarea id="sat-esai-1-draft" rows="9" aria-describedby="sat-esai-1-status" placeholder="Tulis aturan konstruksi graf (3k simpul, 2 syarat sisi), daftar pasangan dilarang, total sisi, satu Clique ukuran 3, dan penugasan Boolean..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="sat-esai-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="sat-esai-1-solution">Tampilkan Kunci, Gambar Graf &amp; Rubrik</button>
+        </div>
+        <div class="solution" id="sat-esai-1-solution" hidden>
+          <h4>a. Aturan Konstruksi Graf G = (V, E)</h4>
+          <ul>
+            <li><strong>Simpul:</strong> setiap literal di tiap klausa menjadi 1 simpul, dikelompokkan menjadi <code>k = 3</code> klaster (<code>C<sub>1</sub>, C<sub>2</sub>, C<sub>3</sub></code>), total <code>|V| = 3k = 9</code> simpul. Target ukuran Clique adalah <strong><code>k = 3</code></strong>.</li>
+            <li><strong>Dua syarat menarik garis antara simpul <code>u</code> dan <code>v</code>:</strong>
+              (1) berasal dari <strong>klausa berbeda</strong> (tidak boleh ada garis di dalam klaster yang sama), dan
+              (2) <strong>tidak saling negasi</strong> (misal \(x_{1}\) tidak boleh disambung ke \(\neg x_{1}\); tetapi \(x_{1}\) boleh disambung ke \(x_{1}\) di klausa lain).
+            </li>
+          </ul>
+
+          <h4>b. Pasangan Lintas Klausa yang Dilarang &amp; Total Sisi</h4>
+          <p>Total pasangan lintas klausa ada \(3 \times (3 \times 3) = 27\) pasang. Pasangan yang saling negasi (dilarang ada garis) ada <strong>6 pasang</strong>:</p>
+          <ul>
+            <li>Antara <code>C<sub>1</sub></code> dan <code>C<sub>2</sub></code> (3 dilarang): \((C_{1}:x_{1}, C_{2}:\neg x_{1})\), \((C_{1}:\neg x_{2}, C_{2}:x_{2})\), \((C_{1}:\neg x_{3}, C_{2}:x_{3})\) &rarr; sisa 6 sisi.</li>
+            <li>Antara <code>C<sub>1</sub></code> dan <code>C<sub>3</sub></code> (2 dilarang): \((C_{1}:\neg x_{2}, C_{3}:x_{2})\), \((C_{1}:\neg x_{3}, C_{3}:x_{3})\) &rarr; sisa 7 sisi.</li>
+            <li>Antara <code>C<sub>2</sub></code> dan <code>C<sub>3</sub></code> (1 dilarang): \((C_{2}:\neg x_{1}, C_{3}:x_{1})\) &rarr; sisa 8 sisi.</li>
+          </ul>
+          <p>Jadi total sisi <code>|E| = 6 + 7 + 8 =</code> <strong>21 sisi</strong>.</p>
+
+          <h4>c. Gambar Graf &amp; Satu Clique Ukuran 3 &rarr; Solusi Boolean</h4>
+          <p>Salah satu Clique ukuran 3 adalah <strong>\({C_{1}: x_{1}, C_{2}: x_{2}, C_{3}: x_{1}}\)</strong> (digambar hijau tegas; 18 sisi konsisten lain digambar tipis):</p>
+          <div class="diagram-frame">
+            <svg viewBox="0 0 470 315" width="470" role="img" aria-label="Graf reduksi 3-SAT ke CLIQUE 3 klaster C1, C2, C3 dengan Clique C1:x1, C2:x2, C3:x1 disorot">
+              <!-- Kotak Klaster -->
+              <rect x="34" y="28" width="84" height="162" rx="10" fill="none" stroke="var(--obsidian-border)" stroke-dasharray="5 4"/>
+              <text x="76" y="19" fill="var(--muted)" font-size="12" font-weight="600" text-anchor="middle">Klaster C₁</text>
+              <rect x="352" y="28" width="84" height="162" rx="10" fill="none" stroke="var(--obsidian-border)" stroke-dasharray="5 4"/>
+              <text x="394" y="19" fill="var(--muted)" font-size="12" font-weight="600" text-anchor="middle">Klaster C₂</text>
+              <rect x="132" y="232" width="206" height="68" rx="10" fill="none" stroke="var(--obsidian-border)" stroke-dasharray="5 4"/>
+              <text x="235" y="311" fill="var(--muted)" font-size="12" font-weight="600" text-anchor="middle">Klaster C₃</text>
+
+              <!-- 18 Sisi konsisten lainnya (tipis) -->
+              <g stroke="var(--obsidian-border)" stroke-width="1">
+                <!-- C1-C2 (5 lain) -->
+                <line x1="76" y1="58" x2="394" y2="162"/>
+                <line x1="76" y1="110" x2="394" y2="58"/>
+                <line x1="76" y1="110" x2="394" y2="162"/>
+                <line x1="76" y1="162" x2="394" y2="58"/>
+                <line x1="76" y1="162" x2="394" y2="110"/>
+                <!-- C1-C3 (6 lain) -->
+                <line x1="76" y1="58" x2="235" y2="266"/>
+                <line x1="76" y1="58" x2="300" y2="266"/>
+                <line x1="76" y1="110" x2="170" y2="266"/>
+                <line x1="76" y1="110" x2="300" y2="266"/>
+                <line x1="76" y1="162" x2="170" y2="266"/>
+                <line x1="76" y1="162" x2="235" y2="266"/>
+                <!-- C2-C3 (7 lain) -->
+                <line x1="394" y1="58" x2="235" y2="266"/>
+                <line x1="394" y1="58" x2="300" y2="266"/>
+                <line x1="394" y1="110" x2="235" y2="266"/>
+                <line x1="394" y1="110" x2="300" y2="266"/>
+                <line x1="394" y1="162" x2="170" y2="266"/>
+                <line x1="394" y1="162" x2="235" y2="266"/>
+                <line x1="394" y1="162" x2="300" y2="266"/>
+              </g>
+
+              <!-- 3 Sisi Clique Disorot: C1:x1 (76,58) - C2:x2 (394,110) - C3:x1 (170,266) -->
+              <g stroke="var(--accent)" stroke-width="3">
+                <line x1="76" y1="58" x2="394" y2="110"/>
+                <line x1="76" y1="58" x2="170" y2="266"/>
+                <line x1="394" y1="110" x2="170" y2="266"/>
+              </g>
+
+              <!-- Simpul non-clique -->
+              <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="1.8">
+                <circle cx="76" cy="110" r="18"/>
+                <circle cx="76" cy="162" r="18"/>
+                <circle cx="394" cy="58" r="18"/>
+                <circle cx="394" cy="162" r="18"/>
+                <circle cx="235" cy="266" r="18"/>
+                <circle cx="300" cy="266" r="18"/>
+              </g>
+              <!-- Simpul Clique -->
+              <g fill="var(--accent)" stroke="var(--accent)" stroke-width="2">
+                <circle cx="76" cy="58" r="18"/>
+                <circle cx="394" cy="110" r="18"/>
+                <circle cx="170" cy="266" r="18"/>
+              </g>
+              <g font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <text x="76" y="58" fill="var(--on-accent)">x₁</text>
+                <text x="76" y="110" fill="var(--obsidian-text)">¬x₂</text>
+                <text x="76" y="162" fill="var(--obsidian-text)">¬x₃</text>
+                <text x="394" y="58" fill="var(--obsidian-text)">¬x₁</text>
+                <text x="394" y="110" fill="var(--on-accent)">x₂</text>
+                <text x="394" y="162" fill="var(--obsidian-text)">x₃</text>
+                <text x="170" y="266" fill="var(--on-accent)">x₁</text>
+                <text x="235" y="266" fill="var(--obsidian-text)">x₂</text>
+                <text x="300" y="266" fill="var(--obsidian-text)">x₃</text>
+              </g>
+            </svg>
+          </div>
+          <p><strong>Terjemahan ke solusi Boolean:</strong> tetapkan literal di dalam Clique bernilai <code>TRUE</code> &rarr; <strong>\(x_{1} = \text{TRUE}\), \(x_{2} = \text{TRUE}\), \(x_{3} = \text{bebas}\)</strong> (misal <code>FALSE</code>). Verifikasi: \(C_{1} = (T \lor F \lor T) = T\), \(C_{2} = (F \lor T \lor F) = T\), \(C_{3} = (T \lor T \lor F) = T\) &rarr; seluruh formula bernilai <code>TRUE</code>! <em>(Clique valid lain, misalnya \({C_{1}:\neg x_{2}, C_{2}:x_{3}, C_{3}:x_{3}}\) &rarr; \(x_{2}=F, x_{3}=T\), juga sah.)</em></p>
+          <p><strong>Rubrik 10 poin:</strong> Aturan 9 simpul dalam 3 klaster + 2 syarat sisi tepat (3), 6 pasangan dilarang &amp; total 21 sisi tepat (3), satu Clique ukuran 3 valid + terjemahan ke assignment Boolean + verifikasi TRUE (4).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="sat-esai-2-title" data-storage-key="analgor-k13-3sat-clique-2">
+        <h3 id="sat-esai-2-title">Esai 3-SAT ke Clique 2 (Visual 2 Klausa, Kasus UNSAT, &amp; Bukti Formal NP-Complete)</h3>
+        <p class="source">Latihan Esai K13 · Konstruksi Bipartit Bersih &amp; Pembuktian CLIQUE &isin; NP-Complete</p>
+        <p>Jawablah tiga bagian berikut terkait reduksi <code>3-SAT &le;<sub>P</sub> CLIQUE</code>:</p>
+        <ol type="a">
+          <li>Konstruksikan graf <code>G<sub>A</sub></code> untuk formula 2 klausa <code>&Phi;<sub>A</sub> = (x<sub>1</sub> &or; &not;x<sub>2</sub> &or; x<sub>3</sub>) &and; (&not;x<sub>1</sub> &or; x<sub>2</sub> &or; &not;x<sub>3</sub>)</code> (<code>k = 2</code>). Tuliskan seluruh 6 sisinya, pilih satu Clique ukuran 2, dan sebutkan solusi Boolean-nya!</li>
+          <li>Bandingkan dengan formula <em>unsatisfiable</em> <code>&Phi;<sub>B</sub> = (x<sub>1</sub> &or; x<sub>1</sub> &or; x<sub>1</sub>) &and; (&not;x<sub>1</sub> &or; &not;x<sub>1</sub> &or; &not;x<sub>1</sub>)</code>: berapa banyak sisi yang terbentuk di graf reduksinya, dan mengapa tidak ada Clique berukuran <code>k = 2</code>?</li>
+          <li>Buktikan secara ringkas bahwa <strong>CLIQUE termasuk NP-Complete</strong> (tunjukkan <code>CLIQUE &isin; NP</code>, kompleksitas polinomial konstruksi <code>3-SAT &le;<sub>P</sub> CLIQUE</code>, serta bukti dua arah &rArr; dan &lArr;).</li>
+        </ol>
+        <div class="answer">
+          <label for="sat-esai-2-draft">Draf jawaban</label>
+          <textarea id="sat-esai-2-draft" rows="9" aria-describedby="sat-esai-2-status" placeholder="Tulis 6 sisi graf Phi_A + solusi Boolean, analisis 0 sisi pada Phi_B, serta bukti 2 langkah CLIQUE in NP-Complete..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="sat-esai-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="sat-esai-2-solution">Tampilkan Kunci, Gambar Graf &amp; Rubrik</button>
+        </div>
+        <div class="solution" id="sat-esai-2-solution" hidden>
+          <h4>a. Konstruksi Graf \(G_{A}\) (k = 2, 6 Simpul, 6 Sisi)</h4>
+          <p>Dari \(3 \times 3 = 9\) pasangan lintas klaster, 3 pasangan horizontal saling negasi (\(x_{1}-\neg x_{1}\), \(\neg x_{2}-x_{2}\), \(x_{3}-\neg x_{3}\)) <strong>tidak dihubungkan</strong>, sehingga tersisa tepat <strong>6 sisi diagonal</strong>:</p>
+          <div class="diagram-frame">
+            <svg viewBox="0 0 400 220" width="400" role="img" aria-label="Graf reduksi 2 klausa Phi_A dengan 6 sisi diagonal dan Clique C1:x1 ke C2:x2 disorot">
+              <rect x="48" y="24" width="84" height="178" rx="10" fill="none" stroke="var(--obsidian-border)" stroke-dasharray="5 4"/>
+              <text x="90" y="16" fill="var(--muted)" font-size="12" font-weight="600" text-anchor="middle">Klaster C₁</text>
+              <rect x="268" y="24" width="84" height="178" rx="10" fill="none" stroke="var(--obsidian-border)" stroke-dasharray="5 4"/>
+              <text x="310" y="16" fill="var(--muted)" font-size="12" font-weight="600" text-anchor="middle">Klaster C₂</text>
+              <g stroke="var(--obsidian-text)" stroke-width="1.5">
+                <line x1="90" y1="54" x2="310" y2="174"/>
+                <line x1="90" y1="114" x2="310" y2="54"/>
+                <line x1="90" y1="114" x2="310" y2="174"/>
+                <line x1="90" y1="174" x2="310" y2="54"/>
+                <line x1="90" y1="174" x2="310" y2="114"/>
+              </g>
+              <g stroke="var(--accent)" stroke-width="3">
+                <line x1="90" y1="54" x2="310" y2="114"/>
+              </g>
+              <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="1.8">
+                <circle cx="90" cy="114" r="18"/>
+                <circle cx="90" cy="174" r="18"/>
+                <circle cx="310" cy="54" r="18"/>
+                <circle cx="310" cy="174" r="18"/>
+              </g>
+              <g fill="var(--accent)" stroke="var(--accent)" stroke-width="2">
+                <circle cx="90" cy="54" r="18"/>
+                <circle cx="310" cy="114" r="18"/>
+              </g>
+              <g font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <text x="90" y="54" fill="var(--on-accent)">x₁</text>
+                <text x="90" y="114" fill="var(--obsidian-text)">¬x₂</text>
+                <text x="90" y="174" fill="var(--obsidian-text)">x₃</text>
+                <text x="310" y="54" fill="var(--obsidian-text)">¬x₁</text>
+                <text x="310" y="114" fill="var(--on-accent)">x₂</text>
+                <text x="310" y="174" fill="var(--obsidian-text)">¬x₃</text>
+              </g>
+            </svg>
+          </div>
+          <p>6 sisinya: \((C_{1}:x_{1}, C_{2}:x_{2})\), \((C_{1}:x_{1}, C_{2}:\neg x_{3})\), \((C_{1}:\neg x_{2}, C_{2}:\neg x_{1})\), \((C_{1}:\neg x_{2}, C_{2}:\neg x_{3})\), \((C_{1}:x_{3}, C_{2}:\neg x_{1})\), \((C_{1}:x_{3}, C_{2}:x_{2})\). Contoh Clique ukuran 2: <strong>\({C_{1}:x_{1}, C_{2}:x_{2}}\)</strong> &rarr; solusi <strong>\(x_{1} = \text{TRUE}, x_{2} = \text{TRUE}, x_{3} = \text{bebas}\)</strong>.</p>
+
+          <h4>b. Kasus Unsatisfiable &Phi;<sub>B</sub></h4>
+          <p>Semua 3 simpul di <code>C<sub>1</sub></code> adalah \(x_{1}\) dan semua 3 simpul di <code>C<sub>2</sub></code> adalah \(\neg x_{1}\). Karena setiap pasangan lintas klausa saling kontradiksi (\(x_{1}\) vs \(\neg x_{1}\)) dan pasangan dalam satu klausa dilarang, graf hasil reduksi memiliki <strong>0 sisi</strong>. Akibatnya mustahil ada Clique berukuran <code>k = 2</code>, selaras dengan \(\Phi_{B}\) yang tidak dapat dipenuhi.</p>
+
+          <h4>c. Pembuktian Formal CLIQUE &isin; NP-Complete</h4>
+          <ol>
+            <li><strong>CLIQUE &isin; NP:</strong> <em>certificate</em> berupa subset simpul <code>S &sube; V</code>. Verifikator memeriksa <code>|S| = k</code> dan mengecek apakah seluruh <code>k(k&minus;1)/2</code> pasangan di <code>S</code> memiliki sisi di <code>E</code> dalam waktu \(O(k^2)\) (polinomial).</li>
+            <li><strong>Konstruksi Polinomial 3-SAT &le;<sub>P</sub> CLIQUE:</strong> membuat <code>3k</code> simpul dan memeriksa maksimal \(C(3k, 2)\) pasangan berjalan dalam \(O(k^2)\) (polinomial).</li>
+            <li><strong>Ekuivalensi Dua Arah:</strong>
+              (<em>&rArr;</em>) Jika <code>&Phi;</code> satisfiable, pilih 1 literal <code>TRUE</code> dari tiap klausa &rarr; didapat <code>k</code> simpul dari klausa berbeda tanpa kontradiksi &rarr; semuanya saling terhubung membentuk Clique ukuran <code>k</code>.
+              (<em>&lArr;</em>) Jika <code>G</code> punya Clique ukuran <code>k</code>, karena tidak ada sisi dalam 1 klausa maka tepat 1 simpul terpilih per klausa, dan karena tidak ada sisi antar-negasi maka semua literal dalam Clique konsisten diset <code>TRUE</code> &rarr; <code>&Phi;</code> satisfiable.
+            </li>
+          </ol>
+          <p><strong>Rubrik 10 poin:</strong> Konstruksi 6 sisi <code>G<sub>A</sub></code> + Clique &amp; assignment Boolean (3), analisis 0 sisi pada \(\Phi_{B}\) (2), bukti <code>CLIQUE &isin; NP</code> + \(O(k^2)\) + dua arah &rArr; dan &lArr; (5).</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="question-group" aria-labelledby="reduksi-esai">
+      <h2 id="reduksi-esai">Esai Latihan · Reduksi Vertex Cover &harr; Clique (Graf Komplemen G&prime;)</h2>
+      <p class="source">3 soal esai simulasi ujian susulan K13 · Konstruksi graf komplemen, uji YES/NO, &amp; pembuktian NP-Complete</p>
+
+      <article aria-labelledby="k13-esai-1-title" data-storage-key="analgor-k13-vc-esai-1">
+        <h3 id="k13-esai-1-title">Esai Reduksi 1 (Graf 5 Simpul A–E — Konstruksi Graf Komplemen G&prime;)</h3>
+        <p class="source">Latihan Esai K13 · Reduksi CLIQUE &le;<sub>P</sub> VERTEX COVER</p>
+        <p>Perhatikan graf tak berarah <code>G = (V, E)</code> dengan 5 simpul <code>V = {A, B, C, D, E}</code> dan 6 sisi <code>E = {(A,B), (A,C), (B,C), (A,D), (C,E), (D,E)}</code> berikut:</p>
+        <div class="diagram-frame">
+          <svg viewBox="0 0 380 215" width="380" role="img" aria-label="Graf G 5 simpul A, B, C, D, E dengan clique A-B-C">
+            <g stroke="var(--obsidian-text)" stroke-width="1.8">
+              <line x1="115" y1="45" x2="55" y2="115"/>
+              <line x1="115" y1="45" x2="175" y2="115"/>
+              <line x1="55" y1="115" x2="175" y2="115"/>
+              <line x1="115" y1="45" x2="295" y2="45"/>
+              <line x1="175" y1="115" x2="295" y2="175"/>
+              <line x1="295" y1="45" x2="295" y2="175"/>
+            </g>
+            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+              <circle cx="115" cy="45" r="16"/>
+              <circle cx="55" cy="115" r="16"/>
+              <circle cx="175" cy="115" r="16"/>
+              <circle cx="295" cy="45" r="16"/>
+              <circle cx="295" cy="175" r="16"/>
+            </g>
+            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+              <text x="115" y="45">A</text>
+              <text x="55" y="115">B</text>
+              <text x="175" y="115">C</text>
+              <text x="295" y="45">D</text>
+              <text x="295" y="175">E</text>
+            </g>
+          </svg>
+        </div>
+        <ol type="a">
+          <li>Tentukan apakah graf <code>G</code> memiliki <strong>Clique</strong> berukuran <code>k = 3</code> (jawab <code>YES</code>/<code>NO</code> dan sebutkan himpunan simpul <code>S</code>).</li>
+          <li>Konstruksikan <strong>graf komplemen <code>G&prime; = (V, E&prime;)</code></strong> dengan menuliskan seluruh sisi <code>E&prime;</code> (ingat: total pasangan untuk 5 simpul adalah <code>C(5,2) = 10</code>).</li>
+          <li>Dengan menggunakan relasi reduksi <code>|S&prime;| = |V| &minus; k</code>, tentukan himpunan <strong>Vertex Cover <code>S&prime; = V \ S</code></strong> pada <code>G&prime;</code> dan verifikasi satu per satu bahwa seluruh sisi di <code>E&prime;</code> tersentuh oleh <code>S&prime;</code>!</li>
+        </ol>
+        <div class="answer">
+          <label for="k13-esai-1-draft">Draf jawaban</label>
+          <textarea id="k13-esai-1-draft" rows="8" aria-describedby="k13-esai-1-status" placeholder="Tulis Clique ukuran 3 di G, daftar sisi komplemen E', Vertex Cover S' di G', dan verifikasi tiap sisi E'..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="k13-esai-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="k13-esai-1-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="k13-esai-1-solution" hidden>
+          <h4>a. Clique Berukuran k = 3 pada G</h4>
+          <p><strong>YES.</strong> Himpunan <strong><code>S = {A, B, C}</code></strong> membentuk Clique berukuran 3 karena ketiga pasangannya saling terhubung langsung oleh sisi <code>(A,B)</code>, <code>(A,C)</code>, dan <code>(B,C)</code>.</p>
+
+          <h4>b. Graf Komplemen G&prime; = (V, E&prime;)</h4>
+          <p>Dari \(C(5,2) = 10\) kemungkinan pasangan simpul, 6 pasangan ada di <code>E</code>, sehingga 4 pasangan sisanya menjadi sisi komplemen <code>E&prime;</code>:</p>
+          <p><strong><code>E&prime; = {(A, E), (B, D), (B, E), (C, D)}</code></strong>.</p>
+          <div class="diagram-frame">
+            <svg viewBox="0 0 680 235" width="680" role="img" aria-label="Perbandingan Graf Asli G (kiri, Clique A-B-C) dan Graf Komplemen G aksen (kanan, Vertex Cover D-E)">
+              <!-- Panel Kiri: G -->
+              <text x="165" y="20" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">Graf Asli G — Clique {A, B, C}</text>
+              <g stroke="var(--obsidian-text)" stroke-width="1.8">
+                <line x1="95" y1="62" x2="265" y2="62"/>
+                <line x1="150" y1="130" x2="265" y2="190"/>
+                <line x1="265" y1="62" x2="265" y2="190"/>
+              </g>
+              <g stroke="var(--accent)" stroke-width="2.6">
+                <line x1="95" y1="62" x2="40" y2="130"/>
+                <line x1="95" y1="62" x2="150" y2="130"/>
+                <line x1="40" y1="130" x2="150" y2="130"/>
+              </g>
+              <g fill="var(--accent)" stroke="var(--accent)" stroke-width="2">
+                <circle cx="95" cy="62" r="16"/>
+                <circle cx="40" cy="130" r="16"/>
+                <circle cx="150" cy="130" r="16"/>
+              </g>
+              <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+                <circle cx="265" cy="62" r="16"/>
+                <circle cx="265" cy="190" r="16"/>
+              </g>
+              <g font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <text x="95" y="62" fill="var(--on-accent)">A</text>
+                <text x="40" y="130" fill="var(--on-accent)">B</text>
+                <text x="150" y="130" fill="var(--on-accent)">C</text>
+                <text x="265" y="62" fill="var(--obsidian-text)">D</text>
+                <text x="265" y="190" fill="var(--obsidian-text)">E</text>
+              </g>
+
+              <!-- Panah Pemisah -->
+              <text x="340" y="128" fill="var(--muted)" font-size="22" font-weight="700" text-anchor="middle">&harr;</text>
+
+              <!-- Panel Kanan: G' (posisi simpul identik) -->
+              <text x="515" y="20" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">Graf Komplemen G&prime; — Vertex Cover {D, E}</text>
+              <g stroke="var(--obsidian-text)" stroke-width="1.8">
+                <line x1="445" y1="62" x2="615" y2="190"/>
+                <line x1="390" y1="130" x2="615" y2="62"/>
+                <line x1="390" y1="130" x2="615" y2="190"/>
+                <line x1="500" y1="130" x2="615" y2="62"/>
+              </g>
+              <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+                <circle cx="445" cy="62" r="16"/>
+                <circle cx="390" cy="130" r="16"/>
+                <circle cx="500" cy="130" r="16"/>
+              </g>
+              <g fill="var(--accent)" stroke="var(--accent)" stroke-width="2">
+                <circle cx="615" cy="62" r="16"/>
+                <circle cx="615" cy="190" r="16"/>
+              </g>
+              <g font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <text x="445" y="62" fill="var(--obsidian-text)">A</text>
+                <text x="390" y="130" fill="var(--obsidian-text)">B</text>
+                <text x="500" y="130" fill="var(--obsidian-text)">C</text>
+                <text x="615" y="62" fill="var(--on-accent)">D</text>
+                <text x="615" y="190" fill="var(--on-accent)">E</text>
+              </g>
+            </svg>
+          </div>
+
+          <h4>c. Vertex Cover S&prime; pada G&prime; (Ukuran |V| &minus; k = 5 &minus; 3 = 2)</h4>
+          <p>Komplemen himpunan simpulnya adalah <strong><code>S&prime; = V \ {A, B, C} = {D, E}</code></strong> (berukuran 2). Verifikasi seluruh sisi di <code>E&prime;</code>:</p>
+          <ul>
+            <li>Sisi <code>(A, E)</code> &rarr; tersentuh oleh <code>E &isin; S&prime;</code></li>
+            <li>Sisi <code>(B, D)</code> &rarr; tersentuh oleh <code>D &isin; S&prime;</code></li>
+            <li>Sisi <code>(B, E)</code> &rarr; tersentuh oleh <code>E &isin; S&prime;</code></li>
+            <li>Sisi <code>(C, D)</code> &rarr; tersentuh oleh <code>D &isin; S&prime;</code></li>
+          </ul>
+          <p>Seluruh sisi di <code>G&prime;</code> tertutup tepat oleh 2 simpul <code>{D, E}</code>, sehingga terbukti ekuivalensi <em>Clique ukuran 3 di G</em> &hArr; <em>Vertex Cover ukuran 2 di G&prime;</em>.</p>
+          <p><strong>Rubrik 10 poin:</strong> Identifikasi Clique <code>{A,B,C}</code> tepat (2), daftar 4 sisi komplemen <code>E&prime;</code> tepat (4), penentuan <code>S&prime; = {D,E}</code> ukuran <code>5&minus;3=2</code> dan verifikasi seluruh sisi <code>E&prime;</code> (4).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="k13-esai-2-title" data-storage-key="analgor-k13-vc-esai-2">
+        <h3 id="k13-esai-2-title">Esai Reduksi 2 (Graf 6 Simpul — Uji YES/NO Vertex Cover &amp; Clique Komplemen)</h3>
+        <p class="source">Latihan Esai K13 · Kasus NO pada k Kecil &amp; Reduksi VERTEX COVER &le;<sub>P</sub> CLIQUE</p>
+        <p>Perhatikan graf tak berarah <code>G</code> dengan 6 simpul <code>{1, 2, 3, 4, 5, 6}</code> dan 6 sisi <code>E = {(1,2), (3,4), (5,6), (2,3), (2,5), (4,5)}</code>:</p>
+        <div class="diagram-frame">
+          <svg viewBox="0 0 420 190" width="420" role="img" aria-label="Graf G 6 simpul 1 hingga 6 dengan tiga sisi saling lepas (1,2), (3,4), (5,6)">
+            <g stroke="var(--obsidian-text)" stroke-width="1.8">
+              <line x1="60" y1="50" x2="150" y2="50"/>
+              <line x1="255" y1="50" x2="355" y2="50"/>
+              <line x1="150" y1="50" x2="255" y2="50"/>
+              <line x1="150" y1="50" x2="210" y2="145"/>
+              <line x1="355" y1="50" x2="210" y2="145"/>
+              <line x1="210" y1="145" x2="335" y2="145"/>
+            </g>
+            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+              <circle cx="60" cy="50" r="16"/>
+              <circle cx="150" cy="50" r="16"/>
+              <circle cx="255" cy="50" r="16"/>
+              <circle cx="355" cy="50" r="16"/>
+              <circle cx="210" cy="145" r="16"/>
+              <circle cx="335" cy="145" r="16"/>
+            </g>
+            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+              <text x="60" y="50">1</text>
+              <text x="150" y="50">2</text>
+              <text x="255" y="50">3</text>
+              <text x="355" y="50">4</text>
+              <text x="210" y="145">5</text>
+              <text x="335" y="145">6</text>
+            </g>
+          </svg>
+        </div>
+        <ol type="a">
+          <li>Apakah <code>G</code> memiliki <strong>Vertex Cover</strong> berukuran <code>k = 2</code>? Jawab <code>YES</code>/<code>NO</code> beserta alasan singkat yang kuat!</li>
+          <li>Apakah <code>G</code> memiliki <strong>Vertex Cover</strong> berukuran <code>k = 3</code>? Jika <code>YES</code>, sebutkan satu himpunan <code>S</code> yang sah dan periksa semua 6 sisinya.</li>
+          <li>Dari jawaban bagian (b), tentukan langsung satu <strong>Clique berukuran <code>6 &minus; 3 = 3</code></strong> pada graf komplemen <code>G&prime;</code>, lalu jelaskan mengapa ketiga simpul tersebut pasti saling terhubung di <code>G&prime;</code>!</li>
+        </ol>
+        <div class="answer">
+          <label for="k13-esai-2-draft">Draf jawaban</label>
+          <textarea id="k13-esai-2-draft" rows="8" aria-describedby="k13-esai-2-status" placeholder="Tulis bukti NO untuk k=2, solusi YES untuk k=3, serta Clique berukuran 3 di G'..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="k13-esai-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="k13-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="k13-esai-2-solution" hidden>
+          <h4>a. Uji Vertex Cover k = 2</h4>
+          <p><strong>NO.</strong> Graf <code>G</code> memuat tiga sisi yang <strong>saling lepas</strong> (tidak berbagi satu pun simpul ujung): <code>(1,2)</code>, <code>(3,4)</code>, dan <code>(5,6)</code>. Satu simpul hanya dapat menutupi paling banyak satu dari ketiga sisi saling lepas tersebut, sehingga mutlak dibutuhkan minimal <strong>3 simpul</strong>.</p>
+
+          <h4>b. Uji Vertex Cover k = 3</h4>
+          <p><strong>YES.</strong> Salah satu solusi sah adalah <strong><code>S = {2, 4, 5}</code></strong> (solusi lain yang juga sah: <code>{2, 3, 5}</code>, <code>{1, 3, 5}</code>, atau <code>{2, 4, 6}</code>). Verifikasi untuk <code>S = {2, 4, 5}</code>:</p>
+          <ul>
+            <li><code>(1,2)</code> &rarr; 2; <code>(2,3)</code> &rarr; 2; <code>(2,5)</code> &rarr; 2 &amp; 5; <code>(3,4)</code> &rarr; 4; <code>(4,5)</code> &rarr; 4 &amp; 5; <code>(5,6)</code> &rarr; 5. Seluruh 6 sisi tertutup!</li>
+          </ul>
+
+          <h4>c. Clique Berukuran 3 pada Graf Komplemen G&prime;</h4>
+          <p>Ambil komplemen dari <code>S = {2, 4, 5}</code>, yaitu <strong><code>C = V \ S = {1, 3, 6}</code></strong> (berukuran <code>6 &minus; 3 = 3</code>). Karena <code>S</code> sudah menyentuh seluruh sisi di <code>G</code>, maka tidak ada satu pun sisi di <code>G</code> yang kedua ujungnya sama-sama berada di luar <code>S</code> — artinya <code>(1,3)</code>, <code>(1,6)</code>, dan <code>(3,6)</code> <strong>tidak ada di <code>G</code></strong>. Akibatnya, pada graf komplemen <code>G&prime;</code> ketiga sisi tersebut <strong>semuanya ada</strong>, sehingga <code>{1, 3, 6}</code> membentuk segitiga (Clique berukuran 3) di <code>G&prime;</code>!</p>
+          <div class="diagram-frame">
+            <svg viewBox="0 0 420 215" width="420" role="img" aria-label="Graf Komplemen G aksen dengan Clique segitiga 1-3-6 disorot">
+              <text x="210" y="18" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">Graf Komplemen G&prime; — Segitiga {1, 3, 6} adalah Clique</text>
+              <g fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3">
+                <path d="M 60 62 Q 208 16 355 62"/>
+                <line x1="60" y1="62" x2="210" y2="170"/>
+                <path d="M 150 62 Q 252 24 355 62"/>
+                <line x1="150" y1="62" x2="335" y2="170"/>
+                <line x1="255" y1="62" x2="210" y2="170"/>
+                <line x1="355" y1="62" x2="335" y2="170"/>
+              </g>
+              <g fill="none" stroke="var(--accent)" stroke-width="2.6">
+                <path d="M 60 62 Q 158 26 255 62"/>
+                <line x1="60" y1="62" x2="335" y2="170"/>
+                <line x1="255" y1="62" x2="335" y2="170"/>
+              </g>
+              <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+                <circle cx="150" cy="62" r="16"/>
+                <circle cx="355" cy="62" r="16"/>
+                <circle cx="210" cy="170" r="16"/>
+              </g>
+              <g fill="var(--accent)" stroke="var(--accent)" stroke-width="2">
+                <circle cx="60" cy="62" r="16"/>
+                <circle cx="255" cy="62" r="16"/>
+                <circle cx="335" cy="170" r="16"/>
+              </g>
+              <g font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <text x="60" y="62" fill="var(--on-accent)">1</text>
+                <text x="150" y="62" fill="var(--obsidian-text)">2</text>
+                <text x="255" y="62" fill="var(--on-accent)">3</text>
+                <text x="355" y="62" fill="var(--obsidian-text)">4</text>
+                <text x="210" y="170" fill="var(--obsidian-text)">5</text>
+                <text x="335" y="170" fill="var(--on-accent)">6</text>
+              </g>
+            </svg>
+          </div>
+          <p><strong>Rubrik 10 poin:</strong> Bukti <code>NO</code> pada k=2 memakai 3 sisi saling lepas (3), solusi <code>YES</code> pada k=3 + verifikasi 6 sisi (3), penentuan Clique <code>V \ S</code> di <code>G&prime;</code> + penjelasan tidak ada sisi antar-anggota di <code>G</code> (4).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="k13-esai-3-title" data-storage-key="analgor-k13-vc-esai-3">
+        <h3 id="k13-esai-3-title">Esai Reduksi 3 (Pembuktian 2 Langkah VERTEX COVER &isin; NP-Complete)</h3>
+        <p class="source">Latihan Esai K13 · Pembuktian Formal &amp; Arah Reduksi</p>
+        <p>Diketahui bahwa persoalan <code>CLIQUE</code> sudah terbukti termasuk dalam kelas <strong>NP-Complete</strong>. Buktikan bahwa persoalan <code>VERTEX COVER</code> juga termasuk dalam kelas <strong>NP-Complete</strong> dengan menjawab langkah berikut secara runtut:</p>
+        <ol type="a">
+          <li>Tuliskan <strong>dua syarat utama</strong> yang harus dibuktikan agar suatu persoalan <code>X</code> sah dinyatakan sebagai NP-Complete, dan pastikan <strong>arah panah reduksi</strong> antara CLIQUE dan VERTEX COVER ditulis dengan benar!</li>
+          <li>Buktikan syarat pertama (<code>VERTEX COVER &isin; NP</code>): sebutkan bentuk <em>certificate</em> (bukti kandidat solusi), algoritma verifikasinya, dan kompleksitas waktu verifikasinya.</li>
+          <li>Buktikan syarat kedua (<code>CLIQUE &le;<sub>P</sub> VERTEX COVER</code>): tuliskan aturan transformasi instans <code>(G, k) &rarr; (G&prime;, |V| &minus; k)</code>, kompleksitas transformasinya, serta bukti singkat dua arah (&rArr; dan &lArr;).</li>
+        </ol>
+        <div class="answer">
+          <label for="k13-esai-3-draft">Draf jawaban</label>
+          <textarea id="k13-esai-3-draft" rows="9" aria-describedby="k13-esai-3-status" placeholder="Tulis 2 syarat NP-Complete, bukti VC in NP (certificate + verifikator polinomial), dan bukti CLIQUE <=_P VC..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="k13-esai-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="k13-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="k13-esai-3-solution" hidden>
+          <h4>a. Dua Syarat NP-Complete &amp; Arah Reduksi</h4>
+          <ol>
+            <li><code>VERTEX COVER &isin; NP</code> (kandidat solusi dapat diverifikasi dalam waktu polinomial).</li>
+            <li>\(\text{CLIQUE} \le _{P} \text{VERTEX COVER}\) (reduksi polinomial <strong>dari</strong> masalah yang sudah diketahui NP-Complete menuju masalah target, sehingga <code>VERTEX COVER</code> minimal sama sulitnya dengan <code>CLIQUE</code>).</li>
+          </ol>
+
+          <h4>b. Bukti VERTEX COVER &isin; NP</h4>
+          <ul>
+            <li><strong>Certificate:</strong> sebuah subset simpul <code>S &sube; V</code>.</li>
+            <li><strong>Verifikator polinomial:</strong> (1) cek apakah <code>|S| &le; k</code> dalam \(O(|V|)\); (2) tandai keanggotaan simpul <code>S</code> pada larik boolean berukuran <code>|V|</code>; (3) pindai setiap sisi <code>(u, v) &isin; E</code> dan pastikan <code>u &isin; S</code> atau <code>v &isin; S</code>. Jika seluruh sisi terpenuhi, kembalikan <code>YES</code>, selainnya <code>NO</code>.</li>
+            <li><strong>Kompleksitas verifikasi:</strong> \(O(|V| + |E|)\) — jelas polinomial, sehingga <code>VERTEX COVER &isin; NP</code>.</li>
+          </ul>
+
+          <h4>c. Bukti Reduksi Polinomial CLIQUE &le;<sub>P</sub> VERTEX COVER</h4>
+          <ul>
+            <li><strong>Transformasi:</strong> diberikan instans <code>CLIQUE(G, k)</code> dengan <code>G = (V, E)</code>, bangun graf komplemen <code>G&prime; = (V, E&prime;)</code> di mana <code>(u, v) &isin; E&prime; &hArr; (u, v) &notin; E</code>, lalu bentuk instans <code>VERTEX COVER(G&prime;, |V| &minus; k)</code>. Memeriksa seluruh pasangan simpul memerlukan waktu <strong>\(O(|V|^2)\)</strong> (polinomial).</li>
+            <li><strong>Arah (&rArr;):</strong> jika <code>S</code> adalah Clique berukuran <code>k</code> di <code>G</code>, maka setiap pasang <code>u, v &isin; S</code> memiliki sisi di <code>E</code>, sehingga <em>tidak ada</em> sisi di <code>E&prime;</code> yang menghubungkan dua simpul di <code>S</code>. Artinya setiap sisi <code>(x, y) &isin; E&prime;</code> minimal memiliki satu ujung di <code>S&prime; = V \ S</code>. Maka <code>S&prime;</code> adalah Vertex Cover di <code>G&prime;</code> berukuran <code>|V| &minus; k</code>.</li>
+            <li><strong>Arah (&lArr;):</strong> jika <code>S&prime;</code> adalah Vertex Cover berukuran <code>|V| &minus; k</code> di <code>G&prime;</code>, maka untuk sembarang dua simpul <code>u, v &isin; S = V \ S&prime;</code> tidak mungkin <code>(u, v) &isin; E&prime;</code> (karena tidak tertutup <code>S&prime;</code>), sehingga pasti <code>(u, v) &isin; E</code>. Maka <code>S</code> adalah Clique di <code>G</code> berukuran <code>k</code>.</li>
+          </ul>
+          <p><strong>Rubrik 10 poin:</strong> Dua syarat &amp; arah panah \(\text{CLIQUE} \le _{P} VC\) tepat (2), certificate &amp; verifikator \(O(|V|+|E|)\) tepat (3), transformasi <code>G&prime;</code> dalam \(O(|V|^2)\) (2), bukti dua arah &rArr; dan &lArr; tepat (3).</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="question-group" aria-labelledby="tambahan">
+      <h2 id="tambahan">Latihan Tambahan K13</h2>
+
+      <article aria-labelledby="tambahan-1-title" data-storage-key="analgor-k13-tambahan-1" data-correct="B">
+        <h3 id="tambahan-1-title">Soal 1</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=1">Latihan Soal K13.pdf</a> · Halaman 1 · Nomor 1</p>
+        <p id="tambahan-1-prompt">Apa yang dimaksud dengan masalah kelas P?</p>
+        <fieldset class="choices" aria-labelledby="tambahan-1-prompt" aria-describedby="tambahan-1-status">
+          <label><input type="radio" name="tambahan-1" value="A"><span>A. Masalah yang tidak dapat diselesaikan secara komputasional</span></label>
+          <label><input type="radio" name="tambahan-1" value="B"><span>B. Masalah yang dapat diselesaikan dalam waktu polinomial</span></label>
+          <label><input type="radio" name="tambahan-1" value="C"><span>C. Masalah yang hanya dapat diverifikasi, bukan diselesaikan</span></label>
+          <label><input type="radio" name="tambahan-1" value="D"><span>D. Masalah yang kompleksitasnya eksponensial</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-1-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-1-solution" hidden>
+          <p><strong>B. Masalah yang dapat diselesaikan dalam waktu polinomial</strong></p>
+          <p>Kelas P (<em>Polynomial time</em>) adalah himpunan masalah keputusan yang memiliki algoritme deterministik berwaktu O(\(n^{c}\)) untuk suatu konstanta c.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-2-title" data-storage-key="analgor-k13-tambahan-2" data-correct="C">
+        <h3 id="tambahan-2-title">Soal 2</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=1">Latihan Soal K13.pdf</a> · Halaman 1 · Nomor 2</p>
+        <p id="tambahan-2-prompt">Masalah dikatakan efisien jika memiliki kompleksitas…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-2-prompt" aria-describedby="tambahan-2-status">
+          <label><input type="radio" name="tambahan-2" value="A"><span>A. O(2&#8319;) atau lebih kecil</span></label>
+          <label><input type="radio" name="tambahan-2" value="B"><span>B. O(n!) atau lebih kecil</span></label>
+          <label><input type="radio" name="tambahan-2" value="C"><span>C. O(n&#7580;) untuk suatu konstanta c</span></label>
+          <label><input type="radio" name="tambahan-2" value="D"><span>D. Tidak tergantung ukuran input</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-2-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-2-solution" hidden>
+          <p><strong>C. \(O(nᶜ)\) untuk suatu konstanta c</strong></p>
+          <p>Kriteria standar efisiensi asimtotik (<em>tractable</em>) adalah pertumbuhan polinomial O(\(n^{c}\)) dengan c konstanta.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-3-title" data-storage-key="analgor-k13-tambahan-3" data-correct="B">
+        <h3 id="tambahan-3-title">Soal 3</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=1">Latihan Soal K13.pdf</a> · Halaman 1 · Nomor 3</p>
+        <p id="tambahan-3-prompt">Contoh masalah yang termasuk kelas P adalah…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-3-prompt" aria-describedby="tambahan-3-status">
+          <label><input type="radio" name="tambahan-3" value="A"><span>A. Sudoku</span></label>
+          <label><input type="radio" name="tambahan-3" value="B"><span>B. Pengurutan array</span></label>
+          <label><input type="radio" name="tambahan-3" value="C"><span>C. Hamiltonian Cycle</span></label>
+          <label><input type="radio" name="tambahan-3" value="D"><span>D. Traveling Salesman Problem</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-3-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-3-solution" hidden>
+          <p><strong>B. Pengurutan array</strong></p>
+          <p>Pengurutan larik dapat dilakukan dalam \(O(n \log n)\) &le; \(O(n^2)\), termasuk kelas P. Sudoku, Hamiltonian Cycle, dan TSP versi keputusan tergolong NP-Complete.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-4-title" data-storage-key="analgor-k13-tambahan-4" data-correct="B">
+        <h3 id="tambahan-4-title">Soal 4</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=1">Latihan Soal K13.pdf</a> · Halaman 1 · Nomor 4</p>
+        <p id="tambahan-4-prompt">Masalah dikatakan intractable jika…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-4-prompt" aria-describedby="tambahan-4-status">
+          <label><input type="radio" name="tambahan-4" value="A"><span>A. Dapat diselesaikan secara polinomial</span></label>
+          <label><input type="radio" name="tambahan-4" value="B"><span>B. Tidak ada algoritma polinomial yang diketahui</span></label>
+          <label><input type="radio" name="tambahan-4" value="C"><span>C. Memiliki kompleksitas O(1)</span></label>
+          <label><input type="radio" name="tambahan-4" value="D"><span>D. Selalu membutuhkan solusi eksak</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-4-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-4-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-4-solution" hidden>
+          <p><strong>B. Tidak ada algoritma polinomial yang diketahui</strong></p>
+          <p>Sesuai definisi slide 17: masalah yang tidak memiliki algoritme waktu polinomial disebut masalah <em>intractable</em> (<em>hard</em>).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-5-title" data-storage-key="analgor-k13-tambahan-5" data-correct="C">
+        <h3 id="tambahan-5-title">Soal 5</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=1">Latihan Soal K13.pdf</a> · Halaman 1 · Nomor 5</p>
+        <p id="tambahan-5-prompt">Kompleksitas waktu O(2&#8319;) termasuk dalam kategori…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-5-prompt" aria-describedby="tambahan-5-status">
+          <label><input type="radio" name="tambahan-5" value="A"><span>A. Linear</span></label>
+          <label><input type="radio" name="tambahan-5" value="B"><span>B. Polinomial</span></label>
+          <label><input type="radio" name="tambahan-5" value="C"><span>C. Eksponensial</span></label>
+          <label><input type="radio" name="tambahan-5" value="D"><span>D. Logaritmik</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-5-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-5-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-5-solution" hidden>
+          <p><strong>C. Eksponensial</strong></p>
+          <p>Variabel ukuran input <code>n</code> berada di pangkat (eksponen) dengan basis konstan r = 2 &gt; 1.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-6-title" data-storage-key="analgor-k13-tambahan-6" data-correct="B">
+        <h3 id="tambahan-6-title">Soal 6</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=1">Latihan Soal K13.pdf</a> · Halaman 1 · Nomor 6</p>
+        <p id="tambahan-6-prompt">Masalah terpanjang lintasan (Longest Path) adalah contoh dari…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-6-prompt" aria-describedby="tambahan-6-status">
+          <label><input type="radio" name="tambahan-6" value="A"><span>A. Masalah mudah (tractable)</span></label>
+          <label><input type="radio" name="tambahan-6" value="B"><span>B. Masalah sulit (intractable)</span></label>
+          <label><input type="radio" name="tambahan-6" value="C"><span>C. Masalah P</span></label>
+          <label><input type="radio" name="tambahan-6" value="D"><span>D. Masalah deterministik</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-6-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-6-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-6-solution" hidden>
+          <p><strong>B. Masalah sulit (intractable)</strong></p>
+          <p>Berlawanan dengan <em>Shortest Path</em> (mudah / di P), mencari lintasan sederhana terpanjang pada graf umum bersifat NP-Complete / <em>intractable</em>.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-7-title" data-storage-key="analgor-k13-tambahan-7" data-correct="B">
+        <h3 id="tambahan-7-title">Soal 7</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=1">Latihan Soal K13.pdf</a> · Halaman 1 · Nomor 7</p>
+        <p id="tambahan-7-prompt">Reduksi polinomial (A &le;P B) berarti…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-7-prompt" aria-describedby="tambahan-7-status">
+          <label><input type="radio" name="tambahan-7" value="A"><span>A. A lebih sulit dari B</span></label>
+          <label><input type="radio" name="tambahan-7" value="B"><span>B. A dapat diselesaikan dengan bantuan solusi dari B</span></label>
+          <label><input type="radio" name="tambahan-7" value="C"><span>C. B hanya bisa diselesaikan jika A selesai dulu</span></label>
+          <label><input type="radio" name="tambahan-7" value="D"><span>D. B tidak dapat direduksi ke A</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-7-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-7-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-7-solution" hidden>
+          <p><strong>B. A dapat diselesaikan dengan bantuan solusi dari B</strong></p>
+          <p>Notasi \(A \le _{P} B\) berarti instans A dapat diubah dalam waktu polinomial menjadi instans B sehingga pemecah masalah B menyelesaikan A.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-8-title" data-storage-key="analgor-k13-tambahan-8" data-correct="B">
+        <h3 id="tambahan-8-title">Soal 8</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=2">Latihan Soal K13.pdf</a> · Halaman 2 · Nomor 8</p>
+        <p id="tambahan-8-prompt">Jika A &le;P B, maka…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-8-prompt" aria-describedby="tambahan-8-status">
+          <label><input type="radio" name="tambahan-8" value="A"><span>A. A setidaknya sama sulit dengan B</span></label>
+          <label><input type="radio" name="tambahan-8" value="B"><span>B. B setidaknya sama sulit dengan A</span></label>
+          <label><input type="radio" name="tambahan-8" value="C"><span>C. A dan B memiliki kompleksitas sama</span></label>
+          <label><input type="radio" name="tambahan-8" value="D"><span>D. Tidak dapat dibandingkan</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-8-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-8-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-8-solution" hidden>
+          <p><strong>B. B setidaknya sama sulit dengan A</strong></p>
+          <p>Sesuai prinsip slide 22: <em>&ldquo;Problem B is at least as hard as problem A&rdquo;</em> karena kemampuan menyelesaikan B secara otomatis memampukan penyelesaian A.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-9-title" data-storage-key="analgor-k13-tambahan-9" data-correct="B">
+        <h3 id="tambahan-9-title">Soal 9</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=2">Latihan Soal K13.pdf</a> · Halaman 2 · Nomor 9</p>
+        <p id="tambahan-9-prompt">Reduksi polinomial berguna untuk…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-9-prompt" aria-describedby="tambahan-9-status">
+          <label><input type="radio" name="tambahan-9" value="A"><span>A. Membuktikan efisiensi algoritma</span></label>
+          <label><input type="radio" name="tambahan-9" value="B"><span>B. Mengelompokkan masalah berdasarkan tingkat kesulitan</span></label>
+          <label><input type="radio" name="tambahan-9" value="C"><span>C. Menghapus redundansi dalam program</span></label>
+          <label><input type="radio" name="tambahan-9" value="D"><span>D. Mengurangi jumlah variabel</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-9-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-9-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-9-solution" hidden>
+          <p><strong>B. Mengelompokkan masalah berdasarkan tingkat kesulitan</strong></p>
+          <p>Reduksi polinomial menghubungkan tingkat kesulitan relatif antarpersoalan sehingga masalah yang saling setara dapat dikelompokkan ke kelas seperti P atau NP-Complete.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-10-title" data-storage-key="analgor-k13-tambahan-10" data-correct="A">
+        <h3 id="tambahan-10-title">Soal 10</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=2">Latihan Soal K13.pdf</a> · Halaman 2 · Nomor 10</p>
+        <p id="tambahan-10-prompt">Contoh reduksi: mencari elemen terkecil dapat direduksi ke…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-10-prompt" aria-describedby="tambahan-10-status">
+          <label><input type="radio" name="tambahan-10" value="A"><span>A. Pengurutan array</span></label>
+          <label><input type="radio" name="tambahan-10" value="B"><span>B. Pencarian biner</span></label>
+          <label><input type="radio" name="tambahan-10" value="C"><span>C. Penjumlahan berurutan</span></label>
+          <label><input type="radio" name="tambahan-10" value="D"><span>D. Pencarian maksimum</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-10-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-10-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-10-solution" hidden>
+          <p><strong>A. Pengurutan array</strong></p>
+          <p>Sesuai contoh slide 23, elemen terkecil dapat diperoleh dengan mengurutkan larik secara menaik lalu mengambil elemen indeks pertama dalam \(O(1)\).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-11-title" data-storage-key="analgor-k13-tambahan-11" data-correct="A">
+        <h3 id="tambahan-11-title">Soal 11</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=2">Latihan Soal K13.pdf</a> · Halaman 2 · Nomor 11</p>
+        <p id="tambahan-11-prompt">Pada contoh PRIME(x) dan COMPOSITE(x), hubungan yang benar adalah…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-11-prompt" aria-describedby="tambahan-11-status">
+          <label><input type="radio" name="tambahan-11" value="A"><span>A. PRIME &le;P COMPOSITE dan COMPOSITE &le;P PRIME</span></label>
+          <label><input type="radio" name="tambahan-11" value="B"><span>B. PRIME &lt; COMPOSITE</span></label>
+          <label><input type="radio" name="tambahan-11" value="C"><span>C. COMPOSITE lebih sulit dari PRIME</span></label>
+          <label><input type="radio" name="tambahan-11" value="D"><span>D. PRIME tidak bisa direduksi</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-11-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-11-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-11-solution" hidden>
+          <p><strong>A. PRIME &le;P COMPOSITE dan COMPOSITE &le;P PRIME</strong></p>
+          <p>Keduanya saling merupakan negasi logis sehingga saling tereduksi dalam \(O(1)\) (ekuivalen polinomial: COMPOSITE &equiv;<sub>P</sub> PRIME).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-12-title" data-storage-key="analgor-k13-tambahan-12" data-correct="B">
+        <h3 id="tambahan-12-title">Soal 12</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=2">Latihan Soal K13.pdf</a> · Halaman 2 · Nomor 12</p>
+        <p id="tambahan-12-prompt">Dalam contoh Vertex Cover, pertanyaan utamanya adalah…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-12-prompt" aria-describedby="tambahan-12-status">
+          <label><input type="radio" name="tambahan-12" value="A"><span>A. Apakah semua simpul terhubung langsung?</span></label>
+          <label><input type="radio" name="tambahan-12" value="B"><span>B. Adakah subset simpul dengan ukuran &le; k yang menutupi semua sisi?</span></label>
+          <label><input type="radio" name="tambahan-12" value="C"><span>C. Apakah semua simpul memiliki derajat sama?</span></label>
+          <label><input type="radio" name="tambahan-12" value="D"><span>D. Adakah jalur Hamilton?</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-12-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-12-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-12-solution" hidden>
+          <p><strong>B. Adakah subset simpul dengan ukuran &le; k yang menutupi semua sisi?</strong></p>
+          <p>Suatu subset <code>S &sube; V</code> adalah <em>vertex cover</em> bila setiap sisi <code>(v, w) &isin; E</code> memiliki minimal satu ujung di dalam <code>S</code>.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-13-title" data-storage-key="analgor-k13-tambahan-13" data-correct="B">
+        <h3 id="tambahan-13-title">Soal 13</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=2">Latihan Soal K13.pdf</a> · Halaman 2 · Nomor 13</p>
+        <p id="tambahan-13-prompt">Pada CLIQUE problem, kita mencari…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-13-prompt" aria-describedby="tambahan-13-status">
+          <label><input type="radio" name="tambahan-13" value="A"><span>A. Subset simpul yang tidak saling terhubung</span></label>
+          <label><input type="radio" name="tambahan-13" value="B"><span>B. Subset simpul yang semuanya saling terhubung</span></label>
+          <label><input type="radio" name="tambahan-13" value="C"><span>C. Subset simpul dengan derajat minimum</span></label>
+          <label><input type="radio" name="tambahan-13" value="D"><span>D. Subset sisi dengan bobot minimum</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-13-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-13-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-13-solution" hidden>
+          <p><strong>B. Subset simpul yang semuanya saling terhubung</strong></p>
+          <p><em>Clique</em> berukuran k adalah subgraf lengkap berisi k simpul yang setiap pasangannya terhubung oleh satu sisi.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-14-title" data-storage-key="analgor-k13-tambahan-14" data-correct="A B">
+        <h3 id="tambahan-14-title">Soal 14</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=2">Latihan Soal K13.pdf</a> · Halaman 2 · Nomor 14</p>
+        <p id="tambahan-14-prompt">Hubungan antara Vertex Cover dan Clique adalah…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-14-prompt" aria-describedby="tambahan-14-status">
+          <label><input type="radio" name="tambahan-14" value="A"><span>A. Vertex Cover &le;P Clique</span></label>
+          <label><input type="radio" name="tambahan-14" value="B"><span>B. Clique &le;P Vertex Cover</span></label>
+          <label><input type="radio" name="tambahan-14" value="C"><span>C. Tidak ada hubungan reduksi</span></label>
+          <label><input type="radio" name="tambahan-14" value="D"><span>D. Keduanya berada di kelas P</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-14-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-14-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-14-solution" hidden>
+          <p><strong>A. Vertex Cover &le;P Clique / B. Clique &le;P Vertex Cover</strong></p>
+          <p>Pada slide 29 tertulis klaim \(\text{VERTEX COVER} ≡_{P} \text{CLIQUE}\) melalui graf komplemen G&rsquo;. Karena reduksi berlaku dua arah, baik A maupun B benar secara matematis dan keduanya diterima.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-15-title" data-storage-key="analgor-k13-tambahan-15" data-correct="B">
+        <h3 id="tambahan-15-title">Soal 15</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=3">Latihan Soal K13.pdf</a> · Halaman 3 · Nomor 15</p>
+        <p id="tambahan-15-prompt">Jika graf G memiliki clique berukuran k, maka komplemen G&rsquo; memiliki vertex cover sebesar…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-15-prompt" aria-describedby="tambahan-15-status">
+          <label><input type="radio" name="tambahan-15" value="A"><span>A. k</span></label>
+          <label><input type="radio" name="tambahan-15" value="B"><span>B. |V| &minus; k</span></label>
+          <label><input type="radio" name="tambahan-15" value="C"><span>C. |E| &minus; k</span></label>
+          <label><input type="radio" name="tambahan-15" value="D"><span>D. |V| + k</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-15-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-15-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-15-solution" hidden>
+          <p><strong>B. |V| &minus; k</strong></p>
+          <p>Komplemen dari <em>clique</em> <code>S</code> berukuran <code>k</code> adalah himpunan <code>V &minus; S</code> berukuran <code>|V| &minus; k</code> yang menyentuh seluruh sisi di graf komplemen <code>G&rsquo;</code>.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-16-title" data-storage-key="analgor-k13-tambahan-16" data-correct="B">
+        <h3 id="tambahan-16-title">Soal 16</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=3">Latihan Soal K13.pdf</a> · Halaman 3 · Nomor 16</p>
+        <p id="tambahan-16-prompt">Kelas NP berisi permasalahan yang…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-16-prompt" aria-describedby="tambahan-16-status">
+          <label><input type="radio" name="tambahan-16" value="A"><span>A. Dapat diselesaikan dalam waktu eksponensial</span></label>
+          <label><input type="radio" name="tambahan-16" value="B"><span>B. Solusinya dapat diverifikasi dalam waktu polinomial</span></label>
+          <label><input type="radio" name="tambahan-16" value="C"><span>C. Tidak dapat diverifikasi sama sekali</span></label>
+          <label><input type="radio" name="tambahan-16" value="D"><span>D. Tidak memiliki kandidat solusi</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-16-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-16-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-16-solution" hidden>
+          <p><strong>B. Solusinya dapat diverifikasi dalam waktu polinomial</strong></p>
+          <p>Definisi NP berbasis verifikator: jika kandidat bukti (<em>certificate</em>) diberikan, keabsahannya dapat dicek dalam waktu O(\(n^{c}\)).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-17-title" data-storage-key="analgor-k13-tambahan-17" data-correct="A">
+        <h3 id="tambahan-17-title">Soal 17</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=3">Latihan Soal K13.pdf</a> · Halaman 3 · Nomor 17</p>
+        <p id="tambahan-17-prompt">Dalam konteks NP, istilah certificate berarti…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-17-prompt" aria-describedby="tambahan-17-status">
+          <label><input type="radio" name="tambahan-17" value="A"><span>A. Bukti atau kandidat solusi yang dapat diverifikasi</span></label>
+          <label><input type="radio" name="tambahan-17" value="B"><span>B. Hasil akhir dari algoritma brute force</span></label>
+          <label><input type="radio" name="tambahan-17" value="C"><span>C. Kompleksitas dari fungsi verifikasi</span></label>
+          <label><input type="radio" name="tambahan-17" value="D"><span>D. Jalur solusi terpendek</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-17-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-17-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-17-solution" hidden>
+          <p><strong>A. Bukti atau kandidat solusi yang dapat diverifikasi</strong></p>
+          <p>Sesuai slide 36, <em>certificate</em> adalah bukti kandidat solusi yang menegaskan bahwa jawaban instans <em>decision problem</em> adalah &ldquo;Ya&rdquo;.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-18-title" data-storage-key="analgor-k13-tambahan-18" data-correct="C">
+        <h3 id="tambahan-18-title">Soal 18</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=3">Latihan Soal K13.pdf</a> · Halaman 3 · Nomor 18</p>
+        <p id="tambahan-18-prompt">Contoh masalah NP:</p>
+        <fieldset class="choices" aria-labelledby="tambahan-18-prompt" aria-describedby="tambahan-18-status">
+          <label><input type="radio" name="tambahan-18" value="A"><span>A. Sorting array</span></label>
+          <label><input type="radio" name="tambahan-18" value="B"><span>B. Pencarian nilai minimum</span></label>
+          <label><input type="radio" name="tambahan-18" value="C"><span>C. Sudoku</span></label>
+          <label><input type="radio" name="tambahan-18" value="D"><span>D. Penjumlahan dua bilangan</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-18-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-18-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-18-solution" hidden>
+          <p><strong>C. Sudoku</strong></p>
+          <p>Walaupun secara himpunan P &sube; NP, dalam konteks klasifikasi modul ini <strong>Sudoku</strong> adalah contoh khas persoalan NP (mudah diverifikasi, belum diketahui solusi polinomialnya), sedangkan A, B, dan D adalah contoh masalah P.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-19-title" data-storage-key="analgor-k13-tambahan-19" data-correct="A">
+        <h3 id="tambahan-19-title">Soal 19</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=3">Latihan Soal K13.pdf</a> · Halaman 3 · Nomor 19</p>
+        <p id="tambahan-19-prompt">Masalah P vs NP termasuk salah satu…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-19-prompt" aria-describedby="tambahan-19-status">
+          <label><input type="radio" name="tambahan-19" value="A"><span>A. 7 Millennium Prize Problems</span></label>
+          <label><input type="radio" name="tambahan-19" value="B"><span>B. Teorema Euclid</span></label>
+          <label><input type="radio" name="tambahan-19" value="C"><span>C. Masalah linear programming</span></label>
+          <label><input type="radio" name="tambahan-19" value="D"><span>D. Teorema Cook-Levin</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-19-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-19-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-19-solution" hidden>
+          <p><strong>A. 7 Millennium Prize Problems</strong></p>
+          <p>P vs NP adalah salah satu dari tujuh masalah matematika terbuka dari <em>Clay Mathematics Institute</em> berhadiah US$1.000.000.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-20-title" data-storage-key="analgor-k13-tambahan-20" data-correct="A">
+        <h3 id="tambahan-20-title">Soal 20</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=3">Latihan Soal K13.pdf</a> · Halaman 3 · Nomor 20</p>
+        <p id="tambahan-20-prompt">Jika P = NP, maka…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-20-prompt" aria-describedby="tambahan-20-status">
+          <label><input type="radio" name="tambahan-20" value="A"><span>A. Semua masalah NP dapat diselesaikan secara polinomial</span></label>
+          <label><input type="radio" name="tambahan-20" value="B"><span>B. Tidak ada masalah NP-Complete</span></label>
+          <label><input type="radio" name="tambahan-20" value="C"><span>C. Hanya masalah trivial yang tersisa</span></label>
+          <label><input type="radio" name="tambahan-20" value="D"><span>D. Semua masalah menjadi eksponensial</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-20-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-20-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-20-solution" hidden>
+          <p><strong>A. Semua masalah NP dapat diselesaikan secara polinomial</strong></p>
+          <p>Jika P = NP, setiap persoalan di NP (termasuk yang saat ini NP-Complete) otomatis memiliki algoritme deterministik berwaktu polinomial.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-21-title" data-storage-key="analgor-k13-tambahan-21" data-correct="C">
+        <h3 id="tambahan-21-title">Soal 21</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=3">Latihan Soal K13.pdf</a> · Halaman 3 · Nomor 21</p>
+        <p id="tambahan-21-prompt">NP-Complete didefinisikan sebagai himpunan masalah…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-21-prompt" aria-describedby="tambahan-21-status">
+          <label><input type="radio" name="tambahan-21" value="A"><span>A. Yang tidak dapat direduksi ke masalah lain</span></label>
+          <label><input type="radio" name="tambahan-21" value="B"><span>B. Yang paling mudah di NP</span></label>
+          <label><input type="radio" name="tambahan-21" value="C"><span>C. Yang semua masalah di NP dapat direduksi padanya</span></label>
+          <label><input type="radio" name="tambahan-21" value="D"><span>D. Yang tidak memiliki solusi</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-21-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-21-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-21-solution" hidden>
+          <p><strong>C. Yang semua masalah di NP dapat direduksi padanya</strong></p>
+          <p>NP-Complete adalah himpunan masalah di dalam NP yang paling sulit: seluruh masalah di NP dapat direduksi secara polinomial kepadanya.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-22-title" data-storage-key="analgor-k13-tambahan-22" data-correct="B">
+        <h3 id="tambahan-22-title">Soal 22</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=4">Latihan Soal K13.pdf</a> · Halaman 4 · Nomor 22</p>
+        <p id="tambahan-22-prompt">Jika suatu masalah X adalah NP-Complete, maka…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-22-prompt" aria-describedby="tambahan-22-status">
+          <label><input type="radio" name="tambahan-22" value="A"><span>A. X dapat direduksi ke setiap masalah di NP</span></label>
+          <label><input type="radio" name="tambahan-22" value="B"><span>B. Semua masalah di NP dapat direduksi ke X</span></label>
+          <label><input type="radio" name="tambahan-22" value="C"><span>C. X hanya dapat diselesaikan dengan brute force</span></label>
+          <label><input type="radio" name="tambahan-22" value="D"><span>D. X tidak bisa diverifikasi</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-22-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-22-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-22-solution" hidden>
+          <p><strong>B. Semua masalah di NP dapat direduksi ke X</strong></p>
+          <p>Setiap Y &isin; NP memenuhi Y &le;<sub>P</sub> X (panah reduksi mengarah ke X, bukan dari X ke Y yang berisiko terbalik).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-23-title" data-storage-key="analgor-k13-tambahan-23" data-correct="C">
+        <h3 id="tambahan-23-title">Soal 23</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=4">Latihan Soal K13.pdf</a> · Halaman 4 · Nomor 23</p>
+        <p id="tambahan-23-prompt">Masalah NP-Complete pertama yang ditemukan adalah…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-23-prompt" aria-describedby="tambahan-23-status">
+          <label><input type="radio" name="tambahan-23" value="A"><span>A. Vertex Cover</span></label>
+          <label><input type="radio" name="tambahan-23" value="B"><span>B. Subset Sum</span></label>
+          <label><input type="radio" name="tambahan-23" value="C"><span>C. Boolean Satisfiability (SAT)</span></label>
+          <label><input type="radio" name="tambahan-23" value="D"><span>D. Hamiltonian Cycle</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-23-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-23-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-23-solution" hidden>
+          <p><strong>C. Boolean Satisfiability (SAT)</strong></p>
+          <p>SAT dibuktikan pertama kali sebagai NP-Complete oleh Stephen Cook dan Leonid Levin pada tahun 1971.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-24-title" data-storage-key="analgor-k13-tambahan-24" data-correct="A">
+        <h3 id="tambahan-24-title">Soal 24</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=4">Latihan Soal K13.pdf</a> · Halaman 4 · Nomor 24</p>
+        <p id="tambahan-24-prompt">Teorema Cook&ndash;Levin membuktikan bahwa…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-24-prompt" aria-describedby="tambahan-24-status">
+          <label><input type="radio" name="tambahan-24" value="A"><span>A. SAT adalah NP-Complete</span></label>
+          <label><input type="radio" name="tambahan-24" value="B"><span>B. P &ne; NP</span></label>
+          <label><input type="radio" name="tambahan-24" value="C"><span>C. NP = P</span></label>
+          <label><input type="radio" name="tambahan-24" value="D"><span>D. Clique dan Vertex Cover sama kompleks</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-24-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-24-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-24-solution" hidden>
+          <p><strong>A. SAT adalah NP-Complete</strong></p>
+          <p>Teorema Cook&ndash;Levin menunjukkan setiap persoalan dalam NP dapat direduksi ke SAT melalui simulasi Mesin Turing Nondeterministik.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-25-title" data-storage-key="analgor-k13-tambahan-25" data-correct="A">
+        <h3 id="tambahan-25-title">Soal 25</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=4">Latihan Soal K13.pdf</a> · Halaman 4 · Nomor 25</p>
+        <p id="tambahan-25-prompt">Pada Boolean Satisfiability, tujuan utamanya adalah…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-25-prompt" aria-describedby="tambahan-25-status">
+          <label><input type="radio" name="tambahan-25" value="A"><span>A. Menemukan kombinasi nilai variabel yang membuat ekspresi bernilai benar</span></label>
+          <label><input type="radio" name="tambahan-25" value="B"><span>B. Menghitung jumlah variabel</span></label>
+          <label><input type="radio" name="tambahan-25" value="C"><span>C. Menyusun ekspresi dalam CNF</span></label>
+          <label><input type="radio" name="tambahan-25" value="D"><span>D. Menghapus variabel yang tidak valid</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-25-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-25-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-25-solution" hidden>
+          <p><strong>A. Menemukan kombinasi nilai variabel yang membuat ekspresi bernilai benar</strong></p>
+          <p>SAT menanyakan apakah terdapat <em>truth assignment</em> (nilai 0/1 bagi tiap variabel Boolean) yang membuat seluruh klausa proposisi bernilai <code>TRUE</code>.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-26-title" data-storage-key="analgor-k13-tambahan-26" data-correct="B">
+        <h3 id="tambahan-26-title">Soal 26</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=4">Latihan Soal K13.pdf</a> · Halaman 4 · Nomor 26</p>
+        <p id="tambahan-26-prompt">SAT menjadi dasar bagi banyak reduksi ke masalah lain seperti…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-26-prompt" aria-describedby="tambahan-26-status">
+          <label><input type="radio" name="tambahan-26" value="A"><span>A. Sorting dan Searching</span></label>
+          <label><input type="radio" name="tambahan-26" value="B"><span>B. 3-CNF-SAT, Vertex Cover, dan Clique</span></label>
+          <label><input type="radio" name="tambahan-26" value="C"><span>C. Binary Search dan Dijkstra</span></label>
+          <label><input type="radio" name="tambahan-26" value="D"><span>D. Kruskal dan Prim</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-26-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-26-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-26-solution" hidden>
+          <p><strong>B. 3-CNF-SAT, Vertex Cover, dan Clique</strong></p>
+          <p>Dalam pohon reduksi Karp (1972), CNF-SAT diturunkan menjadi 3-CNF-SAT dan CLIQUE, lalu CLIQUE diturunkan menjadi VERTEX-COVER dan masalah NP-Complete lainnya.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-27-title" data-storage-key="analgor-k13-tambahan-27" data-correct="A">
+        <h3 id="tambahan-27-title">Soal 27</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=4">Latihan Soal K13.pdf</a> · Halaman 4 · Nomor 27</p>
+        <p id="tambahan-27-prompt">Diagram pohon pada SAT menggambarkan…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-27-prompt" aria-describedby="tambahan-27-status">
+          <label><input type="radio" name="tambahan-27" value="A"><span>A. Semua kemungkinan penugasan nilai variabel</span></label>
+          <label><input type="radio" name="tambahan-27" value="B"><span>B. Semua kombinasi proposisi CNF</span></label>
+          <label><input type="radio" name="tambahan-27" value="C"><span>C. Semua kemungkinan hasil TRUE</span></label>
+          <label><input type="radio" name="tambahan-27" value="D"><span>D. Hanya jalur dengan hasil salah</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-27-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-27-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-27-solution" hidden>
+          <p><strong>A. Semua kemungkinan penugasan nilai variabel</strong></p>
+          <p>Setiap cabang pada pohon biner SAT (slide 45) menetapkan nilai 0 atau 1 bagi tiap variabel hingga menghasilkan \(2^{n}\) daun kombinasi penugasan.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-28-title" data-storage-key="analgor-k13-tambahan-28" data-correct="B">
+        <h3 id="tambahan-28-title">Soal 28</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=4">Latihan Soal K13.pdf</a> · Halaman 4 · Nomor 28</p>
+        <p id="tambahan-28-prompt">Menurut bagan Dick Karp (1972), masalah yang termasuk NP-Complete antara lain…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-28-prompt" aria-describedby="tambahan-28-status">
+          <label><input type="radio" name="tambahan-28" value="A"><span>A. Sorting dan Binary Search</span></label>
+          <label><input type="radio" name="tambahan-28" value="B"><span>B. TSP, Clique, Vertex Cover, Subset Sum</span></label>
+          <label><input type="radio" name="tambahan-28" value="C"><span>C. Linear Regression dan BFS</span></label>
+          <label><input type="radio" name="tambahan-28" value="D"><span>D. MST dan DFS</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-28-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-28-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-28-solution" hidden>
+          <p><strong>B. TSP, Clique, Vertex Cover, Subset Sum</strong></p>
+          <p>Keempatnya tercantum secara eksplisit pada diagram pohon reduksi Dick Karp (1972) di slide 46, sedangkan opsi lain berisi masalah berwaktu polinomial.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-29-title" data-storage-key="analgor-k13-tambahan-29" data-correct="A">
+        <h3 id="tambahan-29-title">Soal 29</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=5">Latihan Soal K13.pdf</a> · Halaman 5 · Nomor 29</p>
+        <p id="tambahan-29-prompt">NP-Hard berbeda dengan NP-Complete karena…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-29-prompt" aria-describedby="tambahan-29-status">
+          <label><input type="radio" name="tambahan-29" value="A"><span>A. Tidak harus berada di kelas NP</span></label>
+          <label><input type="radio" name="tambahan-29" value="B"><span>B. Lebih mudah dari NP-Complete</span></label>
+          <label><input type="radio" name="tambahan-29" value="C"><span>C. Dapat diverifikasi dalam P</span></label>
+          <label><input type="radio" name="tambahan-29" value="D"><span>D. Selalu memiliki solusi polinomial</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-29-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-29-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-29-solution" hidden>
+          <p><strong>A. Tidak harus berada di kelas NP</strong></p>
+          <p>Masalah NP-Hard cukup memenuhi syarat &forall;Y &isin; NP, Y &le;<sub>P</sub> X tanpa perlu bisa diverifikasi dalam waktu polinomial (sehingga tidak wajib menjadi anggota NP).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-30-title" data-storage-key="analgor-k13-tambahan-30" data-correct="A">
+        <h3 id="tambahan-30-title">Soal 30</h3>
+        <p class="source"><a href="Latihan%20Soal%20K13%20-%20P%2C%20NP%2C%20NP-Complete%2C%20%26%20Reduksi%20Polinomial.pdf#page=5">Latihan Soal K13.pdf</a> · Halaman 5 · Nomor 30</p>
+        <p id="tambahan-30-prompt">Implikasi utama dari masalah NP-Complete adalah…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-30-prompt" aria-describedby="tambahan-30-status">
+          <label><input type="radio" name="tambahan-30" value="A"><span>A. Tidak ada harapan menemukan algoritma efisien untuk semua kasus</span></label>
+          <label><input type="radio" name="tambahan-30" value="B"><span>B. Semua masalah dapat diselesaikan dengan DFS</span></label>
+          <label><input type="radio" name="tambahan-30" value="C"><span>C. Setiap masalah memiliki solusi linear</span></label>
+          <label><input type="radio" name="tambahan-30" value="D"><span>D. Tidak perlu lagi menggunakan reduksi</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-30-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-30-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-30-solution" hidden>
+          <p><strong>A. Tidak ada harapan menemukan algoritma efisien untuk semua kasus</strong></p>
+          <p>Sesuai slide 47, ketika suatu persoalan terbukti NP-Complete, sangat kecil peluang menemukan algoritme polinomial untuk semua masukan, sehingga fokus diarahkan ke algoritme aproksimasi atau heuristik.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    
+    function renderMath(target = document.body) {
+      if (typeof renderMathInElement !== "function") return;
+      renderMathInElement(target, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\[", right: "\]", display: true },
+          { left: "\(", right: "\)", display: false }
+        ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+        throwOnError: false
+      });
+    }
+
+const themeButton = document.getElementById("theme");
+    const root = document.documentElement;
+    const themeKey = "analgor-k13-theme";
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function read(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+
+    function save(key, value) {
+      try {
+        if (value) localStorage.setItem(key, value);
+        else localStorage.removeItem(key);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    for (const question of document.querySelectorAll("[data-storage-key]")) {
+      const storageKey = question.dataset.storageKey;
+      const choices = [...question.querySelectorAll('input[type="radio"]')];
+      const accepted = (question.dataset.correct || "").split(" ").filter(Boolean);
+      const correctChoices = choices.filter((choice) => accepted.includes(choice.value));
+      const correctLabel = correctChoices
+        .map((choice) => choice.labels[0].querySelector("span").textContent)
+        .join(" / ");
+      const status = question.querySelector('[role="status"]');
+      const draft = question.querySelector("textarea");
+      const solution = question.querySelector(".solution");
+      const keyButton = question.querySelector("[aria-controls]");
+      const resetButton = question.querySelector(".reset");
+      const showLabel = keyButton.textContent;
+      const hideLabel = showLabel.replace("Tampilkan", "Sembunyikan");
+      const saved = read(storageKey);
+
+      if (draft) draft.value = saved || "";
+      for (const choice of choices) choice.checked = choice.value === saved;
+      let isSaved = Boolean(saved);
+
+      function answer() {
+        return draft ? draft.value : choices.find((choice) => choice.checked)?.value || "";
+      }
+
+      function updateStatus() {
+        const value = answer().trim();
+        if (correctChoices.length && value) {
+          const correct = accepted.includes(value);
+          question.dataset.result = correct ? "correct" : "incorrect";
+          status.textContent = correct ? "Benar." : "Kurang tepat. Jawaban yang diterima: " + correctLabel;
+          return;
+        }
+
+        delete question.dataset.result;
+        if (!solution.hidden) status.textContent = "Kunci Dibuka";
+        else if (!value) status.textContent = "Belum Dijawab";
+        else status.textContent = isSaved ? "Draf Tersimpan" : "Draf Sementara";
+      }
+
+      function setSolution(open) {
+        solution.hidden = !open;
+        if (open) renderMath(solution);
+        keyButton.setAttribute("aria-expanded", String(open));
+        keyButton.textContent = open ? hideLabel : showLabel;
+        updateStatus();
+      }
+
+      function saveAnswer() {
+        const value = answer();
+        isSaved = save(storageKey, value.trim() ? value : "");
+        updateStatus();
+      }
+
+      draft?.addEventListener("input", saveAnswer);
+      for (const choice of choices) choice.addEventListener("change", saveAnswer);
+      keyButton.addEventListener("click", () => setSolution(solution.hidden));
+      resetButton.addEventListener("click", () => {
+        if (draft) draft.value = "";
+        for (const choice of choices) choice.checked = false;
+        isSaved = false;
+        save(storageKey, "");
+        setSolution(false);
+        (draft || choices[0]).focus();
+      });
+      updateStatus();
+    }
+
+    function updateThemeLabel() {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
+      themeButton.textContent = dark ? "Tema terang" : "Tema gelap";
+    }
+
+    const savedTheme = read(themeKey);
+    if (savedTheme === "dark" || savedTheme === "light") root.dataset.theme = savedTheme;
+    updateThemeLabel();
+
+    themeButton.addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      save(themeKey, root.dataset.theme);
+      updateThemeLabel();
+    });
+
+    systemTheme.addEventListener("change", updateThemeLabel);
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => renderMath());
+    } else {
+      renderMath();
+    }
+    window.addEventListener("load", () => renderMath());
+  </script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>CHEATSHEET UAS: Sistem Operasi (KOM1313)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 9pt;
+    line-height: 1.15;
+    color: #111;
+    background: #444;
+    padding: 10px 0;
+  }
+  .page {
+    width: 194mm;
+    height: 281mm;
+    background: #fff;
+    margin: 0 auto 14px auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  }
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .page {
+      margin: 0;
+      width: 194mm;
+      height: 281mm;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+  }
+
+  /* Header Band */
+  .header-band {
+    background: #1d1d1d;
+    color: #fff;
+    padding: 3.5px 6px;
+    border-bottom: 2px solid #000;
+  }
+  .header-title {
+    font-size: 10.2pt;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .header-subtitle {
+    font-size: 7.1pt;
+    color: #ddd;
+    margin-top: 1px;
+    font-style: italic;
+  }
+  .peta-materi {
+    background: #f1f1f1;
+    border: 1px solid #bbb;
+    border-left: 3.5px solid #222;
+    padding: 2px 5px;
+    margin: 2.5px 0 3px 0;
+    font-size: 7.05pt;
+    line-height: 1.13;
+  }
+
+  /* 2-Column Layout */
+  .columns {
+    display: flex;
+    gap: 3mm;
+    width: 100%;
+    padding: 0 1px;
+  }
+  .col {
+    flex: 1;
+    width: 95.5mm;
+    max-width: 95.5mm;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5px;
+  }
+
+  /* Section Box */
+  .section {
+    border: 1px solid #888;
+    background: #fff;
+  }
+  .sec-title {
+    background: #2c2c2c;
+    color: #fff;
+    font-size: 8.1pt;
+    font-weight: 700;
+    padding: 1.5px 4.5px;
+    letter-spacing: 0.25px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .sec-content {
+    padding: 2.5px 4px;
+    font-size: 7.45pt;
+    line-height: 1.13;
+  }
+
+  /* Typography */
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  li {
+    position: relative;
+    padding-left: 7.5px;
+    margin-bottom: 1.2px;
+  }
+  li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #333;
+    font-size: 7pt;
+  }
+  b, strong {
+    font-weight: 700;
+    color: #000;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.05pt;
+    background: #f2f2f2;
+    padding: 0 1.8px;
+    border: 1px solid #ddd;
+    border-radius: 1.5px;
+  }
+
+  /* Tables */
+  table.ctable {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.8px 0;
+    font-size: 6.95pt;
+    line-height: 1.08;
+  }
+  table.ctable th, table.ctable td {
+    border: 1px solid #888;
+    padding: 1.2px 2.5px;
+    vertical-align: top;
+  }
+  table.ctable th {
+    background: #e5e5e5;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  /* Callout Boxes */
+  .cbox {
+    background: #f5f5f5;
+    border-left: 2.5px solid #222;
+    padding: 1.5px 4px;
+    margin: 1.5px 0;
+    font-size: 7.1pt;
+    line-height: 1.12;
+  }
+  .warn-box {
+    background: #fafafa;
+    border: 1px dashed #444;
+    border-left: 2.5px solid #000;
+    padding: 1.5px 4px;
+    margin: 1.5px 0;
+    font-size: 7.05pt;
+    line-height: 1.12;
+  }
+  .subhead {
+    font-weight: 700;
+    font-size: 7.3pt;
+    background: #ececec;
+    padding: 0.8px 3px;
+    margin: 1.8px 0 1px 0;
+    border-left: 2px solid #444;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========================================================= -->
+<!-- SISI A (HALAMAN 1): KONVENSI UJIAN, K8, K9, K10           -->
+<!-- ========================================================= -->
+<div class="page" id="sisi-a">
+  <div class="header-band">
+    <div class="header-title">
+      <span>CHEATSHEET UAS: SISTEM OPERASI (KOM1313)</span>
+      <span style="font-size: 7.6pt; font-weight: 600;">SISI A: MEMORI UTAMA (K8), MEMORI VIRTUAL (K9) &amp; STORAGE (K10)</span>
+    </div>
+    <div class="header-subtitle">
+      Master Salin Tangan (1 Lembar A4 Bolak-Balik Tinta Basah; Print/Fotokopi = Nilai E) • Rujukan: Silberschatz OSC 10th Ed. &amp; Kisi-Kisi UAS KOM1313
+    </div>
+  </div>
+
+  <div class="peta-materi">
+    <b>KONVENSI HITUNG KISI-KISI UAS (WAJIB):</b>
+    <b>(1) TLB:</b> waktu cari TLB diabaikan (0), <i>miss</i> = +1 akses RAM (total 2×T<sub>mem</sub>).
+    <b>(2) Page Repl.:</b> <i>frame</i> awal kosong &amp; <i>fault</i> saat kosong ikut dihitung.
+    <b>(3) Disk:</b> <b>SCAN</b> sentuh ujung (0 / C<sub>max</sub>) baru balik; <b>LOOK</b> balik di <i>request</i> terjauh.
+    <b>(4) FAT:</b> isi = blok berikut (<code>EOF</code>/<code>-1</code> = akhir); <b>Bit Vector:</b> bit <code>1</code> = kosong, <code>0</code> = terisi.
+    <b>(5) Prop. Alloc:</b> <code>floor()</code>.
+    <b>(6) Format:</b> Isian angka = bilangan bulat tanpa satuan; PG multi-jawaban ada penalti salah.
+  </div>
+
+  <div class="columns">
+    <!-- KOLOM KIRI SISI A -->
+    <div class="col">
+
+      <!-- K8: MEMORI UTAMA -->
+      <div class="section">
+        <div class="sec-title"><span>1. Memori Utama / Main Memory (K8)</span><span>Ch. 9</span></div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Proteksi Base &amp; Limit:</b> <code>base</code> = alamat fisik awal; <code>limit</code> = rentang panjang.
+              <br>• Fisik sah ⇔ <code>base ≤ addr &lt; base + limit</code>; Logis sah ⇔ <code>0 ≤ logis &lt; limit</code>.
+              <br>• Tepat di <code>limit</code> / <code>base+limit</code> = <b>ilegal (trap)</b>. Muat register = <i>privileged</i>.</li>
+            <li><b>Address Binding &amp; MMU:</b>
+              <br>• <i>Compile time</i>: kode absolut (logis=fisik), pindah lokasi ⇒ <b>recompile</b>.
+              <br>• <i>Load time</i>: kode relocatable (logis=fisik stlh dimuat), pindah ⇒ <b>reload</b>.
+              <br>• <i>Execution time</i>: <b>logis ≠ fisik</b>, pindah saat jalan; wajib <b>MMU</b> (relokasi dinamis).</li>
+            <li><b>Dynamic Loading vs Dynamic Linking:</b>
+              <br>• <i>Dynamic Loading</i>: muat rutin saat dipanggil (hemat RAM); <b>tanpa dukungan khusus OS</b>.
+              <br>• <i>Dynamic Linking</i>: <i>shared library</i> via <code>stub</code> di runtime; <b>perlu dukungan OS</b>.</li>
+            <li><b>Swapping:</b> pindah proses ke <i>backing store</i> (<i>swap out/in</i>). OS modern pakai <i>swapping with paging</i>. Jika <i>compile/load binding</i>, harus kembali ke alamat asal.</li>
+          </ul>
+
+          <div class="subhead">Alokasi Contiguous, Pemilihan Hole &amp; Fragmentasi</div>
+          <ul>
+            <li><b>First-Fit:</b> ambil <i>hole</i> <b>pertama</b> ≥ <i>n</i> (cepat). <b>Best-Fit:</b> <i>hole</i> <b>terkecil</b> ≥ <i>n</i> (sisa mikro). <b>Worst-Fit:</b> <i>hole</i> <b>terbesar</b> ≥ <i>n</i> (utilisasi terburuk). <i>50%-rule</i>: ~1/3 memori hilang.</li>
+            <li><b>External Frag:</b> total kosong cukup tapi terpecah ⇒ solusi: <b>Compaction</b> (hanya jika <i>execution-time binding</i>) atau <b>Paging</b>. <b>Internal Frag:</b> sisa terbuang dalam blok tetap (<i>paging</i>: hanya di <i>page</i> terakhir; rata-rata = <code>P/2</code>, maks = <code>P−1</code>).</li>
+          </ul>
+
+          <div class="subhead">Paging, Translasi Alamat, TLB &amp; EAT</div>
+          <div class="cbox">
+            <b>Rumus Translasi:</b> <code>p = floor(Logis / P)</code>; <code>d = Logis mod P</code>; <code>Fisik = (f × P) + d</code>.<br>
+            <b>Valid–Invalid Bit:</b> <code>v</code> = sah di RAM; <code>i</code> = di luar ruang proses / belum di RAM ⇒ <b>trap</b>.<br>
+            <b>Shared Pages:</b> 1 salinan kode <i>reentrant</i> (read-only) dipetakan banyak proses ke <i>frame</i> sama.
+          </div>
+          <ul>
+            <li><b>Ordering Translasi (5 Langkah):</b> (1) CPU pecah alamat → <code>(p, d)</code> → (2) Cari <code>p</code> paralel di <b>TLB</b> → (3a) <i>Hit</i>: ambil <code>f</code> dari TLB → (3b) <i>Miss</i>: akses <i>Page Table</i> (<code>PTBR+p</code>), cek bit <code>v/i</code>, muat <code>(p, f)</code> ke TLB → (4) Gabung <code>(f, d)</code> &amp; akses RAM. <b>ASID</b> cegah <i>flush</i> TLB saat <i>context switch</i>.</li>
+            <li><b>EAT dengan TLB (Konvensi UAS):</b> <code>EAT = α·T_mem + (1 − α)·(2·T_mem)</code>.<br>
+              <i>Contoh:</i> T<sub>mem</sub>=10 ns, α=0.8 ⇒ <code>0.8(10) + 0.2(20) = 12 ns</code>.</li>
+          </ul>
+
+          <div class="subhead">Dampak Ukuran Page &amp; Struktur Page Table</div>
+          <ul>
+            <li>Ruang <code>2^m</code>, page <code>2^n</code>, PTE <code>e</code> byte ⇒ <b>Entri</b> = <code>2^(m−n)</code>; <b>Ukuran PT</b> = <code>2^(m−n)×e</code>.</li>
+            <li><b>Page membesar (mis. 4KB→8KB pada 32-bit):</b> jumlah entri &amp; ukuran <i>flat PT</i> turun 1/2 (<code>2^20→2^19</code>; <code>4MB→2MB</code>); <b>TLB reach</b> (<code>entri_TLB × P</code>) naik 2×; <b>frag. internal membesar</b> (bukan mengecil!); tetap 0 frag. eksternal.</li>
+          </ul>
+          <table class="ctable">
+            <tr><th>Struktur PT</th><th>Mekanisme</th><th>Kelebihan &amp; Kelemahan</th></tr>
+            <tr><td><b>Hierarchical</b> (Bertingkat)</td><td>Pecah <code>p</code> jadi <code>p₁,p₂…</code> (outer→inner PT).</td><td>Tak alokasi bagian kosong; <b>tambah akses RAM</b> saat TLB miss (2-lvl = 3 akses). 64-bit perlu ≥3–4 lvl.</td></tr>
+            <tr><td><b>Hashed / Clustered</b></td><td>Hash <code>p</code> ke <i>linked list</i> rantai; clustered = beberapa page/entri.</td><td>Cocok ruang alamat <b>&gt;32-bit &amp; sparse</b>.</td></tr>
+            <tr><td><b>Inverted PT</b></td><td><b>1 tabel global</b> (1 entri per <b>frame fisik</b>: <code>pid, p</code>).</td><td>RAM paling hemat; cari lambat &amp; <b>sulit <i>shared memory</i></b>.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- K10 BAGIAN A -->
+      <div class="section">
+        <div class="sec-title"><span>3A. Struktur HDD, NVM &amp; Storage (K10)</span><span>Ch. 11</span></div>
+        <div class="sec-content">
+          <ul>
+            <li><b>HDD:</b> <i>Platter, track, sector, cylinder</i>. <b>Access Time</b> = <code>Seek Time</code> (gerak lengan) + <code>Rotational Latency</code> (<code>½ × 60/RPM</code> s). <code>Avg I/O = Access + (Size/Rate) + Ctrl</code>.</li>
+            <li><b>NVM (NAND Flash / NVMe):</b> Tanpa gerak mekanis. Baca/tulis per <b>page</b>, hapus per <b>block</b> (<i>no overwrite in-place</i>; siklus hapus terbatas).
+              <br>• <b>FTL</b> (peta LBA→page valid), <b>GC + Overprovisioning</b> (salin page valid lalu hapus block), <b>Wear Leveling</b> (ratakan tulis), <b>Write Amplification</b> (1 tulis logis memicu banyak tulis/hapus fisik).</li>
+            <li><b>Formatting &amp; Swap:</b> <i>Low-level/Physical</i> (sektor+ECC) → <i>Partitioning</i> → <i>Logical Formatting</i> (<b>buat file system</b>). <i>Swap space</i>: <i>raw partition</i> (cepat) vs <i>file</i> (fleksibel).</li>
+            <li><b>NAS vs SAN:</b> <b>NAS</b> = <b>file-level</b> (NFS/CIFS), pakai LAN/WAN klien. <b>SAN</b> = <b>block-level / LUN</b>, jaringan khusus kecepatan tinggi (Fibre Channel/InfiniBand), pisah trafik dari LAN.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- KOLOM KANAN SISI A -->
+    <div class="col">
+
+      <!-- K9: MEMORI VIRTUAL -->
+      <div class="section">
+        <div class="sec-title"><span>2. Memori Virtual / Virtual Memory (K9)</span><span>Ch. 10</span></div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Demand Paging:</b> Muat <i>page</i> hanya saat diakses. Bit <code>i</code> berarti ilegal <b>atau</b> sah tapi belum di RAM. <i>Pure demand paging</i> mulai dengan 0 page di RAM.</li>
+            <li><b>Ordering Penanganan Page Fault (6 Langkah):</b>
+              <br>1. Akses page ber-bit <code>i</code> ⇒ <b>trap (page fault)</b> ke OS.
+              <br>2. Cek tabel internal (PCB): ilegal (<i>abort</i>) vs sah belum di RAM.
+              <br>3. Cari <b>free frame</b> (bila penuh, pilih <i>victim</i>; tulis balik ke disk hanya jika <b>dirty/modify bit = 1</b>).
+              <br>4. Jadwalkan pembacaan disk dari <i>backing store</i> ke <i>frame</i>.
+              <br>5. Update tabel internal &amp; page table (set bit = <code>v</code>).
+              <br>6. <b>Restart instruksi</b> penyebab page fault.</li>
+          </ul>
+
+          <div class="cbox">
+            <b>EAT Demand Paging:</b> <code>EAT = (1 − p)·T_mem + p·T_pf</code> (<b>samakan satuan!</b> <code>1 ms = 10⁶ ns</code>).<br>
+            <b>Batas Degradasi &lt; k%:</b> <code>EAT &lt; (1 + k/100)·T_mem</code>.<br>
+            <i>Contoh:</i> T<sub>mem</sub>=200 ns, T<sub>pf</sub>=8 ms=8×10⁶ ns, degradasi &lt;10% (EAT&lt;220):<br>
+            <code>200 + 7.999.800p &lt; 220 ⇒ p &lt; 20/7.999.800 ≈ 0.0000025</code> (1 per 400.000 akses).
+          </div>
+
+          <div class="subhead">Algoritme Page Replacement &amp; Belady's Anomaly</div>
+          <table class="ctable">
+            <tr><th>Algoritme</th><th>Aturan Ganti (Saat Penuh)</th><th>Belady?</th><th>Catatan</th></tr>
+            <tr><td><b>FIFO</b></td><td>Yang <b>paling lama masuk</b> RAM.</td><td><b>Ya</b></td><td>Contoh Belady (1,2,3,4,1,2,5,1,2,3,4,5): 3 frame=9, 4 frame=10 fault.</td></tr>
+            <tr><td><b>OPT</b></td><td>Yang <b>terjauh dipakai di masa depan</b>.</td><td>Tidak</td><td>Batas minimum teoretis (<i>stack alg.</i>).</td></tr>
+            <tr><td><b>LRU</b></td><td>Yang <b>paling lama tak dipakai di masa lalu</b>.</td><td>Tidak</td><td><i>Stack algorithm</i>; butuh counter/stack HW.</td></tr>
+          </table>
+          <ul>
+            <li><b>Aproksimasi LRU:</b> <i>Second-Chance (Clock)</i>: bit <code>0</code> ⇒ ganti; bit <code>1</code> ⇒ reset ke <code>0</code> &amp; geser jarum. <i>Enhanced</i> <code>(ref, mod)</code> prioritas korban: <code>(0,0) → (0,1) → (1,0) → (1,1)</code>.</li>
+            <li><b>Trace Kilat (3 frame kosong):</b> <code>2,3,2,1,5,2,4,5,3,2,5,2</code> ⇒ FIFO=<b>9</b>, LRU=<b>7</b>, OPT=<b>6</b>.</li>
+          </ul>
+
+          <div class="subhead">Alokasi Frame, Thrashing &amp; Working Set</div>
+          <ul>
+            <li><b>Equal:</b> <code>aᵢ = floor(m / n)</code>. <b>Proportional:</b> <code>aᵢ = floor((sᵢ / S) × m)</code>, <code>S = Σsₖ</code>.<br>
+              <i>Contoh:</i> m=50, s=(15,40,65), S=120 ⇒ <code>⌊6.25⌋=6</code>, <code>⌊16.67⌋=16</code>, <code>⌊27.08⌋=27</code>.</li>
+            <li><b>Global vs Local:</b> <i>Global</i> ambil frame proses lain (throughput tinggi, thrashing menular); <i>Local</i> ambil frame sendiri (terisolasi).</li>
+            <li><b>Thrashing &amp; Working Set:</b> Sibuk <i>paging</i> &gt; eksekusi. <b>Gejala:</b> CPU util anjlok saat <i>degree of multiprogramming</i> naik &amp; disk/swap sibuk. <b>WSSᵢ</b> = jumlah <b>page unik</b> dlm window Δ. <b>Thrashing jika <code>D = Σ WSSᵢ &gt; m</code></b>. <b>Solusi:</b> <i>swap out / suspend</i> proses, <i>local replacement</i>, kendali <b>PFF</b> (fault &gt; upper ⇒ tambah frame; &lt; lower ⇒ kurangi).</li>
+          </ul>
+
+          <div class="subhead">Alokasi Memori Kernel: Buddy System vs Slab Allocator</div>
+          <ul>
+            <li><b>Buddy System:</b> Alokasi blok pangkat 2 bersebelahan: <code>Blok = 2^⌈log₂ r⌉</code> (misal minta 21 KB ⇒ <b>32 KB</b>, frag internal = 11 KB). <i>Coalescing</i> cepat, ada frag internal.</li>
+            <li><b>Slab Allocator:</b> <i>Cache</i> khusus per tipe objek kernel + <i>slab</i> (<i>partial → empty → baru</i>). <b>0 fragmentasi</b> &amp; instan (objek siap pakai).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- K10 BAGIAN B -->
+      <div class="section">
+        <div class="sec-title"><span>3B. Penjadwalan Disk &amp; Pemilihan RAID (K10)</span><span>Ch. 11</span></div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Total Gerak Head:</b> <code>Σ |hᵢ − hᵢ₋₁|</code>. <b>FCFS:</b> sesuai antrean. <b>SSTF:</b> terdekat (rawan <i>starvation</i>). <b>SCAN:</b> sapu s.d. ujung (<code>0</code>/<code>C_max</code>) lalu balik. <b>LOOK:</b> balik di <i>request</i> terjauh. <b>C-SCAN:</b> 1 arah s.d. ujung, lompat ke ujung awal tanpa layani saat balik (waktu tunggu seragam). <b>NVM:</b> <b>NOOP</b> (FIFO + <i>merge</i> LBA).</li>
+            <li><b>Contoh (0..199, head=50, naik, q: 82,170,43,140,24,16,190):</b>
+              <br>SSTF: <code>34+174=208</code> • SCAN: <code>(199−50)+(199−16)=332</code> • LOOK: <code>(190−50)+(190−16)=314</code> • C-SCAN: <code>(199−50)+199+43=391</code>.</li>
+          </ul>
+          <table class="ctable">
+            <tr><th>RAID</th><th>Mekanisme</th><th>Min</th><th>Kapasitas</th><th>Toleransi &amp; Kasus Tepat</th></tr>
+            <tr><td><b>0</b></td><td>Striping murni</td><td>2</td><td>N·C (100%)</td><td><b>0 disk</b> • Scratch/cepat, tak perlu andal.</td></tr>
+            <tr><td><b>1</b></td><td>Mirroring penuh</td><td>2</td><td>½N·C (50%)</td><td>1/pasang • OS kritis skala kecil, baca cepat.</td></tr>
+            <tr><td><b>5</b></td><td>Distributed parity</td><td>3</td><td>(N−1)C</td><td><b>1 disk</b> • Server file umum (efisien + andal).</td></tr>
+            <tr><td><b>6</b></td><td>Dual parity (P+Q)</td><td>4</td><td>(N−2)C</td><td><b>2 disk</b> • Kapasitas besar, tahan 2 disk mati.</td></tr>
+            <tr><td><b>1+0</b></td><td>Mirror lalu Stripe</td><td>4</td><td>½N·C (50%)</td><td>≥1/beda pasang • DB tulis acak &amp; andal (<b>&gt; 0+1</b>).</td></tr>
+          </table>
+          <div class="warn-box"><b>Ingat:</b> RAID 4 bottleneck 1 disk paritas. <b>RAID 1+0 lebih tahan dari 0+1</b>. RAID ≠ Backup (tidak lindungi hapus user/korupsi)!</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- SISI B (HALAMAN 2): K11, K12, K13, K14                    -->
+<!-- ========================================================= -->
+<div class="page" id="sisi-b">
+  <div class="header-band" style="padding: 3px 6px;">
+    <div class="header-title" style="font-size: 9.8pt;">
+      <span>CHEATSHEET UAS: SISTEM OPERASI (KOM1313) — SISI B</span>
+      <span style="font-size: 7.5pt; font-weight: 600;">FILE SYSTEM (K11–K12), KEAMANAN (K13) &amp; VIRTUALISASI (K14)</span>
+    </div>
+  </div>
+
+  <div class="columns" style="margin-top: 2.5px;">
+    <!-- KOLOM KIRI SISI B -->
+    <div class="col">
+
+      <!-- K11: FILE SYSTEM INTERFACE -->
+      <div class="section">
+        <div class="sec-title"><span>4. File System Interface (K11)</span><span>Ch. 13</span></div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Atribut &amp; Operasi:</b> Name, ID, Type, Location, Size, Protection, Timestamps. Operasi: <code>Create, Open, Read, Write, Seek, Truncate</code> (hapus isi saja), <code>Delete, Close</code>.</li>
+            <li><b>Open-File Table (4 Elemen):</b> <i>File pointer</i> (<b>per-proses</b>), <i>File-open count</i> (global), <i>Disk location</i>, <i>Access rights</i>.</li>
+            <li><b>Metode Akses:</b> <b>Sequential</b> (<code>read/write next, rewind</code>; log/streaming) • <b>Direct/Relative</b> (<code>read/write n</code>; basis data) • <b>Indexed</b> (cari kunci non-numerik di index → lompat <i>relative block</i>).</li>
+            <li><b>Struktur Direktori:</b> <i>Single-level</i> (konflik nama) • <i>Two-level</i> (MFD/UFD, no grouping) • <i>Tree</i> (grouping penuh, no share) • <i>Acyclic-Graph</i> (share via <b>link</b>, butuh <b>link count</b> cegah <i>dangling pointer</i>) • <i>General Graph</i> (boleh siklus, butuh GC/deteksi siklus).</li>
+            <li><b>Hard Link &amp; Mounting:</b> Hard link tunjuk <i>inode</i> langsung (dilarang ke direktori); blok dihapus saat <code>link count = 0</code>. <i>Mounting</i> tempel FS ke <i>mount point</i> di <i>mount table</i>.</li>
+            <li><b>Locking &amp; Consistency:</b> <i>Shared</i> (read) vs <i>Exclusive</i> (write); <b>Mandatory</b> (OS blokir) vs <b>Advisory</b> (cek sukarela, UNIX). <b>UFS:</b> tulis langsung terlihat saat terbuka; <b>AFS:</b> <i>session semantics</i> (terlihat stlh <code>close()</code>).</li>
+          </ul>
+          <table class="ctable">
+            <tr><th>Bit / Oktal</th><th>File Biasa (<code>-</code>)</th><th>Direktori (<code>d</code>)</th><th>Contoh <code>ls -l</code> → Oktal</th></tr>
+            <tr><td><code>r</code> = <b>4</b> (100)</td><td>Baca isi file</td><td>Lihat daftar file (<code>ls</code>)</td><td rowspan="3">Abaikan huruf ke-1 (<code>-</code>/<code>d</code>)!<br><code>-rw-rw-r--</code> → <b>664</b><br><code>drwx--x--x</code> → <b>711</b><br><code>rwxr-x---</code> → <b>750</b></td></tr>
+            <tr><td><code>w</code> = <b>2</b> (010)</td><td>Ubah/tulis isi file</td><td>Buat/hapus/rename file</td></tr>
+            <tr><td><code>x</code> = <b>1</b> (001)</td><td>Eksekusi program</td><td><b>Wajib untuk masuk (<code>cd</code>)</b></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- K12: FILE SYSTEM IMPLEMENTATION -->
+      <div class="section">
+        <div class="sec-title"><span>5. File System Implementation (K12)</span><span>Ch. 14</span></div>
+        <div class="sec-content">
+          <ul>
+            <li><b>6 Lapisan FS:</b> App → <b>Logical FS</b> (metadata, dir, proteksi, FCB) → <b>File-Org Module</b> (logis→fisik, free-space) → <b>Basic FS</b> (perintah blok, buffer/cache) → <b>I/O Control</b> (driver) → Devices.</li>
+            <li><b>On-Disk vs In-Memory:</b> On-disk = Boot Control, VCB (<i>superblock</i>/MFT), Dir, FCB (<i>inode</i>). In-memory = Mount table, Dir cache, <b>System-wide</b> (salinan FCB + count), <b>Per-process</b> (FD → ptr ke global + <i>current file pointer</i>).</li>
+            <li><b>Ordering <code>open()</code> &amp; <code>read()</code>:</b> <code>open(nama)</code>: cari di dir → salin FCB ke system-wide → buat entri per-process &amp; return <b>FD/index</b>. <code>read(FD)</code>: ambil ptr dari per-process → cek lokasi blok di system-wide (<b>tanpa cari dir lagi!</b>) → baca disk.</li>
+            <li><b>Direktori:</b> <i>Linear list</i> <code>O(n)</code> vs <i>Hash table</i> <code>O(1)</code> (kolisi).</li>
+          </ul>
+
+          <div class="subhead">Metode Alokasi Berkas &amp; Dampak Kerusakan Pointer</div>
+          <table class="ctable">
+            <tr><th>Metode</th><th>Acak</th><th>Frag. &amp; Dampak Kerusakan Pointer</th></tr>
+            <tr><td><b>Contiguous</b></td><td>O(1)</td><td><code>Fisik = Start + ⌊LA/B⌋</code>. <b>External frag</b> berat (<i>Extent</i> = banyak potongan).</td></tr>
+            <tr><td><b>Linked</b></td><td>O(n)</td><td>Pointer di blok. <b>1 pointer rusak = seluruh ekor file putus!</b></td></tr>
+            <tr><td><b>FAT</b></td><td>Cepat*</td><td><code>FAT[i]</code> = blok lanjut (<code>EOF/-1</code>); <code>start</code> = blok ke-1. Rusak putus dari titik itu.</td></tr>
+            <tr><td><b>Indexed</b></td><td>O(1)</td><td><i>Index block</i> (bukan data!) isi semua ptr. Rusak 1 entri = 1 blok; rusak index = hilang total. <b>UFS inode:</b> 12 direct + single/double/triple indirect.</td></tr>
+          </table>
+
+          <div class="subhead">Ruang Kosong (Bit Vector = 1 Kosong), TRIM, Cache &amp; Recovery</div>
+          <ul>
+            <li><b>4 Metode Free-Space:</b> <b>Bit Vector</b> (<code>1=kosong</code>, <code>0=isi</code>); <b>Linked List</b>; <b>Grouping</b> (simpan n−1 alamat di blok awal); <b>Counting</b> (<code>(awal, count)</code>).</li>
+            <li><b>Rumus Bit Vector:</b> <code>Jml Blok = Disk / Blok</code>; <code>Ukuran (B) = ⌈Blok / 8⌉</code> (mis. 1TB/4KB = 2<sup>28</sup> blok = <b>32 MB</b>).<br>
+              <b>First Free:</b> <code>(bit/word × word_0_awal) + offset_bit_1</code>.<br>
+              <i>Contoh 16-bit MSB:</i> <code>0x0000, 0x0000, 0x0500 (0000 0101...)</code> ⇒ <code>16×2 + 5 = <b>37</b></code>.</li>
+            <li><b>TRIM:</b> OS beri tahu SSD blok mana invalid agar GC jalan dini. <b>Unified Buffer Cache:</b> gabung <i>page cache</i> (mmap) + <i>buffer cache</i> (read/write) ⇒ cegah <b>double caching</b>. <b>Journaling:</b> catat transaksi metadata ke log → <i>commit</i> → <i>replay</i> (jauh lebih cepat dari <code>fsck</code>). <b>Pooled Storage (ZFS):</b> banyak FS berbagi 1 <i>storage pool</i> dinamis.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CONTOH KILAT K12-K14 -->
+      <div class="section">
+        <div class="sec-title"><span>8. Contoh Kilat Hitungan &amp; Kasus (K12–K14)</span><span>Verifikasi</span></div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Lacak FAT:</b> <code>start=217</code>; <code>FAT[217]=618</code>, <code>FAT[618]=339</code>, <code>FAT[339]=-1 (EOF)</code> ⇒ urutan blok file = <b>217, 618, 339</b> (<i>start</i> = blok ke-1!).</li>
+            <li><b>Lacak Indexed:</b> <code>index_block=19</code> berisi <code>[9,16,1,10,25,-1]</code> ⇒ isi file = <b>9, 16, 1, 10, 25</b> (blok 19 hanya indeks, <b>bukan</b> data).</li>
+            <li><b>RSA Mini:</b> <code>p=7, q=13 ⇒ N=91, φ=72, kₑ=5, k_d=29</code>. Enkripsi <code>m=69</code>: <code>69⁵ mod 91 = 62</code>; Dekripsi: <code>62²⁹ mod 91 = 69</code>.</li>
+            <li><b>VM Reservation:</b> Host 64 GB (8 GB VMM = 56 GB sisa). Total reservasi aktif = 36 GB. Tambah VM ber-reservasi 24 GB ⇒ <code>36+24=60 &gt; 56 GB</code> ⇒ <b>DITOLAK</b> walau RAM aktif masih longgar!</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- KOLOM KANAN SISI B -->
+    <div class="col">
+
+      <!-- K13: KEAMANAN & PROTEKSI -->
+      <div class="section">
+        <div class="sec-title"><span>6. Keamanan &amp; Proteksi (K13)</span><span>Ch. 16</span></div>
+        <div class="sec-content">
+          <ul>
+            <li><b>5 Pelanggaran:</b> <i>Confidentiality</i> (baca), <i>Integrity</i> (ubah), <i>Availability</i> (hancur/ransomware), <i>Theft of Service</i>, <i>DoS</i> (halangi user sah).</li>
+            <li><b>5 Metode Serangan:</b> <i>Masquerading</i> (nyamar), <i>Replay</i> (kirim ulang), <i>MITM</i>, <i>Session Hijacking</i> (curi Session ID), <i>Privilege Escalation</i> (naik ke root).</li>
+            <li><b>Model 4 Lapis (Weakest Link):</b> <i>Application</i> (validasi, sandbox) → <i>OS</i> (patch, least privilege) → <i>Network</i> (enkripsi, firewall) → <i>Physical</i> (kunci ruang, FDE).</li>
+            <li><b>Ancaman Program &amp; Net:</b> <i>Social Eng./Phishing</i> • <i>Trojan Horse</i> (langgar <i>least privilege</i>, tinggalkan RAT/backdoor) • <i>Ransomware</i> (<i>availability</i>; lawan dgn <b>backup offline/immutable</b>) • <b>Buffer Overflow / Code Injection</b> (kode C <code>strcpy</code>/<code>gets</code> tanpa batas ⇒ timpa <i>return address</i> stack; lawan: <code>strncpy</code>, bounds check, <b>DEP/NX</b>, <b>ASLR</b>) • <b>DoS/DDoS</b> (<i>SYN flood</i>, <i>botnet</i>) • <b>Port Scan</b> (<code>nmap</code>, pengintaian port terbuka di log).</li>
+          </ul>
+
+          <div class="warn-box">
+            <b>ATURAN KUNCI ASIMETRIS (A → B) — JANGAN TERTUKAR!</b><br>
+            • <b>Enkripsi (Kerahasiaan):</b> A enkripsi pakai <b>PUBLIK Penerima (B)</b> → B dekripsi pakai <b>PRIVAT B</b>.<br>
+            • <b>Tanda Tangan Digital (Autentikasi/Integritas):</b> A sign <code>H(m)</code> pakai <b>PRIVAT Pengirim (A)</b> → B verifikasi pakai <b>PUBLIK A</b>. <i>(Keduanya: Sign Privat A, lalu Enkripsi Publik B)</i>.
+          </div>
+
+          <ul>
+            <li><b>Simetris vs Asimetris:</b> Simetris (<b>AES</b>, 1 kunci, sangat cepat u/ <i>bulk data</i>, kendala <i>key distribution</i>) vs Asimetris (<b>RSA</b>, lambat, u/ tukar kunci &amp; signature).</li>
+            <li><b>Hash, Salt &amp; CA:</b> Hash = <i>one-way</i> &amp; <i>collision-resistant</i> (Tripwire cek integritas; <b>MAC</b> = hash+kunci). <b>Salt</b> (string acak unik per user di <code>/etc/shadow</code>) gagalkan <b>rainbow table</b>. <b>Sertifikat Digital (CA)</b> ikat identitas+kunci publik ⇒ gagalkan <b>MITM</b>.</li>
+            <li><b>Pertahanan:</b> <b>2FA/MFA</b> = gabung ≥2 kategori (<i>Know</i> [pass/PIN], <i>Have</i> [OTP/token], <i>Are</i> [biometrik]; <i>pass+PIN = 1 faktor!</i>). <b>IDS:</b> <i>Signature</i> (pola dikenal) vs <i>Anomaly</i> (tangkap <b>zero-day</b>). <b>Firewall + DMZ:</b> pisahkan Internet ↔ <b>DMZ</b> (web/mail) ↔ LAN internal.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- K14: VIRTUALISASI -->
+      <div class="section">
+        <div class="sec-title"><span>7. Virtualisasi &amp; Mesin Virtual (K14)</span><span>Ch. 18</span></div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Hypervisor (VMM):</b> Abstraksi &amp; arbitrase HW; <b>trap-and-emulate</b> instruksi istimewa (+ VT-x/AMD-V); <b>isolasi</b> Host↔VM &amp; antar-VM.
+              <br>• <b>Tipe 1 (Bare Metal):</b> langsung di HW (ESXi, Xen, KVM/Hyper-V), cepat/produksi.
+              <br>• <b>Tipe 2 (Hosted):</b> di atas Host OS (VirtualBox, Workstation), overhead tinggi/lab.</li>
+            <li><b>Decoupling &amp; File VM:</b> <code>.vmx</code> (konfig vCPU/RAM/vNIC) • <code>.vmdk</code> (virtual disk) • <code>.nvram</code> (BIOS/UEFI) • <b>Live State</b> <code>.vmem/.vmss</code> (isi RAM+register aktif) • <b>Snapshot</b> (delta disk u/ rollback; <b>bukan backup!</b>).</li>
+            <li><b>Four Food Groups:</b>
+              <br>• <b>CPU:</b> <code>vCPU</code> → <code>pCPU</code>. <i>Over-allocated vCPU</i> justru lambat krn <b>CPU ready time</b> &amp; <i>co-scheduling</i> ⇒ wajib <b>rightsizing</b> (termasuk pasca-<b>P2V</b>, sisakan <b>N+1</b> host untuk <i>maintenance</i>).
+              <br>• <b>Memori:</b> <i>Oversubscription</i> (alokasi &gt; fisik, aman slm <i>working set</i> ≤ fisik); <i>Thin Provisioning</i> (alokasi fisik saat dipakai); <b>Memory Reservation</b> (jaminan RAM fisik minimum <b>kebal reklamasi</b>). <b>Urutan Reklamasi (ringan→berat):</b> (1) <i>Transparent Page Sharing</i> → (2) <i>Ballooning</i> (guest OS lepas page) → (3) <i>Compression / Hypervisor Swap (double-paging, terburuk)</i>.</li>
+            <li><b>Jalur I/O VM:</b>
+              <br>• <b>Jaringan:</b> <code>Guest → vNIC → Port Group/VLAN di vSwitch → Uplink (pNIC) → Switch Fisik</code>.
+              <br>• <b>Storage:</b> <code>Guest → vSCSI → Virtual Disk → Datastore (VMFS/NFS) → SAN/NAS → Shared Storage</code>.</li>
+          </ul>
+          <div class="cbox">
+            <b>Ordering Live Migration (vMotion — 6 Langkah):</b> (1) VMM sumber konek ke target → (2) Target buat rangka VM → (3) Kirim page <b>read-only</b> → (4) Kirim page <b>read-write</b> (tandai clean) → (5) Iterasi kirim <b>dirty pages</b> → (6) <b>Freeze</b> sesaat, kirim state vCPU + final dirty pages, nyalakan target, <b>terminate</b> VM sumber.<br>
+            <b>4 Prasyarat vMotion (Kurang 1 = Gagal):</b> (1) <b>Shared storage</b> (bukan lokal); (2) Jaringan vMotion &amp; <b>vSwitch/VLAN</b> cocok; (3) <b>Kompatibilitas CPU</b>; (4) RAM bebas cukup u/ <b>reservation</b> &amp; tanpa perangkat lokal (ISO/USB). <b>DRS</b> = auto-balance cluster via vMotion.
+          </div>
+        </div>
+      </div>
+
+      <!-- SERING TERTUKAR (UAS) -->
+      <div class="section">
+        <div class="sec-title"><span>9. Konsep Sering Tertukar (≠) &amp; Tips Ujian</span><span>Wajib Cek</span></div>
+        <div class="sec-content">
+          <ul>
+            <li><b>Dynamic Loading ≠ Linking:</b> Loading tanpa dukungan OS; Linking (shared lib + stub) butuh dukungan OS.</li>
+            <li><b>SCAN ≠ LOOK:</b> SCAN sentuh silinder ujung (<code>0</code>/<code>C_max</code>); LOOK langsung balik di <i>request</i> terjauh.</li>
+            <li><b>Hard Link ≠ Sym/Soft Link:</b> Hard link tunjuk inode (pakai <i>link count</i>, dilarang ke dir); Sym link tunjuk <i>path</i> (bisa <i>dangling</i>).</li>
+            <li><b>UFS ≠ AFS Consistency:</b> UFS langsung terlihat saat terbuka; AFS baru terlihat sesi lain setelah <code>close()</code>.</li>
+            <li><b>RAID 1+0 ≠ 0+1:</b> 1+0 (<i>striped mirrors</i>) tetap tahan jika 1 disk tiap pasang mati; 0+1 (<i>mirrored stripes</i>) rentan mati total.</li>
+            <li><b>Snapshot ≠ Backup:</b> Snapshot = delta rollback sementara; bukan pengganti backup fisik/offsite. <b>2FA:</b> <i>Password+PIN</i> = <b>1 faktor</b>!</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

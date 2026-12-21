@@ -1,0 +1,1473 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K11 Complete Search &amp; Backtracking | Bank Soal</title>
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+    /* Obsidian Atom Theme (synced with .obsidian/themes/Atom/theme.css) */
+    :root {
+      color-scheme: light dark;
+      --obsidian-bg: light-dark(#fafafa, #272b34);
+      --obsidian-text: light-dark(#383a42, #dcddde);
+      --obsidian-border: light-dark(#dbdbdc, #424958);
+      --surface: light-dark(#ffffff, #20242b);
+      --surface-alt: light-dark(#eaeaeb, #1a1e24);
+      --accent: light-dark(#1592ff, #61afef);
+      --accent-hover: light-dark(#097add, #70bdfc);
+      --on-accent: light-dark(#ffffff, #1a1e24);
+      --muted: light-dark(#696c77, #abb2bf);
+      --interactive-hover: light-dark(#dbdbdc, #353b47);
+      --success: light-dark(#2e7d32, #98c379);
+      --error: light-dark(#c9372c, #e06c75);
+      --warning: light-dark(#986800, #e5c07b);
+      --code-bg: light-dark(#eaeaeb, #1a1e24);
+      --shadow: light-dark(0 1px 3px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .28));
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: 1rem/1.65 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(100% - 2rem, 52rem); margin: 2.25rem auto 3.5rem; }
+    header {
+      border-bottom: 1px solid var(--obsidian-border);
+      padding-bottom: 1.35rem;
+    }
+    .header-row, .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    h1, h2, h3, h4 { line-height: 1.25; color: var(--obsidian-text); }
+    h1 { font-size: clamp(1.85rem, 6vw, 2.75rem); margin: .6rem 0 .45rem; letter-spacing: -.03em; font-weight: 700; }
+    h2 {
+      font-size: 1.32rem;
+      margin: 0 0 .85rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid var(--obsidian-border);
+    }
+    h3 { font-size: 1.06rem; margin: 1.4rem 0 .5rem; }
+    h4 { font-size: .96rem; margin: 1.15rem 0 .45rem; color: var(--accent); }
+    p { margin: .65rem 0; }
+    .course {
+      margin: 0;
+      display: inline-block;
+      padding: .18rem .6rem;
+      border-radius: .35rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      color: var(--warning);
+      font-size: .84rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+    }
+    .source, #status { color: var(--muted); font-size: .9rem; }
+    #status { margin: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    .quiz-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem .55rem;
+      margin-top: .85rem;
+    }
+    .quiz-nav a {
+      padding: .28rem .7rem;
+      border-radius: .45rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      font-size: .88rem;
+      font-weight: 500;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .quiz-nav a:hover {
+      background: var(--interactive-hover);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    article {
+      padding: clamp(1rem, 3vw, 1.5rem);
+      margin-top: 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .65rem;
+      box-shadow: var(--shadow);
+    }
+    .solution {
+      padding: clamp(1rem, 3vw, 1.35rem);
+      margin-top: 1.15rem;
+      background: color-mix(in srgb, var(--accent) 5%, var(--surface-alt));
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--obsidian-border));
+      border-radius: .5rem;
+    }
+    .solution > :first-child { margin-top: 0; }
+    .solution > :last-child { margin-bottom: 0; }
+    ol, ul { padding-inline-start: 1.45rem; margin: .6rem 0 0; }
+    li + li { margin-top: .38rem; }
+    code {
+      font-family: var(--font-mono);
+      font-size: .88em;
+      padding: .12rem .34rem;
+      border-radius: .3rem;
+      background: var(--code-bg);
+      border: 1px solid color-mix(in srgb, var(--obsidian-border) 55%, transparent);
+    }
+    pre {
+      overflow-x: auto;
+      padding: .9rem 1.05rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      font-family: var(--font-mono);
+      font-size: .88rem;
+      line-height: 1.5;
+    }
+    pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+    }
+    .formula, .math-block {
+      display: block;
+      overflow-x: auto;
+      overflow-y: hidden;
+      margin: .85rem 0;
+      padding: .75rem 1rem;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--obsidian-border));
+      border-radius: .45rem;
+    }
+    .katex { font-size: 1.04em; color: var(--obsidian-text); }
+    .katex-display {
+      margin: .55rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: .2rem 0;
+    }
+    .diagram-frame {
+      margin: .9rem 0;
+      padding: .75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      overflow-x: auto;
+    }
+    .diagram-frame svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin-inline: auto;
+    }
+    .answer { margin-top: 1.35rem; }
+    label { display: block; margin-bottom: .4rem; font-weight: 600; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 10.5rem;
+      padding: .8rem 1rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: inherit;
+      resize: vertical;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+    .actions { margin-top: .85rem; }
+    button {
+      background: var(--surface-alt);
+      color: var(--obsidian-text);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .45rem;
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 600;
+      padding: .45rem .85rem;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    button:hover { background: var(--interactive-hover); }
+    .primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+    .primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .table-wrap { overflow-x: auto; margin: .7rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { text-align: left; padding: .48rem .65rem; border-bottom: 1px solid var(--obsidian-border); }
+    th { color: var(--muted); font-weight: 600; background: color-mix(in srgb, var(--surface) 65%, transparent); }
+    .matrix { width: auto; margin-block: .65rem; }
+    .matrix th, .matrix td { min-width: 2.35rem; border: 1px solid var(--obsidian-border); text-align: center; }
+    .input-values { width: auto; margin-bottom: .85rem; }
+    .input-values td, .input-values th { text-align: center; border: 1px solid var(--obsidian-border); }
+    .question-group { margin-top: 2.25rem; }
+    .question-group > h2 { margin-bottom: .35rem; }
+    .question-group article { margin-top: 1rem; }
+    .question-group article > h3 { margin-top: 0; }
+    .choices { border: 0; margin: .85rem 0 0; min-inline-size: 0; padding: 0; }
+    .choices label {
+      display: flex;
+      gap: .65rem;
+      align-items: baseline;
+      font-weight: 400;
+      padding: .4rem .55rem;
+      margin: .2rem -.55rem;
+      border-radius: .4rem;
+      cursor: pointer;
+      transition: background .12s ease;
+    }
+    .choices label:hover { background: var(--interactive-hover); }
+    .choices input { accent-color: var(--accent); flex: none; cursor: pointer; }
+    .choices .unavailable { color: var(--muted); margin: .65rem 0; font-style: italic; }
+    [role="status"] { color: var(--muted); margin: 0; font-size: .92rem; }
+    article[data-result="correct"] { --feedback-color: var(--success); border-color: color-mix(in srgb, var(--success) 55%, var(--obsidian-border)); }
+    article[data-result="incorrect"] { --feedback-color: var(--error); border-color: color-mix(in srgb, var(--error) 55%, var(--obsidian-border)); }
+    article[data-result="partial"] { --feedback-color: var(--warning); border-color: color-mix(in srgb, var(--warning) 55%, var(--obsidian-border)); }
+    article[data-result] [role="status"],
+    article[data-result] .choices label:has(input:checked) {
+      color: var(--feedback-color);
+      font-weight: 650;
+    }
+    article[data-result] .choices input:checked { accent-color: var(--feedback-color); }
+    @media (max-width: 33rem) {
+      main { margin-top: 1rem; }
+      .actions button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="header-row">
+        <p class="course">Analisis Algoritme · K11</p>
+        <button id="theme" type="button">Ganti tema</button>
+      </div>
+      <h1>Complete Search &amp; Backtracking</h1>
+      <nav class="quiz-nav" aria-label="Bagian bank soal">
+        <a href="#pilihan-ganda">6 pilihan ganda UAS</a>
+        <a href="#esai">1 esai UAS</a>
+        <a href="#graph-coloring-esai">3 esai Graph Coloring (5 Tim, 3 Saluran)</a>
+        <a href="#tambahan">30 soal latihan K11</a>
+      </nav>
+      <p class="source">Pilih jawaban untuk melihat koreksi langsung pada soal pilihan ganda, atau tulis draf pada soal esai.</p>
+    </header>
+
+    <section class="question-group" aria-labelledby="pilihan-ganda">
+      <h2 id="pilihan-ganda">Pilihan Ganda · UAS 2021</h2>
+
+      <article aria-labelledby="uas21-16-title" data-storage-key="analgor-k11-uas21-16" data-correct="2">
+        <h3 id="uas21-16-title">Soal 16</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=1">UAS Analisis Algoritme 2021.pdf</a> · Halaman 1 · Nomor 16</p>
+        <p>Diketahui pseudocode berikut:</p>
+        <pre><code>boolean solve(node n)  {
+  if n is a leaf node
+    if the leaf is a goal node, return true ---- (a)
+    else return false
+  else
+    for each child c of n do
+      if solve(c) succeeds, return true -- (b)
+    else return false
+}</code></pre>
+        <p id="uas21-16-prompt">Apa yang dilakukan instruksi (a)?</p>
+        <fieldset class="choices" aria-labelledby="uas21-16-prompt" aria-describedby="uas21-16-status">
+          <label><input type="radio" name="uas21-16" value="1"><span>memeriksa apakah node yang dikunjungi merupakan leaf node</span></label>
+          <label><input type="radio" name="uas21-16" value="2"><span>memeriksa apakah pada leaf node yang dikunjungi merupakan nilai optimal yang dicari</span></label>
+          <label><input type="radio" name="uas21-16" value="3"><span>memeriksa apakah leaf node kosong atau tidak</span></label>
+          <label><input type="radio" name="uas21-16" value="4"><span>memeriksa apakah pada node child solusi yang dicari tercapai</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-16-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-16-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-16-solution" hidden>
+          <p><strong>memeriksa apakah pada leaf node yang dikunjungi merupakan nilai optimal yang dicari</strong></p>
+          <p>Pengecekan apakah <code>n</code> adalah <em>leaf node</em> dilakukan pada baris sebelumnya (<code>if n is a leaf node</code>). Setelah dipastikan berada di simpul daun, instruksi <code>(a)</code> (<code>if the leaf is a goal node, return true</code>) memeriksa apakah simpul daun tersebut merupakan tujuan/solusi yang dicari.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="uas21-17-title" data-storage-key="analgor-k11-uas21-17" data-correct="1">
+        <h3 id="uas21-17-title">Soal 17</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=2">UAS Analisis Algoritme 2021.pdf</a> · Halaman 2 · Nomor 17</p>
+        <p>Diketahui pseudocode berikut:</p>
+        <pre><code>boolean solve(node n)  {
+  if n is a leaf node
+    if the leaf is a goal node, return true ---- (a)
+    else return false
+  else
+    for each child c of n do
+      if solve(c) succeeds, return true -- (b)
+    else return false
+}</code></pre>
+        <p id="uas21-17-prompt">Apa yang dilakukan instruksi (b)?</p>
+        <fieldset class="choices" aria-labelledby="uas21-17-prompt" aria-describedby="uas21-17-status">
+          <label><input type="radio" name="uas21-17" value="1"><span>perintah rekursif untuk melakukan penelusuran node sampai solusi ditemukan</span></label>
+          <label><input type="radio" name="uas21-17" value="2"><span>memeriksa apakah pada leaf node yang dikunjungi solusi ditemukan</span></label>
+          <label><input type="radio" name="uas21-17" value="3"><span>memeriksa apakah pada suatu node merupakan leaf node</span></label>
+          <label><input type="radio" name="uas21-17" value="4"><span>tidak ada yang benar</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-17-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-17-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-17-solution" hidden>
+          <p><strong>perintah rekursif untuk melakukan penelusuran node sampai solusi ditemukan</strong></p>
+          <p>Instruksi <code>(b)</code> memanggil <code>solve(c)</code> secara rekursif untuk setiap anak <code>c</code> dari simpul internal <code>n</code> guna menelusuri cabang hingga solusi ditemukan (<code>return true</code>). Pilihan kedua menjelaskan tugas instruksi <code>(a)</code> pada simpul daun, bukan instruksi <code>(b)</code>.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="uas21-18-title" data-storage-key="analgor-k11-uas21-18" data-correct="4">
+        <h3 id="uas21-18-title">Soal 18</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=3">UAS Analisis Algoritme 2021.pdf</a> · Halaman 3 · Nomor 18</p>
+        <p id="uas21-18-prompt">Pada kondisi bagaimana backtraking sesuai untuk diterapkan?</p>
+        <fieldset class="choices" aria-labelledby="uas21-18-prompt" aria-describedby="uas21-18-status">
+          <label><input type="radio" name="uas21-18" value="1"><span>pada semua kasus yang kompleksitas solusinya polinomial</span></label>
+          <label><input type="radio" name="uas21-18" value="2"><span>pada kasus di mana problem bisa dibagi ke dalam beberapa sub problem</span></label>
+          <label><input type="radio" name="uas21-18" value="3"><span>pada kondisi data sudah terurut</span></label>
+          <label><input type="radio" name="uas21-18" value="4"><span>pada saat dihadapkan pada banyak pilihan namun tidak memiliki informasi yang cukup untuk memilih</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-18-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-18-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-18-solution" hidden>
+          <p><strong>pada saat dihadapkan pada banyak pilihan namun tidak memiliki informasi yang cukup untuk memilih</strong></p>
+          <p>Sesuai definisi pada slide Pertemuan 11, <em>backtracking</em> digunakan ketika harus membuat rangkaian keputusan di antara berbagai pilihan tanpa informasi awal yang cukup untuk memastikan pilihan yang benar (sehingga dicoba secara bertahap dan mundur jika buntu). Pilihan kedua merujuk ke <em>Divide and Conquer</em>.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="uas21-19-title" data-storage-key="analgor-k11-uas21-19" data-correct="3">
+        <h3 id="uas21-19-title">Soal 19</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=3">UAS Analisis Algoritme 2021.pdf</a> · Halaman 3 · Nomor 19</p>
+        <p id="uas21-19-prompt">Masalah berikut sangat tepat diselesaikan dengan teknik Backtracking kecuali</p>
+        <fieldset class="choices" aria-labelledby="uas21-19-prompt" aria-describedby="uas21-19-status">
+          <label><input type="radio" name="uas21-19" value="1"><span>pewarnaan graf</span></label>
+          <label><input type="radio" name="uas21-19" value="2"><span>0-1 knapsack</span></label>
+          <label><input type="radio" name="uas21-19" value="3"><span>fractional knapsack</span></label>
+          <label><input type="radio" name="uas21-19" value="4"><span>sudoku</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-19-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-19-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-19-solution" hidden>
+          <p><strong>fractional knapsack</strong></p>
+          <p><em>Fractional knapsack</em> diselesaikan secara optimal dan efisien dalam \(O(n \log n)\) menggunakan algoritme <em>Greedy</em> (urutkan berdasarkan rasio nilai/bobot), sehingga tidak membutuhkan penelusuran pohon <em>backtracking</em>. Pewarnaan graf, <em>0-1 knapsack</em>, dan sudoku adalah contoh masalah <em>backtracking</em>.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="uas21-20-title" data-storage-key="analgor-k11-uas21-20" data-correct="2" data-partial-key>
+        <h3 id="uas21-20-title">Soal 20</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=3">UAS Analisis Algoritme 2021.pdf</a> · Halaman 3 · Nomor 20</p>
+        <p id="uas21-20-prompt">Untuk menyelesaikan problem labirin/maze, representasi yang sesuai untuk memudahkan penyelesaian menggunakan teknik backtracking adalah:</p>
+        <fieldset class="choices" aria-labelledby="uas21-20-prompt" aria-describedby="uas21-20-status">
+          <label><input type="radio" name="uas21-20" value="1"><span>linked list dengan Depth First Search</span></label>
+          <label><input type="radio" name="uas21-20" value="2"><span>search tree dengan depth first search</span></label>
+          <label><input type="radio" name="uas21-20" value="3"><span>search tree dengan Best First Search</span></label>
+          <p class="unavailable">Pilihan keempat terpotong pada halaman arsip.</p>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-20-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-20-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-20-solution" hidden>
+          <p><strong>search tree dengan depth first search</strong></p>
+          <p>Setiap persimpangan di dalam labirin dimodelkan sebagai simpul percabangan pada <em>search tree</em>, lalu ditelusuri secara mendalam (<em>Depth-First Search</em>) hingga menemukan pintu keluar atau mundur saat menemui jalan buntu.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="uas21-21-title" data-storage-key="analgor-k11-uas21-21" data-correct="3">
+        <h3 id="uas21-21-title">Soal 21</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=4">UAS Analisis Algoritme 2021.pdf</a> · Halaman 4 · Nomor 21</p>
+        <p id="uas21-21-prompt">Algoritme Graph Coloring dapat digunakan untuk menyelesaikan Sudoku. Apa yang direpresentasikan oleh color/warna?</p>
+        <fieldset class="choices" aria-labelledby="uas21-21-prompt" aria-describedby="uas21-21-status">
+          <label><input type="radio" name="uas21-21" value="1"><span>sel/kotak</span></label>
+          <label><input type="radio" name="uas21-21" value="2"><span>ketetanggaan antar sel/kotak</span></label>
+          <label><input type="radio" name="uas21-21" value="3"><span>angka</span></label>
+          <label><input type="radio" name="uas21-21" value="4"><span>jawaban tidak ada yang benar</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="uas21-21-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas21-21-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="uas21-21-solution" hidden>
+          <p><strong>angka</strong></p>
+          <p>Dalam pemodelan Sudoku sebagai <em>Graph Coloring</em>: setiap sel/kotak adalah <strong>simpul</strong> (<em>vertex</em>), relasi sebaris/sekolom/senonet adalah <strong>sisi</strong> (<em>edge</em>), dan angka 1&ndash;9 yang tidak boleh kembar pada sel bertetangga adalah <strong>warna</strong> (<em>color</em>).</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="question-group" aria-labelledby="esai">
+      <h2 id="esai">Esai · UAS 2022</h2>
+
+      <article aria-labelledby="uas22-5-title" data-storage-key="analgor-k11-uas22-5">
+        <h3 id="uas22-5-title">Soal 5</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202022.pdf#page=1">UAS Analisis Algoritme 2022.pdf</a> · Halaman 1 · Nomor 5</p>
+        <p>Diketahui algoritme umum Backtracking berikut:</p>
+        <pre><code>(1) boolean solve(Node n)   {
+(2) if n is a leaf node {
+(3)       if the leaf is a goal node, return true
+(4)       else return false
+(5) }
+(6) else {
+(6)       for each child c of n {
+(7)           if solve(c) succeeds, return true
+(8)       }
+(9)       return false
+(10) }
+}</code></pre>
+        <p>Jelaskan tiap baris dari psudocode di atas</p>
+        <div class="answer">
+          <label for="uas22-5-draft">Draf jawaban</label>
+          <textarea id="uas22-5-draft" rows="9" aria-describedby="uas22-5-status"></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="uas22-5-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas22-5-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="uas22-5-solution" hidden>
+          <h4>Penjelasan Tiap Baris Pseudocode</h4>
+          <ul>
+            <li><strong>Baris (1):</strong> Deklarasi fungsi rekursif <code>solve(Node n)</code> bertipe <code>boolean</code> yang menerima simpul pohon pencarian <code>n</code> dan mengembalikan <code>true</code> jika solusi ditemukan dari subpohon <code>n</code>, atau <code>false</code> jika gagal.</li>
+            <li><strong>Baris (2):</strong> Kasus dasar (<em>base case</em>) — memeriksa apakah simpul <code>n</code> yang sedang dikunjungi merupakan simpul daun (<em>leaf node</em>).</li>
+            <li><strong>Baris (3):</strong> Jika daun tersebut merupakan simpul tujuan (<em>goal node</em>), kembalikan <code>true</code> sebagai tanda solusi ditemukan.</li>
+            <li><strong>Baris (4)&ndash;(5):</strong> Jika daun bukan <em>goal node</em> (jalan buntu), kembalikan <code>false</code> dan tutup blok <code>if</code>.</li>
+            <li><strong>Baris (6) pertama (<code>else {</code>):</strong> Kasus rekursif apabila <code>n</code> merupakan simpul internal (bukan daun).</li>
+            <li><strong>Baris (6) kedua (<code>for each child c of n {</code>):</strong> Melakukan iterasi untuk mencoba setiap anak/cabang pilihan <code>c</code> dari simpul <code>n</code>.</li>
+            <li><strong>Baris (7)&ndash;(8):</strong> Memanggil <code>solve(c)</code> secara rekursif (DFS). Apabila eksplorasi pada anak <code>c</code> berhasil mengembalikan <code>true</code>, langsung kembalikan <code>true</code> ke tingkat di atasnya (<em>early stopping</em>).</li>
+            <li><strong>Baris (9)&ndash;(10):</strong> Jika seluruh anak <code>c</code> telah dicoba dan tidak satu pun berhasil, kembalikan <code>false</code> (<em>backtrack</em> ke induk <code>n</code>) lalu tutup blok <code>else</code> dan fungsi.</li>
+          </ul>
+          <p><strong>Rubrik 10 poin:</strong> Tanda tangan &amp; nilai balik fungsi (1), blok <em>base case leaf node</em> baris 2&ndash;5 (3), iterasi anak &amp; pemanggilan rekursif baris 6&ndash;8 (4), pengembalian <code>false</code> / mekanisme <em>backtrack</em> baris 9&ndash;10 (2).</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="question-group" aria-labelledby="graph-coloring-esai">
+      <h2 id="graph-coloring-esai">Esai Latihan · Graph Coloring Backtracking (5 Tim, 3 Saluran)</h2>
+      <p class="source">3 soal esai simulasi ujian susulan K11 · Pemodelan graf konflik &amp; penelusuran A → B → C → D → E</p>
+
+      <article aria-labelledby="gc-esai-1-title" data-storage-key="analgor-k11-gc-esai-1">
+        <h3 id="gc-esai-1-title">Esai Graph Coloring 1 (5 Tim Berbagi Peralatan, 3 Saluran — Tanpa Backtrack)</h3>
+        <p class="source">Latihan Esai Graph Coloring · Format Cerita Ujian Susulan</p>
+        <p>Terdapat 5 tim olahraga <code>A, B, C, D, E</code> yang berbagi peralatan latihan, dan tersedia 3 jadwal/saluran bernomor <code>1, 2, 3</code>. Diketahui pasangan tim berikut <strong>tidak boleh</strong> menggunakan peralatan secara bersamaan (<strong>tidak boleh</strong> mendapat saluran yang sama):</p>
+        <p><strong>Konflik (tidak boleh bareng):</strong> <code>(A, B)</code>, <code>(A, C)</code>, <code>(B, C)</code>, <code>(B, D)</code>, <code>(C, E)</code>, dan <code>(D, E)</code>.</p>
+        <ol type="a">
+          <li>Modelkan permasalahan sebagai <strong>graf konflik</strong> (tuliskan daftar tetangga konflik <code>adj[v]</code> untuk masing-masing tim <code>A, B, C, D, E</code>).</li>
+          <li>Lakukan trace algoritme <strong>Backtracking</strong> secara berurutan <code>A → B → C → D → E</code>, dengan selalu mencoba saluran dari nomor terkecil (<code>1 → 2 → 3</code>), sampai menemukan solusi valid pertama.</li>
+          <li>Jawab secara eksplisit: <strong>saluran pertama apa yang bisa diberikan ke tim D</strong> dan <strong>saluran pertama apa yang bisa diberikan ke tim E</strong>? Tuliskan jadwal lengkap seluruh tim.</li>
+        </ol>
+        <div class="answer">
+          <label for="gc-esai-1-draft">Draf jawaban</label>
+          <textarea id="gc-esai-1-draft" rows="9" aria-describedby="gc-esai-1-status" placeholder="Tulis daftar tetangga konflik adj[v], trace langkah A -> B -> C -> D -> E, serta saluran pertama untuk D dan E..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="gc-esai-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="gc-esai-1-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="gc-esai-1-solution" hidden>
+          <h4>a. Graf Konflik (Daftar Tetangga Konflik)</h4>
+          <p>Setiap pasangan yang tidak boleh bareng langsung menjadi sisi graf: <code>(A,B), (A,C), (B,C), (B,D), (C,E), (D,E)</code>.</p>
+          <ul>
+            <li><code>adj[A] = {B, C}</code></li>
+            <li><code>adj[B] = {A, C, D}</code></li>
+            <li><code>adj[C] = {A, B, E}</code></li>
+            <li><code>adj[D] = {B, E}</code></li>
+            <li><code>adj[E] = {C, D}</code></li>
+          </ul>
+
+          <h4>b. Trace Backtracking (Urutan A → B → C → D → E, Saluran 1 → 2 → 3)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Tim</th><th scope="col">Konflik dgn Tim Sudah Terjadwal</th><th scope="col">Uji Saluran</th><th scope="col">Keputusan</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A</strong></td><td>Belum ada</td><td>Coba <code>1</code> → aman</td><td><strong>A = 1</strong></td></tr>
+              <tr><td><strong>B</strong></td><td>\(A(1)\)</td><td>Coba <code>1</code> → tolak (konflik A); coba <code>2</code> → aman</td><td><strong>B = 2</strong></td></tr>
+              <tr><td><strong>C</strong></td><td><code>A(1), B(2)</code></td><td>Coba <code>1</code> → tolak (A); <code>2</code> → tolak (B); <code>3</code> → aman</td><td><strong>C = 3</strong></td></tr>
+              <tr><td><strong>D</strong></td><td>\(B(2)\) *(tidak konflik dgn A &amp; C)*</td><td>Coba <code>1</code> → aman</td><td><strong>D = 1</strong></td></tr>
+              <tr><td><strong>E</strong></td><td><code>C(3), D(1)</code> *(tidak konflik dgn A &amp; B)*</td><td>Coba <code>1</code> → tolak (konflik D); coba <code>2</code> → aman</td><td><strong>E = 2</strong></td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>c. Jawaban Spesifik</h4>
+          <ul>
+            <li><strong>Saluran pertama yang bisa diberikan ke tim D:</strong> <strong>Saluran 1</strong> (karena D hanya konflik dengan B yang memakai saluran 2).</li>
+            <li><strong>Saluran pertama yang bisa diberikan ke tim E:</strong> <strong>Saluran 2</strong> (saluran 1 ditolak karena konflik dengan D=1; saluran 2 aman karena E tidak konflik dengan B).</li>
+            <li><strong>Jadwal akhir valid pertama (tanpa backtrack):</strong> <code>A = 1, B = 2, C = 3, D = 1, E = 2</code>.</li>
+          </ul>
+          <p><strong>Rubrik 10 poin:</strong> Daftar tetangga konflik <code>adj[v]</code> tepat (2), trace A–E dengan pruning konflik tepat (5), jawaban saluran pertama D = 1, E = 2, dan jadwal akhir lengkap (3).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="gc-esai-2-title" data-storage-key="analgor-k11-gc-esai-2">
+        <h3 id="gc-esai-2-title">Esai Graph Coloring 2 (5 Tim, 3 Saluran — Kasus Wajib Terjadi Backtrack di Tim E!)</h3>
+        <p class="source">Latihan Esai Graph Coloring · Jebakan Backtrack ke Simpul Sebelumnya</p>
+        <p>Masih pada skenario 5 tim <code>A, B, C, D, E</code> dengan 3 saluran <code>{1, 2, 3}</code>, kali ini pasangan berikut <strong>tidak boleh</strong> berbagi peralatan bersamaan (saling konflik):</p>
+        <p><strong>Konflik (tidak boleh bareng):</strong> <code>(A, B)</code>, <code>(A, C)</code>, <code>(B, C)</code>, <code>(B, D)</code>, <code>(B, E)</code>, <code>(C, E)</code>, dan <code>(D, E)</code>.</p>
+        <ol type="a">
+          <li>Tuliskan daftar tetangga konflik <code>adj[v]</code> untuk kelima tim.</li>
+          <li>Lakukan trace <strong>Backtracking</strong> urut <code>A → B → C → D → E</code> (coba saluran <code>1 → 2 → 3</code>). Tunjukkan secara eksplisit <strong>di mana terjadi jalan buntu (dead end)</strong> dan <strong>bagaimana proses backtrack memperbaiki penugasan sebelumnya</strong>!</li>
+          <li>Setelah backtrack selesai, <strong>saluran pertama apa yang akhirnya bisa diberikan ke tim E</strong>, dan apa jadwal akhir <code>(A, B, C, D, E)</code>?</li>
+        </ol>
+        <div class="answer">
+          <label for="gc-esai-2-draft">Draf jawaban</label>
+          <textarea id="gc-esai-2-draft" rows="9" aria-describedby="gc-esai-2-status" placeholder="Tulis daftar konflik, trace sampai E buntu, langkah backtrack ke D, lalu penugasan ulang D dan E..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="gc-esai-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="gc-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="gc-esai-2-solution" hidden>
+          <h4>a. Daftar Tetangga Konflik (7 Sisi Konflik)</h4>
+          <ul>
+            <li><code>adj[A] = {B, C}</code></li>
+            <li><code>adj[B] = {A, C, D, E}</code></li>
+            <li><code>adj[C] = {A, B, E}</code></li>
+            <li><code>adj[D] = {B, E}</code></li>
+            <li><code>adj[E] = {B, C, D}</code></li>
+          </ul>
+
+          <h4>b. Trace Backtracking Lengkap (Termasuk Dead End &amp; Backtrack)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Langkah</th><th scope="col">Tim</th><th scope="col">Uji Saluran</th><th scope="col">Status &amp; Aksi</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>A</td><td>Coba <code>1</code> → aman</td><td>Pilih <strong>A = 1</strong></td></tr>
+              <tr><td>2</td><td>B</td><td><code>1</code> (konflik A), <code>2</code> → aman</td><td>Pilih <strong>B = 2</strong></td></tr>
+              <tr><td>3</td><td>C</td><td><code>1</code> (A), <code>2</code> (B), <code>3</code> → aman</td><td>Pilih <strong>C = 3</strong></td></tr>
+              <tr><td>4</td><td>D</td><td><code>1</code> → aman *(tidak konflik dgn A)*</td><td>Pilih sementara <strong>D = 1</strong></td></tr>
+              <tr><td>5</td><td>E</td><td>Konflik dgn <code>B(2), C(3), D(1)</code>: coba <code>1</code> (tolak D), <code>2</code> (tolak B), <code>3</code> (tolak C)</td><td><strong>BUNTU! Backtrack ke D</strong></td></tr>
+              <tr><td>6</td><td>D</td><td>Batalkan <code>D = 1</code>; coba <code>2</code> (tolak B); coba <code>3</code> → aman *(tidak konflik dgn C)*</td><td>Ganti menjadi <strong>D = 3</strong></td></tr>
+              <tr><td>7</td><td>E</td><td>Sekarang konflik dgn <code>B(2), C(3), D(3)</code>: coba <code>1</code> → aman *(tidak konflik dgn A)*</td><td>Pilih <strong>E = 1</strong> (SOLUSI!)</td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>c. Hasil Akhir</h4>
+          <ul>
+            <li><strong>Saluran pertama yang akhirnya bisa diberikan ke tim E:</strong> <strong>Saluran 1</strong> (baru terbuka setelah tim D di-<em>backtrack</em> dari saluran 1 menjadi saluran 3).</li>
+            <li><strong>Jadwal akhir valid pertama:</strong> <strong><code>A = 1, B = 2, C = 3, D = 3, E = 1</code></strong>.</li>
+          </ul>
+          <p><strong>Rubrik 10 poin:</strong> Daftar konflik <code>adj[v]</code> tepat (2), trace awal sampai E buntu tepat (3), mekanisme backtrack membatalkan D=1 → D=3 tepat (3), saluran E = 1 dan jadwal akhir (1,2,3,3,1) tepat (2).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="gc-esai-3-title" data-storage-key="analgor-k11-gc-esai-3">
+        <h3 id="gc-esai-3-title">Esai Graph Coloring 3 (Kasus Tidak Ada Solusi dengan 3 Saluran &amp; Pseudocode Pruning)</h3>
+        <p class="source">Latihan Esai Graph Coloring · Deteksi Kegagalan &amp; Jumlah Saluran Minimum</p>
+        <p>Pada 5 tim <code>A, B, C, D, E</code> dengan 3 saluran <code>{1, 2, 3}</code>, diketahui pasangan berikut <strong>tidak boleh</strong> berbagi peralatan bersamaan (saling konflik):</p>
+        <p><strong>Konflik (tidak boleh bareng):</strong> <code>(A, B)</code>, <code>(A, C)</code>, <code>(A, D)</code>, <code>(B, C)</code>, <code>(B, D)</code>, <code>(C, D)</code>, dan <code>(D, E)</code>.</p>
+        <ol type="a">
+          <li>Tuliskan daftar tetangga konfliknya dan tunjukkan pada trace <code>A → B → C → D → E</code> mengapa cabang pertama langsung gagal di <strong>tim D</strong>.</li>
+          <li>Apakah ada jadwal yang valid jika hanya tersedia <code>K = 3</code> saluran? Jelaskan alasan strukturalnya, lalu tentukan <strong>jumlah saluran minimum</strong> yang diperlukan beserta satu contoh jadwal sahnya!</li>
+          <li>Tuliskan pseudocode <em>backtracking</em> untuk <em>K-Coloring</em> dengan <em>pruning</em> konflik tetangga serta kompleksitas kasus terburuknya.</li>
+        </ol>
+        <div class="answer">
+          <label for="gc-esai-3-draft">Draf jawaban</label>
+          <textarea id="gc-esai-3-draft" rows="9" aria-describedby="gc-esai-3-status" placeholder="Tulis graf konflik, trace gagal di D, alasan klik K4, jumlah saluran minimum, dan pseudocode K-Coloring..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="gc-esai-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="gc-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="gc-esai-3-solution" hidden>
+          <h4>a. Graf Konflik &amp; Kegagalan di Tim D</h4>
+          <p>Pasangan konflik: <code>(A,B), (A,C), (A,D), (B,C), (B,D), (C,D), (D,E)</code>. Pada trace awal: <code>A = 1</code>, <code>B = 2</code>, <code>C = 3</code>. Saat masuk ke <strong>D</strong>, D konflik dengan <code>A(1), B(2), C(3)</code> sehingga seluruh saluran <code>1, 2, 3</code> ditolak → buntu dan <em>backtrack</em>.</p>
+
+          <h4>b. Ketidakmungkinan K = 3 &amp; Jumlah Saluran Minimum</h4>
+          <p><strong>Tidak ada solusi untuk K = 3.</strong> Keempat tim <code>{A, B, C, D}</code> saling berkonflik satu sama lain membentuk graf lengkap <strong>\(K_{4}\)</strong> (klik berukuran 4), sehingga keempatnya wajib memiliki saluran yang semuanya berbeda. Oleh karena itu, jumlah saluran minimum adalah <strong><code>K = 4</code></strong>. Contoh jadwal valid: <code>A = 1, B = 2, C = 3, D = 4, E = 1</code> (karena E hanya konflik dengan D).</p>
+
+          <h4>c. Pseudocode K-Coloring dengan Pruning &amp; Kompleksitas</h4>
+          <pre><code>GraphColoring(v, K):
+  jika v = N: kembalikan TRUE   // semua tim terjadwal
+  untuk c ← 1 sampai K:
+    jika tidak ada tetangga u ∈ adj[v] dengan color[u] = c:   // pruning
+      color[v] ← c           // choose
+      jika GraphColoring(v + 1, K): kembalikan TRUE   // explore
+      color[v] ← 0           // undo (backtrack)
+  kembalikan FALSE</code></pre>
+          <p><strong>Kompleksitas kasus terburuk:</strong> \(O(K^{|V|})\) (atau \(O(|V| \cdot K^{|V|})\) jika menghitung pengecekan tetangga di tiap simpul), tetap eksponensial secara asimtotik meskipun <em>pruning</em> memangkas banyak cabang secara praktis.</p>
+          <p><strong>Rubrik 10 poin:</strong> Daftar konflik &amp; trace gagal di D (3), identifikasi klik \(K_{4}\) + K minimum = 4 + contoh jadwal sah (3), pseudocode choose–explore–undo dengan pruning (3), kompleksitas worst-case O(\(K^{|V|}\)) (1).</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="question-group" aria-labelledby="tambahan">
+      <h2 id="tambahan">Latihan Tambahan K11</h2>
+
+      <article aria-labelledby="tambahan-1-title" data-storage-key="analgor-k11-tambahan-1" data-correct="B">
+        <h3 id="tambahan-1-title">Soal 1</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=1">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 1 · Nomor 1</p>
+        <p id="tambahan-1-prompt">Backtracking dapat dipandang sebagai…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-1-prompt" aria-describedby="tambahan-1-status">
+          <label><input type="radio" name="tambahan-1" value="A"><span>A. Metode pencarian acak untuk solusi optimal</span></label>
+          <label><input type="radio" name="tambahan-1" value="B"><span>B. Versi lebih cepat dari algoritma brute force dengan pemangkasan simpul</span></label>
+          <label><input type="radio" name="tambahan-1" value="C"><span>C. Algoritma yang hanya digunakan untuk graf berbobot</span></label>
+          <label><input type="radio" name="tambahan-1" value="D"><span>D. Versi non-rekursif dari DFS</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-1-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-1-solution" hidden>
+          <p><strong>B. Versi lebih cepat dari algoritma brute force dengan pemangkasan simpul</strong></p>
+          <p><em>Backtracking</em> tetap menjelajahi ruang solusi secara sistematis seperti <em>brute force</em> (<em>Complete Search</em>), tetapi memangkas simpul parsial yang pasti gagal sebelum mencapai daun.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-2-title" data-storage-key="analgor-k11-tambahan-2" data-correct="B">
+        <h3 id="tambahan-2-title">Soal 2</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=1">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 1 · Nomor 2</p>
+        <p id="tambahan-2-prompt">Prinsip utama dari backtracking adalah…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-2-prompt" aria-describedby="tambahan-2-status">
+          <label><input type="radio" name="tambahan-2" value="A"><span>A. Mengeksplor semua kemungkinan solusi tanpa batas</span></label>
+          <label><input type="radio" name="tambahan-2" value="B"><span>B. Menghapus solusi yang tidak valid menggunakan fungsi pembatas</span></label>
+          <label><input type="radio" name="tambahan-2" value="C"><span>C. Mengurutkan semua solusi terlebih dahulu</span></label>
+          <label><input type="radio" name="tambahan-2" value="D"><span>D. Mencari solusi tanpa memperhatikan kendala</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-2-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-2-solution" hidden>
+          <p><strong>B. Menghapus solusi yang tidak valid menggunakan fungsi pembatas</strong></p>
+          <p><em>Backtracking</em> menguji kendala sedini mungkin lewat fungsi pembatas (<em>bounding/constraint function</em>) untuk membuang lintasan yang tidak mengarah ke solusi sah.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-3-title" data-storage-key="analgor-k11-tambahan-3" data-correct="B">
+        <h3 id="tambahan-3-title">Soal 3</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=1">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 1 · Nomor 3</p>
+        <p id="tambahan-3-prompt">Backtracking pertama kali diperkenalkan oleh…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-3-prompt" aria-describedby="tambahan-3-status">
+          <label><input type="radio" name="tambahan-3" value="A"><span>A. R. J. Walker</span></label>
+          <label><input type="radio" name="tambahan-3" value="B"><span>B. D. H. Lehmer</span></label>
+          <label><input type="radio" name="tambahan-3" value="C"><span>C. Edsger Dijkstra</span></label>
+          <label><input type="radio" name="tambahan-3" value="D"><span>D. Max Bezzel</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-3-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-3-solution" hidden>
+          <p><strong>B. D. H. Lehmer</strong></p>
+          <p>Istilah <em>backtrack</em> pertama kali diperkenalkan oleh matematikawan Amerika Serikat <strong>D. H. Lehmer</strong> pada dekade 1950-an (sedangkan R. J. Walker memformalkannya pada tahun 1960 dan Max Bezzel adalah pencetus awal teka-teki 8-Ratu).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-4-title" data-storage-key="analgor-k11-tambahan-4" data-correct="B">
+        <h3 id="tambahan-4-title">Soal 4</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=1">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 1 · Nomor 4</p>
+        <p id="tambahan-4-prompt">Fungsi pembangkit nilai x dinyatakan sebagai…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-4-prompt" aria-describedby="tambahan-4-status">
+          <label><input type="radio" name="tambahan-4" value="A"><span>A. Fungsi B()</span></label>
+          <label><input type="radio" name="tambahan-4" value="B"><span>B. Fungsi T()</span></label>
+          <label><input type="radio" name="tambahan-4" value="C"><span>C. Fungsi F()</span></label>
+          <label><input type="radio" name="tambahan-4" value="D"><span>D. Fungsi P()</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-4-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-4-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-4-solution" hidden>
+          <p><strong>B. Fungsi T()</strong></p>
+          <p>Dalam skema runut balik klasik, \(T(k)\) membangkitkan himpunan nilai kandidat bagi komponen solusi <code>x_k</code>, sedangkan <code>B(...)</code> merupakan fungsi pembatas.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-5-title" data-storage-key="analgor-k11-tambahan-5" data-correct="C">
+        <h3 id="tambahan-5-title">Soal 5</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=1">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 1 · Nomor 5</p>
+        <p id="tambahan-5-prompt">Fungsi pembatas (bounding function) bernilai benar jika…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-5-prompt" aria-describedby="tambahan-5-status">
+          <label><input type="radio" name="tambahan-5" value="A"><span>A. Solusi tidak memenuhi kendala</span></label>
+          <label><input type="radio" name="tambahan-5" value="B"><span>B. Solusi melanggar constraint</span></label>
+          <label><input type="radio" name="tambahan-5" value="C"><span>C. Solusi masih mungkin menuju hasil valid</span></label>
+          <label><input type="radio" name="tambahan-5" value="D"><span>D. Semua simpul sudah dikunjungi</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-5-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-5-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-5-solution" hidden>
+          <p><strong>C. Solusi masih mungkin menuju hasil valid</strong></p>
+          <p>Jika fungsi pembatas bernilai <code>true</code>, simpul parsial memenuhi kendala dan eksplorasi diteruskan ke tingkat berikutnya; jika <code>false</code>, lintasan dipangkas.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-6-title" data-storage-key="analgor-k11-tambahan-6" data-correct="B">
+        <h3 id="tambahan-6-title">Soal 6</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=1">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 1 · Nomor 6</p>
+        <p id="tambahan-6-prompt">Ruang solusi pada backtracking disusun dalam bentuk…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-6-prompt" aria-describedby="tambahan-6-status">
+          <label><input type="radio" name="tambahan-6" value="A"><span>A. List linear</span></label>
+          <label><input type="radio" name="tambahan-6" value="B"><span>B. Pohon ruang status (state space tree)</span></label>
+          <label><input type="radio" name="tambahan-6" value="C"><span>C. Matriks adjacency</span></label>
+          <label><input type="radio" name="tambahan-6" value="D"><span>D. Array dua dimensi</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-6-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-6-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-6-solution" hidden>
+          <p><strong>B. Pohon ruang status (state space tree)</strong></p>
+          <p>Setiap tingkat pohon merepresentasikan pilihan komponen solusi berurutan, membentuk pohon ruang status (<em>search tree</em>).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-7-title" data-storage-key="analgor-k11-tambahan-7" data-correct="B">
+        <h3 id="tambahan-7-title">Soal 7</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=1">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 1 · Nomor 7</p>
+        <p id="tambahan-7-prompt">Dalam state space tree, lintasan dari akar ke daun mewakili…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-7-prompt" aria-describedby="tambahan-7-status">
+          <label><input type="radio" name="tambahan-7" value="A"><span>A. Semua constraint</span></label>
+          <label><input type="radio" name="tambahan-7" value="B"><span>B. Satu kemungkinan solusi</span></label>
+          <label><input type="radio" name="tambahan-7" value="C"><span>C. Nilai fungsi objektif</span></label>
+          <label><input type="radio" name="tambahan-7" value="D"><span>D. Urutan pengulangan</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-7-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-7-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-7-solution" hidden>
+          <p><strong>B. Satu kemungkinan solusi</strong></p>
+          <p>Setiap lintasan penuh dari akar menuju sebuah daun mendefinisikan satu tupel keputusan lengkap X = (\(x_{1}\), &dots;, \(x_{n}\)) sebagai satu kandidat solusi.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-8-title" data-storage-key="analgor-k11-tambahan-8" data-correct="C">
+        <h3 id="tambahan-8-title">Soal 8</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=2">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 2 · Nomor 8</p>
+        <p id="tambahan-8-prompt">Simpul yang sedang diperluas dalam algoritma backtracking disebut…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-8-prompt" aria-describedby="tambahan-8-status">
+          <label><input type="radio" name="tambahan-8" value="A"><span>A. Dead node</span></label>
+          <label><input type="radio" name="tambahan-8" value="B"><span>B. Live node</span></label>
+          <label><input type="radio" name="tambahan-8" value="C"><span>C. Expand node (simpul-E)</span></label>
+          <label><input type="radio" name="tambahan-8" value="D"><span>D. Root node</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-8-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-8-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-8-solution" hidden>
+          <p><strong>C. Expand node (simpul-E)</strong></p>
+          <p><em>Live node</em> adalah simpul aktif yang belum selesai dieksplorasi, <em>Expand node (E-node)</em> adalah simpul hidup yang anak-anaknya sedang dibangkitkan saat ini, dan <em>Dead node</em> adalah simpul yang tidak lagi diperluas.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-9-title" data-storage-key="analgor-k11-tambahan-9" data-correct="B">
+        <h3 id="tambahan-9-title">Soal 9</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=2">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 2 · Nomor 9</p>
+        <p id="tambahan-9-prompt">Simpul yang tidak mengarah ke solusi akan…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-9-prompt" aria-describedby="tambahan-9-status">
+          <label><input type="radio" name="tambahan-9" value="A"><span>A. Diperluas terus</span></label>
+          <label><input type="radio" name="tambahan-9" value="B"><span>B. Dibuang melalui fungsi pembatas</span></label>
+          <label><input type="radio" name="tambahan-9" value="C"><span>C. Digabung dengan simpul lain</span></label>
+          <label><input type="radio" name="tambahan-9" value="D"><span>D. Disimpan dalam array</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-9-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-9-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-9-solution" hidden>
+          <p><strong>B. Dibuang melalui fungsi pembatas</strong></p>
+          <p>Simpul yang gagal memenuhi uji kelayakan atau batas atas pada fungsi pembatas menjadi <em>dead node</em> dan subpohonnya dipangkas.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-10-title" data-storage-key="analgor-k11-tambahan-10" data-correct="B">
+        <h3 id="tambahan-10-title">Soal 10</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=2">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 2 · Nomor 10</p>
+        <p id="tambahan-10-prompt">Ketika simpul mati ditemukan, algoritma akan…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-10-prompt" aria-describedby="tambahan-10-status">
+          <label><input type="radio" name="tambahan-10" value="A"><span>A. Mengulang dari awal</span></label>
+          <label><input type="radio" name="tambahan-10" value="B"><span>B. Backtrack ke simpul sebelumnya</span></label>
+          <label><input type="radio" name="tambahan-10" value="C"><span>C. Mencetak hasil</span></label>
+          <label><input type="radio" name="tambahan-10" value="D"><span>D. Mengakhiri program</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-10-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-10-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-10-solution" hidden>
+          <p><strong>B. Backtrack ke simpul sebelumnya</strong></p>
+          <p>Saat mencapai simpul mati (jalan buntu), pencarian mundur (<em>backtrack</em>) ke simpul hidup sebelumnya untuk mencoba pilihan kandidat lain.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-11-title" data-storage-key="analgor-k11-tambahan-11" data-correct="B">
+        <h3 id="tambahan-11-title">Soal 11</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=2">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 2 · Nomor 11</p>
+        <p id="tambahan-11-prompt">Dalam persoalan 0/1 Knapsack dengan n = 3 dan M = 30, apa tujuan bounding function?</p>
+        <fieldset class="choices" aria-labelledby="tambahan-11-prompt" aria-describedby="tambahan-11-status">
+          <label><input type="radio" name="tambahan-11" value="A"><span>A. Menentukan nilai maksimum p</span></label>
+          <label><input type="radio" name="tambahan-11" value="B"><span>B. Menyaring kombinasi yang melampaui kapasitas</span></label>
+          <label><input type="radio" name="tambahan-11" value="C"><span>C. Mengurutkan nilai keuntungan</span></label>
+          <label><input type="radio" name="tambahan-11" value="D"><span>D. Menentukan urutan traversal</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-11-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-11-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-11-solution" hidden>
+          <p><strong>B. Menyaring kombinasi yang melampaui kapasitas</strong></p>
+          <p>Fungsi pembatas kelayakan menguji apakah bobot kumulatif &le; M pada simpul parsial sehingga kombinasi yang melampaui kapasitas M langsung disaring/dipangkas.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-12-title" data-storage-key="analgor-k11-tambahan-12" data-correct="A">
+        <h3 id="tambahan-12-title">Soal 12</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=2">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 2 · Nomor 12</p>
+        <p id="tambahan-12-prompt">Dalam kasus brute force Knapsack, seluruh lintasan dari akar ke daun…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-12-prompt" aria-describedby="tambahan-12-status">
+          <label><input type="radio" name="tambahan-12" value="A"><span>A. Diperiksa semua</span></label>
+          <label><input type="radio" name="tambahan-12" value="B"><span>B. Dilewati sebagian</span></label>
+          <label><input type="radio" name="tambahan-12" value="C"><span>C. Dihapus otomatis</span></label>
+          <label><input type="radio" name="tambahan-12" value="D"><span>D. Diabaikan setelah batas waktu</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-12-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-12-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-12-solution" hidden>
+          <p><strong>A. Diperiksa semua</strong></p>
+          <p>Tanpa pemangkasan, <em>brute force</em> (<em>Complete Search</em>) mengevaluasi seluruh \(2^{n}\) lintasan lengkap dari akar hingga daun.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-13-title" data-storage-key="analgor-k11-tambahan-13" data-correct="B">
+        <h3 id="tambahan-13-title">Soal 13</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=2">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 2 · Nomor 13</p>
+        <p id="tambahan-13-prompt">Kompleksitas waktu kasus terburuk dari backtracking adalah…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-13-prompt" aria-describedby="tambahan-13-status">
+          <label><input type="radio" name="tambahan-13" value="A"><span>A. O(n)</span></label>
+          <label><input type="radio" name="tambahan-13" value="B"><span>B. O(p(n)&middot;2&#8319;) atau O(q(n)&middot;n!)</span></label>
+          <label><input type="radio" name="tambahan-13" value="C"><span>C. O(n&sup3;)</span></label>
+          <label><input type="radio" name="tambahan-13" value="D"><span>D. O(log n)</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-13-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-13-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-13-solution" hidden>
+          <p><strong>B. \(O(p(n)\cdot 2ⁿ)\) atau \(O(q(n)\cdot n!)\)</strong></p>
+          <p>Meskipun <em>pruning</em> efektif pada praktik, kasus terburuknya tetap eksponensial atau faktorial (bergantung bentuk ruang solusi: subset biner \(2^{n}\) atau permutasi n!), dikalikan polinomial p(n)/q(n) per simpul/daun.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-14-title" data-storage-key="analgor-k11-tambahan-14" data-correct="C">
+        <h3 id="tambahan-14-title">Soal 14</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=2">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 2 · Nomor 14</p>
+        <p id="tambahan-14-prompt">Pada skema rekursif RunutBalikR, jika B(x&#8321;, …, x) bernilai false, maka…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-14-prompt" aria-describedby="tambahan-14-status">
+          <label><input type="radio" name="tambahan-14" value="A"><span>A. Nilai x[k] disimpan</span></label>
+          <label><input type="radio" name="tambahan-14" value="B"><span>B. Pencarian lanjut ke simpul berikut</span></label>
+          <label><input type="radio" name="tambahan-14" value="C"><span>C. Lintasan dibuang</span></label>
+          <label><input type="radio" name="tambahan-14" value="D"><span>D. Program berhenti</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-14-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-14-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-14-solution" hidden>
+          <p><strong>C. Lintasan dibuang</strong></p>
+          <p>Apabila fungsi pembatas <code>B(x1, ..., xk)</code> bernilai <code>false</code>, pemanggilan rekursif ke tingkat <code>k + 1</code> tidak dijalankan sehingga seluruh lintasan cabang tersebut langsung dibuang.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-15-title" data-storage-key="analgor-k11-tambahan-15" data-correct="A">
+        <h3 id="tambahan-15-title">Soal 15</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=3">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 3 · Nomor 15</p>
+        <p id="tambahan-15-prompt">Pada versi iteratif RunutBalikI, variabel k akan berkurang ketika…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-15-prompt" aria-describedby="tambahan-15-status">
+          <label><input type="radio" name="tambahan-15" value="A"><span>A. Semua nilai x[k] sudah diuji</span></label>
+          <label><input type="radio" name="tambahan-15" value="B"><span>B. Fungsi pembatas true</span></label>
+          <label><input type="radio" name="tambahan-15" value="C"><span>C. Solusi ditemukan</span></label>
+          <label><input type="radio" name="tambahan-15" value="D"><span>D. Looping selesai</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-15-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-15-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-15-solution" hidden>
+          <p><strong>A. Semua nilai x[k] sudah diuji</strong></p>
+          <p>Pada <code>RunutBalikI</code>, ketika seluruh kandidat \(x[k]\) dari \(T(k)\) habis dicoba tanpa menyisakan pilihan yang valid, indeks <code>k</code> didekrementasi (<code>k = k - 1</code>) sebagai mekanisme <em>backtrack</em> iteratif ke komponen sebelumnya.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-16-title" data-storage-key="analgor-k11-tambahan-16" data-correct="C">
+        <h3 id="tambahan-16-title">Soal 16</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=3">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 3 · Nomor 16</p>
+        <p id="tambahan-16-prompt">Dalam persoalan N-Queens, dua ratu tidak boleh berada pada…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-16-prompt" aria-describedby="tambahan-16-status">
+          <label><input type="radio" name="tambahan-16" value="A"><span>A. Baris dan kolom yang sama</span></label>
+          <label><input type="radio" name="tambahan-16" value="B"><span>B. Diagonal utama dan minor yang sama</span></label>
+          <label><input type="radio" name="tambahan-16" value="C"><span>C. Kedua opsi di atas benar</span></label>
+          <label><input type="radio" name="tambahan-16" value="D"><span>D. Diagonal bawah saja</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-16-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-16-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-16-solution" hidden>
+          <p><strong>C. Kedua opsi di atas benar</strong></p>
+          <p>Ratu catur menyerang secara horizontal (baris), vertikal (kolom), dan kedua arah diagonal (utama maupun minor), sehingga keempat arah ini wajib bebas dari ratu lain.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-17-title" data-storage-key="analgor-k11-tambahan-17" data-correct="A">
+        <h3 id="tambahan-17-title">Soal 17</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=3">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 3 · Nomor 17</p>
+        <p id="tambahan-17-prompt">Jumlah total solusi yang mungkin untuk N=8 dengan brute force 2 adalah…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-17-prompt" aria-describedby="tambahan-17-status">
+          <label><input type="radio" name="tambahan-17" value="A"><span>A. 8&#8312; = 16.777.216</span></label>
+          <label><input type="radio" name="tambahan-17" value="B"><span>B. 8! = 40.320</span></label>
+          <label><input type="radio" name="tambahan-17" value="C"><span>C. 64C8 = 4.426.165.368</span></label>
+          <label><input type="radio" name="tambahan-17" value="D"><span>D. 2&#8312; = 256</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-17-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-17-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-17-solution" hidden>
+          <p><strong>A. 8&#8312; = 16.777.216</strong></p>
+          <p>Pada taksonomi <em>brute force</em> N-Queens: metode 1 memilih 8 dari 64 petak (<sub>64</sub>\(C_{8}\)), metode 2 menempatkan 1 ratu per baris dengan memilih bebas dari 8 kolom (\(8^{8}\)), dan metode 3 mewajibkan kolom berbeda (8!).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-18-title" data-storage-key="analgor-k11-tambahan-18" data-correct="B">
+        <h3 id="tambahan-18-title">Soal 18</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=3">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 3 · Nomor 18</p>
+        <p id="tambahan-18-prompt">Pada brute force 3 (exhaustive search), vektor solusi X merepresentasikan…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-18-prompt" aria-describedby="tambahan-18-status">
+          <label><input type="radio" name="tambahan-18" value="A"><span>A. Baris yang ditempati ratu</span></label>
+          <label><input type="radio" name="tambahan-18" value="B"><span>B. Kolom kedudukan ratu tiap baris</span></label>
+          <label><input type="radio" name="tambahan-18" value="C"><span>C. Diagonal setiap ratu</span></label>
+          <label><input type="radio" name="tambahan-18" value="D"><span>D. Jumlah langkah yang diambil</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-18-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-18-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-18-solution" hidden>
+          <p><strong>B. Kolom kedudukan ratu tiap baris</strong></p>
+          <p>Entri \(X[r]\) (atau <code>pos[r]</code>) menyimpan nomor kolom tempat ratu pada baris ke-<code>r</code> berada.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-19-title" data-storage-key="analgor-k11-tambahan-19" data-correct="A">
+        <h3 id="tambahan-19-title">Soal 19</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=3">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 3 · Nomor 19</p>
+        <p id="tambahan-19-prompt">Backtracking memperbaiki brute force 3 dengan cara…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-19-prompt" aria-describedby="tambahan-19-status">
+          <label><input type="radio" name="tambahan-19" value="A"><span>A. Menghapus simpul yang tidak valid lebih awal</span></label>
+          <label><input type="radio" name="tambahan-19" value="B"><span>B. Menggunakan iterasi acak</span></label>
+          <label><input type="radio" name="tambahan-19" value="C"><span>C. Menambah jumlah kemungkinan solusi</span></label>
+          <label><input type="radio" name="tambahan-19" value="D"><span>D. Memperbesar ruang pencarian</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-19-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-19-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-19-solution" hidden>
+          <p><strong>A. Menghapus simpul yang tidak valid lebih awal</strong></p>
+          <p>Alih-alih membangkitkan semua permutasi kolom N! baru memeriksa diagonal di akhir, <em>backtracking</em> langsung memangkas penempatan yang konflik kolom atau diagonal di tengah jalan.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-20-title" data-storage-key="analgor-k11-tambahan-20" data-correct="A">
+        <h3 id="tambahan-20-title">Soal 20</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=3">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 3 · Nomor 20</p>
+        <p id="tambahan-20-prompt">Dalam persoalan N-Queens, dua ratu berada pada diagonal yang sama jika…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-20-prompt" aria-describedby="tambahan-20-status">
+          <label><input type="radio" name="tambahan-20" value="A"><span>A. |j &ndash; n| = |i &ndash; m|</span></label>
+          <label><input type="radio" name="tambahan-20" value="B"><span>B. i + j = m + n</span></label>
+          <label><input type="radio" name="tambahan-20" value="C"><span>C. i = j</span></label>
+          <label><input type="radio" name="tambahan-20" value="D"><span>D. |i &ndash; j| = |m &ndash; n|</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-20-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-20-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-20-solution" hidden>
+          <p><strong>A. |j &ndash; n| = |i &ndash; m|</strong></p>
+          <p>Jika ratu pertama berada di koordinat (i, j) dan ratu kedua di (m, n), keduanya berada pada diagonal utama ataupun minor yang sama bila dan hanya bila selisih baris sama dengan selisih kolom: <code>|i &minus; m| = |j &minus; n|</code>. Pilihan B hanya memeriksa salah satu arah diagonal.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-21-title" data-storage-key="analgor-k11-tambahan-21" data-correct="A">
+        <h3 id="tambahan-21-title">Soal 21</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=3">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 3 · Nomor 21</p>
+        <p id="tambahan-21-prompt">Fungsi Tempat(k, i) bernilai true jika…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-21-prompt" aria-describedby="tambahan-21-status">
+          <label><input type="radio" name="tambahan-21" value="A"><span>A. Ratu ke-k dapat ditempatkan tanpa konflik</span></label>
+          <label><input type="radio" name="tambahan-21" value="B"><span>B. Semua ratu sudah ditempatkan</span></label>
+          <label><input type="radio" name="tambahan-21" value="C"><span>C. Tidak ada kolom yang kosong</span></label>
+          <label><input type="radio" name="tambahan-21" value="D"><span>D. Kolom ke-i sudah penuh</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-21-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-21-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-21-solution" hidden>
+          <p><strong>A. Ratu ke-k dapat ditempatkan tanpa konflik</strong></p>
+          <p>Fungsi <code>Tempat(k, i)</code> memeriksa apakah ratu pada baris ke-<code>k</code> aman ditempatkan di kolom <code>i</code> tanpa bentrok kolom maupun diagonal dengan ratu-ratu pada baris <code>1 .. k-1</code>.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-22-title" data-storage-key="analgor-k11-tambahan-22" data-correct="B">
+        <h3 id="tambahan-22-title">Soal 22</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=4">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 4 · Nomor 22</p>
+        <p id="tambahan-22-prompt">Pada prosedur Nratu_R , bagian if k = N berarti…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-22-prompt" aria-describedby="tambahan-22-status">
+          <label><input type="radio" name="tambahan-22" value="A"><span>A. Solusi belum lengkap</span></label>
+          <label><input type="radio" name="tambahan-22" value="B"><span>B. Semua ratu telah ditempatkan</span></label>
+          <label><input type="radio" name="tambahan-22" value="C"><span>C. Fungsi pembatas gagal</span></label>
+          <label><input type="radio" name="tambahan-22" value="D"><span>D. Algoritma berhenti paksa</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-22-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-22-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-22-solution" hidden>
+          <p><strong>B. Semua ratu telah ditempatkan</strong></p>
+          <p>Ketika indeks baris mencapai <code>N</code> (setelah seluruh <code>N</code> baris selesai divalidasi), prosedur mencapai kasus dasar dan mencatat satu susunan solusi lengkap.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-23-title" data-storage-key="analgor-k11-tambahan-23" data-correct="B">
+        <h3 id="tambahan-23-title">Soal 23</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=4">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 4 · Nomor 23</p>
+        <p id="tambahan-23-prompt">Perbedaan utama versi rekursif dan iteratif pada N-Queens terletak pada…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-23-prompt" aria-describedby="tambahan-23-status">
+          <label><input type="radio" name="tambahan-23" value="A"><span>A. Penggunaan array x</span></label>
+          <label><input type="radio" name="tambahan-23" value="B"><span>B. Pengelolaan indeks k dan variabel i</span></label>
+          <label><input type="radio" name="tambahan-23" value="C"><span>C. Fungsi Tempat()</span></label>
+          <label><input type="radio" name="tambahan-23" value="D"><span>D. Jumlah solusi</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-23-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-23-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-23-solution" hidden>
+          <p><strong>B. Pengelolaan indeks k dan variabel i</strong></p>
+          <p>Keduanya memakai array <code>x</code> dan fungsi <code>Tempat()</code> yang sama serta menghasilkan jumlah solusi yang sama, tetapi versi iteratif harus mengelola penaikan dan penurunan indeks baris <code>k</code> serta kelanjutan kolom <code>i</code> secara eksplisit.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-24-title" data-storage-key="analgor-k11-tambahan-24" data-correct="B">
+        <h3 id="tambahan-24-title">Soal 24</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=4">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 4 · Nomor 24</p>
+        <p id="tambahan-24-prompt">Pada implementasi C++, variabel sol digunakan untuk…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-24-prompt" aria-describedby="tambahan-24-status">
+          <label><input type="radio" name="tambahan-24" value="A"><span>A. Menyimpan nilai N</span></label>
+          <label><input type="radio" name="tambahan-24" value="B"><span>B. Menghitung jumlah solusi yang ditemukan</span></label>
+          <label><input type="radio" name="tambahan-24" value="C"><span>C. Menandai baris terakhir</span></label>
+          <label><input type="radio" name="tambahan-24" value="D"><span>D. Menyimpan posisi ratu</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-24-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-24-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-24-solution" hidden>
+          <p><strong>B. Menghitung jumlah solusi yang ditemukan</strong></p>
+          <p>Variabel penghitung <code>sol</code> diinkrementasi setiap kali konfigurasi lengkap yang valid tercapai pada kasus dasar.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-25-title" data-storage-key="analgor-k11-tambahan-25" data-correct="A">
+        <h3 id="tambahan-25-title">Soal 25</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=4">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 4 · Nomor 25</p>
+        <p id="tambahan-25-prompt">Pada hasil run program untuk N=4, solusi ke-1 adalah (2,4,1,3). Artinya…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-25-prompt" aria-describedby="tambahan-25-status">
+          <label><input type="radio" name="tambahan-25" value="A"><span>A. Ratu ke-1 di kolom 2, ratu ke-2 di kolom 4, dst.</span></label>
+          <label><input type="radio" name="tambahan-25" value="B"><span>B. Ratu ke-2 di kolom 1, ratu ke-4 di kolom 3</span></label>
+          <label><input type="radio" name="tambahan-25" value="C"><span>C. Semua ratu di diagonal</span></label>
+          <label><input type="radio" name="tambahan-25" value="D"><span>D. Ratu ke-3 dan ke-4 di kolom sama</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-25-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-25-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-25-solution" hidden>
+          <p><strong>A. Ratu ke-1 di kolom 2, ratu ke-2 di kolom 4, dst.</strong></p>
+          <p>Urutan posisi dalam vektor <code>(2, 4, 1, 3)</code> menyatakan baris 1..4, sedangkan nilainya menyatakan kolom: (1,2), (2,4), (3,1), dan (4,3).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-26-title" data-storage-key="analgor-k11-tambahan-26" data-correct="B">
+        <h3 id="tambahan-26-title">Soal 26</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=4">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 4 · Nomor 26</p>
+        <p id="tambahan-26-prompt">Fungsi Tempat berfungsi sebagai…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-26-prompt" aria-describedby="tambahan-26-status">
+          <label><input type="radio" name="tambahan-26" value="A"><span>A. Fungsi pembangkit nilai x</span></label>
+          <label><input type="radio" name="tambahan-26" value="B"><span>B. Fungsi pembatas (bounding function)</span></label>
+          <label><input type="radio" name="tambahan-26" value="C"><span>C. Fungsi evaluasi nilai</span></label>
+          <label><input type="radio" name="tambahan-26" value="D"><span>D. Fungsi iteratif utama</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-26-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-26-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-26-solution" hidden>
+          <p><strong>B. Fungsi pembatas (bounding function)</strong></p>
+          <p><code>Tempat(k, i)</code> berperan sebagai fungsi pembatas <code>B(...)</code> yang memutuskan apakah cabang penempatan ratu masih boleh dilanjutkan atau harus dipangkas.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-27-title" data-storage-key="analgor-k11-tambahan-27" data-correct="B">
+        <h3 id="tambahan-27-title">Soal 27</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=4">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 4 · Nomor 27</p>
+        <p id="tambahan-27-prompt">Pada persoalan N=4, hasil run menghasilkan 2 solusi. Artinya…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-27-prompt" aria-describedby="tambahan-27-status">
+          <label><input type="radio" name="tambahan-27" value="A"><span>A. Semua kombinasi valid</span></label>
+          <label><input type="radio" name="tambahan-27" value="B"><span>B. Hanya dua cara menempatkan ratu tanpa konflik</span></label>
+          <label><input type="radio" name="tambahan-27" value="C"><span>C. Tidak ada solusi untuk N genap</span></label>
+          <label><input type="radio" name="tambahan-27" value="D"><span>D. Solusi unik pada diagonal saja</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-27-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-27-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-27-solution" hidden>
+          <p><strong>B. Hanya dua cara menempatkan ratu tanpa konflik</strong></p>
+          <p>Pada papan 4&times;4 hanya ada tepat dua susunan yang tidak saling menyerang, yaitu <code>[2, 4, 1, 3]</code> dan <code>[3, 1, 4, 2]</code>.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-28-title" data-storage-key="analgor-k11-tambahan-28" data-correct="A">
+        <h3 id="tambahan-28-title">Soal 28</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=4">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 4 · Nomor 28</p>
+        <p id="tambahan-28-prompt">Dalam algoritma backtracking, &ldquo;pruning&rdquo; berarti…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-28-prompt" aria-describedby="tambahan-28-status">
+          <label><input type="radio" name="tambahan-28" value="A"><span>A. Menghapus lintasan yang tidak menuju solusi</span></label>
+          <label><input type="radio" name="tambahan-28" value="B"><span>B. Menambah simpul baru</span></label>
+          <label><input type="radio" name="tambahan-28" value="C"><span>C. Mengurutkan solusi optimal</span></label>
+          <label><input type="radio" name="tambahan-28" value="D"><span>D. Menyimpan semua kemungkinan</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-28-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-28-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-28-solution" hidden>
+          <p><strong>A. Menghapus lintasan yang tidak menuju solusi</strong></p>
+          <p><em>Pruning</em> (pemangkasan) menghentikan penelusuran pada cabang yang terbukti melanggar kendala atau tidak dapat menghasilkan solusi lebih baik.</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-29-title" data-storage-key="analgor-k11-tambahan-29" data-correct="B">
+        <h3 id="tambahan-29-title">Soal 29</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=5">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 5 · Nomor 29</p>
+        <p id="tambahan-29-prompt">Pada prinsip DFS dalam backtracking, pencarian dilakukan dengan urutan…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-29-prompt" aria-describedby="tambahan-29-status">
+          <label><input type="radio" name="tambahan-29" value="A"><span>A. Breadth-first</span></label>
+          <label><input type="radio" name="tambahan-29" value="B"><span>B. Depth-first</span></label>
+          <label><input type="radio" name="tambahan-29" value="C"><span>C. Randomized search</span></label>
+          <label><input type="radio" name="tambahan-29" value="D"><span>D. Bidirectional</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-29-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-29-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-29-solution" hidden>
+          <p><strong>B. Depth-first</strong></p>
+          <p><em>Backtracking</em> menelusuri pohon ruang status secara <em>Depth-First Search</em> (menyelam satu cabang hingga solusi atau jalan buntu, lalu mundur ke atas).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="tambahan-30-title" data-storage-key="analgor-k11-tambahan-30" data-correct="B">
+        <h3 id="tambahan-30-title">Soal 30</h3>
+        <p class="source"><a href="Latihan%20Soal%20K11%20-%20Backtracking.pdf#page=5">Latihan Soal K11 - Backtracking.pdf</a> · Halaman 5 · Nomor 30</p>
+        <p id="tambahan-30-prompt">Keunggulan utama backtracking dibanding brute force adalah…</p>
+        <fieldset class="choices" aria-labelledby="tambahan-30-prompt" aria-describedby="tambahan-30-status">
+          <label><input type="radio" name="tambahan-30" value="A"><span>A. Menjamin solusi global maksimum</span></label>
+          <label><input type="radio" name="tambahan-30" value="B"><span>B. Mengurangi eksplorasi ruang solusi dengan pemangkasan</span></label>
+          <label><input type="radio" name="tambahan-30" value="C"><span>C. Menggunakan lebih banyak memori</span></label>
+          <label><input type="radio" name="tambahan-30" value="D"><span>D. Tidak memerlukan fungsi pembatas</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="tambahan-30-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-30-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="tambahan-30-solution" hidden>
+          <p><strong>B. Mengurangi eksplorasi ruang solusi dengan pemangkasan</strong></p>
+          <p>Baik <em>brute force</em> maupun <em>backtracking</em> menjamin menemukan solusi eksak, tetapi <em>backtracking</em> jauh lebih hemat waktu pada kasus nyata karena memotong cabang yang tidak layak sejak dini.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    
+    function renderMath(target = document.body) {
+      if (typeof renderMathInElement !== "function") return;
+      renderMathInElement(target, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\[", right: "\]", display: true },
+          { left: "\(", right: "\)", display: false }
+        ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+        throwOnError: false
+      });
+    }
+
+const themeButton = document.getElementById("theme");
+    const root = document.documentElement;
+    const themeKey = "analgor-k11-theme";
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function read(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+
+    function save(key, value) {
+      try {
+        if (value) localStorage.setItem(key, value);
+        else localStorage.removeItem(key);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    for (const question of document.querySelectorAll("[data-storage-key]")) {
+      const storageKey = question.dataset.storageKey;
+      const choices = [...question.querySelectorAll('input[type="radio"]')];
+      const accepted = (question.dataset.correct || "").split(" ").filter(Boolean);
+      const correctChoices = choices.filter((choice) => accepted.includes(choice.value));
+      const correctLabel = correctChoices
+        .map((choice) => choice.labels[0].querySelector("span").textContent)
+        .join(" / ");
+      const partialKey = question.hasAttribute("data-partial-key");
+      const draft = question.querySelector("textarea");
+      const status = question.querySelector('[role="status"]');
+      const solution = question.querySelector(".solution");
+      const keyButton = question.querySelector("[aria-controls]");
+      const resetButton = question.querySelector(".reset");
+      const showLabel = keyButton.textContent;
+      const hideLabel = showLabel.replace("Tampilkan", "Sembunyikan");
+      const saved = read(storageKey);
+
+      if (draft) draft.value = saved || "";
+      for (const choice of choices) choice.checked = choice.value === saved;
+      let isSaved = Boolean(saved);
+
+      function answer() {
+        return draft ? draft.value : choices.find((choice) => choice.checked)?.value || "";
+      }
+
+      function updateStatus() {
+        const value = answer().trim();
+        if (correctChoices.length && value) {
+          const correct = accepted.includes(value);
+          question.dataset.result = partialKey ? "partial" : correct ? "correct" : "incorrect";
+
+          if (partialKey) {
+            status.textContent = correct
+              ? "Tepat untuk opsi yang terbaca. Opsi keempat terpotong di arsip."
+              : "Kurang tepat untuk opsi yang terbaca. Pilihan kedua sesuai pembahasan. Opsi keempat terpotong di arsip.";
+          } else {
+            status.textContent = correct ? "Benar." : "Kurang tepat. Jawaban yang diterima: " + correctLabel;
+          }
+          return;
+        }
+
+        delete question.dataset.result;
+        if (!solution.hidden) status.textContent = "Kunci Dibuka";
+        else if (!value) status.textContent = "Belum Dijawab";
+        else status.textContent = isSaved ? "Draf Tersimpan" : "Draf Sementara";
+      }
+
+      function setSolution(open) {
+        solution.hidden = !open;
+        if (open) renderMath(solution);
+        keyButton.setAttribute("aria-expanded", String(open));
+        keyButton.textContent = open ? hideLabel : showLabel;
+        updateStatus();
+      }
+
+      function saveAnswer() {
+        const value = answer();
+        isSaved = save(storageKey, value.trim() ? value : "");
+        updateStatus();
+      }
+
+      draft?.addEventListener("input", saveAnswer);
+      for (const choice of choices) choice.addEventListener("change", saveAnswer);
+      keyButton.addEventListener("click", () => setSolution(solution.hidden));
+      resetButton.addEventListener("click", () => {
+        if (draft) draft.value = "";
+        for (const choice of choices) choice.checked = false;
+        isSaved = false;
+        save(storageKey, "");
+        setSolution(false);
+        (draft || choices[0]).focus();
+      });
+      updateStatus();
+    }
+
+    function updateThemeLabel() {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
+      themeButton.textContent = dark ? "Tema terang" : "Tema gelap";
+    }
+
+    const savedTheme = read(themeKey);
+    if (savedTheme === "dark" || savedTheme === "light") root.dataset.theme = savedTheme;
+    updateThemeLabel();
+
+    themeButton.addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      save(themeKey, root.dataset.theme);
+      updateThemeLabel();
+    });
+
+    systemTheme.addEventListener("change", updateThemeLabel);
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => renderMath());
+    } else {
+      renderMath();
+    }
+    window.addEventListener("load", () => renderMath());
+  </script>
+</body>
+</html>

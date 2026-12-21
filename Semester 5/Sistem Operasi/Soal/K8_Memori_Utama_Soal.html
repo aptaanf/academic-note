@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K8 Memori Utama | Bank Soal Sistem Operasi</title>
+    <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --obsidian-bg: light-dark(#fafafa, #272b34);
+      --obsidian-text: light-dark(#383a42, #dcddde);
+      --obsidian-border: light-dark(#dbdbdc, #424958);
+      --surface: light-dark(#ffffff, #20242b);
+      --surface-alt: light-dark(#eaeaeb, #1a1e24);
+      --accent: light-dark(#1592ff, #61afef);
+      --accent-hover: light-dark(#097add, #70bdfc);
+      --on-accent: light-dark(#ffffff, #1a1e24);
+      --muted: light-dark(#696c77, #abb2bf);
+      --interactive-hover: light-dark(#dbdbdc, #353b47);
+      --success: light-dark(#2e7d32, #98c379);
+      --error: light-dark(#c9372c, #e06c75);
+      --warning: light-dark(#986800, #e5c07b);
+      --warn-bg: light-dark(#fff6e5, #2b2720);
+      --warn-border: light-dark(#d49a2a, #e5c07b);
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main { width: min(100% - 2rem, 50rem); margin: 2.2rem auto 3rem; }
+    header { border-bottom: 1px solid var(--obsidian-border); padding-bottom: 1.25rem; }
+    .header-row, .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { font-size: clamp(1.75rem, 5.5vw, 2.55rem); margin: .45rem 0; letter-spacing: -.03em; }
+    h2 { font-size: 1.05rem; margin: 0 0 .45rem; }
+    h3 { font-size: 1rem; margin: 0 0 .4rem; }
+    p { margin: .55rem 0; }
+    .course, .source, .muted { color: var(--muted); }
+    .course { margin: 0; font-weight: 600; }
+    .source { font-size: .88rem; margin-bottom: .75rem; }
+    article, .solution, .summary-box {
+      padding: clamp(1rem, 3vw, 1.4rem);
+      margin-top: 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .75rem;
+    }
+    .summary-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+    .solution { background: var(--obsidian-bg); margin-top: .95rem; }
+    .notice {
+      padding: .65rem .85rem;
+      border-radius: .5rem;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      font-size: .9rem;
+      margin: .65rem 0;
+    }
+    .quiz-nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .85rem; font-size: .92rem; }
+    a { color: var(--accent); }
+    ol, ul { padding-inline-start: 1.4rem; margin: .5rem 0 0; }
+    li + li { margin-top: .35rem; }
+    .choices { border: 0; margin: .75rem 0 0; padding: 0; }
+    .choices label {
+      display: flex;
+      gap: .65rem;
+      align-items: baseline;
+      font-weight: 400;
+      margin-bottom: .45rem;
+      cursor: pointer;
+    }
+    .choices input { accent-color: var(--accent); flex: none; }
+    input[type="text"], input[type="number"], select {
+      padding: .45rem .65rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .45rem;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: inherit;
+    }
+    input[type="text"], input[type="number"] { width: min(100%, 16rem); }
+    .match-grid, .order-list { display: grid; gap: .6rem; margin-top: .8rem; }
+    .match-row, .order-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .75rem;
+      align-items: center;
+      padding: .55rem .75rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      background: var(--obsidian-bg);
+    }
+    .table-wrap { overflow-x: auto; margin: .65rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+    th, td { text-align: left; padding: .4rem .6rem; border: 1px solid var(--obsidian-border); }
+    th { background: var(--obsidian-bg); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .92em;
+      padding: .1rem .3rem;
+      border-radius: .25rem;
+      background: var(--obsidian-bg);
+    }
+    .actions { margin-top: .85rem; }
+    button {
+      background: var(--surface);
+      color: var(--obsidian-text);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .45rem;
+      font: inherit;
+      font-weight: 600;
+      padding: .42rem .78rem;
+      cursor: pointer;
+    }
+    .primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    [role="status"] { color: var(--muted); margin: 0; font-size: .93rem; }
+    article[data-result="correct"] { --feedback-color: var(--accent); border-color: var(--accent); }
+    article[data-result="incorrect"] { --feedback-color: light-dark(#a2212a, #ffb4b8); border-color: var(--feedback-color); }
+    article[data-result="partial"] { --feedback-color: light-dark(#7a5900, #f2d88a); border-color: var(--feedback-color); }
+    article[data-result] [role="status"],
+    article[data-result] .choices label:has(input:checked) {
+      color: var(--feedback-color);
+      font-weight: 650;
+    }
+    @media (max-width: 36rem) {
+      .match-row, .order-row { grid-template-columns: 1fr; }
+    }
+
+    .katex { font-size: 1.04em; color: var(--obsidian-text); }
+    .katex-display { margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+    .solution {
+      background: color-mix(in srgb, var(--accent) 5%, var(--surface-alt));
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--obsidian-border));
+      border-radius: .5rem;
+    }
+    .course {
+      display: inline-block;
+      padding: .18rem .6rem;
+      border-radius: .35rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      color: var(--warning);
+      font-size: .84rem;
+    }
+    .quiz-nav a {
+      padding: .24rem .65rem;
+      border-radius: .45rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      text-decoration: none;
+    }
+    .quiz-nav a:hover { background: var(--interactive-hover); border-color: var(--accent); }
+    article[data-result="correct"] { --feedback-color: var(--success); border-color: color-mix(in srgb, var(--success) 55%, var(--obsidian-border)); }
+    article[data-result="incorrect"] { --feedback-color: var(--error); border-color: color-mix(in srgb, var(--error) 55%, var(--obsidian-border)); }
+    article[data-result="partial"] { --feedback-color: var(--warning); border-color: color-mix(in srgb, var(--warning) 55%, var(--obsidian-border)); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="header-row">
+        <p class="course">Sistem Operasi (KOM1313 / KOM204) · Pertemuan K8</p>
+        <button id="theme" type="button">Tema gelap</button>
+      </div>
+      <h1>K8: Memori Utama — Latihan Kisi-Kisi UAS</h1>
+      <p class="muted">
+        Komposisi <strong>8 soal terarah Kisi-Kisi UAS</strong> (belum ada berkas arsip UAS):
+        2 Isian Angka · 2 Pilihan Ganda Tunggal · 2 Pilihan Ganda Multi-Jawaban · 1 Menjodohkan · 1 Mengurutkan (<em>Ordering</em>).
+      </p>
+      <div class="summary-box">
+        <span id="global-progress">Progress: 0/8 soal dijawab</span>
+        <button id="reset-all" type="button">Reset Semua Jawaban</button>
+      </div>
+      <nav class="quiz-nav" aria-label="Navigasi soal">
+        <a href="#soal-1">Soal 1 (Isian)</a>
+        <a href="#soal-2">Soal 2 (PG Tunggal)</a>
+        <a href="#soal-3">Soal 3 (Menjodohkan)</a>
+        <a href="#soal-4">Soal 4 (Isian EAT)</a>
+        <a href="#soal-5">Soal 5 (Multi-Jawaban)</a>
+        <a href="#soal-6">Soal 6 (Ordering)</a>
+        <a href="#soal-7">Soal 7 (PG Tunggal)</a>
+        <a href="#soal-8">Soal 8 (Multi-Jawaban)</a>
+      </nav>
+    </header>
+
+    <!-- SOAL 1: ISIAN ANGKA - TRANSLASI PAGING -->
+    <article id="soal-1" data-type="numeric" data-storage-key="so-k8-q1" data-correct="5248">
+      <h2>Soal 1 — Isian Angka (Translasi Alamat Paging)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K8 · Menerjemahkan alamat logis menjadi alamat fisik</p>
+      <p>
+        Sebuah sistem menggunakan skema <em>paging</em> dengan ukuran <em>page</em> sebesar <strong>1024 byte</strong>.
+        Tabel halaman (<em>page table</em>) untuk suatu proses ditunjukkan pada tabel di bawah:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Page Number (<em>p</em>)</th><th>Frame Number (<em>f</em>)</th><th>Valid–Invalid Bit</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>3</td><td><code>v</code></td></tr>
+            <tr><td>1</td><td>7</td><td><code>v</code></td></tr>
+            <tr><td>2</td><td>1</td><td><code>i</code></td></tr>
+            <tr><td>3</td><td>5</td><td><code>v</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><label for="q1-input">Berapakah <strong>alamat fisik</strong> untuk alamat logis <code>3200</code>? (Isi bilangan bulat tanpa satuan)</label></p>
+      <input id="q1-input" type="number" inputmode="numeric" placeholder="Contoh: 5248">
+      <div class="actions">
+        <p role="status" id="q1-status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q1-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q1-sol" hidden>
+        <p><strong>Kunci: <code>5248</code></strong></p>
+        <ol>
+          <li>Hitung nomor halaman: \(p = \lfloor 3200 / 1024 \rfloor = 3\).</li>
+          <li>Hitung <em>page offset</em>: \(d = 3200 \bmod 1024 = 3200 - (3 \times 1024) = 3200 - 3072 = 128\).</li>
+          <li>Entri <em>page</em> <code>3</code> bertanda <code>v</code> (<em>valid</em>) dan memetakan ke <em>frame</em> \(f = 5\).</li>
+          <li>Alamat fisik = \((5 \times 1024) + 128 = 5120 + 128 = 5248\).</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- SOAL 2: PG TUNGGAL - DETEKSI ALAMAT TIDAK DI MEMORI -->
+    <article id="soal-2" data-type="single" data-storage-key="so-k8-q2" data-correct="C">
+      <h2>Soal 2 — Pilihan Ganda Tunggal (Deteksi Alamat di Luar Memori)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K8 · Menentukan alamat yang datanya tidak berada di memori</p>
+      <p id="q2-prompt">
+        Sebuah proses menggunakan proteksi perangkat keras dengan register <code>base = 12000</code> dan <code>limit = 4500</code>.
+        Sementara itu, untuk skema <em>paging</em> pada Soal 1 (ukuran <em>page</em> 1024 byte, <em>page</em> 2 bertanda <code>i</code>),
+        manakah pernyataan yang <strong>paling tepat</strong> mengenai alamat yang datanya <strong>tidak berada di memori / ilegal</strong>?
+      </p>
+      <fieldset class="choices" aria-labelledby="q2-prompt">
+        <label><input type="radio" name="q2" value="A"><span>A. Alamat fisik <code>16499</code> pada skema base-limit memicu <em>trap</em> karena tepat menyentuh batas akhir.</span></label>
+        <label><input type="radio" name="q2" value="B"><span>B. Alamat logis <code>3800</code> pada skema base-limit tidak sah karena di bawah nilai <code>base</code>.</span></label>
+        <label><input type="radio" name="q2" value="C"><span>C. Alamat logis <code>4500</code> pada skema base-limit dan alamat logis <code>2500</code> pada skema <em>paging</em> Soal 1 sama-sama ilegal / tidak berada di memori.</span></label>
+        <label><input type="radio" name="q2" value="D"><span>D. Alamat logis <code>2500</code> pada skema <em>paging</em> Soal 1 sah diakses dan diterjemahkan ke alamat fisik <code>1476</code>.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q2-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q2-sol" hidden>
+        <p><strong>Kunci: C</strong></p>
+        <ul>
+          <li>Pada <em>base-limit</em>: alamat logis sah memenuhi <code>0 &le; logis &lt; limit</code> (<code>0..4499</code>), dan fisik sah memenuhi <code>12000 &le; fisik &lt; 16500</code>. Jadi alamat logis <code>4500</code> (tepat pada <code>limit</code>) <strong>ilegal</strong> dan memicu <em>trap</em>, sedangkan fisik <code>16499</code> dan logis <code>3800</code> (fisik <code>15800</code>) masih sah.</li>
+          <li>Pada <em>paging</em> Soal 1: \(2500 / 1024 = 2\) sisa <code>452</code>. Meskipun kolom frame tertulis <code>1</code>, bit validitasnya adalah <strong><code>i</code> (<em>invalid</em>)</strong>, sehingga datanya tidak berada dalam ruang memori sah proses.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 3: MENJODOHKAN - HOLE SELECTION -->
+    <article id="soal-3" data-type="matching" data-storage-key="so-k8-q3">
+      <h2>Soal 3 — Menjodohkan (Strategi Pemilihan <em>Hole</em>)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K8 · Memilih hole (first/best/worst-fit)</p>
+      <p>
+        Daftar blok memori bebas (<em>holes</em>) secara berurutan berukuran: <strong>150 KB, 350 KB, 220 KB, 480 KB</strong>.
+        Sebuah proses baru datang meminta alokasi memori sebesar <strong>210 KB</strong>.
+        Jodohkan setiap strategi alokasi dengan <em>hole</em> yang dipilih:
+      </p>
+      <div class="match-grid">
+        <div class="match-row" data-correct="350">
+          <span><strong>1. First-Fit</strong></span>
+          <select aria-label="Pilihan untuk First-Fit">
+            <option value="">-- Pilih hole --</option>
+            <option value="150">Hole 150 KB</option>
+            <option value="350">Hole 350 KB</option>
+            <option value="220">Hole 220 KB</option>
+            <option value="480">Hole 480 KB</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="220">
+          <span><strong>2. Best-Fit</strong></span>
+          <select aria-label="Pilihan untuk Best-Fit">
+            <option value="">-- Pilih hole --</option>
+            <option value="150">Hole 150 KB</option>
+            <option value="350">Hole 350 KB</option>
+            <option value="220">Hole 220 KB</option>
+            <option value="480">Hole 480 KB</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="480">
+          <span><strong>3. Worst-Fit</strong></span>
+          <select aria-label="Pilihan untuk Worst-Fit">
+            <option value="">-- Pilih hole --</option>
+            <option value="150">Hole 150 KB</option>
+            <option value="350">Hole 350 KB</option>
+            <option value="220">Hole 220 KB</option>
+            <option value="480">Hole 480 KB</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q3-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q3-sol" hidden>
+        <p><strong>Kunci: First-Fit &rarr; 350 KB · Best-Fit &rarr; 220 KB · Worst-Fit &rarr; 480 KB</strong></p>
+        <ul>
+          <li><strong>First-Fit:</strong> 150 KB tidak cukup (&lt; 210); <em>hole</em> pertama yang cukup adalah <strong>350 KB</strong> (sisa 140 KB).</li>
+          <li><strong>Best-Fit:</strong> Dari kandidat yang cukup (350, 220, 480), yang paling kecil adalah <strong>220 KB</strong> (sisa 10 KB).</li>
+          <li><strong>Worst-Fit:</strong> Dari kandidat yang cukup, yang paling besar adalah <strong>480 KB</strong> (sisa 270 KB).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 4: ISIAN ANGKA - EAT DENGAN TLB -->
+    <article id="soal-4" data-type="numeric" data-storage-key="so-k8-q4" data-correct="138">
+      <h2>Soal 4 — Isian Angka (EAT dengan TLB)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K8 · Menghitung EAT dengan TLB</p>
+      <p>
+        Waktu akses memori utama adalah <strong>120 ns</strong> dan rasio keberhasilan pencarian TLB (<em>hit ratio</em>) adalah <strong>85%</strong>.
+        Sesuai konvensi kisi-kisi (waktu pencarian TLB diabaikan, dan <em>TLB miss</em> memerlukan satu akses memori tambahan),
+        hitunglah <strong>Effective Access Time (EAT)</strong> dalam satuan nanodetik.
+      </p>
+      <p><label for="q4-input">EAT (isi bilangan bulat tanpa satuan <code>ns</code>):</label></p>
+      <input id="q4-input" type="number" inputmode="numeric" placeholder="Contoh: 138">
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q4-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q4-sol" hidden>
+        <p><strong>Kunci: <code>138</code></strong></p>
+        <ul>
+          <li>Pada <em>TLB hit</em> (85%): waktu akses = \(1 \times 120 = 120 \text{ns}\).</li>
+          <li>Pada <em>TLB miss</em> (15%): butuh 1 akses memori tambahan untuk <em>page table</em> + 1 akses memori data = \(2 \times 120 = 240 \text{ns}\).</li>
+          <li>\(\text{EAT} = (0.85 \times 120) + (0.15 \times 240) = 102 + 36 = 138 \text{ns}\) &rarr; tulis <code>138</code>.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 5: MULTI-JAWABAN - DAMPAK UKURAN PAGE -->
+    <article id="soal-5" data-type="multi" data-storage-key="so-k8-q5" data-correct="A C D">
+      <h2>Soal 5 — Pilihan Ganda Multi-Jawaban (Dampak Ukuran <em>Page</em> &amp; <em>Page Table</em>)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K8 · Menganalisis dampak ukuran page dan page table</p>
+      <div class="notice">
+        <strong>Aturan Multi-Jawaban Kisi-Kisi:</strong> Centang semua pernyataan yang benar. Opsi salah yang dicentang akan <strong>mengurangi nilai</strong> (penalti −1 per opsi salah).
+      </div>
+      <p id="q5-prompt">
+        Suatu sistem 32-bit awalnya memakai ukuran <em>page</em> <strong>4 KB</strong> dengan ukuran entri <em>page table</em> 4 byte, lalu diubah menjadi <strong>8 KB</strong>.
+        Manakah pernyataan yang <strong>BENAR</strong>?
+      </p>
+      <fieldset class="choices" aria-labelledby="q5-prompt">
+        <label><input type="checkbox" name="q5" value="A"><span>A. Jumlah entri maksimum <em>page table</em> per proses berkurang setengahnya (dari 2<sup>20</sup> menjadi 2<sup>19</sup> entri).</span></label>
+        <label><input type="checkbox" name="q5" value="B"><span>B. Fragmentasi internal rata-rata per proses mengecil karena jumlah <em>page</em> berkurang.</span></label>
+        <label><input type="checkbox" name="q5" value="C"><span>C. Ukuran maksimum <em>page table</em> datar per proses turun dari 4 MB menjadi 2 MB.</span></label>
+        <label><input type="checkbox" name="q5" value="D"><span>D. Dengan jumlah entri TLB tetap, <em>TLB reach</em> (total memori yang tercakup TLB) menjadi dua kali lebih besar.</span></label>
+        <label><input type="checkbox" name="q5" value="E"><span>E. <em>Paging</em> berisiko memunculkan fragmentasi eksternal baru di antara <em>frame</em> fisik yang tersisa.</span></label>
+      </fieldset>
+      <div class="actions">
+        <button class="check-multi" type="button">Periksa Multi-Jawaban</button>
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q5-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q5-sol" hidden>
+        <p><strong>Kunci: A, C, dan D</strong></p>
+        <ul>
+          <li><strong>A &amp; C benar:</strong> Ukuran <em>page</em> 4 KB (\(2^{12}\)) &rarr; \(2^{32-12}\) = \(2^{20}\) entri &times; 4 B = 4 MB. Jika menjadi 8 KB (\(2^{13}\)) &rarr; \(2^{19}\) entri &times; 4 B = 2 MB.</li>
+          <li><strong>D benar:</strong> Setiap entri TLB kini memetakan 8 KB alih-alih 4 KB, sehingga cakupan alamat oleh TLB meningkat 2&times;.</li>
+          <li><strong>B salah:</strong> Fragmentasi internal rata-rata adalah setengah ukuran <em>frame</em>; memperbesar <em>page</em> justru <strong>memperbesar</strong> fragmentasi internal (dari 2 KB menjadi 4 KB).</li>
+          <li><strong>E salah:</strong> <em>Paging</em> mengeliminasi fragmentasi eksternal sepenuhnya karena <em>frame</em> tidak perlu bersebelahan.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 6: ORDERING - URUTAN TRANSLASI ALAMAT -->
+    <article id="soal-6" data-type="ordering" data-storage-key="so-k8-q6">
+      <h2>Soal 6 — Mengurutkan / <em>Ordering</em> (Langkah Translasi Alamat Saat <em>TLB Miss</em>)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · Lintas Pertemuan · Mengurutkan langkah mekanisme translasi alamat</p>
+      <div class="notice">
+        <strong>Aturan <em>Ordering</em> Kisi-Kisi:</strong> Beri nomor urut <code>1</code> (pertama) hingga <code>5</code> (terakhir). Nilai parsial diberikan untuk setiap pasangan langkah berdampingan yang urutannya benar.
+      </div>
+      <p>Urutkan langkah mekanisme translasi alamat berikut ketika terjadi <strong>TLB miss</strong> (dengan asumsi halaman valid di RAM):</p>
+      <div class="order-list">
+        <div class="order-row" data-correct="3">
+          <span>Perangkat keras mengakses <em>page table</em> di RAM (menggunakan PTBR + indeks <code>p</code>) dan memeriksa <em>valid–invalid bit</em>.</span>
+          <select aria-label="Urutan langkah mengakses page table">
+            <option value="">Urutan...</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
+        <div class="order-row" data-correct="1">
+          <span>CPU membangkitkan alamat logis dan memecahnya menjadi nomor halaman <code>p</code> dan <em>offset</em> <code>d</code>.</span>
+          <select aria-label="Urutan langkah CPU membangkitkan alamat">
+            <option value="">Urutan...</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
+        <div class="order-row" data-correct="5">
+          <span>Nomor <em>frame</em> <code>f</code> digabung dengan <em>offset</em> <code>d</code> membentuk alamat fisik, lalu CPU membaca data dari memori fisik.</span>
+          <select aria-label="Urutan langkah mengakses memori fisik">
+            <option value="">Urutan...</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
+        <div class="order-row" data-correct="2">
+          <span>Perangkat keras mencari <code>p</code> secara paralel di dalam TLB dan mendapati <em>TLB miss</em>.</span>
+          <select aria-label="Urutan langkah pencarian paralel di TLB">
+            <option value="">Urutan...</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
+        <div class="order-row" data-correct="4">
+          <span>Nomor <em>frame</em> <code>f</code> diperoleh dan pasangan <code>(p, f)</code> dimuat ke entri TLB untuk akses berikutnya.</span>
+          <select aria-label="Urutan langkah memuat entri ke TLB">
+            <option value="">Urutan...</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="check-order" type="button">Periksa Urutan</button>
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q6-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q6-sol" hidden>
+        <p><strong>Urutan Benar:</strong></p>
+        <ol>
+          <li>CPU membangkitkan alamat logis dan memecahnya menjadi <code>p</code> dan <code>d</code>.</li>
+          <li>Perangkat keras mencari <code>p</code> secara paralel di TLB dan mendapati <em>TLB miss</em>.</li>
+          <li>Perangkat keras mengakses <em>page table</em> di RAM (via PTBR + <code>p</code>) dan memeriksa <em>valid–invalid bit</em>.</li>
+          <li>Nomor <em>frame</em> <code>f</code> diperoleh dan pasangan <code>(p, f)</code> dimuat ke TLB.</li>
+          <li><code>(f, d)</code> membentuk alamat fisik lalu data dibaca dari memori fisik.</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- SOAL 7: PG TUNGGAL - ADDRESS BINDING & DYNAMIC LINKING -->
+    <article id="soal-7" data-type="single" data-storage-key="so-k8-q7" data-correct="D">
+      <h2>Soal 7 — Pilihan Ganda Tunggal (Address Binding &amp; Dynamic Linking)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K8 · Membandingkan address binding, dynamic loading, dan dynamic linking</p>
+      <p id="q7-prompt">
+        Sebuah sistem operasi mendukung pemindahan proses antar-segmen memori saat proses sedang aktif dieksekusi, serta hanya memuat
+        satu salinan pustaka sistem di RAM untuk dibagikan ke banyak proses melalui mekanisme <em>stub</em>.
+        Kombinasi konsep yang sedang digunakan adalah…
+      </p>
+      <fieldset class="choices" aria-labelledby="q7-prompt">
+        <label><input type="radio" name="q7" value="A"><span>A. <em>Load-time binding</em> dan <em>static linking</em></span></label>
+        <label><input type="radio" name="q7" value="B"><span>B. <em>Compile-time binding</em> dan <em>dynamic loading</em></span></label>
+        <label><input type="radio" name="q7" value="C"><span>C. <em>Load-time binding</em> dan <em>dynamic loading</em></span></label>
+        <label><input type="radio" name="q7" value="D"><span>D. <em>Execution-time binding</em> dan <em>dynamic linking</em></span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q7-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q7-sol" hidden>
+        <p><strong>Kunci: D. Execution-time binding dan dynamic linking</strong></p>
+        <ul>
+          <li>Memindahkan proses saat berjalan menuntut alamat logis berbeda dari alamat fisik dan diterjemahkan saat <em>runtime</em> (<strong>execution-time binding</strong> berbantuan MMU).</li>
+          <li>Berbagi satu salinan pustaka sistem di RAM menggunakan kode pengarah bernama <strong>stub</strong> adalah ciri khas <strong>dynamic linking</strong> (<em>shared libraries</em>).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 8: MULTI-JAWABAN - STRUKTUR PAGE TABLE -->
+    <article id="soal-8" data-type="multi" data-storage-key="so-k8-q8" data-correct="B C E">
+      <h2>Soal 8 — Pilihan Ganda Multi-Jawaban (Struktur <em>Page Table</em>)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K8 · Membandingkan page table bertingkat, hashed, dan inverted</p>
+      <div class="notice">
+        <strong>Aturan Multi-Jawaban Kisi-Kisi:</strong> Centang semua pernyataan yang benar (opsi salah mengurangi nilai).
+      </div>
+      <p id="q8-prompt">Manakah pernyataan yang <strong>BENAR</strong> mengenai struktur <em>page table</em> bertingkat, <em>hashed</em>, dan <em>inverted</em>?</p>
+      <fieldset class="choices" aria-labelledby="q8-prompt">
+        <label><input type="checkbox" name="q8" value="A"><span>A. <em>Two-level paging</em> mengurangi jumlah akses memori saat <em>TLB miss</em> dibandingkan <em>flat page table</em>.</span></label>
+        <label><input type="checkbox" name="q8" value="B"><span>B. <em>Inverted page table</em> hanya memiliki satu tabel global untuk seluruh sistem dengan satu entri per <em>frame</em> fisik.</span></label>
+        <label><input type="checkbox" name="q8" value="C"><span>C. <em>Inverted page table</em> menyulitkan implementasi <em>shared memory</em> karena satu <em>frame</em> fisik umumnya hanya memetakan satu pasangan <code>(pid, p)</code>.</span></label>
+        <label><input type="checkbox" name="q8" value="D"><span>D. <em>Hashed page table</em> paling tidak cocok untuk ruang alamat di atas 32-bit yang bersifat <em>sparse</em>.</span></label>
+        <label><input type="checkbox" name="q8" value="E"><span>E. Pada <em>hierarchical paging</em> ruang alamat 64-bit, dua tingkat tidak memadai karena ukuran <em>outer page table</em> tetap terlalu besar.</span></label>
+      </fieldset>
+      <div class="actions">
+        <button class="check-multi" type="button">Periksa Multi-Jawaban</button>
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q8-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q8-sol" hidden>
+        <p><strong>Kunci: B, C, dan E</strong></p>
+        <ul>
+          <li><strong>B &amp; C benar:</strong> <em>Inverted page table</em> menghemat RAM secara drastis karena berukuran tetap sesuai jumlah <em>frame</em> fisik, namun tiap entri hanya menyimpan satu <code>(pid, p)</code> sehingga membatasi pemetaan ganda untuk <em>shared memory</em>.</li>
+          <li><strong>E benar:</strong> Pada 64-bit dengan <em>page</em> 4 KB dan 2-level, <em>outer table</em> masih butuh \(2^{42}\) entri sehingga perlu &ge;3–4 tingkat atau struktur lain.</li>
+          <li><strong>A salah:</strong> <em>Two-level paging</em> justru <strong>menambah</strong> akses memori saat <em>TLB miss</em> (butuh akses <em>outer table</em> + <em>inner table</em> + data).</li>
+          <li><strong>D salah:</strong> <em>Hashed</em> (dan variannya <em>clustered page table</em>) justru dirancang untuk ruang alamat &gt;32-bit yang <em>sparse</em>.</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById("theme");
+    const themeKey = "so-k8-memori-utama-theme";
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const progressEl = document.getElementById("global-progress");
+    const resetAllBtn = document.getElementById("reset-all");
+
+    function read(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function save(key, value) {
+      try {
+        if (value) localStorage.setItem(key, value);
+        else localStorage.removeItem(key);
+      } catch {}
+    }
+
+    const cards = [...document.querySelectorAll("article[data-storage-key]")];
+    const updaters = [];
+
+    function refreshGlobalProgress() {
+      const answered = cards.filter((c) => {
+        const type = c.dataset.type;
+        if (type === "numeric") return c.querySelector("input").value.trim() !== "";
+        if (type === "single") return Boolean(c.querySelector('input[type="radio"]:checked'));
+        if (type === "multi") return c.querySelectorAll('input[type="checkbox"]:checked').length > 0;
+        if (type === "matching" || type === "ordering") {
+          return [...c.querySelectorAll("select")].every((s) => s.value !== "");
+        }
+        return false;
+      }).length;
+      progressEl.textContent = `Progress: ${answered}/${cards.length} soal dijawab`;
+    }
+
+    for (const q of cards) {
+      const type = q.dataset.type;
+      const key = q.dataset.storageKey;
+      const status = q.querySelector('[role="status"]');
+      const solution = q.querySelector(".solution");
+      const keyBtn = q.querySelector("[aria-controls]");
+      const resetBtn = q.querySelector(".reset");
+      const showLabel = keyBtn.textContent;
+      const hideLabel = showLabel.replace("Tampilkan", "Sembunyikan");
+
+      function setSolution(open) {
+        solution.hidden = !open;
+        keyBtn.setAttribute("aria-expanded", String(open));
+        keyBtn.textContent = open ? hideLabel : showLabel;
+        if (open && !q.dataset.result) {
+          status.textContent = "Kunci Dibuka";
+        } else if (!open && !q.dataset.result) {
+          updateNeutralStatus();
+        }
+      }
+
+      function updateNeutralStatus() {
+        if (!solution.hidden) {
+          status.textContent = "Kunci Dibuka";
+          return;
+        }
+        const savedVal = read(key);
+        status.textContent = savedVal ? "Draf Tersimpan" : "Belum Dijawab";
+      }
+
+      if (type === "numeric") {
+        const input = q.querySelector("input");
+        input.value = read(key) || "";
+        const evalNumeric = () => {
+          const val = input.value.trim();
+          save(key, val);
+          if (!val) {
+            delete q.dataset.result;
+            updateNeutralStatus();
+          } else if (val === q.dataset.correct) {
+            q.dataset.result = "correct";
+            status.textContent = "Benar.";
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = "Kurang tepat. Periksa kembali perhitungan dan konvensi tanpa satuan.";
+          }
+          refreshGlobalProgress();
+        };
+        input.addEventListener("input", evalNumeric);
+        evalNumeric();
+        updaters.push(() => {
+          input.value = "";
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "single") {
+        const radios = [...q.querySelectorAll('input[type="radio"]')];
+        const saved = read(key);
+        for (const r of radios) r.checked = r.value === saved;
+        const evalSingle = () => {
+          const checked = radios.find((r) => r.checked)?.value || "";
+          save(key, checked);
+          if (!checked) {
+            delete q.dataset.result;
+            updateNeutralStatus();
+          } else if (checked === q.dataset.correct) {
+            q.dataset.result = "correct";
+            status.textContent = "Benar.";
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = "Kurang tepat.";
+          }
+          refreshGlobalProgress();
+        };
+        for (const r of radios) r.addEventListener("change", evalSingle);
+        evalSingle();
+        updaters.push(() => {
+          for (const r of radios) r.checked = false;
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "multi") {
+        const boxes = [...q.querySelectorAll('input[type="checkbox"]')];
+        const checkBtn = q.querySelector(".check-multi");
+        const correctSet = new Set((q.dataset.correct || "").split(" ").filter(Boolean));
+        const saved = (read(key) || "").split(" ").filter(Boolean);
+        for (const b of boxes) b.checked = saved.includes(b.value);
+
+        const saveBoxes = () => {
+          const chosen = boxes.filter((b) => b.checked).map((b) => b.value);
+          save(key, chosen.join(" "));
+          delete q.dataset.result;
+          updateNeutralStatus();
+          refreshGlobalProgress();
+        };
+        const evalMulti = () => {
+          const chosen = boxes.filter((b) => b.checked).map((b) => b.value);
+          if (chosen.length === 0) {
+            delete q.dataset.result;
+            status.textContent = "Pilih minimal satu opsi terlebih dahulu.";
+            return;
+          }
+          let hits = 0;
+          let penalties = 0;
+          for (const val of chosen) {
+            if (correctSet.has(val)) hits++;
+            else penalties++;
+          }
+          const rawScore = Math.max(0, hits - penalties);
+          if (hits === correctSet.size && penalties === 0) {
+            q.dataset.result = "correct";
+            status.textContent = `Benar sempurna (${rawScore}/${correctSet.size} poin).`;
+          } else if (rawScore > 0) {
+            q.dataset.result = "partial";
+            status.textContent = `Parsial: ${hits} benar, ${penalties} salah (penalti) -> skor ${rawScore}/${correctSet.size}.`;
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = `Skor 0/${correctSet.size} (${hits} benar, ${penalties} salah terkena penalti).`;
+          }
+        };
+        for (const b of boxes) b.addEventListener("change", saveBoxes);
+        checkBtn.addEventListener("click", evalMulti);
+        if (saved.length > 0) status.textContent = "Draf Tersimpan";
+        updaters.push(() => {
+          for (const b of boxes) b.checked = false;
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "matching") {
+        const rows = [...q.querySelectorAll(".match-row")];
+        const selects = rows.map((r) => r.querySelector("select"));
+        const saved = read(key) ? JSON.parse(read(key)) : [];
+        selects.forEach((s, i) => { if (saved[i]) s.value = saved[i]; });
+
+        const evalMatching = () => {
+          const vals = selects.map((s) => s.value);
+          save(key, vals.some(Boolean) ? JSON.stringify(vals) : "");
+          if (vals.some((v) => !v)) {
+            delete q.dataset.result;
+            updateNeutralStatus();
+          } else {
+            const correctCount = rows.filter((r, i) => r.dataset.correct === vals[i]).length;
+            if (correctCount === rows.length) {
+              q.dataset.result = "correct";
+              status.textContent = `Benar semua (${correctCount}/${rows.length}).`;
+            } else if (correctCount > 0) {
+              q.dataset.result = "partial";
+              status.textContent = `Parsial: ${correctCount}/${rows.length} pasangan benar.`;
+            } else {
+              q.dataset.result = "incorrect";
+              status.textContent = `Kurang tepat (0/${rows.length}).`;
+            }
+          }
+          refreshGlobalProgress();
+        };
+        for (const s of selects) s.addEventListener("change", evalMatching);
+        evalMatching();
+        updaters.push(() => {
+          for (const s of selects) s.value = "";
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "ordering") {
+        const rows = [...q.querySelectorAll(".order-row")];
+        const selects = rows.map((r) => r.querySelector("select"));
+        const checkBtn = q.querySelector(".check-order");
+        const saved = read(key) ? JSON.parse(read(key)) : [];
+        selects.forEach((s, i) => { if (saved[i]) s.value = saved[i]; });
+
+        const saveOrder = () => {
+          const vals = selects.map((s) => s.value);
+          save(key, vals.some(Boolean) ? JSON.stringify(vals) : "");
+          delete q.dataset.result;
+          updateNeutralStatus();
+          refreshGlobalProgress();
+        };
+        const evalOrder = () => {
+          const vals = selects.map((s) => s.value);
+          if (vals.some((v) => !v)) {
+            status.textContent = "Lengkapi seluruh nomor urutan 1–5 terlebih dahulu.";
+            return;
+          }
+          if (new Set(vals).size !== vals.length) {
+            q.dataset.result = "incorrect";
+            status.textContent = "Nomor urutan tidak boleh ada yang ganda (harus unik 1–5).";
+            return;
+          }
+          // Bangun urutan item berdasarkan nomor yang dipilih user (posisi 1..5 -> id langkah benar)
+          const userSeq = new Array(rows.length);
+          rows.forEach((r, i) => {
+            userSeq[Number(vals[i]) - 1] = Number(r.dataset.correct);
+          });
+          // Hitung pasangan berdampingan yang urutannya tepat (1->2, 2->3, 3->4, 4->5)
+          let adjCorrect = 0;
+          for (let i = 0; i < userSeq.length - 1; i++) {
+            if (userSeq[i] + 1 === userSeq[i + 1]) adjCorrect++;
+          }
+          const maxPairs = rows.length - 1;
+          if (adjCorrect === maxPairs && userSeq[0] === 1) {
+            q.dataset.result = "correct";
+            status.textContent = `Urutan benar sempurna (${adjCorrect}/${maxPairs} pasangan berdampingan tepat).`;
+          } else if (adjCorrect > 0) {
+            q.dataset.result = "partial";
+            status.textContent = `Nilai parsial: ${adjCorrect}/${maxPairs} pasangan langkah berdampingan berurutan benar.`;
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = `Belum ada pasangan langkah berdampingan yang tepat (0/${maxPairs}).`;
+          }
+        };
+        for (const s of selects) s.addEventListener("change", saveOrder);
+        checkBtn.addEventListener("click", evalOrder);
+        if (saved.some(Boolean)) status.textContent = "Draf Tersimpan";
+        updaters.push(() => {
+          for (const s of selects) s.value = "";
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      }
+
+      keyBtn.addEventListener("click", () => setSolution(solution.hidden));
+      resetBtn.addEventListener("click", () => {
+        const idx = cards.indexOf(q);
+        updaters[idx]();
+        refreshGlobalProgress();
+      });
+    }
+
+    resetAllBtn.addEventListener("click", () => {
+      updaters.forEach((fn) => fn());
+      refreshGlobalProgress();
+    });
+
+    function updateThemeLabel() {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
+      themeButton.textContent = dark ? "Tema terang" : "Tema gelap";
+    }
+    const savedTheme = read(themeKey);
+    if (savedTheme === "dark" || savedTheme === "light") root.dataset.theme = savedTheme;
+    updateThemeLabel();
+    themeButton.addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      save(themeKey, root.dataset.theme);
+      updateThemeLabel();
+    });
+    systemTheme.addEventListener("change", updateThemeLabel);
+    refreshGlobalProgress();
+  </script>
+
+  <script>
+    (function () {
+      let mathTimer = null;
+      function renderMath(target) {
+        if (typeof renderMathInElement !== "function") return;
+        renderMathInElement(target || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\[", right: "\]", display: true },
+            { left: "\(", right: "\)", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+          throwOnError: false
+        });
+      }
+      window.renderMath = renderMath;
+      function scheduleMath() {
+        clearTimeout(mathTimer);
+        mathTimer = setTimeout(() => renderMath(document.body), 25);
+      }
+      function startObserver() {
+        renderMath(document.body);
+        const obs = new MutationObserver((muts) => {
+          for (const m of muts) {
+            if (m.type === "attributes" && (m.attributeName === "hidden" || m.attributeName === "class")) {
+              scheduleMath();
+              return;
+            }
+            if (m.addedNodes && m.addedNodes.length) {
+              for (const n of m.addedNodes) {
+                if (n.nodeType === 1 && !n.classList.contains("katex") && !n.closest?.(".katex")) {
+                  scheduleMath();
+                  return;
+                }
+              }
+            }
+          }
+        });
+        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startObserver);
+      } else {
+        startObserver();
+      }
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K13 Keamanan dan Proteksi | Bank Soal Sistem Operasi</title>
+    <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --obsidian-bg: light-dark(#fafafa, #272b34);
+      --obsidian-text: light-dark(#383a42, #dcddde);
+      --obsidian-border: light-dark(#dbdbdc, #424958);
+      --surface: light-dark(#ffffff, #20242b);
+      --surface-alt: light-dark(#eaeaeb, #1a1e24);
+      --accent: light-dark(#1592ff, #61afef);
+      --accent-hover: light-dark(#097add, #70bdfc);
+      --on-accent: light-dark(#ffffff, #1a1e24);
+      --muted: light-dark(#696c77, #abb2bf);
+      --interactive-hover: light-dark(#dbdbdc, #353b47);
+      --success: light-dark(#2e7d32, #98c379);
+      --error: light-dark(#c9372c, #e06c75);
+      --warning: light-dark(#986800, #e5c07b);
+      --warn-bg: light-dark(#fff6e5, #2b2720);
+      --warn-border: light-dark(#d49a2a, #e5c07b);
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main { width: min(100% - 2rem, 52rem); margin: 2.2rem auto 3rem; }
+    header { border-bottom: 1px solid var(--obsidian-border); padding-bottom: 1.25rem; }
+    .header-row, .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    h1, h2 { line-height: 1.25; }
+    h1 { font-size: clamp(1.75rem, 5.5vw, 2.55rem); margin: .45rem 0; letter-spacing: -.03em; }
+    h2 { font-size: 1.05rem; margin: 0 0 .45rem; }
+    p { margin: .55rem 0; }
+    .course, .source, .muted { color: var(--muted); }
+    .course { margin: 0; font-weight: 600; }
+    .source { font-size: .88rem; margin-bottom: .75rem; }
+    article, .solution, .summary-box {
+      padding: clamp(1rem, 3vw, 1.4rem);
+      margin-top: 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .75rem;
+    }
+    .summary-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+    .solution { background: var(--obsidian-bg); margin-top: .95rem; }
+    .notice {
+      padding: .65rem .85rem;
+      border-radius: .5rem;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      font-size: .9rem;
+      margin: .65rem 0;
+    }
+    .quiz-nav { display: flex; flex-wrap: wrap; gap: .35rem .85rem; margin-top: .85rem; font-size: .88rem; }
+    a { color: var(--accent); }
+    ol, ul { padding-inline-start: 1.4rem; margin: .5rem 0 0; }
+    li + li { margin-top: .35rem; }
+    .choices { border: 0; margin: .75rem 0 0; padding: 0; }
+    .choices label {
+      display: flex;
+      gap: .65rem;
+      align-items: baseline;
+      font-weight: 400;
+      margin-bottom: .45rem;
+      cursor: pointer;
+    }
+    .choices input { accent-color: var(--accent); flex: none; }
+    input[type="text"], input[type="number"], select {
+      padding: .45rem .65rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .45rem;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: inherit;
+    }
+    input[type="text"], input[type="number"] { width: min(100%, 16rem); }
+    .match-grid { display: grid; gap: .6rem; margin-top: .8rem; }
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .75rem;
+      align-items: center;
+      padding: .55rem .75rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      background: var(--obsidian-bg);
+    }
+    pre {
+      overflow-x: auto;
+      padding: .75rem .9rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      background: var(--obsidian-bg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .88rem;
+      line-height: 1.45;
+      margin: .65rem 0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .92em;
+      padding: .1rem .3rem;
+      border-radius: .25rem;
+      background: var(--obsidian-bg);
+    }
+    .actions { margin-top: .85rem; }
+    button {
+      background: var(--surface);
+      color: var(--obsidian-text);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .45rem;
+      font: inherit;
+      font-weight: 600;
+      padding: .42rem .78rem;
+      cursor: pointer;
+    }
+    .primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    [role="status"] { color: var(--muted); margin: 0; font-size: .93rem; }
+    article[data-result="correct"] { --feedback-color: var(--accent); border-color: var(--accent); }
+    article[data-result="incorrect"] { --feedback-color: light-dark(#a2212a, #ffb4b8); border-color: var(--feedback-color); }
+    article[data-result="partial"] { --feedback-color: light-dark(#7a5900, #f2d88a); border-color: var(--feedback-color); }
+    article[data-result] [role="status"],
+    article[data-result] .choices label:has(input:checked) {
+      color: var(--feedback-color);
+      font-weight: 650;
+    }
+    @media (max-width: 36rem) {
+      .match-row { grid-template-columns: 1fr; }
+    }
+
+    .katex { font-size: 1.04em; color: var(--obsidian-text); }
+    .katex-display { margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+    .solution {
+      background: color-mix(in srgb, var(--accent) 5%, var(--surface-alt));
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--obsidian-border));
+      border-radius: .5rem;
+    }
+    .course {
+      display: inline-block;
+      padding: .18rem .6rem;
+      border-radius: .35rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      color: var(--warning);
+      font-size: .84rem;
+    }
+    .quiz-nav a {
+      padding: .24rem .65rem;
+      border-radius: .45rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      text-decoration: none;
+    }
+    .quiz-nav a:hover { background: var(--interactive-hover); border-color: var(--accent); }
+    article[data-result="correct"] { --feedback-color: var(--success); border-color: color-mix(in srgb, var(--success) 55%, var(--obsidian-border)); }
+    article[data-result="incorrect"] { --feedback-color: var(--error); border-color: color-mix(in srgb, var(--error) 55%, var(--obsidian-border)); }
+    article[data-result="partial"] { --feedback-color: var(--warning); border-color: color-mix(in srgb, var(--warning) 55%, var(--obsidian-border)); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="header-row">
+        <p class="course">Sistem Operasi (KOM1313) · Pertemuan K13</p>
+        <button id="theme" type="button">Tema gelap</button>
+      </div>
+      <h1>K13: Keamanan dan Proteksi — Bank Soal Terverifikasi Kisi-Kisi</h1>
+      <p class="muted">
+        Komposisi <strong>20 soal</strong>: <strong>15 soal asli <code>Kuis K13 - Keamanan &amp; Proteksi.pdf</code></strong> yang cocok dengan Kisi-Kisi UAS (Soal 1–15) + <strong>5 soal terarah format non-PG Kisi-Kisi</strong> (Soal 16–20: Isian Angka RSA, Analisis Log, Menjodohkan, Multi-Jawaban Penalti, dan Mengurutkan).
+      </p>
+      <div class="summary-box">
+        <span id="global-progress">Progress: 0/20 soal dijawab</span>
+        <button id="reset-all" type="button">Reset Semua Jawaban</button>
+      </div>
+      <nav class="quiz-nav" aria-label="Navigasi soal">
+        <a href="#soal-1">1 (MITM)</a>
+        <a href="#soal-2">2 (Salt)</a>
+        <a href="#soal-3">3 (Least Priv)</a>
+        <a href="#soal-4">4 (DDoS)</a>
+        <a href="#soal-5">5 (DMZ)</a>
+        <a href="#soal-6">6 (NX bit)</a>
+        <a href="#soal-7">7 (AES/RSA)</a>
+        <a href="#soal-8">8 (Tripwire)</a>
+        <a href="#soal-9">9 (Digital Sig)</a>
+        <a href="#soal-10">10 (Collision)</a>
+        <a href="#soal-11">11 (Phishing)</a>
+        <a href="#soal-12">12 (Ransomware)</a>
+        <a href="#soal-13">13 (Code C)</a>
+        <a href="#soal-14">14 (Hijacking)</a>
+        <a href="#soal-15">15 (Cert/CA)</a>
+        <a href="#soal-16">16 (RSA Hitung)</a>
+        <a href="#soal-17">17 (Log Scan)</a>
+        <a href="#soal-18">18 (Jodohkan)</a>
+        <a href="#soal-19">19 (Multi)</a>
+        <a href="#soal-20">20 (Urutkan)</a>
+      </nav>
+    </header>
+
+    <!-- SOAL 1 (KUIS Q1): MITM ON ASYMMETRIC KEY EXCHANGE -->
+    <article id="soal-1" data-type="single" data-storage-key="so-k13-v2-q1" data-correct="D">
+      <h2>Soal 1 — Pilihan Ganda Tunggal (Man-in-the-Middle pada Pertukaran Kunci)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q1) · Sesuai Kisi-Kisi UAS KOM1313 · Man-in-the-middle &amp; kriptografi asimetris</p>
+      <p id="q1-prompt">Dalam serangan <em>Man-in-the-Middle</em> (MITM) pada pertukaran kunci kriptografi asimetris, penyerang (<em>Attacker</em>) berhasil menyisipkan dirinya di antara Pengirim (<em>Sender</em>) dan Penerima (<em>Receiver</em>). Apa yang sebenarnya terjadi pada kunci publik yang diterima oleh Pengirim?</p>
+      <fieldset class="choices" aria-labelledby="q1-prompt">
+        <label><input type="radio" name="q1" value="A"><span>a. Pengirim menerima kunci privat milik Penerima.</span></label>
+        <label><input type="radio" name="q1" value="B"><span>b. Pengirim menerima kunci publik asli Penerima.</span></label>
+        <label><input type="radio" name="q1" value="C"><span>c. Pengirim menerima kunci simetris yang dihasilkan Penyerang.</span></label>
+        <label><input type="radio" name="q1" value="D"><span>d. Pengirim menerima kunci publik milik Penyerang.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q1-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q1-sol" hidden>
+        <p><strong>Kunci: D (Pengirim menerima kunci publik milik Penyerang)</strong></p>
+        <p>Pada serangan MITM (Slide P43), penyerang mengganti kunci publik asli penerima dengan kunci publik palsu milik penyerang (<code>k_bad</code>), sehingga penyerang dapat mendekripsi pesan pengirim memakai kunci privat pasangannya lalu mengenkripsi ulang ke penerima asli.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 2 (KUIS Q2): SALT PADA PASSWORD -->
+    <article id="soal-2" data-type="single" data-storage-key="so-k13-v2-q2" data-correct="D">
+      <h2>Soal 2 — Pilihan Ganda Tunggal (Fungsi Salt pada Penyimpanan Password)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q2) · Sesuai Kisi-Kisi UAS KOM1313 · Fungsi hash dan salt</p>
+      <p id="q2-prompt">Dalam konteks <em>Authentication</em>, mengapa menyimpan <em>password</em> di database dalam bentuk <em>hash</em> (seperti SHA-256) saja tidak cukup, dan disarankan menambahkan <em>salt</em>?</p>
+      <fieldset class="choices" aria-labelledby="q2-prompt">
+        <label><input type="radio" name="q2" value="A"><span>a. Agar administrator dapat mendekripsi <em>password</em> jika pengguna lupa.</span></label>
+        <label><input type="radio" name="q2" value="B"><span>b. Untuk mengubah algoritma <em>hash</em> satu arah menjadi dua arah.</span></label>
+        <label><input type="radio" name="q2" value="C"><span>c. Agar <em>password</em> menjadi lebih pendek sehingga menghemat penyimpanan.</span></label>
+        <label><input type="radio" name="q2" value="D"><span>d. Untuk mencegah serangan <em>Rainbow Table</em> saat dua pengguna dengan <em>password</em> sama menghasilkan <em>hash</em> yang sama.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q2-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q2-sol" hidden>
+        <p><strong>Kunci: D</strong></p>
+        <p>Penambahan string acak unik (<em>salt</em>) per pengguna memastikan <em>password</em> identik menghasilkan nilai <em>hash</em> yang berbeda-beda, menggagalkan pencarian prahitung massal seperti <em>Rainbow Table</em>.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 3 (KUIS Q5): PRINCIPLE OF LEAST PRIVILEGE -->
+    <article id="soal-3" data-type="single" data-storage-key="so-k13-v2-q3" data-correct="C">
+      <h2>Soal 3 — Pilihan Ganda Tunggal (Pelanggaran Prinsip Least Privilege)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q5) · Sesuai Kisi-Kisi UAS KOM1313 · Memilih pertahanan &amp; skenario pelanggaran proteksi</p>
+      <p id="q3-prompt">Prinsip <em>Least Privilege</em> sangat ditekankan dalam keamanan sistem operasi. Manakah implementasi yang melanggar prinsip ini?</p>
+      <fieldset class="choices" aria-labelledby="q3-prompt">
+        <label><input type="radio" name="q3" value="A"><span>a. Memberikan akses <em>read-only</em> kepada user tamu.</span></label>
+        <label><input type="radio" name="q3" value="B"><span>b. Aplikasi kalkulator hanya meminta izin akses ke layar dan input, bukan ke kontak atau lokasi.</span></label>
+        <label><input type="radio" name="q3" value="C"><span>c. Menjalankan layanan web server (<code>httpd</code>) sebagai user <code>root</code> atau administrator.</span></label>
+        <label><input type="radio" name="q3" value="D"><span>d. Memisahkan akun administrator sistem dengan akun penggunaan harian.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q3-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q3-sol" hidden>
+        <p><strong>Kunci: C</strong></p>
+        <p>Jika layanan publik seperti web server (<code>httpd</code>) dijalankan sebagai <code>root</code>, eksploitasi celah pada layanan tersebut langsung memberi penyerang kendali penuh atas seluruh sistem operasi.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 4 (KUIS Q6): DDOS BOTNET / ZOMBIE -->
+    <article id="soal-4" data-type="single" data-storage-key="so-k13-v2-q4" data-correct="C">
+      <h2>Soal 4 — Pilihan Ganda Tunggal (Serangan DDoS &amp; Botnet/Zombie)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q6) · Sesuai Kisi-Kisi UAS KOM1313 · Denial of Service (DoS/DDoS)</p>
+      <p id="q4-prompt">Serangan <em>Distributed Denial-of-Service</em> (DDoS) sering kali menggunakan <em>Zombie systems</em> atau <em>botnet</em>. Apa keuntungan utama bagi penyerang menggunakan perantara ini dibandingkan menyerang langsung dari komputernya sendiri?</p>
+      <fieldset class="choices" aria-labelledby="q4-prompt">
+        <label><input type="radio" name="q4" value="A"><span>a. Mengubah paket TCP menjadi paket UDP agar lebih cepat.</span></label>
+        <label><input type="radio" name="q4" value="B"><span>b. Memungkinkan penyerang untuk mengambil alih hak akses <code>root</code> pada server target.</span></label>
+        <label><input type="radio" name="q4" value="C"><span>c. Mempersulit pelacakan asal serangan (<em>traceability</em>) dan melipatgandakan volume trafik.</span></label>
+        <label><input type="radio" name="q4" value="D"><span>d. Meningkatkan kekuatan enkripsi serangan.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q4-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q4-sol" hidden>
+        <p><strong>Kunci: C</strong></p>
+        <p>Ribuan mesin <em>zombie</em> menyembunyikan IP asli pengendali (mengaburkan <em>traceability</em>) sekaligus membanjiri target dari berbagai lokasi bersamaan.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 5 (KUIS Q8): DMZ & FIREWALL -->
+    <article id="soal-5" data-type="single" data-storage-key="so-k13-v2-q5" data-correct="B">
+      <h2>Soal 5 — Pilihan Ganda Tunggal (Arsitektur Firewall &amp; DMZ)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q8) · Sesuai Kisi-Kisi UAS KOM1313 · Memilih pertahanan jaringan yang tepat</p>
+      <p id="q5-prompt">Dalam arsitektur jaringan yang aman, posisi manakah yang terbaik untuk menempatkan Web Server yang harus dapat diakses oleh publik namun tetap terlindungi dari akses langsung ke jaringan internal perusahaan?</p>
+      <fieldset class="choices" aria-labelledby="q5-prompt">
+        <label><input type="radio" name="q5" value="A"><span>a. Di luar <em>firewall</em> eksternal, langsung terhubung ke internet.</span></label>
+        <label><input type="radio" name="q5" value="B"><span>b. Di dalam DMZ (<em>Demilitarized Zone</em>) yang diapit oleh dua <em>firewall</em>.</span></label>
+        <label><input type="radio" name="q5" value="C"><span>c. Di dalam jaringan internal (<em>Intranet</em>) tanpa <em>firewall</em>.</span></label>
+        <label><input type="radio" name="q5" value="D"><span>d. Di komputer pribadi administrator jaringan.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q5-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q5-sol" hidden>
+        <p><strong>Kunci: B</strong></p>
+        <p>DMZ memisahkan layanan publik dari jaringan internal perusahaan sehingga lalu lintas dari Internet menuju server publik maupun dari DMZ menuju intranet diawasi ketat oleh <em>firewall</em>.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 6 (KUIS Q11): MITIGASI BUFFER OVERFLOW / SHELLCODE (NX BIT) -->
+    <article id="soal-6" data-type="single" data-storage-key="so-k13-v2-q6" data-correct="D">
+      <h2>Soal 6 — Pilihan Ganda Tunggal (Mitigasi Eksekusi Shellcode pada Stack)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q11) · Sesuai Kisi-Kisi UAS KOM1313 · Buffer overflow, code injection, &amp; pertahanan OS</p>
+      <p id="q6-prompt">Misalkan Anda menganalisis sebuah memori <em>stack</em>. Anda melihat bahwa <em>Return Address</em> telah ditimpa dengan alamat yang menunjuk ke instruksi <em>Shellcode</em> yang berada di dalam <em>buffer</em>. Teknik mitigasi apa pada level kompilator atau OS yang dapat mencegah eksekusi kode ini?</p>
+      <fieldset class="choices" aria-labelledby="q6-prompt">
+        <label><input type="radio" name="q6" value="A"><span>a. Menggunakan <em>firewall</em> untuk memblokir port injeksi.</span></label>
+        <label><input type="radio" name="q6" value="B"><span>b. Mewajibkan penggunaan <em>password</em> 12 karakter.</span></label>
+        <label><input type="radio" name="q6" value="C"><span>c. Menggunakan enkripsi simetris pada <em>hard drive</em>.</span></label>
+        <label><input type="radio" name="q6" value="D"><span>d. Menandai area <em>stack</em> sebagai <em>Non-Executable</em> (NX bit).</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q6-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q6-sol" hidden>
+        <p><strong>Kunci: D</strong></p>
+        <p>Dengan <em>Non-Executable stack</em> (NX bit / DEP), prosesor menolak mengeksekusi instruksi mesin yang ditanam di segmen data/stack sehingga <em>shellcode</em> gagal berjalan walau <em>return address</em> sempat dibajak.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 7 (KUIS Q12): SYMMETRIC VS ASYMMETRIC IN TLS -->
+    <article id="soal-7" data-type="single" data-storage-key="so-k13-v2-q7" data-correct="B">
+      <h2>Soal 7 — Pilihan Ganda Tunggal (Enkripsi Simetris vs Asimetris pada TLS)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q12) · Sesuai Kisi-Kisi UAS KOM1313 · Kriptografi simetris &amp; asimetris</p>
+      <p id="q7-prompt">Mengapa <em>Symmetric Encryption</em> (seperti AES) lebih sering digunakan untuk mengenkripsi data dalam jumlah besar (<em>bulk data encryption</em>) dibandingkan <em>Asymmetric Encryption</em> (seperti RSA) dalam protokol komunikasi seperti SSL/TLS?</p>
+      <fieldset class="choices" aria-labelledby="q7-prompt">
+        <label><input type="radio" name="q7" value="A"><span>a. Enkripsi simetris lebih aman secara matematis daripada asimetris.</span></label>
+        <label><input type="radio" name="q7" value="B"><span>b. Enkripsi simetris membutuhkan daya komputasi yang jauh lebih rendah (lebih cepat).</span></label>
+        <label><input type="radio" name="q7" value="C"><span>c. Enkripsi simetris tidak memerlukan distribusi kunci.</span></label>
+        <label><input type="radio" name="q7" value="D"><span>d. Enkripsi asimetris tidak mendukung integritas data.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q7-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q7-sol" hidden>
+        <p><strong>Kunci: B</strong></p>
+        <p>Kriptografi simetris memakai transformasi bit yang sangat ringan untuk data besar, sedangkan kriptografi asimetris berbasis operasi matematis eksponensiasi modular yang jauh lebih berat—sehingga TLS memakai asimetris hanya di awal untuk menegosiasikan kunci sesi simetris.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 8 (KUIS Q13): TRIPWIRE / HASH INTEGRITY -->
+    <article id="soal-8" data-type="single" data-storage-key="so-k13-v2-q8" data-correct="C">
+      <h2>Soal 8 — Pilihan Ganda Tunggal (Deteksi Pelanggaran Integritas via Hash)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q13) · Sesuai Kisi-Kisi UAS KOM1313 · Kategori pelanggaran keamanan &amp; fungsi hash</p>
+      <p id="q8-prompt">Dalam sistem operasi, mekanisme <em>Tripwire</em> bekerja dengan menghitung <em>hash</em> dari file-file sistem penting secara berkala. Jika nilai <em>hash</em> berubah, alarm berbunyi. Serangan jenis apa yang paling efektif dideteksi dengan cara ini?</p>
+      <fieldset class="choices" aria-labelledby="q8-prompt">
+        <label><input type="radio" name="q8" value="A"><span>a. <em>Phishing email</em></span></label>
+        <label><input type="radio" name="q8" value="B"><span>b. <em>Denial of Service</em> (DoS)</span></label>
+        <label><input type="radio" name="q8" value="C"><span>c. Modifikasi file sistem (<em>Breach of Integrity</em>), misal pemasangan <em>Rootkit</em> atau <em>Trojan</em>.</span></label>
+        <label><input type="radio" name="q8" value="D"><span>d. <em>Sniffing</em> jaringan pasif</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q8-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q8-sol" hidden>
+        <p><strong>Kunci: C</strong></p>
+        <p><em>Hash</em> kriptografis sensitif terhadap perubahan sekecil 1 bit pun pada berkas, sehingga sangat efektif mendeteksi modifikasi biner sistem tak sah (*Breach of Integrity*).</p>
+      </div>
+    </article>
+
+    <!-- SOAL 9 (KUIS Q14): KUNCI PADA DIGITAL SIGNATURE -->
+    <article id="soal-9" data-type="single" data-storage-key="so-k13-v2-q9" data-correct="D">
+      <h2>Soal 9 — Pilihan Ganda Tunggal (Menentukan Kunci Tanda Tangan Digital)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q14) · Sesuai Kisi-Kisi UAS KOM1313 · Menentukan kunci yang dipakai pada tanda tangan digital</p>
+      <p id="q9-prompt">Alice ingin mengirim dokumen rahasia kepada Bob menggunakan kriptografi asimetris (RSA). Agar Bob yakin bahwa dokumen tersebut benar-benar berasal dari Alice dan belum dimodifikasi (<em>non-repudiation &amp; integrity</em>), kunci apa yang harus digunakan Alice untuk membubuhkan <em>digital signature</em>?</p>
+      <fieldset class="choices" aria-labelledby="q9-prompt">
+        <label><input type="radio" name="q9" value="A"><span>a. Kunci Publik Bob</span></label>
+        <label><input type="radio" name="q9" value="B"><span>b. Kunci Privat Bob</span></label>
+        <label><input type="radio" name="q9" value="C"><span>c. Kunci Publik Alice</span></label>
+        <label><input type="radio" name="q9" value="D"><span>d. Kunci Privat Alice</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q9-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q9-sol" hidden>
+        <p><strong>Kunci: D (Kunci Privat Alice)</strong></p>
+        <p>Berlawanan dengan enkripsi kerahasiaan (yang memakai kunci publik penerima), <em>digital signature</em> menggunakan <strong>kunci privat pengirim</strong> (Alice) agar hanya Alice yang bisa menandatanganinya dan Bob dapat memverifikasi memakai kunci publik Alice.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 10 (KUIS Q15): COLLISION RESISTANT HASH -->
+    <article id="soal-10" data-type="single" data-storage-key="so-k13-v2-q10" data-correct="A">
+      <h2>Soal 10 — Pilihan Ganda Tunggal (Sifat Collision Resistant Fungsi Hash)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q15) · Sesuai Kisi-Kisi UAS KOM1313 · Fungsi hash kriptografis</p>
+      <p id="q10-prompt">Jika <code>H(m)</code> adalah fungsi <em>hash</em> kriptografis, sifat <em>collision resistant</em> sangat penting. Apa yang terjadi jika sifat ini dilanggar?</p>
+      <fieldset class="choices" aria-labelledby="q10-prompt">
+        <label><input type="radio" name="q10" value="A"><span>a. Penyerang dapat menemukan pesan <code>m'</code> yang berbeda dengan <code>m</code>, namun memiliki <em>hash</em> yang sama, sehingga pemalsuan dokumen tidak terdeteksi.</span></label>
+        <label><input type="radio" name="q10" value="B"><span>b. Ukuran <em>hash</em> menjadi lebih besar daripada pesan aslinya.</span></label>
+        <label><input type="radio" name="q10" value="C"><span>c. Proses <em>hashing</em> menjadi sangat lambat sehingga membebani CPU.</span></label>
+        <label><input type="radio" name="q10" value="D"><span>d. Penyerang dapat mendekripsi <em>hash</em> kembali menjadi pesan asli dengan mudah.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q10-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q10-sol" hidden>
+        <p><strong>Kunci: A</strong></p>
+        <p><em>Collision resistance</em> menjamin secara komputasi mustahil mencari <code>m' &ne; m</code> sedemikian rupa sehingga \(H(m') = H(m)\). Bila sifat ini patah, dokumen palsu bisa meniru nilai integritas dokumen sah.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 11 (KUIS Q16): SOCIAL ENGINEERING & PHISHING LAYER -->
+    <article id="soal-11" data-type="single" data-storage-key="so-k13-v2-q11" data-correct="A">
+      <h2>Soal 11 — Pilihan Ganda Tunggal (Lapisan Keamanan pada Serangan Phishing)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q16) · Sesuai Kisi-Kisi UAS KOM1313 · Model keamanan &amp; social engineering / phishing</p>
+      <p id="q11-prompt">Sebagian besar serangan modern tidak lagi menargetkan kelemahan algoritma kriptografi (seperti AES atau RSA) secara matematis, melainkan menyerang implementasi atau manusianya. Serangan <em>Social Engineering</em> atau <em>Phishing</em> yang menipu pengguna untuk memberikan <em>password</em> adalah contoh kegagalan keamanan pada lapisan (level) apa?</p>
+      <fieldset class="choices" aria-labelledby="q11-prompt">
+        <label><input type="radio" name="q11" value="A"><span>a. Lapisan Manusia/Pengguna (<em>User education</em>)</span></label>
+        <label><input type="radio" name="q11" value="B"><span>b. Lapisan Sistem Operasi (<em>Operating System</em>)</span></label>
+        <label><input type="radio" name="q11" value="C"><span>c. Lapisan Fisik (<em>Physical</em>)</span></label>
+        <label><input type="radio" name="q11" value="D"><span>d. Lapisan Jaringan (<em>Network</em>)</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q11-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q11-sol" hidden>
+        <p><strong>Kunci: A</strong></p>
+        <p>Selain empat lapis teknis (<em>physical, network, OS, application</em>), manusia merupakan risiko kunci terhadap serangan <em>phishing</em> dan <em>social engineering</em> sehingga memerlukan edukasi pengguna serta pelindung tambahan seperti 2FA.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 12 (KUIS Q17): RANSOMWARE -->
+    <article id="soal-12" data-type="single" data-storage-key="so-k13-v2-q12" data-correct="C">
+      <h2>Soal 12 — Pilihan Ganda Tunggal (Mekanisme Teknis Ransomware)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q17) · Sesuai Kisi-Kisi UAS KOM1313 · Ancaman program (Ransomware)</p>
+      <p id="q12-prompt"><em>Ransomware</em> merupakan evolusi dari <em>malware</em> yang sangat merugikan. Secara teknis, prinsip keamanan apa yang disalahgunakan oleh pembuat <em>ransomware</em> untuk mengunci data korban?</p>
+      <fieldset class="choices" aria-labelledby="q12-prompt">
+        <label><input type="radio" name="q12" value="A"><span>a. Prinsip ketersediaan (<em>Availability</em>) melalui teknik DDoS.</span></label>
+        <label><input type="radio" name="q12" value="B"><span>b. Prinsip integritas dengan memodifikasi <em>header file</em>.</span></label>
+        <label><input type="radio" name="q12" value="C"><span>c. Prinsip kerahasiaan (<em>Confidentiality</em>) melalui penggunaan enkripsi yang kuat secara sepihak.</span></label>
+        <label><input type="radio" name="q12" value="D"><span>d. Prinsip autentikasi biometrik.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q12-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q12-sol" hidden>
+        <p><strong>Kunci: C</strong></p>
+        <p><em>Ransomware</em> menyalahgunakan algoritma <strong>enkripsi</strong> (mekanisme pengaman kerahasiaan/<em>confidentiality</em>) secara sepihak dengan kunci milik penyerang, sehingga korban kehilangan akses datanya (*breach of availability*).</p>
+      </div>
+    </article>
+
+    <!-- SOAL 13 (KUIS Q18): ANALISIS POTONGAN KODE C (STRCPY) -->
+    <article id="soal-13" data-type="single" data-storage-key="so-k13-v2-q13" data-correct="D">
+      <h2>Soal 13 — Pilihan Ganda Tunggal (Analisis Potongan Kode C Code-Injection)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q18) · Sesuai Kisi-Kisi UAS KOM1313 · Menganalisis potongan kode (buffer overflow / code injection)</p>
+      <p>Perhatikan potongan kode C berikut:</p>
+      <pre>int main(int argc, char *argv[]) {
+    char buffer[256];
+    strcpy(buffer, argv[1]);
+    return 0;
+}</pre>
+      <p id="q13-prompt">Mengapa kode di atas dianggap rentan terhadap serangan <em>code-injection</em>?</p>
+      <fieldset class="choices" aria-labelledby="q13-prompt">
+        <label><input type="radio" name="q13" value="A"><span>a. Karena menggunakan <em>pointer</em> yang tidak diinisialisasi.</span></label>
+        <label><input type="radio" name="q13" value="B"><span>b. Karena fungsi <code>strcpy</code> secara otomatis mengeksekusi kode biner.</span></label>
+        <label><input type="radio" name="q13" value="C"><span>c. Karena variabel <em>buffer</em> dialokasikan di <em>heap</em>, bukan di <em>stack</em>.</span></label>
+        <label><input type="radio" name="q13" value="D"><span>d. Karena tidak ada pengecekan batas (<em>bounds checking</em>) sebelum menyalin <em>input</em> ke <em>buffer</em>.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q13-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q13-sol" hidden>
+        <p><strong>Kunci: D</strong></p>
+        <p><code>strcpy()</code> menyalin hingga byte null tanpa memverifikasi ukuran maksimal <code>256</code> byte, memicu <em>buffer overflow</em> di <em>stack</em> yang dapat menimpa variabel maupun <em>return address</em> untuk mengeksekusi <em>shellcode</em>.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 14 (KUIS Q19): SESSION HIJACKING -->
+    <article id="soal-14" data-type="single" data-storage-key="so-k13-v2-q14" data-correct="B">
+      <h2>Soal 14 — Pilihan Ganda Tunggal (Mekanisme Serangan Session Hijacking)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q19) · Sesuai Kisi-Kisi UAS KOM1313 · Metode pelanggaran keamanan (Session Hijacking)</p>
+      <p id="q14-prompt">Serangan <em>Session Hijacking</em> sering terjadi setelah proses autentikasi selesai. Mengapa serangan ini bisa sukses meskipun pengguna sudah login dengan aman menggunakan <em>password</em> yang kuat?</p>
+      <fieldset class="choices" aria-labelledby="q14-prompt">
+        <label><input type="radio" name="q14" value="A"><span>a. Karena enkripsi SSL/TLS otomatis dimatikan setelah login.</span></label>
+        <label><input type="radio" name="q14" value="B"><span>b. Karena penyerang mencuri <em>Session ID</em> yang valid (misalnya via <em>cookies</em>) dan menggunakannya untuk menyamar sebagai pengguna.</span></label>
+        <label><input type="radio" name="q14" value="C"><span>c. Karena server mereset koneksi secara otomatis.</span></label>
+        <label><input type="radio" name="q14" value="D"><span>d. Karena penyerang melakukan <em>brute force password</em> ulang.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q14-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q14-sol" hidden>
+        <p><strong>Kunci: B</strong></p>
+        <p><em>Session hijacking</em> membajak sesi aktif yang sudah lolos tahap autentikasi (biasanya lewat pencurian token sesi atau <em>cookie</em>) sehingga penyerang langsung memperoleh akses sah tanpa perlu mengetahui <em>password</em>.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 15 (KUIS Q20): DIGITAL CERTIFICATE & CA -->
+    <article id="soal-15" data-type="single" data-storage-key="so-k13-v2-q15" data-correct="D">
+      <h2>Soal 15 — Pilihan Ganda Tunggal (Fungsi Sertifikat Digital pada HTTPS)</h2>
+      <p class="source">Kuis K13 - Keamanan &amp; Proteksi (Q20) · Sesuai Kisi-Kisi UAS KOM1313 · Sertifikat digital &amp; Certificate Authority</p>
+      <p id="q15-prompt">Dalam protokol HTTPS, sertifikat digital (<em>Digital Certificate</em>) dikirimkan oleh server ke klien. Apa fungsi utama dari sertifikat ini dalam menjamin keamanan?</p>
+      <fieldset class="choices" aria-labelledby="q15-prompt">
+        <label><input type="radio" name="q15" value="A"><span>a. Menyembunyikan alamat IP server dari penyerang.</span></label>
+        <label><input type="radio" name="q15" value="B"><span>b. Menjamin kerahasiaan data tanpa perlu enkripsi.</span></label>
+        <label><input type="radio" name="q15" value="C"><span>c. Mengompresi data website agar lebih cepat dimuat.</span></label>
+        <label><input type="radio" name="q15" value="D"><span>d. Membuktikan identitas pemilik <em>Public Key</em> (bahwa server adalah benar-benar milik entitas yang diklaim) melalui tanda tangan otoritas tepercaya (CA).</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q15-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q15-sol" hidden>
+        <p><strong>Kunci: D</strong></p>
+        <p>Sertifikat digital ditandatangani secara digital oleh <em>Certificate Authority</em> (CA) tepercaya guna memverifikasi bahwa sebuah <em>Public Key</em> benar milik entitas tersebut—mencegah serangan MITM.</p>
+      </div>
+    </article>
+
+    <!-- SOAL 16 (PELENGKAP KISI-KISI): ISIAN ANGKA ENKRIPSI RSA -->
+    <article id="soal-16" data-type="numeric" data-storage-key="so-k13-v2-q16" data-correct="62">
+      <h2>Soal 16 — Isian Angka (Perhitungan Enkripsi Asimetris RSA)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K13 · Menentukan kunci &amp; menghitung enkripsi asimetris</p>
+      <p>Bob memiliki pasangan kunci RSA dengan <code>p = 7</code> dan <code>q = 13</code> (<code>N = 91</code>), kunci publik <code>k_e = (5, 91)</code>, dan kunci privat <code>k_d = (29, 91)</code>. Alice ingin mengirimkan pesan rahasia <code>m = 69</code> kepada Bob memakai rumus <code>c = m^k mod N</code>.</p>
+      <p><label for="q16-input">Dengan memilih kunci yang tepat dari pasangan kunci Bob, berapakah nilai <strong>ciphertext <code>c</code></strong> yang dikirimkan Alice? (Isi bilangan bulat tanpa satuan)</label></p>
+      <input id="q16-input" type="number" inputmode="numeric" placeholder="Contoh: 62">
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q16-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q16-sol" hidden>
+        <p><strong>Kunci: <code>62</code></strong></p>
+        <p>Alice mengenkripsi memakai <strong>kunci publik penerima (Bob)</strong> \(k_e = 5\): \(69^5 \bmod 91 = 62\). Bob kelak mendekripsinya memakai kunci privatnya (\(62^29 \bmod 91 = 69\)).</p>
+      </div>
+    </article>
+
+    <!-- SOAL 17 (PELENGKAP KISI-KISI): ANALISIS LOG PORT SCANNING -->
+    <article id="soal-17" data-type="single" data-storage-key="so-k13-v2-q17" data-correct="D">
+      <h2>Soal 17 — Pilihan Ganda Tunggal (Analisis Log Aktivitas Jaringan)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K13 · Menganalisis log serangan (Port Scanning)</p>
+      <p>Administrator jaringan menemukan cuplikan log <em>firewall</em> berikut dalam rentang waktu kurang dari 50 milidetik:</p>
+      <pre>14:02:01.104 IN=eth0 SRC=198.51.100.44 DPT=21   PROTO=TCP SYN
+14:02:01.112 IN=eth0 SRC=198.51.100.44 DPT=22   PROTO=TCP SYN
+14:02:01.119 IN=eth0 SRC=198.51.100.44 DPT=23   PROTO=TCP SYN
+14:02:01.125 IN=eth0 SRC=198.51.100.44 DPT=80   PROTO=TCP SYN
+14:02:01.131 IN=eth0 SRC=198.51.100.44 DPT=443  PROTO=TCP SYN
+14:02:01.138 IN=eth0 SRC=198.51.100.44 DPT=3389 PROTO=TCP SYN</pre>
+      <p id="q17-prompt">Berdasarkan cuplikan log tersebut, aktivitas apa yang sedang berlangsung?</p>
+      <fieldset class="choices" aria-labelledby="q17-prompt">
+        <label><input type="radio" name="q17" value="A"><span>A. <strong>Ransomware</strong> yang sedang mengenkripsi blok sistem berkas lokal korban.</span></label>
+        <label><input type="radio" name="q17" value="B"><span>B. <strong>Session hijacking</strong> yang mencuri cookie sesi pengguna terautentikasi.</span></label>
+        <label><input type="radio" name="q17" value="C"><span>C. <strong>Social engineering</strong> melalui surel lampiran makro.</span></label>
+        <label><input type="radio" name="q17" value="D"><span>D. <strong>Port scanning</strong> untuk memetakan layanan dan port terbuka (FTP, SSH, Telnet, HTTP/S, RDP) sebagai fase pengintaian sebelum eksploitasi.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q17-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q17-sol" hidden>
+        <p><strong>Kunci: D</strong></p>
+        <p>Satu IP sumber mengirim paket <code>SYN</code> cepat ke banyak <em>destination port</em> berbeda secara beruntun—ciri khas <strong>port scanning</strong> (mis. lewat <code>nmap</code> atau <code>nessus</code>).</p>
+      </div>
+    </article>
+
+    <!-- SOAL 18 (PELENGKAP KISI-KISI): MENJODOHKAN PERTAHANAN & 2FA -->
+    <article id="soal-18" data-type="matching" data-storage-key="so-k13-v2-q18">
+      <h2>Soal 18 — Menjodohkan (Skenario Ancaman &amp; Pertahanan Tepat Termasuk 2FA)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K13 · Memilih pertahanan yang tepat &amp; autentikasi dua faktor</p>
+      <p>Jodohkan kasus ancaman berikut dengan pertahanan yang paling tepat dari daftar <code>A</code>–<code>D</code>:</p>
+      <ul>
+        <li><strong>A.</strong> Menambahkan string acak unik (<strong>salt</strong>) sebelum proses <em>hashing</em> kata sandi untuk menggagalkan <em>rainbow table</em>.</li>
+        <li><strong>B.</strong> Menerapkan <strong>autentikasi dua faktor (2FA)</strong> (gabungan faktor pengetahuan dan kepemilikan/biometrik) agar kebocoran sandi tidak langsung membuka akses.</li>
+        <li><strong>C.</strong> Memakai <strong>anomaly-based IDS</strong> yang mendeteksi penyimpangan perilaku normal guna menangkap ancaman baru (<em>zero-day</em>).</li>
+        <li><strong>D.</strong> Menyimpan <strong>backup luring / immutable</strong> terisolasi dan pembaruan <em>patch</em> rutin untuk memulihkan data tanpa membayar tebusan.</li>
+      </ul>
+      <div class="match-grid">
+        <div class="match-row" data-correct="A">
+          <span><strong>1. Dua akun ber-password sama memiliki hash identik</strong></span>
+          <select aria-label="Pertahanan untuk hash password identik">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="B">
+          <span><strong>2. Kredensial password dicuri lewat Phishing</strong></span>
+          <select aria-label="Pertahanan untuk pencurian password via phishing">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="C">
+          <span><strong>3. Eksploitasi Zero-Day tanpa pola signature dikenal</strong></span>
+          <select aria-label="Pertahanan untuk serangan Zero-Day">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="D">
+          <span><strong>4. Data terkunci enkripsi sepihak oleh Ransomware</strong></span>
+          <select aria-label="Pertahanan untuk Ransomware">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q18-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q18-sol" hidden>
+        <p><strong>Kunci:</strong> 1 &rarr; <strong>A</strong> (Salt); 2 &rarr; <strong>B</strong> (2FA); 3 &rarr; <strong>C</strong> (Anomaly-based IDS); 4 &rarr; <strong>D</strong> (Backup offline/immutable).</p>
+      </div>
+    </article>
+
+    <!-- SOAL 19 (PELENGKAP KISI-KISI): MULTI-JAWABAN DENGAN PENALTI -->
+    <article id="soal-19" data-type="multi" data-storage-key="so-k13-v2-q19" data-correct="A C E">
+      <h2>Soal 19 — Pilihan Ganda Multi-Jawaban (Model 4 Lapis, 2FA, &amp; Pelanggaran Keamanan)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K13 · Kategori pelanggaran, model empat lapis, &amp; autentikasi dua faktor</p>
+      <div class="notice">
+        <strong>Aturan Multi-Jawaban Kisi-Kisi:</strong> Centang semua pernyataan yang benar (opsi salah mengurangi nilai).
+      </div>
+      <p id="q19-prompt">Manakah pernyataan yang <strong>BENAR</strong> mengenai keamanan sistem operasi?</p>
+      <fieldset class="choices" aria-labelledby="q19-prompt">
+        <label><input type="checkbox" name="q19" value="A"><span>A. <em>Breach of integrity</em> berarti pengubahan data secara tidak sah, sedangkan <em>breach of confidentiality</em> berarti pembacaan data secara tidak sah.</span></label>
+        <label><input type="checkbox" name="q19" value="B"><span>B. Meminta kombinasi <em>password</em> dan <em>PIN</em> angka sudah termasuk autentikasi dua faktor (2FA) sejati karena memakai dua rahasia berbeda.</span></label>
+        <label><input type="checkbox" name="q19" value="C"><span>C. Pada model keamanan empat lapis (<em>physical, network, operating system, application</em>), keamanan sistem keseluruhan hanya sekuat mata rantai terlemahnya.</span></label>
+        <label><input type="checkbox" name="q19" value="D"><span>D. Jika Alice ingin mengirim dokumen yang ditandatangani sekaligus dirahasiakan bagi Bob, Alice menandatangani dengan Kunci Publik Bob lalu mengenkripsi dengan Kunci Privat Alice.</span></label>
+        <label><input type="checkbox" name="q19" value="E"><span>E. <em>Theft of service</em> terjadi ketika sumber daya sistem dipakai oleh pihak tak berwenang, sedangkan <em>Denial of Service</em> mencegah pengguna sah memanfaatkan layanan.</span></label>
+      </fieldset>
+      <div class="actions">
+        <button class="check-multi" type="button">Periksa Multi-Jawaban</button>
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q19-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q19-sol" hidden>
+        <p><strong>Kunci: A, C, dan E</strong></p>
+        <ul>
+          <li><strong>A &amp; E benar:</strong> Definisi resmi kategori pelanggaran keamanan (Slide P05).</li>
+          <li><strong>C benar:</strong> Prinsip <em>weakest link</em> pada model empat lapis (Slide P07 &amp; P09).</li>
+          <li><strong>B salah:</strong> <em>Password</em> dan PIN sama-sama kategori <em>something you know</em>; 2FA wajib menggabungkan minimal dua kategori berbeda.</li>
+          <li><strong>D salah:</strong> Urutan kunci terbalik—seharusnya tanda tangan memakai <strong>Kunci Privat Alice</strong> lalu enkripsi memakai <strong>Kunci Publik Bob</strong>.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 20 (PELENGKAP KISI-KISI): MENGURUTKAN ALUR TANDA TANGAN DIGITAL -->
+    <article id="soal-20" data-type="ordering" data-storage-key="so-k13-v2-q20">
+      <h2>Soal 20 — Mengurutkan Langkah (Pembuatan &amp; Verifikasi Tanda Tangan Digital)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K13 · Mekanisme fungsi hash dan kunci tanda tangan digital</p>
+      <p>Urutkan secara kronologis 5 langkah kerja tanda tangan digital dari sisi pengirim hingga verifikasi di sisi penerima dengan memilih kode langkah dari daftar <code>A</code>–<code>E</code>:</p>
+      <ul>
+        <li><strong>A.</strong> Penerima menghitung ulang nilai <em>hash</em> <code>H(m)</code> dari pesan <code>m</code> yang diterimanya.</li>
+        <li><strong>B.</strong> Penerima memproses tanda tangan <code>a</code> menggunakan <strong>kunci publik pengirim (<code>k_v</code>)</strong> dan memastikan hasilnya sama dengan <code>H(m)</code>.</li>
+        <li><strong>C.</strong> Pengirim menghitung ringkasan pesan (<em>message digest</em>) <code>H(m)</code> memakai fungsi <em>hash</em> tahan kolisi.</li>
+        <li><strong>D.</strong> Pesan <code>m</code> beserta tanda tangan digital <code>a</code> dikirim melalui jaringan menuju penerima.</li>
+        <li><strong>E.</strong> Pengirim memproses nilai <code>H(m)</code> menggunakan <strong>kunci privat pengirim (<code>k_s</code>)</strong> untuk menghasilkan tanda tangan digital <code>a</code>.</li>
+      </ul>
+      <div class="match-grid">
+        <div class="match-row" data-correct="C">
+          <span><strong>Langkah ke-1</strong></span>
+          <select aria-label="Pilihan Langkah ke-1">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="E">
+          <span><strong>Langkah ke-2</strong></span>
+          <select aria-label="Pilihan Langkah ke-2">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="D">
+          <span><strong>Langkah ke-3</strong></span>
+          <select aria-label="Pilihan Langkah ke-3">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="A">
+          <span><strong>Langkah ke-4</strong></span>
+          <select aria-label="Pilihan Langkah ke-4">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="B">
+          <span><strong>Langkah ke-5</strong></span>
+          <select aria-label="Pilihan Langkah ke-5">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q20-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q20-sol" hidden>
+        <p><strong>Kunci Urutan: C &rarr; E &rarr; D &rarr; A &rarr; B</strong></p>
+        <p>Pengirim meringkas pesan dengan fungsi <em>hash</em> lalu menandatanganinya memakai <strong>kunci privat pengirim</strong>; penerima menghitung <em>hash</em> yang sama dan memverifikasinya memakai <strong>kunci publik pengirim</strong>.</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById("theme");
+    const themeKey = "so-k13-security-theme";
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const progressEl = document.getElementById("global-progress");
+    const resetAllBtn = document.getElementById("reset-all");
+
+    function read(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function save(key, value) {
+      try {
+        if (value) localStorage.setItem(key, value);
+        else localStorage.removeItem(key);
+      } catch {}
+    }
+    function applyTheme(choice) {
+      if (choice === "light" || choice === "dark") {
+        root.dataset.theme = choice;
+      } else {
+        delete root.dataset.theme;
+      }
+      const isDark = choice === "dark" || (!choice && systemTheme.matches);
+      themeButton.textContent = isDark ? "Tema terang" : "Tema gelap";
+    }
+    applyTheme(read(themeKey));
+    themeButton.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" || (!root.dataset.theme && systemTheme.matches) ? "light" : "dark";
+      save(themeKey, next);
+      applyTheme(next);
+    });
+    systemTheme.addEventListener("change", () => { if (!read(themeKey)) applyTheme(null); });
+
+    const articles = [...document.querySelectorAll("article[data-type]")];
+    const updaters = [];
+
+    function refreshGlobalProgress() {
+      const answered = articles.filter((q) => Boolean(q.dataset.result)).length;
+      progressEl.textContent = `Progress: ${answered}/${articles.length} soal dijawab`;
+    }
+
+    for (const q of articles) {
+      const type = q.dataset.type;
+      const key = q.dataset.storageKey;
+      const status = q.querySelector('[role="status"]');
+      const resetBtn = q.querySelector(".reset");
+      const solBtn = q.querySelector(".primary");
+      const solEl = document.getElementById(solBtn.getAttribute("aria-controls"));
+
+      const setSolution = (open) => {
+        solBtn.setAttribute("aria-expanded", String(open));
+        solEl.hidden = !open;
+        solBtn.textContent = open ? "Sembunyikan Kunci & Pembahasan" : "Tampilkan Kunci & Pembahasan";
+      };
+      solBtn.addEventListener("click", () => setSolution(solEl.hidden));
+
+      const updateNeutralStatus = () => {
+        status.textContent = "Belum Dijawab";
+      };
+
+      if (type === "numeric") {
+        const input = q.querySelector("input");
+        const saved = read(key);
+        if (saved !== null) input.value = saved;
+        const evalNumeric = () => {
+          const val = input.value.trim();
+          save(key, val);
+          if (!val) {
+            delete q.dataset.result;
+            updateNeutralStatus();
+          } else if (Number(val) === Number(q.dataset.correct)) {
+            q.dataset.result = "correct";
+            status.textContent = "Benar.";
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = "Kurang tepat.";
+          }
+          refreshGlobalProgress();
+        };
+        input.addEventListener("input", evalNumeric);
+        evalNumeric();
+        updaters.push(() => {
+          input.value = "";
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "single") {
+        const radios = [...q.querySelectorAll('input[type="radio"]')];
+        const saved = read(key);
+        for (const r of radios) r.checked = r.value === saved;
+        const evalSingle = () => {
+          const checked = radios.find((r) => r.checked)?.value || "";
+          save(key, checked);
+          if (!checked) {
+            delete q.dataset.result;
+            updateNeutralStatus();
+          } else if (checked === q.dataset.correct) {
+            q.dataset.result = "correct";
+            status.textContent = "Benar.";
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = "Kurang tepat.";
+          }
+          refreshGlobalProgress();
+        };
+        for (const r of radios) r.addEventListener("change", evalSingle);
+        evalSingle();
+        updaters.push(() => {
+          for (const r of radios) r.checked = false;
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "multi") {
+        const boxes = [...q.querySelectorAll('input[type="checkbox"]')];
+        const checkBtn = q.querySelector(".check-multi");
+        const correctSet = new Set((q.dataset.correct || "").split(" ").filter(Boolean));
+        const saved = (read(key) || "").split(" ").filter(Boolean);
+        for (const b of boxes) b.checked = saved.includes(b.value);
+
+        const saveBoxes = () => {
+          const chosen = boxes.filter((b) => b.checked).map((b) => b.value);
+          save(key, chosen.join(" "));
+          delete q.dataset.result;
+          updateNeutralStatus();
+          refreshGlobalProgress();
+        };
+        const evalMulti = () => {
+          const chosen = boxes.filter((b) => b.checked).map((b) => b.value);
+          if (chosen.length === 0) {
+            delete q.dataset.result;
+            status.textContent = "Pilih minimal satu opsi terlebih dahulu.";
+            refreshGlobalProgress();
+            return;
+          }
+          let hits = 0;
+          let penalties = 0;
+          for (const val of chosen) {
+            if (correctSet.has(val)) hits++;
+            else penalties++;
+          }
+          const rawScore = Math.max(0, hits - penalties);
+          if (hits === correctSet.size && penalties === 0) {
+            q.dataset.result = "correct";
+            status.textContent = `Benar sempurna (${rawScore}/${correctSet.size} poin).`;
+          } else if (rawScore > 0) {
+            q.dataset.result = "partial";
+            status.textContent = `Parsial: ${hits} benar, ${penalties} salah (penalti) -> skor ${rawScore}/${correctSet.size}.`;
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = `Skor 0/${correctSet.size} (${hits} benar, ${penalties} salah terkena penalti).`;
+          }
+          refreshGlobalProgress();
+        };
+        for (const b of boxes) b.addEventListener("change", saveBoxes);
+        checkBtn.addEventListener("click", evalMulti);
+        if (saved.length > 0) status.textContent = "Draf Tersimpan (klik Periksa Multi-Jawaban)";
+        updaters.push(() => {
+          for (const b of boxes) b.checked = false;
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "matching" || type === "ordering") {
+        const rows = [...q.querySelectorAll(".match-row")];
+        const selects = rows.map((r) => r.querySelector("select"));
+        let saved = [];
+        try {
+          saved = read(key) ? JSON.parse(read(key)) : [];
+        } catch { saved = []; }
+        selects.forEach((s, i) => { if (saved[i]) s.value = saved[i]; });
+
+        const evalGrid = () => {
+          const vals = selects.map((s) => s.value);
+          save(key, vals.some(Boolean) ? JSON.stringify(vals) : "");
+          if (vals.some((v) => !v)) {
+            delete q.dataset.result;
+            updateNeutralStatus();
+          } else {
+            const hasDup = new Set(vals).size !== vals.length;
+            const correctCount = rows.filter((r, i) => r.dataset.correct === vals[i]).length;
+            if (correctCount === rows.length && !hasDup) {
+              q.dataset.result = "correct";
+              status.textContent = `Benar semua (${correctCount}/${rows.length}).`;
+            } else if (correctCount > 0) {
+              q.dataset.result = "partial";
+              status.textContent = `Parsial: ${correctCount}/${rows.length} tepat${hasDup ? " (ada pilihan huruf ganda)" : ""}.`;
+            } else {
+              q.dataset.result = "incorrect";
+              status.textContent = `Belum tepat (0/${rows.length})${hasDup ? " (ada pilihan huruf ganda)" : ""}.`;
+            }
+          }
+          refreshGlobalProgress();
+        };
+        for (const s of selects) s.addEventListener("change", evalGrid);
+        evalGrid();
+        updaters.push(() => {
+          for (const s of selects) s.value = "";
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      }
+
+      resetBtn.addEventListener("click", () => {
+        const idx = articles.indexOf(q);
+        if (idx >= 0) updaters[idx]();
+        refreshGlobalProgress();
+      });
+    }
+
+    resetAllBtn.addEventListener("click", () => {
+      for (const u of updaters) u();
+      refreshGlobalProgress();
+    });
+    refreshGlobalProgress();
+  </script>
+
+  <script>
+    (function () {
+      let mathTimer = null;
+      function renderMath(target) {
+        if (typeof renderMathInElement !== "function") return;
+        renderMathInElement(target || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\[", right: "\]", display: true },
+            { left: "\(", right: "\)", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+          throwOnError: false
+        });
+      }
+      window.renderMath = renderMath;
+      function scheduleMath() {
+        clearTimeout(mathTimer);
+        mathTimer = setTimeout(() => renderMath(document.body), 25);
+      }
+      function startObserver() {
+        renderMath(document.body);
+        const obs = new MutationObserver((muts) => {
+          for (const m of muts) {
+            if (m.type === "attributes" && (m.attributeName === "hidden" || m.attributeName === "class")) {
+              scheduleMath();
+              return;
+            }
+            if (m.addedNodes && m.addedNodes.length) {
+              for (const n of m.addedNodes) {
+                if (n.nodeType === 1 && !n.classList.contains("katex") && !n.closest?.(".katex")) {
+                  scheduleMath();
+                  return;
+                }
+              }
+            }
+          }
+        });
+        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startObserver);
+      } else {
+        startObserver();
+      }
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>

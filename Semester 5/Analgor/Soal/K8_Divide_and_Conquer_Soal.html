@@ -1,0 +1,1963 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K8 Divide and Conquer | Bank Soal</title>
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+    /* Obsidian Atom Theme (synced with .obsidian/themes/Atom/theme.css) */
+    :root {
+      color-scheme: light dark;
+      --obsidian-bg: light-dark(#fafafa, #272b34);
+      --obsidian-text: light-dark(#383a42, #dcddde);
+      --obsidian-border: light-dark(#dbdbdc, #424958);
+      --surface: light-dark(#ffffff, #20242b);
+      --surface-alt: light-dark(#eaeaeb, #1a1e24);
+      --accent: light-dark(#1592ff, #61afef);
+      --accent-hover: light-dark(#097add, #70bdfc);
+      --on-accent: light-dark(#ffffff, #1a1e24);
+      --muted: light-dark(#696c77, #abb2bf);
+      --interactive-hover: light-dark(#dbdbdc, #353b47);
+      --success: light-dark(#2e7d32, #98c379);
+      --error: light-dark(#c9372c, #e06c75);
+      --warning: light-dark(#986800, #e5c07b);
+      --code-bg: light-dark(#eaeaeb, #1a1e24);
+      --shadow: light-dark(0 1px 3px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .28));
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: 1rem/1.65 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(100% - 2rem, 52rem); margin: 2.25rem auto 3.5rem; }
+    header {
+      border-bottom: 1px solid var(--obsidian-border);
+      padding-bottom: 1.35rem;
+    }
+    .header-row, .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    h1, h2, h3, h4 { line-height: 1.25; color: var(--obsidian-text); }
+    h1 { font-size: clamp(1.85rem, 6vw, 2.75rem); margin: .6rem 0 .45rem; letter-spacing: -.03em; font-weight: 700; }
+    h2 {
+      font-size: 1.32rem;
+      margin: 0 0 .85rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid var(--obsidian-border);
+    }
+    h3 { font-size: 1.06rem; margin: 1.4rem 0 .5rem; }
+    h4 { font-size: .96rem; margin: 1.15rem 0 .45rem; color: var(--accent); }
+    p { margin: .65rem 0; }
+    .course {
+      margin: 0;
+      display: inline-block;
+      padding: .18rem .6rem;
+      border-radius: .35rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      color: var(--warning);
+      font-size: .84rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+    }
+    .source, #status { color: var(--muted); font-size: .9rem; }
+    #status { margin: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    .quiz-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem .55rem;
+      margin-top: .85rem;
+    }
+    .quiz-nav a {
+      padding: .28rem .7rem;
+      border-radius: .45rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      font-size: .88rem;
+      font-weight: 500;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .quiz-nav a:hover {
+      background: var(--interactive-hover);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    article {
+      padding: clamp(1rem, 3vw, 1.5rem);
+      margin-top: 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .65rem;
+      box-shadow: var(--shadow);
+    }
+    .solution {
+      padding: clamp(1rem, 3vw, 1.35rem);
+      margin-top: 1.15rem;
+      background: color-mix(in srgb, var(--accent) 5%, var(--surface-alt));
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--obsidian-border));
+      border-radius: .5rem;
+    }
+    .solution > :first-child { margin-top: 0; }
+    .solution > :last-child { margin-bottom: 0; }
+    ol, ul { padding-inline-start: 1.45rem; margin: .6rem 0 0; }
+    li + li { margin-top: .38rem; }
+    code {
+      font-family: var(--font-mono);
+      font-size: .88em;
+      padding: .12rem .34rem;
+      border-radius: .3rem;
+      background: var(--code-bg);
+      border: 1px solid color-mix(in srgb, var(--obsidian-border) 55%, transparent);
+    }
+    pre {
+      overflow-x: auto;
+      padding: .9rem 1.05rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      font-family: var(--font-mono);
+      font-size: .88rem;
+      line-height: 1.5;
+    }
+    pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+    }
+    .formula, .math-block {
+      display: block;
+      overflow-x: auto;
+      overflow-y: hidden;
+      margin: .85rem 0;
+      padding: .75rem 1rem;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--obsidian-border));
+      border-radius: .45rem;
+    }
+    .katex { font-size: 1.04em; color: var(--obsidian-text); }
+    .katex-display {
+      margin: .55rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: .2rem 0;
+    }
+    .diagram-frame {
+      margin: .9rem 0;
+      padding: .75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      overflow-x: auto;
+    }
+    .diagram-frame svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin-inline: auto;
+    }
+    .answer { margin-top: 1.35rem; }
+    label { display: block; margin-bottom: .4rem; font-weight: 600; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 10.5rem;
+      padding: .8rem 1rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: inherit;
+      resize: vertical;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+    .actions { margin-top: .85rem; }
+    button {
+      background: var(--surface-alt);
+      color: var(--obsidian-text);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .45rem;
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 600;
+      padding: .45rem .85rem;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    button:hover { background: var(--interactive-hover); }
+    .primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+    .primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .table-wrap { overflow-x: auto; margin: .7rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { text-align: left; padding: .48rem .65rem; border-bottom: 1px solid var(--obsidian-border); }
+    th { color: var(--muted); font-weight: 600; background: color-mix(in srgb, var(--surface) 65%, transparent); }
+    .matrix { width: auto; margin-block: .65rem; }
+    .matrix th, .matrix td { min-width: 2.35rem; border: 1px solid var(--obsidian-border); text-align: center; }
+    .input-values { width: auto; margin-bottom: .85rem; }
+    .input-values td, .input-values th { text-align: center; border: 1px solid var(--obsidian-border); }
+    .question-group { margin-top: 2.25rem; }
+    .question-group > h2 { margin-bottom: .35rem; }
+    .question-group article { margin-top: 1rem; }
+    .question-group article > h3 { margin-top: 0; }
+    .choices { border: 0; margin: .85rem 0 0; min-inline-size: 0; padding: 0; }
+    .choices label {
+      display: flex;
+      gap: .65rem;
+      align-items: baseline;
+      font-weight: 400;
+      padding: .4rem .55rem;
+      margin: .2rem -.55rem;
+      border-radius: .4rem;
+      cursor: pointer;
+      transition: background .12s ease;
+    }
+    .choices label:hover { background: var(--interactive-hover); }
+    .choices input { accent-color: var(--accent); flex: none; cursor: pointer; }
+    .choices .unavailable { color: var(--muted); margin: .65rem 0; font-style: italic; }
+    [role="status"] { color: var(--muted); margin: 0; font-size: .92rem; }
+    article[data-result="correct"] { --feedback-color: var(--success); border-color: color-mix(in srgb, var(--success) 55%, var(--obsidian-border)); }
+    article[data-result="incorrect"] { --feedback-color: var(--error); border-color: color-mix(in srgb, var(--error) 55%, var(--obsidian-border)); }
+    article[data-result="partial"] { --feedback-color: var(--warning); border-color: color-mix(in srgb, var(--warning) 55%, var(--obsidian-border)); }
+    article[data-result] [role="status"],
+    article[data-result] .choices label:has(input:checked) {
+      color: var(--feedback-color);
+      font-weight: 650;
+    }
+    article[data-result] .choices input:checked { accent-color: var(--feedback-color); }
+    @media (max-width: 33rem) {
+      main { margin-top: 1rem; }
+      .actions button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="header-row">
+        <p class="course">Analisis Algoritme · K8</p>
+        <button id="theme" type="button">Ganti tema</button>
+      </div>
+      <h1>Divide and Conquer</h1>
+      <nav class="quiz-nav" aria-label="Jenis soal">
+        <a href="#pilihan-ganda">5 pilihan ganda UAS</a>
+        <a href="#esai">1 esai UAS</a>
+        <a href="#max-subarray">4 esai &amp; 5 PG Maximum Subarray Sum</a>
+        <a href="#latihan-tambahan">30 soal latihan tambahan</a>
+      </nav>
+      <p class="source">Pilih jawaban untuk langsung melihat koreksi pada soal pilihan ganda.</p>
+    </header>
+
+    <section class="question-group" aria-labelledby="pilihan-ganda">
+      <h2 id="pilihan-ganda">Pilihan Ganda</h2>
+      <article aria-labelledby="pg-1-title" data-storage-key="analgor-k8-uas2021-1" data-correct="1">
+        <h3 id="pg-1-title">Soal 1</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=12">UAS Analisis Algoritme 2021.pdf</a> · Halaman 12 · Nomor 1</p>
+        <table class="input-values" aria-label="Data awal"><tbody><tr><td>37</td><td>19</td><td>45</td><td>23</td><td>15</td><td>21</td><td>27</td></tr></tbody></table>
+        <p id="pg-1-prompt">Menggunakan algoritme quicksort dengan yang dijadikan pivot adalah selalu suku terkanan pada partisi data, maka hasil dari satu putaran lengkap hingga pivot pertama menemukan posisinya yang tepat, akan menjadikan posisi setiap data menjadi ...</p>
+        <fieldset class="choices" aria-labelledby="pg-1-prompt" aria-describedby="pg-1-status">
+          <label><input type="radio" name="pg-1" value="1"><span>19 23 15 21 27 37 45</span></label>
+          <label><input type="radio" name="pg-1" value="2"><span>19 23 15 21 27 45 37</span></label>
+          <label><input type="radio" name="pg-1" value="3"><span>23 19 15 21 27 45 37</span></label>
+          <label><input type="radio" name="pg-1" value="4"><span>19 23 21 15 27 37 45</span></label>
+          <label><input type="radio" name="pg-1" value="5"><span>19 21 15 23 27 37 45</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="pg-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="pg-1-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="pg-1-solution" hidden>
+          <p><strong>Pilihan pertama.</strong></p>
+          <p>Skema Lomuto menyimpan pivot <code>27</code> di ujung kanan selama pemindaian. Baca enam elemen lain dari kiri ke kanan. Setiap menemukan nilai di bawah pivot, majukan batas kiri satu posisi dan tukarkan nilai itu dengan elemen pada batas tersebut.</p>
+          <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Operasi</th><th scope="col">Isi larik</th></tr></thead>
+          <tbody>
+          <tr><td>Mulai, pivot di kanan</td><td><code>37 19 45 23 15 21 27</code></td></tr>
+          <tr><td>Temukan 19, tukar dengan 37</td><td><code>19 37 45 23 15 21 27</code></td></tr>
+          <tr><td>Lewati 45, lalu tukar 23 dengan 37</td><td><code>19 23 45 37 15 21 27</code></td></tr>
+          <tr><td>Tukar 15 dengan 45</td><td><code>19 23 15 37 45 21 27</code></td></tr>
+          <tr><td>Tukar 21 dengan 37</td><td><code>19 23 15 21 45 37 27</code></td></tr>
+          <tr><td>Tukar pivot dengan 45, tepat setelah batas kiri</td><td><code>19 23 15 21 <strong>27</strong> 37 45</code></td></tr>
+          </tbody></table></div>
+          <p>Pivot berakhir pada indeks 4 jika indeks dimulai dari nol. Empat elemen di kirinya lebih kecil dan dua elemen di kanannya lebih besar. Urutan yang diminta mengikuti urutan swap pada tabel. Skema partisi berbeda dapat menghasilkan urutan lain di kedua sisi pivot.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>Pilihan 2 memberi sisi kanan <code>45 37</code>. Swap akhir memindahkan <code>45</code> ke ujung kanan, sehingga urutannya <code>37 45</code>.</li>
+          <li>Pilihan 3 juga menaruh <code>23</code> sebelum <code>19</code>. Pemindaian memasukkan <code>19</code> ke posisi pertama lebih awal.</li>
+          <li>Pilihan 4 menaruh <code>21</code> sebelum <code>15</code>. Pemindaian memproses <code>15</code> terlebih dahulu.</li>
+          <li>Pilihan 5 menaruh <code>21</code> sebelum <code>23</code> dan <code>15</code>. Pada jejak ini, <code>21</code> adalah elemen terakhir yang ditambahkan ke bagian kiri.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="pg-2-title" data-storage-key="analgor-k8-uas2021-2" data-correct="1">
+        <h3 id="pg-2-title">Soal 2</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=12">UAS Analisis Algoritme 2021.pdf</a> · Halaman 12 · Nomor 2</p>
+        <p id="pg-2-prompt">Baik Quick sort (QS) dan Merge sort (MS) menggunakan pendekatan divide and conquer, pernyataan yang benar terkait perbandingan kedua algoritma tersebut adalah</p>
+        <fieldset class="choices" aria-labelledby="pg-2-prompt" aria-describedby="pg-2-status">
+          <label><input type="radio" name="pg-2" value="1"><span>QS bersifat inplace sedangkan MS tidak.</span></label>
+          <label><input type="radio" name="pg-2" value="2"><span>QS dijamin selalu membagi problem seimbang n/2 di kiri dan n/2 di kanan sedangkan MS tidak.</span></label>
+          <label><input type="radio" name="pg-2" value="3"><span>QS adalah algoritme pengurutan yang bersifat stable sedangkan MS tidak.</span></label>
+          <label><input type="radio" name="pg-2" value="4"><span>Kasus best case pada QS akan diperoleh ketika input data yang sedang diurutkan ternyata sudah terurut secara ascending.</span></label>
+          <label><input type="radio" name="pg-2" value="5"><span>Ketika sebuah pivot pada QS secara nilai merupakan nilai Kuartil atas (Q3), maka partisi data pada bagian kiri akan lebih sedikit.</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="pg-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="pg-2-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="pg-2-solution" hidden>
+          <p><strong>Pilihan pertama.</strong></p>
+          <p>Pada larik, Quick Sort standar melakukan partisi dengan menukar elemen di dalam larik asal. Penggabungan pada Merge Sort biasa menulis hasil ke penyangga berukuran sebanding dengan jumlah elemen. Itulah makna pilihan pertama. Tumpukan pemanggilan Quick Sort tetap memakai ruang, sekitar \(O(\log n)\) pada pembagian seimbang dan hingga \(O(n)\) pada implementasi rekursif biasa dengan pembagian ekstrem.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>Pilihan 2 membalik mekanisme pembagian. Merge Sort membagi berdasarkan indeks tengah, sedangkan posisi pivot Quick Sort bergantung pada nilai data.</li>
+          <li>Pilihan 3 membalik sifat stabilitas implementasi standar. Merge Sort stabil ketika elemen yang seri diambil dari bagian kiri terlebih dahulu. Swap Quick Sort dapat membalik urutan relatif elemen yang bernilai sama.</li>
+          <li>Pilihan 4 bergantung pada strategi pivot. Untuk larik menaik dengan pivot paling kanan, pivot selalu maksimum. Pembagian menghasilkan n−1 dan 0 elemen, sehingga kasusnya kuadratik.</li>
+          <li>Pilihan 5 membalik hubungan dengan kuartil. Untuk data berbeda dengan pivot dekat Q3, sekitar tiga perempat nilai ada di bawah pivot dan seperempat di atasnya.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="pg-3-title" data-storage-key="analgor-k8-uas2021-3" data-correct="1">
+        <h3 id="pg-3-title">Soal 3</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=13">UAS Analisis Algoritme 2021.pdf</a> · Halaman 13 · Nomor 3</p>
+        <p id="pg-3-prompt">Tahapan dengan bobot komputasi paling besar untuk algoritme Quick sort adalah pada bagian ...</p>
+        <fieldset class="choices" aria-labelledby="pg-3-prompt" aria-describedby="pg-3-status">
+          <label><input type="radio" name="pg-3" value="1"><span>Divide</span></label>
+          <label><input type="radio" name="pg-3" value="2"><span>Conquer</span></label>
+          <label><input type="radio" name="pg-3" value="3"><span>Combine</span></label>
+          <label><input type="radio" name="pg-3" value="4"><span>Merge</span></label>
+          <label><input type="radio" name="pg-3" value="5"><span>Count</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="pg-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="pg-3-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="pg-3-solution" hidden>
+          <p><strong>Divide.</strong></p>
+          <p>Pada tahap <em>Divide</em>, Quick Sort membandingkan elemen dengan pivot dan menempatkannya pada bagian yang sesuai. Dalam satu partisi berukuran n, skema Lomuto membandingkan n−1 elemen terhadap pivot, lalu meletakkan pivot pada posisi akhirnya. Kerja di luar pemanggilan rekursif ini berorde \(\Theta(n)\).</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li><em>Conquer</em> menerapkan Quick Sort pada dua bagian hasil partisi. Biaya keduanya tercatat pada suku rekursif.</li>
+          <li><em>Combine</em> berlangsung setelah kedua bagian selesai. Partisi sudah menempatkan keduanya di rentang yang tepat.</li>
+          <li><em>Merge</em> adalah operasi penggabungan pada Merge Sort.</li>
+          <li><em>Count</em> tidak menjadi nama tahap pada kerangka Divide, Conquer, dan Combine.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="pg-4-title" data-storage-key="analgor-k8-uas2021-4" data-correct="3 4">
+        <h3 id="pg-4-title">Soal 4</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=13">UAS Analisis Algoritme 2021.pdf</a> · Halaman 13 · Nomor 4</p>
+        <p id="pg-4-prompt">Tahapan dengan bobot komputasi paling besar untuk algoritme Merge sort adalah pada bagian ...</p>
+        <fieldset class="choices" aria-labelledby="pg-4-prompt" aria-describedby="pg-4-status">
+          <label><input type="radio" name="pg-4" value="1"><span>Divide</span></label>
+          <label><input type="radio" name="pg-4" value="2"><span>Conquer</span></label>
+          <label><input type="radio" name="pg-4" value="3"><span>Combine</span></label>
+          <label><input type="radio" name="pg-4" value="4"><span>Merge</span></label>
+          <label><input type="radio" name="pg-4" value="5"><span>Count</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="pg-4-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="pg-4-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="pg-4-solution" hidden>
+          <p><strong>Merge (tahap Combine).</strong></p>
+          <p><em>Combine</em> adalah nama tahapnya dan <em>Merge</em> adalah operasi pada tahap itu. Keduanya tersedia sebagai pilihan, sehingga keduanya diterima. Untuk menggabungkan <code>[2, 7]</code> dan <code>[4, 9]</code>, bandingkan kepala kedua bagian dan ambil nilai lebih kecil. Ambil 2, lalu 4, lalu 7. Karena bagian kiri habis, tambahkan 9 dan peroleh <code>[2, 4, 7, 9]</code>.</p><p>Untuk dua bagian tidak kosong dengan total n elemen, setiap elemen ditulis sekali ke hasil. Ada paling banyak n−1 perbandingan antarelemen sebelum salah satu bagian habis. Biaya penggabungan berorde \(\Theta(n)\).</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li><em>Divide</em> menentukan indeks tengah. Dengan representasi rentang indeks, kerja ini konstan.</li>
+          <li><em>Conquer</em> mengurutkan kedua bagian secara rekursif. Biaya itu tercatat pada dua pemanggilan anak, sedangkan kerja linear lokal muncul saat penggabungan.</li>
+          <li><em>Count</em> tidak menjadi nama tahap pada algoritme ini.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="pg-5-title" data-storage-key="analgor-k8-uas2021-5" data-correct="1" data-partial-key>
+        <h3 id="pg-5-title">Soal 5</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202021.pdf#page=13">UAS Analisis Algoritme 2021.pdf</a> · Halaman 13 · Nomor 5</p>
+        <p id="pg-5-prompt">Pernyataan yang benar antara pendekatan dynamic programming (DP) dan Divide and Conquer (DC) adalah <strong>kecuali</strong> ...</p>
+        <fieldset class="choices" aria-labelledby="pg-5-prompt" aria-describedby="pg-5-status">
+          <label><input type="radio" name="pg-5" value="1"><span>Pendekatan memoization sering diterapkan pada Divide and Conquer</span></label>
+          <label><input type="radio" name="pg-5" value="2"><span>Di antara submasalah-submasalah pada DP saling tumpang tindih, sedangkan pada DC saling bebas.</span></label>
+          <label><input type="radio" name="pg-5" value="3"><span>Teknik rekursif fibonacci dapat diefisiensikan dengan pendekatan dynamic programming.</span></label>
+          <label><input type="radio" name="pg-5" value="4"><span>Quick sort adalah contoh algoritma dengan pendekatan Divide and Conquer</span></label>
+          <p class="unavailable">Pilihan kelima terpotong pada halaman arsip.</p>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="pg-5-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="pg-5-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="pg-5-solution" hidden>
+          <p><strong>Di antara pilihan yang terbaca, pilihan pertama merupakan pengecualian.</strong></p>
+          <p>Kata <em>kecuali</em> mengarahkan pencarian ke pernyataan yang keliru. Memoisasi menyimpan hasil per keadaan agar keadaan yang sama dapat dipakai ulang. Ini berguna pada Dynamic Programming yang memiliki upa-masalah tumpang tindih. Pada contoh Divide and Conquer di bab ini, rekursi bekerja pada bagian yang berbeda, sehingga hasil anak dipakai oleh induknya tanpa menghitung ulang keadaan yang sama. Karena opsi kelima terpotong, kesimpulan ini terbatas pada empat opsi yang terbaca.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>Pilihan 2 sesuai dengan materi. DP mengeksploitasi masalah yang muncul kembali, sedangkan Quick Sort dan Merge Sort standar menghasilkan rentang terpisah.</li>
+          <li>Pilihan 3 benar. Saat menghitung \(F(5)\), \(F(3)\) muncul di jalur \(F(4)\) dan juga sebagai anak langsung dari \(F(5)\). Memoisasi menyimpan hasil \(F(3)\) pada kemunculan pertama.</li>
+          <li>Pilihan 4 benar. Quick Sort mempartisi menurut pivot dan memanggil algoritme yang sama pada kedua bagian.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="question-group" aria-labelledby="esai">
+      <h2 id="esai">Esai</h2>
+      <article aria-labelledby="esai-1-title" data-storage-key="analgor-k8-minmaks-draft">
+        <h3 id="esai-1-title">Soal 1</h3>
+        <p class="source"><a href="UAS%20Analisis%20Algoritme%202022.pdf#page=1">UAS Analisis Algoritme 2022.pdf</a> · Halaman 1 · Nomor 1</p>
+      <ol id="question">
+        <li>Sebuah program dirancang untuk melakukan pencarian nilai minimum dan nilai maksimum sekaligus pada suatu array yang tidak terurut dengan menerapkan teknik Divide and Conquer.
+          <ol type="a">
+            <li>Buat ilustrasi dengan contoh untuk solusi divide and conquernya.</li>
+            <li>Tentukan kompleksitas solusi tersebut dengan metode master.</li>
+          </ol>
+        </li>
+      </ol>
+        <div class="answer">
+          <label for="draft">Draf jawaban</label>
+          <textarea id="draft" rows="8" aria-describedby="esai-1-status"></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="esai-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="esai-1-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+    <section class="solution" id="esai-1-solution" aria-labelledby="solution-heading" hidden>
+      <h3 id="solution-heading">Kunci &amp; Rubrik Pembahasan</h3>
+      <h3>a. Ilustrasi pencarian minimum dan maksimum</h3>
+      <p>Gunakan larik tak terurut <code>A = [12, 5, 18, 7, 3, 14, 9, 2]</code>. Setiap pemanggilan mengembalikan pasangan <code>(minimum, maksimum)</code> untuk bagian larik yang ditanganinya.</p>
+
+      <h4>1. Divide dan Conquer</h4>
+      <p>Bagi A menjadi <code>[12, 5, 18, 7]</code> dan <code>[3, 14, 9, 2]</code>, lalu bagi masing-masing sekali lagi menjadi pasangan dua elemen. Pada kasus dasar satu elemen, nilai itu sekaligus minimum dan maksimum dengan nol perbandingan. Pada dua elemen, satu perbandingan cukup untuk menentukan keduanya.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Bagian</th><th scope="col">Perbandingan</th><th scope="col">(Minimum, maksimum)</th></tr></thead>
+        <tbody>
+          <tr><td><code>[12, 5]</code></td><td>12 &gt; 5</td><td><code>(5, 12)</code></td></tr>
+          <tr><td><code>[18, 7]</code></td><td>18 &gt; 7</td><td><code>(7, 18)</code></td></tr>
+          <tr><td><code>[3, 14]</code></td><td>3 &lt; 14</td><td><code>(3, 14)</code></td></tr>
+          <tr><td><code>[9, 2]</code></td><td>9 &gt; 2</td><td><code>(2, 9)</code></td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>2. Combine</h4>
+      <p>Ambil nilai terkecil dari dua minimum lokal dan nilai terbesar dari dua maksimum lokal. Setiap elemen dalam bagian kiri atau kanan sudah diapit oleh minimum dan maksimum bagiannya. Karena itu, dua perbandingan ini cukup untuk menentukan kedua ekstrem induknya.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Bagian yang digabung</th><th scope="col">Minimum</th><th scope="col">Maksimum</th></tr></thead>
+        <tbody>
+          <tr><td>Kiri, <code>(5, 12)</code> dan <code>(7, 18)</code></td><td>min(5, 7) = 5</td><td>max(12, 18) = 18</td></tr>
+          <tr><td>Kanan, <code>(3, 14)</code> dan <code>(2, 9)</code></td><td>min(3, 2) = 2</td><td>max(14, 9) = 14</td></tr>
+          <tr><td>Seluruh larik, <code>(5, 18)</code> dan <code>(2, 14)</code></td><td>min(5, 2) = 2</td><td>max(18, 14) = 18</td></tr>
+        </tbody>
+      </table></div>
+      <p>Jadi, minimum larik adalah <strong>2</strong> dan maksimumnya <strong>18</strong>. Empat pasangan awal memerlukan empat perbandingan. Tiga penggabungan memerlukan 3 × 2 = 6 perbandingan. Totalnya <strong>10 perbandingan</strong>. Sebagai pembanding, dua pemindaian terpisah untuk minimum dan maksimum memakai 2 × (8−1) = 14 perbandingan.</p>
+
+      <h3>b. Kompleksitas dengan Teorema Master</h3>
+      <ol>
+        <li><strong>Susun rekurensi.</strong> Dua pemanggilan menangani bagian seimbang, masing-masing berukuran n/2 dalam model Teorema Master. Pemilihan titik tengah dan penggabungan dua pasangan hasil memerlukan kerja konstan per simpul. Kasus dasar berukuran satu atau dua juga berbiaya konstan.</li>
+        <li><strong>Identifikasi parameter.</strong> Pada bentuk \(T(n) = aT(n/b) + f(n)\), diperoleh a = 2, b = 2, dan f(n) = \(\Theta(1)\).</li>
+        <li><strong>Bandingkan kerja lokal dengan \(n^{\log_{b} a}\).</strong> Karena \(\log_{2}\) 2 = 1, suku pembandingnya n. Kerja lokal f(n) = \(\Theta(1)\) memenuhi f(n) = O(\(n^{1-\varepsilon}\)) dengan ε = 1. Maka berlaku kasus pertama Teorema Master.</li>
+      </ol>
+      <div class="math-block">\[T(n) = 2T(n/2) + \Theta(1) = \Theta(n)\]</div>
+      <p>Untuk n ganjil, dua ukuran aktualnya \(\lfloor n/2\rfloor\) dan \(\lceil n/2\rceil\). Pohon tetap memiliki \(O(n)\) simpul dan setiap simpul melakukan kerja konstan. Jadi, orde waktunya tetap linear.</p>
+
+      <h4>Jumlah perbandingan secara tepat</h4>
+      <p>Jika C(n) menghitung perbandingan antarelemen, maka \(C(1) = 0\) dan \(C(2) = 1\). Untuk n berupa pangkat dua yang lebih besar dari dua, \(C(n) = 2C(n/2) + 2\). Pohon rekursi berhenti pada n/2 pasangan daun dan memiliki n/2 − 1 simpul gabung. Dengan demikian, jumlahnya adalah</p>
+      <div class="math-block">\[C(n) = \frac{n}{2} \cdot 1 + \left(\frac{n}{2} - 1\right) \cdot 2 = \frac{3n}{2} - 2\]</div>
+      <p>Substitusi n = 8 memberi 10 perbandingan, konsisten dengan tabel. Rumus eksak ini memakai asumsi n adalah pangkat dua dan n ≥ 2. Untuk ukuran lain, hitung perbandingan sesuai ukuran masing-masing cabang.</p>
+
+      <h3>Rubrik penilaian mandiri (10 poin)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
+          <tbody>
+            <tr><td>Memberi larik tak terurut dan menunjukkan pembagian rekursif.</td><td>2</td></tr>
+            <tr><td>Menjelaskan kasus dasar, cara penggabungan, dan hasil minimum serta maksimum yang benar.</td><td>3</td></tr>
+            <tr><td>Menulis rekurensi seimbang dan mengidentifikasi a, b, serta f(n).</td><td>3</td></tr>
+            <tr><td>Menerapkan kasus pertama Teorema Master dan menyimpulkan \(\Theta(n)\).</td><td>2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+      </article>
+    </section>
+
+    <section class="question-group" aria-labelledby="max-subarray">
+      <h2 id="max-subarray">Latihan Maximum Subarray Sum (Divide &amp; Conquer)</h2>
+      <p class="source">4 esai simulasi ujian susulan (prioritas utama) &amp; 5 pilihan ganda cek cepat · K8</p>
+
+      <article aria-labelledby="mss-esai-title" data-storage-key="analgor-k8-mss-esai-draft">
+        <h3 id="mss-esai-title">Esai 1 (Perusahaan 8 Hari — Solusi Crossing Menang)</h3>
+        <p class="source">Latihan Esai Maximum Subarray Sum · Format Ujian Susulan</p>
+        <p>Sebuah perusahaan mendata perubahan/selisih anggaran gaji harian (dalam juta rupiah) selama 8 hari operasional sebagai berikut:</p>
+        <div class="table-wrap"><table class="input-values" aria-label="Data esai 1 (8 hari)">
+          <thead><tr><th>Hari 1</th><th>Hari 2</th><th>Hari 3</th><th>Hari 4</th><th>Hari 5</th><th>Hari 6</th><th>Hari 7</th><th>Hari 8</th></tr></thead>
+          <tbody><tr><td>−2</td><td>6</td><td>−3</td><td>4</td><td>−5</td><td>7</td><td>2</td><td>−4</td></tr></tbody>
+        </table></div>
+        <ol>
+          <li>Terapkan algoritme <em>Maximum Subarray Sum</em> berbasis <em>Divide and Conquer</em> dengan membagi larik di tengah (<code>mid = 4</code>). Tunjukkan penelusuran rekursif untuk memperoleh nilai <strong>maksimum paruh kiri (<code>leftSum</code>)</strong> dan <strong>maksimum paruh kanan (<code>rightSum</code>)</strong> beserta rentang harinya.</li>
+          <li>Lakukan pemindaian <code>FindMaxCrossing</code> pada tingkat utama (<code>mid = 4</code>) untuk menentukan <strong><code>maxLeft</code></strong>, <strong><code>maxRight</code></strong>, dan <strong><code>crossSum</code></strong>, lalu simpulkan <strong>total subarray maksimum global</strong> beserta rentang harinya.</li>
+          <li>Tuliskan relasi rekurensi algoritme tersebut dan buktikan kompleksitas waktunya menggunakan <strong>Teorema Master</strong>.</li>
+        </ol>
+        <div class="answer">
+          <label for="mss-esai-draft">Draf jawaban</label>
+          <textarea id="mss-esai-draft" rows="9" aria-describedby="mss-esai-status" placeholder="Tulis hasil trace paruh kiri, paruh kanan, crossing (maxLeft, maxRight, crossSum), hasil akhir, dan Teorema Master..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="mss-esai-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-esai-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <section class="solution" id="mss-esai-solution" aria-labelledby="mss-esai-solution-heading" hidden>
+          <h3 id="mss-esai-solution-heading">Kunci &amp; Rubrik Pembahasan</h3>
+
+          <h4>1. Trace Paruh Kiri dan Paruh Kanan</h4>
+          <p>Larik <code>A[1..8] = [−2, 6, −3, 4, −5, 7, 2, −4]</code> dibelah di <code>mid = 4</code> menjadi paruh kiri <code>A[1..4] = [−2, 6, −3, 4]</code> dan paruh kanan <code>A[5..8] = [−5, 7, 2, −4]</code>.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Rentang</th><th scope="col">Kiri</th><th scope="col">Kanan</th><th scope="col">Crossing</th><th scope="col">Hasil Terbaik</th></tr></thead>
+            <tbody>
+              <tr><td>Hari 1–2 <code>[−2, 6]</code></td><td>−2 (H1)</td><td>6 (H2)</td><td>−2 + 6 = 4 (H1–2)</td><td><strong>6</strong> (Hari 2)</td></tr>
+              <tr><td>Hari 3–4 <code>[−3, 4]</code></td><td>−3 (H3)</td><td>4 (H4)</td><td>−3 + 4 = 1 (H3–4)</td><td><strong>4</strong> (Hari 4)</td></tr>
+              <tr><td><strong>Paruh Kiri</strong> Hari 1–4 (\(\mathrm{mid} = 2\))</td><td>6 (H2)</td><td>4 (H4)</td><td>\(\mathrm{maxLeft} = 6\) (H2), \(\mathrm{maxRight} = -3+4 = 1\) (H3–4) → <strong>7</strong> (H2–4)</td><td><strong>\(\mathrm{leftSum} = 7\)</strong> (Hari 2–4)</td></tr>
+              <tr><td>Hari 5–6 <code>[−5, 7]</code></td><td>−5 (H5)</td><td>7 (H6)</td><td>−5 + 7 = 2 (H5–6)</td><td><strong>7</strong> (Hari 6)</td></tr>
+              <tr><td>Hari 7–8 <code>[2, −4]</code></td><td>2 (H7)</td><td>−4 (H8)</td><td>2 + (−4) = −2 (H7–8)</td><td><strong>2</strong> (Hari 7)</td></tr>
+              <tr><td><strong>Paruh Kanan</strong> Hari 5–8 (\(\mathrm{mid} = 6\))</td><td>7 (H6)</td><td>2 (H7)</td><td>\(\mathrm{maxLeft} = 7\) (H6), \(\mathrm{maxRight} = 2\) (H7) → <strong>9</strong> (H6–7)</td><td><strong>\(\mathrm{rightSum} = 9\)</strong> (Hari 6–7)</td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>2. Crossing Utama (<code>mid = 4</code>) dan Keputusan Akhir</h4>
+          <ul>
+            <li><strong>Pindai mundur dari Hari 4 ke Hari 1:</strong>
+              Hari 4 = <code>4</code> → Hari 3–4 = <code>4 + (−3) = 1</code> → Hari 2–4 = \(1 + 6 = 7\) (maksimum) → Hari 1–4 = <code>7 + (−2) = 5</code>. Diperoleh <strong><code>maxLeft = 7</code> (Hari 2–4)</strong>.
+            </li>
+            <li><strong>Pindai maju dari Hari 5 ke Hari 8:</strong>
+              Hari 5 = <code>−5</code> → Hari 5–6 = <code>−5 + 7 = 2</code> → Hari 5–7 = \(2 + 2 = 4\) (maksimum) → Hari 5–8 = <code>4 + (−4) = 0</code>. Diperoleh <strong><code>maxRight = 4</code> (Hari 5–7)</strong>. <em>(Berbeda dari <code>rightSum = 9</code> karena wajib memuat Hari 5 = −5.)</em>
+            </li>
+            <li><strong>Total Crossing Utama:</strong> <code>crossSum = 7 + 4 = 11</code> pada rentang <strong>Hari 2–7</strong> (<code>[6, −3, 4, −5, 7, 2]</code>).</li>
+            <li><strong>Keputusan Akhir:</strong> <code>max(leftSum, rightSum, crossSum) = max(7, 9, 11) = 11</code> pada <strong>Hari 2 sampai Hari 7</strong>.</li>
+          </ul>
+
+          <h4>3. Relasi Rekurensi &amp; Teorema Master</h4>
+          <p>Tahap <em>Divide</em> memerlukan \(\Theta(1)\), tahap <em>Conquer</em> memecah menjadi dua upa-masalah berukuran \(n/2\), dan tahap <em>Combine</em> (<code>FindMaxCrossing</code>) memindai seluruh \(n\) elemen sekali jalan dalam \(\Theta(n)\):</p>
+          <div class="math-block">\[T(n) = 2T(n/2) + \Theta(n), \qquad T(1) = \Theta(1)\]</div>
+          <p>Dengan parameter Teorema Master \(a = 2\), \(b = 2\), diperoleh \(n^{\log_2 2} = n\). Karena \(f(n) = \Theta(n)\) seorde dengan \(n^{\log_{b} a}\), berlaku <strong>Kasus 2 Teorema Master</strong> sehingga kompleksitas waktunya adalah <strong>\(\Theta(n \log n)\)</strong> (dan kompleksitas ruang \(\Theta(\log n)\) untuk <em>call stack</em>).</p>
+
+          <h4>Rubrik penilaian mandiri (10 poin)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
+            <tbody>
+              <tr><td>Trace paruh kiri benar sampai memperoleh <code>leftSum = 7</code> (Hari 2–4).</td><td>2</td></tr>
+              <tr><td>Trace paruh kanan benar sampai memperoleh <code>rightSum = 9</code> (Hari 6–7).</td><td>2</td></tr>
+              <tr><td>Pemindaian crossing utama benar: <code>maxLeft = 7</code> (Hari 2–4), <code>maxRight = 4</code> (Hari 5–7), <code>crossSum = 11</code> (Hari 2–7).</td><td>3</td></tr>
+              <tr><td>Keputusan akhir global tepat: <code>11</code> pada Hari 2–7.</td><td>1</td></tr>
+              <tr><td>Relasi rekurensi \(T(n) = 2T(n/2) + \Theta(n)\) dan pembuktian Kasus 2 Teorema Master → \(\Theta(n \log n)\).</td><td>2</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </article>
+
+      <article aria-labelledby="mss-esai-2-title" data-storage-key="analgor-k8-mss-esai-2-draft">
+        <h3 id="mss-esai-2-title">Esai 2 (Perusahaan 8 Hari — Solusi Paruh Kanan Menang &amp; Crossing Berbeda)</h3>
+        <p class="source">Latihan Esai Maximum Subarray Sum · Variasi Non-Crossing Optimal</p>
+        <p>Sebuah perusahaan mencatat selisih laba/rugi bersih setelah beban gaji selama 8 hari (dalam juta rupiah) sebagai berikut:</p>
+        <div class="table-wrap"><table class="input-values" aria-label="Data esai 2 (8 hari)">
+          <thead><tr><th>Hari 1</th><th>Hari 2</th><th>Hari 3</th><th>Hari 4</th><th>Hari 5</th><th>Hari 6</th><th>Hari 7</th><th>Hari 8</th></tr></thead>
+          <tbody><tr><td>7</td><td>−9</td><td>4</td><td>−2</td><td>−6</td><td>8</td><td>−1</td><td>5</td></tr></tbody>
+        </table></div>
+        <ol>
+          <li>Bagi larik di titik tengah (<code>mid = 4</code>) dan lakukan trace <em>Divide and Conquer</em> lengkap untuk mencari <strong><code>leftSum</code></strong> (bagian kiri Hari 1–4) dan <strong><code>rightSum</code></strong> (bagian kanan Hari 5–8) beserta rentang harinya.</li>
+          <li>Hitung <strong><code>maxLeft</code></strong>, <strong><code>maxRight</code></strong>, dan <strong><code>crossSum</code></strong> pada tahap <em>Combine</em> utama (<code>mid = 4</code>). Jelaskan mengapa nilai <code>maxLeft</code> berbeda dari <code>leftSum</code> dan <code>maxRight</code> berbeda dari <code>rightSum</code>.</li>
+          <li>Tentukan <strong>total maksimum global</strong> beserta rentang harinya, lalu sebutkan kandidat mana yang terpilih (kiri, kanan, atau crossing).</li>
+        </ol>
+        <div class="answer">
+          <label for="mss-esai-2-draft">Draf jawaban</label>
+          <textarea id="mss-esai-2-draft" rows="9" aria-describedby="mss-esai-2-status" placeholder="Tulis trace paruh kiri, paruh kanan, crossing utama, perbandingan leftSum vs maxLeft dan rightSum vs maxRight, serta keputusan akhir..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="mss-esai-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <section class="solution" id="mss-esai-2-solution" aria-labelledby="mss-esai-2-solution-heading" hidden>
+          <h3 id="mss-esai-2-solution-heading">Kunci &amp; Rubrik Pembahasan</h3>
+
+          <h4>1. Trace Paruh Kiri dan Paruh Kanan</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Rentang</th><th scope="col">Kiri</th><th scope="col">Kanan</th><th scope="col">Crossing</th><th scope="col">Hasil Terbaik</th></tr></thead>
+            <tbody>
+              <tr><td>Hari 1–2 <code>[7, −9]</code></td><td>7 (H1)</td><td>−9 (H2)</td><td>7 + (−9) = −2 (H1–2)</td><td><strong>7</strong> (Hari 1)</td></tr>
+              <tr><td>Hari 3–4 <code>[4, −2]</code></td><td>4 (H3)</td><td>−2 (H4)</td><td>4 + (−2) = 2 (H3–4)</td><td><strong>4</strong> (Hari 3)</td></tr>
+              <tr><td><strong>Paruh Kiri</strong> Hari 1–4 (\(\mathrm{mid} = 2\))</td><td>7 (H1)</td><td>4 (H3)</td><td>\(\mathrm{maxLeft} = -9+7 = -2\) (H1–2), \(\mathrm{maxRight} = 4\) (H3) → 2 (H1–3)</td><td><strong>\(\mathrm{leftSum} = 7\)</strong> (Hari 1)</td></tr>
+              <tr><td>Hari 5–6 <code>[−6, 8]</code></td><td>−6 (H5)</td><td>8 (H6)</td><td>−6 + 8 = 2 (H5–6)</td><td><strong>8</strong> (Hari 6)</td></tr>
+              <tr><td>Hari 7–8 <code>[−1, 5]</code></td><td>−1 (H7)</td><td>5 (H8)</td><td>−1 + 5 = 4 (H7–8)</td><td><strong>5</strong> (Hari 8)</td></tr>
+              <tr><td><strong>Paruh Kanan</strong> Hari 5–8 (\(\mathrm{mid} = 6\))</td><td>8 (H6)</td><td>5 (H8)</td><td>\(\mathrm{maxLeft} = 8\) (H6), \(\mathrm{maxRight} = -1+5 = 4\) (H7–8) → <strong>12</strong> (H6–8)</td><td><strong>\(\mathrm{rightSum} = 12\)</strong> (Hari 6–8)</td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>2. Crossing Utama (<code>mid = 4</code>) dan Alasan Perbedaan</h4>
+          <ul>
+            <li><strong>Pindai mundur dari Hari 4 ke Hari 1:</strong>
+              Hari 4 = <code>−2</code> → Hari 3–4 = <code>−2 + 4 = 2</code> (maksimum) → Hari 2–4 = <code>2 + (−9) = −7</code> → Hari 1–4 = <code>−7 + 7 = 0</code>. Diperoleh <strong><code>maxLeft = 2</code> (Hari 3–4)</strong>.
+            </li>
+            <li><strong>Pindai maju dari Hari 5 ke Hari 8:</strong>
+              Hari 5 = <code>−6</code> → Hari 5–6 = <code>−6 + 8 = 2</code> → Hari 5–7 = <code>2 + (−1) = 1</code> → Hari 5–8 = \(1 + 5 = 6\) (maksimum). Diperoleh <strong><code>maxRight = 6</code> (Hari 5–8)</strong>.
+            </li>
+            <li><strong>Total Crossing Utama:</strong> <code>crossSum = 2 + 6 = 8</code> pada rentang <strong>Hari 3–8</strong>.</li>
+            <li><strong>Mengapa berbeda?</strong> <code>leftSum = 7</code> berada di Hari 1 (terpisah dari batas Hari 4 oleh angka besar negatif <code>−9</code> di Hari 2), sedangkan <code>maxLeft</code> wajib berakhir di Hari 4. Demikian pula <code>rightSum = 12</code> berada di Hari 6–8 tanpa Hari 5, sedangkan <code>maxRight</code> wajib menyertakan Hari 5 (<code>−6</code>) sehingga turun menjadi <code>6</code>.</li>
+          </ul>
+
+          <h4>3. Keputusan Akhir</h4>
+          <p><code>max(leftSum, rightSum, crossSum) = max(7, 12, 8) = 12</code>. Solusi global berasal dari <strong>paruh kanan (<code>rightSum</code>)</strong>, yaitu <strong>12</strong> pada rentang <strong>Hari 6 sampai Hari 8</strong> (<code>[8, −1, 5]</code>).</p>
+
+          <h4>Rubrik penilaian mandiri (10 poin)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
+            <tbody>
+              <tr><td>Trace paruh kiri benar → <code>leftSum = 7</code> (Hari 1).</td><td>2</td></tr>
+              <tr><td>Trace paruh kanan benar → <code>rightSum = 12</code> (Hari 6–8).</td><td>2</td></tr>
+              <tr><td>Pemindaian crossing utama benar → <code>maxLeft = 2</code> (H3–4), <code>maxRight = 6</code> (H5–8), <code>crossSum = 8</code> (H3–8).</td><td>3</td></tr>
+              <tr><td>Menjelaskan perbedaan <code>leftSum/rightSum</code> vs <code>maxLeft/maxRight</code> karena syarat kontinuitas di <code>mid</code>.</td><td>2</td></tr>
+              <tr><td>Keputusan akhir benar: <code>12</code> (Hari 6–8) berasal dari paruh kanan.</td><td>1</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </article>
+
+      <article aria-labelledby="mss-esai-3-title" data-storage-key="analgor-k8-mss-esai-3-draft">
+        <h3 id="mss-esai-3-title">Esai 3 (Data Total Harian Mentah → Konversi Selisih 8 Hari, Gaya CLRS)</h3>
+        <p class="source">Latihan Esai Maximum Subarray Sum · Variasi Data Positif Mentah</p>
+        <p>Sebuah perusahaan mencatat <strong>nilai indeks/saldo gaji harian</strong> (seluruhnya positif, dalam juta rupiah) dari akhir Hari 0 hingga akhir Hari 8:</p>
+        <div class="table-wrap"><table class="input-values" aria-label="Data saldo harian mentah Hari 0 sampai Hari 8">
+          <thead><tr><th>Hari 0</th><th>Hari 1</th><th>Hari 2</th><th>Hari 3</th><th>Hari 4</th><th>Hari 5</th><th>Hari 6</th><th>Hari 7</th><th>Hari 8</th></tr></thead>
+          <tbody><tr><td>20</td><td>23</td><td>18</td><td>25</td><td>22</td><td>28</td><td>27</td><td>31</td><td>24</td></tr></tbody>
+        </table></div>
+        <p>Perusahaan ingin mencari <strong>periode dengan kenaikan total terbesar</strong> menggunakan pendekatan <em>Maximum Subarray Sum</em> (<em>Divide and Conquer</em>).</p>
+        <ol>
+          <li>Konversikan data mentah di atas menjadi larik perubahan harian <code>D[1..8]</code> dengan rumus <code>D[i] = P[i] − P[i−1]</code>.</li>
+          <li>Dengan membagi <code>D[1..8]</code> di <code>mid = 4</code>, tentukan <strong><code>leftSum</code></strong>, <strong><code>rightSum</code></strong>, <strong><code>maxLeft</code></strong>, <strong><code>maxRight</code></strong>, <strong><code>crossSum</code></strong>, serta periode kenaikan terbesar dan nilainya.</li>
+          <li>Verifikasi hasil akhir Anda langsung pada tabel data mentah <code>P</code> (selisih nilai akhir dikurangi nilai awal periode), lalu bandingkan kompleksitas waktu <em>Divide and Conquer</em> dengan <em>Brute Force</em> dan <em>Dynamic Programming</em> (Kadane).</li>
+        </ol>
+        <div class="answer">
+          <label for="mss-esai-3-draft">Draf jawaban</label>
+          <textarea id="mss-esai-3-draft" rows="9" aria-describedby="mss-esai-3-status" placeholder="Tulis larik selisih D[1..8], trace Divide & Conquer, verifikasi P[akhir] - P[awal], dan perbandingan kompleksitas..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="mss-esai-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <section class="solution" id="mss-esai-3-solution" aria-labelledby="mss-esai-3-solution-heading" hidden>
+          <h3 id="mss-esai-3-solution-heading">Kunci &amp; Rubrik Pembahasan</h3>
+
+          <h4>1. Konversi ke Larik Selisih Harian <code>D[1..8]</code></h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Hari <code>i</code></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+            <tbody>
+              <tr><td><code>P[i] − P[i−1]</code></td><td>23−20</td><td>18−23</td><td>25−18</td><td>22−25</td><td>28−22</td><td>27−28</td><td>31−27</td><td>24−31</td></tr>
+              <tr><td><strong>\(D[i]\)</strong></td><td><strong>3</strong></td><td><strong>−5</strong></td><td><strong>7</strong></td><td><strong>−3</strong></td><td><strong>6</strong></td><td><strong>−1</strong></td><td><strong>4</strong></td><td><strong>−7</strong></td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>2. Trace Divide and Conquer pada <code>D[1..8]</code> (<code>mid = 4</code>)</h4>
+          <ul>
+            <li><strong>Paruh kiri</strong> <code>D[1..4] = [3, −5, 7, −3]</code>:
+              <code>[3, −5] → 3</code> (H1); <code>[7, −3] → 7</code> (H3); crossing di <code>mid = 2</code>: <code>maxLeft = −5+3 = −2</code>, <code>maxRight = 7</code> → <code>5</code>.
+              Hasil: <strong><code>leftSum = 7</code> (Hari 3)</strong>.
+            </li>
+            <li><strong>Paruh kanan</strong> <code>D[5..8] = [6, −1, 4, −7]</code>:
+              <code>[6, −1] → 6</code> (H5); <code>[4, −7] → 4</code> (H7); crossing di <code>mid = 6</code>: <code>maxLeft = −1+6 = 5</code> (H5–6), <code>maxRight = 4</code> (H7) → <code>9</code> (H5–7).
+              Hasil: <strong><code>rightSum = 9</code> (Hari 5–7)</strong>.
+            </li>
+            <li><strong>Crossing utama di <code>mid = 4</code>:</strong>
+              <ul>
+                <li>Mundur dari Hari 4: <code>−3</code> → <code>−3 + 7 = 4</code> (maks, H3–4) → <code>4 − 5 = −1</code> → <code>−1 + 3 = 2</code>. Diperoleh <strong><code>maxLeft = 4</code> (Hari 3–4)</strong>.</li>
+                <li>Maju dari Hari 5: <code>6</code> → <code>6 − 1 = 5</code> → \(5 + 4 = 9\) (maks, H5–7) → <code>9 − 7 = 2</code>. Diperoleh <strong><code>maxRight = 9</code> (Hari 5–7)</strong>.</li>
+                <li><strong><code>crossSum = 4 + 9 = 13</code> (Hari 3–7: <code>[7, −3, 6, −1, 4]</code>)</strong>.</li>
+              </ul>
+            </li>
+            <li><strong>Solusi Global:</strong> <code>max(7, 9, 13) = 13</code> pada perubahan <strong>Hari 3 sampai Hari 7</strong>.</li>
+          </ul>
+
+          <h4>3. Verifikasi &amp; Perbandingan Kompleksitas</h4>
+          <p>Perubahan Hari 3 sampai Hari 7 berarti dimulai dari <strong>akhir Hari 2</strong> (\(P[2] = 18\)) hingga <strong>akhir Hari 7</strong> (\(P[7] = 31\)), dengan kenaikan bersih <code>31 − 18 = 13</code> (cocok dengan <code>crossSum</code>).</p>
+          <ul>
+            <li><strong>Brute Force:</strong> \(\Theta(n^2)\) (dengan <em>running sum</em>) atau \(\Theta(n^3)\) (tanpa <em>running sum</em>), ruang \(\Theta(1)\).</li>
+            <li><strong>Divide and Conquer:</strong> \(\Theta(n \log n)\), ruang \(\Theta(\log n)\).</li>
+            <li><strong>Dynamic Programming (Kadane):</strong> \(\Theta(n)\), ruang \(\Theta(1)\) dengan <code>dp[i] = max(D[i], dp[i−1] + D[i])</code>.</li>
+          </ul>
+
+          <h4>Rubrik penilaian mandiri (10 poin)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
+            <tbody>
+              <tr><td>Konversi <code>D[1..8] = [3, −5, 7, −3, 6, −1, 4, −7]</code> tepat.</td><td>2</td></tr>
+              <tr><td>Trace <code>leftSum = 7</code> (H3) dan <code>rightSum = 9</code> (H5–7) tepat.</td><td>3</td></tr>
+              <tr><td>Trace crossing utama tepat: <code>maxLeft = 4</code>, <code>maxRight = 9</code>, <code>crossSum = 13</code> (H3–7).</td><td>3</td></tr>
+              <tr><td>Verifikasi <code>P[7] − P[2] = 31 − 18 = 13</code> serta perbandingan kompleksitas tiga pendekatan benar.</td><td>2</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </article>
+
+      <article aria-labelledby="mss-esai-4-title" data-storage-key="analgor-k8-mss-esai-4-draft">
+        <h3 id="mss-esai-4-title">Esai 4 (Pseudocode, Kasus Semua Negatif, dan Pembuktian Correctness)</h3>
+        <p class="source">Latihan Esai Maximum Subarray Sum · Teori &amp; Kasus Tepi</p>
+        <p>Jawablah pertanyaan berikut secara runtut:</p>
+        <ol>
+          <li>Tuliskan pseudocode <code>FindMaxCrossing(A, low, mid, high)</code> dan <code>FindMaxSubarray(A, low, high)</code>.</li>
+          <li>Misalkan selama 8 hari perusahaan mengalami defisit terus-menerus: <code>C = [−6, −2, −9, −4, −5, −1, −7, −3]</code>. Tentukan nilai <code>leftSum</code>, <code>rightSum</code>, <code>maxLeft</code>, <code>maxRight</code>, <code>crossSum</code>, dan hasil akhir untuk subarray <em>tak kosong</em>. Jelaskan apa kesalahan yang muncul jika <code>maxLeft</code> dan <code>maxRight</code> diinisialisasi dengan <code>0</code> alih-alih <code>−∞</code>.</li>
+          <li>Jelaskan mengapa pada tahap <em>Combine</em> kita <strong>tidak boleh</strong> menghitung <code>crossSum = leftSum + rightSum</code>.</li>
+        </ol>
+        <div class="answer">
+          <label for="mss-esai-4-draft">Draf jawaban</label>
+          <textarea id="mss-esai-4-draft" rows="9" aria-describedby="mss-esai-4-status" placeholder="Tulis pseudocode, trace kasus semua negatif, dampak inisialisasi 0, dan alasan mengapa crossSum ≠ leftSum + rightSum..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="mss-esai-4-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-esai-4-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <section class="solution" id="mss-esai-4-solution" aria-labelledby="mss-esai-4-solution-heading" hidden>
+          <h3 id="mss-esai-4-solution-heading">Kunci &amp; Rubrik Pembahasan</h3>
+
+          <h4>1. Pseudocode</h4>
+          <pre><code>FindMaxCrossing(A, low, mid, high):
+  maxLeft ← −∞; sum ← 0
+  for i ← mid downto low:
+    sum ← sum + A[i]
+    if sum &gt; maxLeft: maxLeft ← sum; leftIdx ← i
+  maxRight ← −∞; sum ← 0
+  for j ← mid + 1 to high:
+    sum ← sum + A[j]
+    if sum &gt; maxRight: maxRight ← sum; rightIdx ← j
+  return (leftIdx, rightIdx, maxLeft + maxRight)
+
+FindMaxSubarray(A, low, high):
+  if low = high: return (low, high, A[low])
+  mid ← floor((low + high) / 2)
+  L ← FindMaxSubarray(A, low, mid)
+  R ← FindMaxSubarray(A, mid + 1, high)
+  C ← FindMaxCrossing(A, low, mid, high)
+  return kandidat dengan jumlah terbesar di antara L, R, C</code></pre>
+
+          <h4>2. Trace Kasus Semua Negatif <code>[−6, −2, −9, −4, −5, −1, −7, −3]</code></h4>
+          <ul>
+            <li><strong>Paruh kiri</strong> <code>[−6, −2, −9, −4]</code>: elemen terbesar adalah <code>−2</code> → <strong><code>leftSum = −2</code> (Hari 2)</strong>.</li>
+            <li><strong>Paruh kanan</strong> <code>[−5, −1, −7, −3]</code>: elemen terbesar adalah <code>−1</code> → <strong><code>rightSum = −1</code> (Hari 6)</strong>.</li>
+            <li><strong>Crossing utama (<code>mid = 4</code>):</strong>
+              mundur dari Hari 4 memberi <code>−4, −13, −15, −21</code> → <strong><code>maxLeft = −4</code> (Hari 4)</strong>;
+              maju dari Hari 5 memberi <code>−5, −6, −13, −16</code> → <strong><code>maxRight = −5</code> (Hari 5)</strong>;
+              sehingga <strong><code>crossSum = −4 + (−5) = −9</code> (Hari 4–5)</strong>.
+            </li>
+            <li><strong>Hasil akhir:</strong> <code>max(−2, −1, −9) = −1</code> pada <strong>Hari 6</strong>.</li>
+            <li><strong>Kesalahan jika inisialisasi 0:</strong> tidak ada akumulasi negatif yang lebih besar dari <code>0</code>, sehingga <code>maxLeft</code> dan <code>maxRight</code> tetap <code>0</code> dan <code>crossSum = 0</code>. Nilai <code>0</code> ini akan keliru mengalahkan <code>−1</code> dan mengembalikan subarray kosong (padahal syaratnya tak kosong).</li>
+          </ul>
+
+          <h4>3. Mengapa <code>crossSum</code> Tidak Boleh Dihitung sebagai <code>leftSum + rightSum</code></h4>
+          <p>Subarray hasil <code>leftSum</code> dan <code>rightSum</code> tidak dijamin berakhir di <code>mid</code> atau dimulai di <code>mid+1</code>. Jika keduanya tidak bersebelahan di batas tengah (misalnya Hari 2 dan Hari 6 pada contoh di atas), menjumlahkannya akan melompati elemen di antara keduanya sehingga melanggar definisi subarray yang harus <strong>berurutan (<em>contiguous</em>)</strong>.</p>
+
+          <h4>Rubrik penilaian mandiri (10 poin)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
+            <tbody>
+              <tr><td>Pseudocode <code>FindMaxCrossing</code> benar (inisialisasi \(-\infty\), loop mundur <code>mid..low</code> dan maju <code>mid+1..high</code>).</td><td>3</td></tr>
+              <tr><td>Pseudocode <code>FindMaxSubarray</code> benar (kasus dasar <code>low = high</code>, 2 rekursi, gabung 3 kandidat).</td><td>2</td></tr>
+              <tr><td>Trace kasus semua negatif benar (<code>leftSum = −2</code>, <code>rightSum = −1</code>, <code>crossSum = −9</code>, global <code>−1</code>) + penjelasan bug inisialisasi <code>0</code>.</td><td>3</td></tr>
+              <tr><td>Penjelasan alasan <code>crossSum ≠ leftSum + rightSum</code> (syarat kontinuitas / <em>contiguous</em>) jelas dan tepat.</td><td>2</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </article>
+
+      <article aria-labelledby="mss-1-title" data-storage-key="analgor-k8-mss-1" data-correct="B">
+        <h3 id="mss-1-title">PG Cek Cepat 1 (Trace Paruh Kiri &amp; Paruh Kanan)</h3>
+        <p class="source">Latihan Maximum Subarray Sum · Cerita Perusahaan 8 Hari</p>
+        <div class="table-wrap"><table class="input-values" aria-label="Data selisih gaji 8 hari">
+          <thead><tr><th>Hari 1</th><th>Hari 2</th><th>Hari 3</th><th>Hari 4</th><th>Hari 5</th><th>Hari 6</th><th>Hari 7</th><th>Hari 8</th></tr></thead>
+          <tbody><tr><td>3</td><td>−6</td><td>5</td><td>−1</td><td>4</td><td>2</td><td>−8</td><td>9</td></tr></tbody>
+        </table></div>
+        <p id="mss-1-prompt">Sebuah perusahaan mencatat selisih anggaran gaji harian (dalam juta rupiah) selama 8 hari seperti pada tabel di atas. Jika larik dibagi dua di titik tengah (<code>mid = 4</code>) menggunakan Divide and Conquer, berapakah nilai maksimum subarray pada <strong>paruh kiri (<code>leftSum</code>)</strong> dan <strong>paruh kanan (<code>rightSum</code>)</strong>?</p>
+        <fieldset class="choices" aria-labelledby="mss-1-prompt" aria-describedby="mss-1-status">
+          <label><input type="radio" name="mss-1" value="A"><span>A. leftSum = 4 (Hari 3–4) dan rightSum = 7 (Hari 5–8)</span></label>
+          <label><input type="radio" name="mss-1" value="B"><span>B. leftSum = 5 (Hari 3) dan rightSum = 9 (Hari 8)</span></label>
+          <label><input type="radio" name="mss-1" value="C"><span>C. leftSum = 5 (Hari 3) dan rightSum = 6 (Hari 5–6)</span></label>
+          <label><input type="radio" name="mss-1" value="D"><span>D. leftSum = 3 (Hari 1) dan rightSum = 9 (Hari 8)</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="mss-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-1-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="mss-1-solution" hidden>
+          <p><strong>B. leftSum = 5 (Hari 3) dan rightSum = 9 (Hari 8)</strong></p>
+          <p>Pada tahap Conquer, masing-masing paruh mencari subarray maksimum di dalam rentangnya sendiri (tidak wajib menyentuh batas tengah).</p>
+          <ul>
+            <li><strong>Paruh kiri</strong> <code>[3, −6, 5, −1]</code>: kandidat terbaik dari rekursi adalah <code>[3] = 3</code>, <code>[5] = 5</code>, dan crossing di <code>mid = 2</code> sebesar <code>(−6 + 3) + 5 = 2</code>. Jadi <code>leftSum = 5</code> (Hari 3).</li>
+            <li><strong>Paruh kanan</strong> <code>[4, 2, −8, 9]</code>: kandidat terbaik adalah <code>[4, 2] = 6</code>, <code>[9] = 9</code>, dan crossing di <code>mid = 6</code> sebesar <code>(2 + 4) + (−8 + 9) = 7</code>. Jadi <code>rightSum = 9</code> (Hari 8).</li>
+          </ul>
+          <p>Sebagai catatan, pada tahap Combine utama (<code>mid = 4</code>), <code>maxLeft = 4</code> (Hari 3–4) dan <code>maxRight = 7</code> (Hari 5–8), sehingga <code>crossSum = 11</code> (Hari 3–8) yang sekaligus menjadi solusi global.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+            <li>A tertukar dengan nilai <code>maxLeft = 4</code> dan <code>maxRight = 7</code> dari pemindaian crossing.</li>
+            <li>C melewatkan elemen tunggal <code>[9]</code> di Hari 8 pada paruh kanan.</li>
+            <li>D hanya mengambil elemen pertama <code>[3]</code> di paruh kiri dan mengabaikan <code>[5]</code> di Hari 3.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article aria-labelledby="mss-2-title" data-storage-key="analgor-k8-mss-2" data-correct="C">
+        <h3 id="mss-2-title">PG Cek Cepat 2 (Pemindaian Crossing di Titik Tengah)</h3>
+        <p class="source">Latihan Maximum Subarray Sum · Cerita Perusahaan 8 Hari</p>
+        <div class="table-wrap"><table class="input-values" aria-label="Data harian perusahaan 8 hari">
+          <thead><tr><th>Hari 1</th><th>Hari 2</th><th>Hari 3</th><th>Hari 4</th><th>Hari 5</th><th>Hari 6</th><th>Hari 7</th><th>Hari 8</th></tr></thead>
+          <tbody><tr><td>−4</td><td>7</td><td>−2</td><td>3</td><td>−5</td><td>6</td><td>−1</td><td>4</td></tr></tbody>
+        </table></div>
+        <p id="mss-2-prompt">Pada data 8 hari di atas dengan pembagian di tengah (<code>mid = 4</code>), berapakah nilai <strong><code>maxLeft</code></strong>, <strong><code>maxRight</code></strong>, dan <strong><code>crossSum</code></strong> yang dihasilkan oleh fungsi <code>FindMaxCrossing(A, 1, 4, 8)</code>?</p>
+        <fieldset class="choices" aria-labelledby="mss-2-prompt" aria-describedby="mss-2-status">
+          <label><input type="radio" name="mss-2" value="A"><span>A. maxLeft = 8, maxRight = 9, crossSum = 17</span></label>
+          <label><input type="radio" name="mss-2" value="B"><span>B. maxLeft = 3, maxRight = −5, crossSum = −2</span></label>
+          <label><input type="radio" name="mss-2" value="C"><span>C. maxLeft = 8, maxRight = 4, crossSum = 12</span></label>
+          <label><input type="radio" name="mss-2" value="D"><span>D. maxLeft = 4, maxRight = 4, crossSum = 8</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="mss-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-2-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="mss-2-solution" hidden>
+          <p><strong>C. maxLeft = 8, maxRight = 4, crossSum = 12</strong></p>
+          <p>Pemindaian crossing wajib menyambung dari \(A[4]\) ke kiri dan dari \(A[5]\) ke kanan tanpa melompati elemen.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Arah Pindai</th><th scope="col">Rentang</th><th scope="col">Akumulasi Jumlah</th><th scope="col">Maksimum Sementara</th></tr></thead>
+            <tbody>
+              <tr><td>Mundur dari Hari 4</td><td>Hari 4</td><td>3</td><td>3</td></tr>
+              <tr><td>Mundur</td><td>Hari 3–4</td><td>3 + (−2) = 1</td><td>3</td></tr>
+              <tr><td>Mundur</td><td>Hari 2–4</td><td>1 + 7 = <strong>8</strong></td><td><strong>8</strong> (Hari 2–4)</td></tr>
+              <tr><td>Mundur</td><td>Hari 1–4</td><td>8 + (−4) = 4</td><td>8</td></tr>
+              <tr><td>Maju dari Hari 5</td><td>Hari 5</td><td>−5</td><td>−5</td></tr>
+              <tr><td>Maju</td><td>Hari 5–6</td><td>−5 + 6 = 1</td><td>1</td></tr>
+              <tr><td>Maju</td><td>Hari 5–7</td><td>1 + (−1) = 0</td><td>1</td></tr>
+              <tr><td>Maju</td><td>Hari 5–8</td><td>0 + 4 = <strong>4</strong></td><td><strong>4</strong> (Hari 5–8)</td></tr>
+            </tbody>
+          </table></div>
+          <p>Jadi <code>maxLeft = 8</code>, <code>maxRight = 4</code>, dan <code>crossSum = 8 + 4 = 12</code> (Hari 2–8). Nilai ini lebih besar dari <code>leftSum = 8</code> dan <code>rightSum = 9</code>, sehingga menjadi solusi global.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+            <li>A memakai <code>rightSum = 9</code> (Hari 6–8) sebagai <code>maxRight</code>, padahal Hari 5 (<code>−5</code>) wajib ikut agar menyambung dengan paruh kiri.</li>
+            <li>B berhenti setelah satu elemen saja (\(A[4]\) dan \(A[5]\)) tanpa melanjutkan pemindaian sampai ujung.</li>
+            <li>D mengambil total sampai Hari 1 (<code>4</code>), bukan nilai maksimum sepanjang pemindaian mundur (<code>8</code>).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article aria-labelledby="mss-3-title" data-storage-key="analgor-k8-mss-3" data-correct="D">
+        <h3 id="mss-3-title">PG Cek Cepat 3 (Kasus Semua Elemen Negatif &amp; Inisialisasi)</h3>
+        <p class="source">Latihan Maximum Subarray Sum · Jebakan Kasus Dasar</p>
+        <div class="table-wrap"><table class="input-values" aria-label="Data seluruhnya negatif">
+          <tbody><tr><td>−8</td><td>−3</td><td>−5</td><td>−2</td><td>−6</td><td>−4</td><td>−9</td><td>−1</td></tr></tbody>
+        </table></div>
+        <p id="mss-3-prompt">Jika seluruh data 8 hari bernilai negatif seperti di atas dan kita mencari subarray <em>tak kosong</em> dengan jumlah maksimum, berapakah jawaban yang benar, serta mengapa <code>maxLeft</code> dan <code>maxRight</code> di <code>FindMaxCrossing</code> harus diinisialisasi dengan <code>−∞</code> (bukan <code>0</code>)?</p>
+        <fieldset class="choices" aria-labelledby="mss-3-prompt" aria-describedby="mss-3-status">
+          <label><input type="radio" name="mss-3" value="A"><span>A. Jawaban 0; inisialisasi 0 justru lebih cepat karena langsung berhenti saat bertemu angka negatif</span></label>
+          <label><input type="radio" name="mss-3" value="B"><span>B. Jawaban −8 (Hari 4–5); inisialisasi −∞ hanya diperlukan untuk mencegah overflow</span></label>
+          <label><input type="radio" name="mss-3" value="C"><span>C. Jawaban −2 (Hari 4); inisialisasi 0 membuat paruh kanan tidak pernah diperiksa</span></label>
+          <label><input type="radio" name="mss-3" value="D"><span>D. Jawaban −1 (Hari 8); jika diinisialisasi 0, crossSum salah menghasilkan 0 sehingga mengalahkan seluruh elemen negatif</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="mss-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-3-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="mss-3-solution" hidden>
+          <p><strong>D. Jawaban −1 (Hari 8); jika diinisialisasi 0, crossSum salah menghasilkan 0 sehingga mengalahkan seluruh elemen negatif</strong></p>
+          <p>Pada larik yang semua elemennya negatif, menambahkan elemen baru selalu memperkecil jumlah. Maka subarray tak kosong terbaik adalah satu elemen dengan nilai terbesar, yaitu <code>−1</code> pada Hari 8 (<code>leftSum = −2</code>, <code>rightSum = −1</code>, <code>crossSum = −2 + (−6) = −8</code>). Jika <code>maxLeft</code> dan <code>maxRight</code> dimulai dari <code>0</code>, kondisi <code>sum &gt; maxLeft</code> tidak pernah terpenuhi sehingga <code>crossSum = 0 + 0 = 0</code>—hasil yang keliru untuk subarray tak kosong.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+            <li>A mengembalikan nilai subarray kosong, bukan subarray tak kosong yang disyaratkan.</li>
+            <li>B mengambil nilai <code>crossSum = −8</code>, padahal <code>rightSum = −1</code> jauh lebih besar.</li>
+            <li>C hanya mengambil <code>leftSum = −2</code> dan melewatkan <code>rightSum = −1</code>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article aria-labelledby="mss-4-title" data-storage-key="analgor-k8-mss-4" data-correct="B">
+        <h3 id="mss-4-title">PG Cek Cepat 4 (Relasi Rekurensi &amp; Teorema Master)</h3>
+        <p class="source">Latihan Maximum Subarray Sum · Analisis Kompleksitas</p>
+        <p id="mss-4-prompt">Manakah pasangan relasi rekurensi, tahap berbiaya linear, dan kompleksitas waktu yang tepat untuk algoritme Maximum Subarray Sum berbasis Divide and Conquer?</p>
+        <fieldset class="choices" aria-labelledby="mss-4-prompt" aria-describedby="mss-4-status">
+          <label><input type="radio" name="mss-4" value="A"><span>A. T(n) = 2T(n/2) + Θ(1), tahap termahal Divide, kompleksitas Θ(n)</span></label>
+          <label><input type="radio" name="mss-4" value="B"><span>B. T(n) = 2T(n/2) + Θ(n), tahap termahal Combine (FindMaxCrossing), kompleksitas Θ(n log n)</span></label>
+          <label><input type="radio" name="mss-4" value="C"><span>C. T(n) = 3T(n/2) + Θ(n), tahap termahal Conquer (kiri, kanan, crossing rekursif), kompleksitas Θ(n<sup>log<sub>2</sub> 3</sup>)</span></label>
+          <label><input type="radio" name="mss-4" value="D"><span>D. T(n) = T(n−1) + Θ(n), tahap termahal Combine, kompleksitas Θ(n²)</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="mss-4-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-4-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="mss-4-solution" hidden>
+          <p><strong>B. T(n) = 2T(n/2) + \(\Theta(n)\), tahap termahal Combine (FindMaxCrossing), kompleksitas \(\Theta(n \log n)\)</strong></p>
+          <p>Pembagian titik tengah hanya perlu \(\Theta(1)\). Rekursi dipanggil dua kali pada paruh kiri dan paruh kanan berukuran n/2 (<code>a = 2, b = 2</code>). Tahap Combine menjalankan <code>FindMaxCrossing</code> yang memindai total n elemen tepat satu kali sehingga biayanya \(f(n) = \Theta(n)\). Karena \(n^{\log_2 2} = n\) sama ordenya dengan \(f(n)\), berlaku Kasus 2 Teorema Master sehingga \(T(n) = \Theta(n \log n)\).</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+            <li>A keliru karena <code>FindMaxCrossing</code> harus memindai seluruh elemen rentang, bukan \(\Theta(1)\).</li>
+            <li>C keliru karena kasus crossing tidak dipanggil secara rekursif, melainkan dipindai iteratif dalam \(\Theta(n)\).</li>
+            <li>D adalah pola pengurangan satu elemen (seperti kasus terburuk Quick Sort), bukan pembelahan dua seimbang.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article aria-labelledby="mss-5-title" data-storage-key="analgor-k8-mss-5" data-correct="A">
+        <h3 id="mss-5-title">PG Cek Cepat 5 (Alasan Validitas Combine &amp; Perbandingan Pendekatan)</h3>
+        <p class="source">Latihan Maximum Subarray Sum · Konsep Algoritme</p>
+        <p id="mss-5-prompt">Mengapa pada tahap Combine kita <strong>tidak boleh</strong> menghitung kandidat lintas tengah cukup dengan menjumlahkan <code>leftSum + rightSum</code>?</p>
+        <fieldset class="choices" aria-labelledby="mss-5-prompt" aria-describedby="mss-5-status">
+          <label><input type="radio" name="mss-5" value="A"><span>A. Karena subarray pembentuk leftSum dan rightSum belum tentu bersebelahan di batas mid dan mid+1, sehingga gabungannya tidak lagi berurutan (contiguous)</span></label>
+          <label><input type="radio" name="mss-5" value="B"><span>B. Karena menjumlahkan leftSum + rightSum membutuhkan waktu Θ(n²)</span></label>
+          <label><input type="radio" name="mss-5" value="C"><span>C. Karena leftSum dan rightSum selalu bernilai negatif pada pembagian seimbang</span></label>
+          <label><input type="radio" name="mss-5" value="D"><span>D. Karena Divide and Conquer hanya boleh membandingkan dua kandidat saja</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="mss-5-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-5-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="mss-5-solution" hidden>
+          <p><strong>A. Karena subarray pembentuk leftSum dan rightSum belum tentu bersebelahan di batas mid dan mid+1, sehingga gabungannya tidak lagi berurutan (contiguous)</strong></p>
+          <p>Syarat utama <em>Maximum Subarray Sum</em> adalah elemen-elemennya harus <strong>berurutan tanpa terputus</strong>. Jika <code>leftSum</code> berada di Hari 1–2 dan <code>rightSum</code> di Hari 7–8, penjumlahan keduanya melompati Hari 3–6 sehingga bukan subarray yang sah. Oleh sebab itu, <code>FindMaxCrossing</code> memaksa pemindaian berangkat tepat dari <code>mid</code> ke kiri dan <code>mid+1</code> ke kanan.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+            <li>B keliru; penjumlahan dua bilangan hanyalah \(\Theta(1)\), masalahnya ada pada kebenaran (<em>correctness</em>).</li>
+            <li>C keliru; nilai paruh kiri maupun kanan bisa positif, nol, atau negatif.</li>
+            <li>D keliru; Divide and Conquer bebas menggabungkan lebih dari dua kandidat selama valid dan terukur biayanya.</li>
+          </ul>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="question-group" aria-labelledby="latihan-tambahan">
+      <h2 id="latihan-tambahan">Latihan Tambahan K8</h2>
+      <p class="source">30 soal pilihan ganda · <a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf">Buka PDF latihan asli</a></p>
+      <article aria-labelledby="latihan-1-title" data-storage-key="analgor-k8-pdf-latihan-1" data-correct="B">
+        <h3 id="latihan-1-title">Soal 1</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=1">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 1 · Nomor 1</p>
+        <p id="latihan-1-prompt">Apa yang dimaksud dengan tahap Divide dalam algoritma Divide and Conquer?</p>
+        <fieldset class="choices" aria-labelledby="latihan-1-prompt" aria-describedby="latihan-1-status">
+          <label><input type="radio" name="latihan-1" value="A"><span>A. Menggabungkan hasil dari submasalah menjadi solusi akhir</span></label>
+          <label><input type="radio" name="latihan-1" value="B"><span>B. Membagi masalah menjadi beberapa submasalah yang lebih kecil</span></label>
+          <label><input type="radio" name="latihan-1" value="C"><span>C. Menyelesaikan masalah menggunakan pendekatan iteratif</span></label>
+          <label><input type="radio" name="latihan-1" value="D"><span>D. Menghitung kompleksitas algoritma</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-1-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-1-solution" hidden>
+          <p><strong>B. Membagi masalah menjadi beberapa submasalah yang lebih kecil</strong></p>
+          <p>Divide menentukan upa-masalah dari masukan berukuran n. Contohnya, Merge Sort membagi larik delapan elemen menjadi rentang indeks 0–3 dan 4–7. Pada tahap ini, kedua bagian masih perlu diurutkan.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A menggambarkan Combine, yang dikerjakan setelah jawaban kedua bagian tersedia.</li>
+          <li>C membahas gaya implementasi. Pada contoh ini, batas indeks menentukan hasil pembagian.</li>
+          <li>D berkaitan dengan analisis biaya algoritme. Divide sendiri bekerja dengan membentuk upa-masalah.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-2-title" data-storage-key="analgor-k8-pdf-latihan-2" data-correct="C">
+        <h3 id="latihan-2-title">Soal 2</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=1">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 1 · Nomor 2</p>
+        <p id="latihan-2-prompt">Dalam tahap Conquer, langkah utama yang dilakukan adalah…</p>
+        <fieldset class="choices" aria-labelledby="latihan-2-prompt" aria-describedby="latihan-2-status">
+          <label><input type="radio" name="latihan-2" value="A"><span>A. Membagi masalah menjadi dua bagian</span></label>
+          <label><input type="radio" name="latihan-2" value="B"><span>B. Menggabungkan solusi dari submasalah</span></label>
+          <label><input type="radio" name="latihan-2" value="C"><span>C. Menyelesaikan setiap submasalah secara rekursif</span></label>
+          <label><input type="radio" name="latihan-2" value="D"><span>D. Menentukan ukuran input awal</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-2-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-2-solution" hidden>
+          <p><strong>C. Menyelesaikan setiap submasalah secara rekursif</strong></p>
+          <p>Conquer menerima upa-masalah hasil Divide dan memakai algoritme yang sama untuk menyelesaikan setiap bagian. Pada Merge Sort, kedua setengah larik diurutkan secara rekursif. Ketika panjangnya satu, bagian itu sudah terurut dan langsung dikembalikan.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A adalah tahap Divide.</li>
+          <li>B adalah tahap Combine, yang menunggu dua solusi lokal selesai.</li>
+          <li>D mencatat ukuran masukan. Conquer bekerja menggunakan ukuran masing-masing upa-masalah.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-3-title" data-storage-key="analgor-k8-pdf-latihan-3" data-correct="B">
+        <h3 id="latihan-3-title">Soal 3</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=1">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 1 · Nomor 3</p>
+        <p id="latihan-3-prompt">Tahap Combine pada Divide and Conquer memiliki fungsi utama untuk…</p>
+        <fieldset class="choices" aria-labelledby="latihan-3-prompt" aria-describedby="latihan-3-status">
+          <label><input type="radio" name="latihan-3" value="A"><span>A. Menghitung ulang input</span></label>
+          <label><input type="radio" name="latihan-3" value="B"><span>B. Menggabungkan solusi submasalah menjadi solusi keseluruhan</span></label>
+          <label><input type="radio" name="latihan-3" value="C"><span>C. Mengurutkan data berdasarkan input awal</span></label>
+          <label><input type="radio" name="latihan-3" value="D"><span>D. Membagi masalah menjadi ukuran yang lebih kecil</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-3-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-3-solution" hidden>
+          <p><strong>B. Menggabungkan solusi submasalah menjadi solusi keseluruhan</strong></p>
+          <p>Combine menerima jawaban tiap upa-masalah dan membentuk jawaban untuk masukan semula. Pada MinMaks, jika bagian kiri menghasilkan (2, 8) dan kanan menghasilkan (4, 9), minimum global adalah min(2, 4) = 2 dan maksimum global adalah max(8, 9) = 9.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A menyiratkan perhitungan ulang. Pada contoh ini, dua ekstrem tiap bagian sudah mencukupi.</li>
+          <li>C membatasi Combine ke pengurutan, padahal operasi gabung ditentukan oleh persoalannya. Pada MinMaks, yang digabung adalah nilai ekstrem.</li>
+          <li>D menggambarkan tahap Divide.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-4-title" data-storage-key="analgor-k8-pdf-latihan-4" data-correct="B">
+        <h3 id="latihan-4-title">Soal 4</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=1">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 1 · Nomor 4</p>
+        <p id="latihan-4-prompt">Divide and Conquer paling alami digunakan pada persoalan yang dapat dinyatakan dengan…</p>
+        <fieldset class="choices" aria-labelledby="latihan-4-prompt" aria-describedby="latihan-4-status">
+          <label><input type="radio" name="latihan-4" value="A"><span>A. Struktur iteratif</span></label>
+          <label><input type="radio" name="latihan-4" value="B"><span>B. Struktur rekursif</span></label>
+          <label><input type="radio" name="latihan-4" value="C"><span>C. Struktur sekuensial</span></label>
+          <label><input type="radio" name="latihan-4" value="D"><span>D. Struktur paralel</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-4-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-4-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-4-solution" hidden>
+          <p><strong>B. Struktur rekursif</strong></p>
+          <p>Struktur rekursif muncul saat persoalan berukuran besar menghasilkan versi lebih kecil dengan tujuan yang sama. Mengurutkan delapan elemen menghasilkan dua tugas mengurutkan empat elemen, lalu turun hingga panjang satu. Ukuran yang terus mengecil menjamin kasus dasar tercapai.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A menggambarkan salah satu cara mengimplementasikan algoritme. Struktur persoalan tetap alami dinyatakan secara rekursif.</li>
+          <li>C dan D menggambarkan penjadwalan. Upa-masalah dapat dikerjakan secara sekuensial atau paralel sesuai implementasi.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-5-title" data-storage-key="analgor-k8-pdf-latihan-5" data-correct="C">
+        <h3 id="latihan-5-title">Soal 5</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=1">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 1 · Nomor 5</p>
+        <p id="latihan-5-prompt">Berikut ini yang bukan contoh objek persoalan yang umum dibagi dalam Divide and Conquer adalah…</p>
+        <fieldset class="choices" aria-labelledby="latihan-5-prompt" aria-describedby="latihan-5-status">
+          <label><input type="radio" name="latihan-5" value="A"><span>A. Larik</span></label>
+          <label><input type="radio" name="latihan-5" value="B"><span>B. Matriks</span></label>
+          <label><input type="radio" name="latihan-5" value="C"><span>C. Pohon biner</span></label>
+          <label><input type="radio" name="latihan-5" value="D"><span>D. Eksponen</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-5-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-5-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-5-solution" hidden>
+          <p><strong>C. Pohon biner</strong></p>
+          <p>Gunakan contoh yang dicantumkan pada slide K8 sebagai acuan. Slide memakai larik yang dipisah berdasarkan indeks, matriks yang dibagi menjadi blok, dan eksponen yang diperkecil, misalnya dalam perpangkatan cepat. Karena A, B, dan D cocok dengan contoh itu, C adalah jawaban yang dimaksud. Secara umum pohon biner juga dapat diproses dengan Divide and Conquer, misalnya menghitung tinggi kedua subpohon, mengambil maksimum, lalu menambah satu.</p>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-6-title" data-storage-key="analgor-k8-pdf-latihan-6" data-correct="A">
+        <h3 id="latihan-6-title">Soal 6</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=1">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 1 · Nomor 6</p>
+        <p id="latihan-6-prompt">Pada pseudocode umum Divide and Conquer, kondisi if n ≤ n0 menunjukkan…</p>
+        <fieldset class="choices" aria-labelledby="latihan-6-prompt" aria-describedby="latihan-6-status">
+          <label><input type="radio" name="latihan-6" value="A"><span>A. Kasus dasar di mana masalah cukup kecil untuk diselesaikan langsung</span></label>
+          <label><input type="radio" name="latihan-6" value="B"><span>B. Kasus di mana masalah tidak bisa dipecah lagi</span></label>
+          <label><input type="radio" name="latihan-6" value="C"><span>C. Kasus di mana hasil harus diulang</span></label>
+          <label><input type="radio" name="latihan-6" value="D"><span>D. Kasus untuk mengakhiri rekursi tanpa hasil</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-6-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-6-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-6-solution" hidden>
+          <p><strong>A. Kasus dasar di mana masalah cukup kecil untuk diselesaikan langsung</strong></p>
+          <p>Kondisi n ≤ n0 memeriksa apakah masukan sudah berada pada ambang penyelesaian langsung. Misalnya, MinMaks dapat memakai n0 = 2. Pada satu elemen, minimum dan maksimum sama. Pada dua elemen, satu perbandingan cukup menentukan keduanya.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>B terlalu ketat. Dua elemen masih dapat dipisah, tetapi membandingkannya langsung lebih hemat dalam MinMaks.</li>
+          <li>C menyiratkan pengulangan hasil. Kondisi basis menentukan cara menyelesaikan masukan saat ini secara langsung.</li>
+          <li>D melewatkan hasil. Nilai kasus dasar dikembalikan ke pemanggilan induk untuk tahap Combine.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-7-title" data-storage-key="analgor-k8-pdf-latihan-7" data-correct="C">
+        <h3 id="latihan-7-title">Soal 7</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=1">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 1 · Nomor 7</p>
+        <p id="latihan-7-prompt">Salah satu karakteristik penting Divide and Conquer adalah bahwa setiap submasalah memiliki…</p>
+        <fieldset class="choices" aria-labelledby="latihan-7-prompt" aria-describedby="latihan-7-status">
+          <label><input type="radio" name="latihan-7" value="A"><span>A. Jenis yang berbeda dari masalah asal</span></label>
+          <label><input type="radio" name="latihan-7" value="B"><span>B. Ukuran lebih besar dari masalah semula</span></label>
+          <label><input type="radio" name="latihan-7" value="C"><span>C. Jenis yang sama dengan masalah asal</span></label>
+          <label><input type="radio" name="latihan-7" value="D"><span>D. Kompleksitas konstan</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-7-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-7-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-7-solution" hidden>
+          <p><strong>C. Jenis yang sama dengan masalah asal</strong></p>
+          <p>Upa-masalah mempertahankan bentuk tujuan persoalan awal. Pada Closest Pair, tiap bagian tetap meminta sepasang titik terdekat, hanya himpunan titiknya yang lebih kecil. Sifat ini memungkinkan algoritme yang sama dipanggil pada kedua bagian.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A akan menuntut penyelesaian untuk persoalan berbeda pada tiap pemanggilan anak.</li>
+          <li>B membuat ukuran masukan menjauh dari kasus dasar. Pada skema ini, ukuran upa-masalah menurun.</li>
+          <li>D mencampurkan jenis persoalan dengan biaya. Biaya upa-masalah dapat bergantung pada ukuran masukan.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-8-title" data-storage-key="analgor-k8-pdf-latihan-8" data-correct="A">
+        <h3 id="latihan-8-title">Soal 8</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=2">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 2 · Nomor 8</p>
+        <p id="latihan-8-prompt">Pada persoalan Pemasangan Ubin, papan berukuran…</p>
+        <fieldset class="choices" aria-labelledby="latihan-8-prompt" aria-describedby="latihan-8-status">
+          <label><input type="radio" name="latihan-8" value="A"><span>A. 2ⁿ × 2ⁿ</span></label>
+          <label><input type="radio" name="latihan-8" value="B"><span>B. n × n</span></label>
+          <label><input type="radio" name="latihan-8" value="C"><span>C. 2k × 2k</span></label>
+          <label><input type="radio" name="latihan-8" value="D"><span>D. k × k</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-8-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-8-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-8-solution" hidden>
+          <p><strong>A. 2ⁿ × 2ⁿ</strong></p>
+          <p>Panjang sisi papan berbentuk \(2^{n}\), sehingga ukuran papan \(2^{n}\) × \(2^{n}\). Contohnya, untuk n = 3 sisi papan adalah 8. Pembagian di tengah menghasilkan empat papan 4 × 4, kemudian 2 × 2, lalu 1 × 1. Setiap pembagian mempertahankan ukuran sisi berupa pangkat dua.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>B dan D hanya menyatakan papan persegi dengan panjang sisi berupa variabel, tanpa menyatakan syarat pangkat dua.</li>
+          <li>C menuliskan sisi 2k, yaitu kelipatan dua. Contohnya k = 3 memberi sisi 6 yang terbagi menjadi sisi 3 dan tidak dapat terus dibelah seimbang sampai satu petak.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-9-title" data-storage-key="analgor-k8-pdf-latihan-9" data-correct="B">
+        <h3 id="latihan-9-title">Soal 9</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=2">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 2 · Nomor 9</p>
+        <p id="latihan-9-prompt">Tujuan dari algoritma pemasangan ubin berbentuk L adalah…</p>
+        <fieldset class="choices" aria-labelledby="latihan-9-prompt" aria-describedby="latihan-9-status">
+          <label><input type="radio" name="latihan-9" value="A"><span>A. Menyusun ubin menjadi garis diagonal</span></label>
+          <label><input type="radio" name="latihan-9" value="B"><span>B. Menutup seluruh papan tanpa tumpang tindih</span></label>
+          <label><input type="radio" name="latihan-9" value="C"><span>C. Menghitung banyaknya ubin dalam papan</span></label>
+          <label><input type="radio" name="latihan-9" value="D"><span>D. Mencari ubin dengan bentuk paling simetris</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-9-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-9-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-9-solution" hidden>
+          <p><strong>B. Menutup seluruh papan tanpa tumpang tindih</strong></p>
+          <p>Satu petak papan sudah ditempati ubin tunggal. Setelah papan dibagi menjadi empat kuadran, letakkan tromino berbentuk L pada tiga petak pusat dari tiga kuadran yang belum memiliki petak terisi. Setiap kuadran kemudian memiliki tepat satu petak terisi. Invarian itu memungkinkan persoalan yang sama diselesaikan pada keempat kuadran tanpa tumpang tindih.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A menambahkan syarat susunan diagonal yang tidak diminta.</li>
+          <li>C menyebut besaran turunan. Untuk papan 4 × 4, dibutuhkan (16−1)/3 = 5 tromino, dan algoritme juga perlu menentukan posisi kelimanya.</li>
+          <li>D membahas simetri bentuk, sedangkan seluruh tromino yang dipakai sudah berbentuk L.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-10-title" data-storage-key="analgor-k8-pdf-latihan-10" data-correct="B">
+        <h3 id="latihan-10-title">Soal 10</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=2">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 2 · Nomor 10</p>
+        <p id="latihan-10-prompt">Dalam persoalan Closest Pair, yang dicari adalah…</p>
+        <fieldset class="choices" aria-labelledby="latihan-10-prompt" aria-describedby="latihan-10-status">
+          <label><input type="radio" name="latihan-10" value="A"><span>A. Dua titik yang paling jauh jaraknya</span></label>
+          <label><input type="radio" name="latihan-10" value="B"><span>B. Dua titik yang memiliki jarak terdekat</span></label>
+          <label><input type="radio" name="latihan-10" value="C"><span>C. Titik dengan jarak maksimum terhadap sumbu x</span></label>
+          <label><input type="radio" name="latihan-10" value="D"><span>D. Titik dengan nilai y terbesar</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-10-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-10-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-10-solution" hidden>
+          <p><strong>B. Dua titik yang memiliki jarak terdekat</strong></p>
+          <p>Hitung jarak antar dua titik dan pilih pasangan dengan jarak paling kecil. Misalnya, titik P = (0,0), Q = (1,0), dan R = (4,0) memberi jarak PQ = 1, QR = 3, dan PR = 4. Jadi pasangan terdekat adalah P dan Q.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A memilih pasangan dengan jarak terbesar, yaitu P dan R pada contoh.</li>
+          <li>C dan D menilai koordinat atau posisi satu titik. Closest Pair menilai jarak antar dua titik dan memakai selisih x serta y.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-11-title" data-storage-key="analgor-k8-pdf-latihan-11" data-correct="B">
+        <h3 id="latihan-11-title">Soal 11</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=2">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 2 · Nomor 11</p>
+        <p id="latihan-11-prompt">Berapa kompleksitas waktu dari algoritma Closest Pair dengan metode Brute Force?</p>
+        <fieldset class="choices" aria-labelledby="latihan-11-prompt" aria-describedby="latihan-11-status">
+          <label><input type="radio" name="latihan-11" value="A"><span>A. O(n log n)</span></label>
+          <label><input type="radio" name="latihan-11" value="B"><span>B. O(n²)</span></label>
+          <label><input type="radio" name="latihan-11" value="C"><span>C. O(log n)</span></label>
+          <label><input type="radio" name="latihan-11" value="D"><span>D. O(n)</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-11-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-11-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-11-solution" hidden>
+          <p><strong>B. \(O(n^2)\)</strong></p>
+          <p>Titik pertama menyumbang n−1 pasangan. Titik kedua menyumbang n−2 pasangan baru karena pasangannya dengan titik pertama sudah dihitung. Lanjutkan hingga tersisa satu pasangan. Jumlahnya (n−1) + (n−2) + ⋯ + 1 = n(n−1)/2. Dengan biaya konstan per jarak 2D, Brute Force memerlukan \(\Theta(n^2)\).</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A adalah orde waktu versi Divide and Conquer yang tahap gabungnya linear.</li>
+          <li>C dan D berada di bawah orde jumlah pasangan yang wajib diperiksa oleh Brute Force. Untuk n = 8 saja, ada 28 pasangan.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-12-title" data-storage-key="analgor-k8-pdf-latihan-12" data-correct="B">
+        <h3 id="latihan-12-title">Soal 12</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=2">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 2 · Nomor 12</p>
+        <p id="latihan-12-prompt">Dalam metode Divide and Conquer untuk Closest Pair, jika n = 2, maka…</p>
+        <fieldset class="choices" aria-labelledby="latihan-12-prompt" aria-describedby="latihan-12-status">
+          <label><input type="radio" name="latihan-12" value="A"><span>A. Titik dibagi menjadi dua bagian</span></label>
+          <label><input type="radio" name="latihan-12" value="B"><span>B. Jarak antara kedua titik dihitung langsung</span></label>
+          <label><input type="radio" name="latihan-12" value="C"><span>C. Dilakukan proses pengurutan terlebih dahulu</span></label>
+          <label><input type="radio" name="latihan-12" value="D"><span>D. Diterapkan perulangan sebanyak dua kali</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-12-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-12-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-12-solution" hidden>
+          <p><strong>B. Jarak antara kedua titik dihitung langsung</strong></p>
+          <p>Saat n = 2, tepat ada satu pasangan, sehingga jarak Euclidean dihitung langsung. Misalnya, (0,0) dan (3,4) berjarak √(3² + 4²) = 5. Jarak minimum lokal ini dikembalikan ke pemanggilan induk.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A akan membuat dua bagian berisi satu titik. Setiap bagian kehilangan pasangan yang diperlukan.</li>
+          <li>C merupakan tahap persiapan global. Kasus dasar cukup menghitung satu jarak.</li>
+          <li>D menambahkan perulangan, padahal hanya ada satu pasangan yang perlu dihitung.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-13-title" data-storage-key="analgor-k8-pdf-latihan-13" data-correct="B">
+        <h3 id="latihan-13-title">Soal 13</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=2">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 2 · Nomor 13</p>
+        <p id="latihan-13-prompt">Pada langkah Divide dalam algoritma Closest Pair, himpunan titik dibagi menjadi…</p>
+        <fieldset class="choices" aria-labelledby="latihan-13-prompt" aria-describedby="latihan-13-status">
+          <label><input type="radio" name="latihan-13" value="A"><span>A. Dua bagian yang tidak sama</span></label>
+          <label><input type="radio" name="latihan-13" value="B"><span>B. Dua bagian dengan jumlah titik yang sama</span></label>
+          <label><input type="radio" name="latihan-13" value="C"><span>C. Empat bagian acak</span></label>
+          <label><input type="radio" name="latihan-13" value="D"><span>D. Satu bagian dengan semua titik</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-13-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-13-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-13-solution" hidden>
+          <p><strong>B. Dua bagian dengan jumlah titik yang sama</strong></p>
+          <p>Setelah titik diurutkan menurut absis x, bagi berdasarkan peringkat tengah. Jika jumlah titik genap, diperoleh n/2 titik di kiri dan n/2 titik di kanan. Jika jumlahnya ganjil, gunakan ukuran \(\lfloor n/2\rfloor\) dan \(\lceil n/2\rceil\). Dengan demikian, kedua upa-masalah tetap hampir seimbang.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A menyiratkan pembagian tidak seimbang sebagai aturan, padahal ukuran bagian hanya dapat berbeda satu karena pembulatan.</li>
+          <li>C memakai empat bagian acak, sedangkan algoritme ini menggunakan dua sisi dari satu garis vertikal.</li>
+          <li>D tidak memperkecil masukan. Rekursi perlu bergerak menuju ukuran kasus dasar.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-14-title" data-storage-key="analgor-k8-pdf-latihan-14" data-correct="A">
+        <h3 id="latihan-14-title">Soal 14</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=2">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 2 · Nomor 14</p>
+        <p id="latihan-14-prompt">Garis maya yang memisahkan dua subhimpunan pada Closest Pair disebut…</p>
+        <fieldset class="choices" aria-labelledby="latihan-14-prompt" aria-describedby="latihan-14-status">
+          <label><input type="radio" name="latihan-14" value="A"><span>A. L</span></label>
+          <label><input type="radio" name="latihan-14" value="B"><span>B. P</span></label>
+          <label><input type="radio" name="latihan-14" value="C"><span>C. M</span></label>
+          <label><input type="radio" name="latihan-14" value="D"><span>D. D</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-14-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-14-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-14-solution" hidden>
+          <p><strong>A. L</strong></p>
+          <p>Dalam notasi slide, L adalah garis vertikal pemisah. Jika posisi horizontal garis ditulis \(x_{m}\), jarak horizontal titik p ke garis adalah |\(x_{p}\) − \(x_{m}\)|. Nilai ini dipakai untuk memilih titik yang masuk strip.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>P, M, dan D bukan label garis pada diagram yang dirujuk. Huruf L menamai pemisah antara S1 dan S2.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-15-title" data-storage-key="analgor-k8-pdf-latihan-15" data-correct="C">
+        <h3 id="latihan-15-title">Soal 15</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=3">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 3 · Nomor 15</p>
+        <p id="latihan-15-prompt">Dalam tahap Combine pada Closest Pair, pasangan titik terdekat dapat berasal dari…</p>
+        <fieldset class="choices" aria-labelledby="latihan-15-prompt" aria-describedby="latihan-15-status">
+          <label><input type="radio" name="latihan-15" value="A"><span>A. Hanya S1</span></label>
+          <label><input type="radio" name="latihan-15" value="B"><span>B. Hanya S2</span></label>
+          <label><input type="radio" name="latihan-15" value="C"><span>C. S1, S2, atau titik yang terpisah oleh L</span></label>
+          <label><input type="radio" name="latihan-15" value="D"><span>D. Hanya di sekitar titik tengah</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-15-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-15-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-15-solution" hidden>
+          <p><strong>C. S1, S2, atau titik yang terpisah oleh L</strong></p>
+          <p>Setiap pasangan titik berada pada salah satu dari tiga lokasi. Kedua titik dapat berada di S1, keduanya di S2, atau masing-masing satu di S1 dan S2. Dua pemanggilan rekursif menangani lokasi pertama dan kedua. Tahap Combine memeriksa kandidat lintas batas melalui strip, lalu mengambil jarak minimum dari semua hasil.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A dan B hanya mempertimbangkan satu sisi. Pasangan lintas batas dapat lebih dekat daripada kedua hasil lokal.</li>
+          <li>D membatasi semua pasangan ke sekitar garis tengah. Batas strip berlaku untuk kandidat lintas sisi, sedangkan pasangan terbaik dapat berada jauh di dalam salah satu sisi.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-16-title" data-storage-key="analgor-k8-pdf-latihan-16" data-correct="C">
+        <h3 id="latihan-16-title">Soal 16</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=3">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 3 · Nomor 16</p>
+        <p id="latihan-16-prompt">Jika ditemukan pasangan titik di S1 dan S2 dengan jarak lebih kecil dari d, maka kasus tersebut termasuk…</p>
+        <fieldset class="choices" aria-labelledby="latihan-16-prompt" aria-describedby="latihan-16-status">
+          <label><input type="radio" name="latihan-16" value="A"><span>A. Kasus dalam satu bagian</span></label>
+          <label><input type="radio" name="latihan-16" value="B"><span>B. Kasus di luar strip</span></label>
+          <label><input type="radio" name="latihan-16" value="C"><span>C. Kasus lintas batas</span></label>
+          <label><input type="radio" name="latihan-16" value="D"><span>D. Kasus rekursif dasar</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-16-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-16-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-16-solution" hidden>
+          <p><strong>C. Kasus lintas batas</strong></p>
+          <p>d adalah jarak terbaik yang sudah ditemukan dari pasangan dalam S1 atau dalam S2. Jika satu titik berasal dari S1 dan satu lagi dari S2, pasangannya melintasi garis pemisah L. Bila jarak pasangan itu lebih kecil dari d, perbarui jarak terbaik. Contohnya, jika d = 5 dan ditemukan kandidat lintas sisi berjarak 3, hasil sementara berubah menjadi 3.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A memerlukan kedua titik dari satu sisi yang sama.</li>
+          <li>B tidak cocok dengan kandidat yang memperbaiki d. Untuk melintasi L dengan jarak &lt; d, kedua titik harus berada kurang dari d terhadap L.</li>
+          <li>D menyelesaikan kasus dasar pada himpunan kecil. Pemeriksaan lintas batas dilakukan saat Combine.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-17-title" data-storage-key="analgor-k8-pdf-latihan-17" data-correct="C">
+        <h3 id="latihan-17-title">Soal 17</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=3">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 3 · Nomor 17</p>
+        <p id="latihan-17-prompt">Dalam implementasi tahap ketiga Closest Pair, daerah yang diperiksa dibatasi oleh strip selebar…</p>
+        <fieldset class="choices" aria-labelledby="latihan-17-prompt" aria-describedby="latihan-17-status">
+          <label><input type="radio" name="latihan-17" value="A"><span>A. 4d</span></label>
+          <label><input type="radio" name="latihan-17" value="B"><span>B. d</span></label>
+          <label><input type="radio" name="latihan-17" value="C"><span>C. 2d</span></label>
+          <label><input type="radio" name="latihan-17" value="D"><span>D. n/2</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-17-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-17-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-17-solution" hidden>
+          <p><strong>C. 2d</strong></p>
+          <p>Satu titik yang dapat membentuk pasangan lintas batas berjarak &lt; d harus memiliki jarak horizontal &lt; d dari L. Ini berlaku pada masing-masing sisi. Jika L berada pada x = 10 dan d = 3, strip berjalan dari x = 7 sampai x = 13, sehingga lebarnya 6 = 2d. Pasangan yang hendak memperbaiki d harus berada di bagian dalam batas tersebut.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>B hanya menghitung lebar pada satu sisi L.</li>
+          <li>A menggandakan kembali dua sisi yang sudah terhitung di 2d.</li>
+          <li>D menyatakan setengah jumlah titik. Lebar strip diukur dalam satuan koordinat.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-18-title" data-storage-key="analgor-k8-pdf-latihan-18" data-correct="B">
+        <h3 id="latihan-18-title">Soal 18</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=3">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 3 · Nomor 18</p>
+        <p id="latihan-18-prompt">Mengapa tidak semua titik dalam strip perlu diperiksa?</p>
+        <fieldset class="choices" aria-labelledby="latihan-18-prompt" aria-describedby="latihan-18-status">
+          <label><input type="radio" name="latihan-18" value="A"><span>A. Karena urutan titik sudah acak</span></label>
+          <label><input type="radio" name="latihan-18" value="B"><span>B. Karena hanya enam titik terdekat yang relevan</span></label>
+          <label><input type="radio" name="latihan-18" value="C"><span>C. Karena titik di luar strip memiliki jarak nol</span></label>
+          <label><input type="radio" name="latihan-18" value="D"><span>D. Karena hanya titik di S2 yang dipertimbangkan</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-18-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-18-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-18-solution" hidden>
+          <p><strong>B. Karena hanya enam titik terdekat yang relevan</strong></p>
+          <p>Enam adalah batas kandidat di sisi seberang menurut pendekatan pada slide. Untuk titik p, kandidat lintas sisi harus berada kurang dari d secara horizontal dari garis pemisah dan kurang dari d secara vertikal dari p. Persegi panjang di seberang L berukuran d × 2d. Bagi jadi enam sel berukuran d/2 × 2d/3. Diagonal sel adalah 5d/6, lebih kecil dari d. Karena pasangan sesisi sudah berjarak minimal d, tiap sel memuat maksimal satu kandidat. Jadi batas enam berasal dari geometri, tanpa mengurutkan semua kandidat berdasarkan jarak ke p.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A mengabaikan urutan ordinat yang dipakai untuk menyaring kandidat.</li>
+          <li>C memberi alasan yang keliru. Titik di luar strip sudah memiliki jarak horizontal ke garis setidaknya d.</li>
+          <li>D hanya benar jika titik acuan dipilih dari sisi kiri. Prosedur bergantung pada pasangan lintas sisi, bukan pada satu himpunan saja.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-19-title" data-storage-key="analgor-k8-pdf-latihan-19" data-correct="A">
+        <h3 id="latihan-19-title">Soal 19</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=3">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 3 · Nomor 19</p>
+        <p id="latihan-19-prompt">Urutan pengurutan yang dilakukan sebelum algoritma Closest Pair diterapkan adalah berdasarkan…</p>
+        <fieldset class="choices" aria-labelledby="latihan-19-prompt" aria-describedby="latihan-19-status">
+          <label><input type="radio" name="latihan-19" value="A"><span>A. Nilai absis (x) dan ordinat (y)</span></label>
+          <label><input type="radio" name="latihan-19" value="B"><span>B. Nilai jarak antar titik</span></label>
+          <label><input type="radio" name="latihan-19" value="C"><span>C. Nilai acak dari koordinat</span></label>
+          <label><input type="radio" name="latihan-19" value="D"><span>D. Nilai maksimum ordinat</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-19-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-19-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-19-solution" hidden>
+          <p><strong>A. Nilai absis (x) dan ordinat (y)</strong></p>
+          <p>Buat dua urutan untuk himpunan yang sama. Urutan x memudahkan pembagian berdasarkan peringkat tengah. Urutan y memungkinkan kandidat strip dipindai dengan selisih y yang terus membesar. Ketika daftar y diteruskan ke tiap anak, tahap gabung dapat berjalan linear tanpa mengurutkan ulang daftar tersebut.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>B memerlukan jarak antarpasangan sebagai masukan pengurutan, padahal jarak minimum sedang dicari.</li>
+          <li>C tidak menyediakan jaminan urutan berdasarkan koordinat.</li>
+          <li>D hanya menyebut satu nilai maksimum. Algoritme membutuhkan urutan ordinat seluruh titik.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-20-title" data-storage-key="analgor-k8-pdf-latihan-20" data-correct="B">
+        <h3 id="latihan-20-title">Soal 20</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=3">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 3 · Nomor 20</p>
+        <p id="latihan-20-prompt">Jika pengurutan titik dilakukan berdasarkan x dan y, maka kompleksitas pengurutan adalah…</p>
+        <fieldset class="choices" aria-labelledby="latihan-20-prompt" aria-describedby="latihan-20-status">
+          <label><input type="radio" name="latihan-20" value="A"><span>A. O(n²)</span></label>
+          <label><input type="radio" name="latihan-20" value="B"><span>B. O(n log n)</span></label>
+          <label><input type="radio" name="latihan-20" value="C"><span>C. O(n³)</span></label>
+          <label><input type="radio" name="latihan-20" value="D"><span>D. O(log n)</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-20-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-20-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-20-solution" hidden>
+          <p><strong>B. \(O(n \log n)\)</strong></p>
+          <p>Pengurutan n titik berdasarkan x memerlukan \(O(n \log n)\) dengan metode berbasis perbandingan seperti Merge Sort. Pengurutan berdasarkan y memerlukan orde yang sama. Kedua tahap dijalankan berurutan sehingga biayanya dijumlahkan. Jika masing-masing berbiaya kira-kira c n log n, jumlahnya 2c n log n dan faktor 2 tidak mengubah orde.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A dan C terlalu besar untuk menyatakan orde ketat dari pengurutan standar yang dipakai.</li>
+          <li>D terlalu kecil. Bahkan membaca n titik saja memerlukan waktu linear terhadap n.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-21-title" data-storage-key="analgor-k8-pdf-latihan-21" data-correct="B">
+        <h3 id="latihan-21-title">Soal 21</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=3">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 3 · Nomor 21</p>
+        <p id="latihan-21-prompt">Menurut Teorema Master, kompleksitas total algoritma Closest Pair adalah…</p>
+        <fieldset class="choices" aria-labelledby="latihan-21-prompt" aria-describedby="latihan-21-status">
+          <label><input type="radio" name="latihan-21" value="A"><span>A. O(n²)</span></label>
+          <label><input type="radio" name="latihan-21" value="B"><span>B. O(n log n)</span></label>
+          <label><input type="radio" name="latihan-21" value="C"><span>C. O(log n)</span></label>
+          <label><input type="radio" name="latihan-21" value="D"><span>D. O(2ⁿ)</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-21-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-21-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-21-solution" hidden>
+          <p><strong>B. \(O(n \log n)\)</strong></p>
+          <p>Algoritme membagi n titik menjadi dua bagian seukuran n/2. Pengelompokan titik menurut y dan pemindaian strip dikerjakan dalam \(\Theta(n)\), sehingga T(n) = 2T(n/2) + \(\Theta(n)\). Pada Teorema Master, a = 2, b = 2, dan \(n^{\log_{2} 2}\) = n. Kerja gabung berada pada orde yang sama, sehingga kasus kedua memberi \(\Theta(n \log n)\). Pengurutan awal juga membutuhkan \(\Theta(n \log n)\), sehingga orde total tetap sama.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A adalah biaya Brute Force yang memeriksa seluruh pasangan pada bidang, sedangkan versi rekursif memakai batas kandidat di strip.</li>
+          <li>C mengabaikan kerja linear per tingkat.</li>
+          <li>D adalah orde eksponensial. Pohon rekursi ini membelah ukuran masukan tiap tingkat dan mempunyai kedalaman logaritmik.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-22-title" data-storage-key="analgor-k8-pdf-latihan-22" data-correct="B">
+        <h3 id="latihan-22-title">Soal 22</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=4">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 4 · Nomor 22</p>
+        <p id="latihan-22-prompt">Jika jumlah titik adalah 8 dan dibagi menjadi dua bagian, maka setiap bagian berisi…</p>
+        <fieldset class="choices" aria-labelledby="latihan-22-prompt" aria-describedby="latihan-22-status">
+          <label><input type="radio" name="latihan-22" value="A"><span>A. 8 titik</span></label>
+          <label><input type="radio" name="latihan-22" value="B"><span>B. 4 titik</span></label>
+          <label><input type="radio" name="latihan-22" value="C"><span>C. 2 titik</span></label>
+          <label><input type="radio" name="latihan-22" value="D"><span>D. 1 titik</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-22-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-22-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-22-solution" hidden>
+          <p><strong>B. 4 titik</strong></p>
+          <p>Bagi delapan titik menurut urutan x menjadi dua rentang peringkat. Empat titik pertama masuk bagian kiri dan empat titik berikutnya masuk bagian kanan. Jadi, pada pembagian pertama ukuran setiap bagian adalah 8/2 = 4.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A adalah jumlah titik sebelum pembagian.</li>
+          <li>C muncul setelah masing-masing bagian berisi empat titik dibelah lagi.</li>
+          <li>D adalah ukuran yang dapat tercapai pada rekursi lebih dalam, bukan hasil pembagian pertama. Versi Closest Pair pada soal berhenti langsung saat satu bagian berisi dua titik.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-23-title" data-storage-key="analgor-k8-pdf-latihan-23" data-correct="B">
+        <h3 id="latihan-23-title">Soal 23</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=4">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 4 · Nomor 23</p>
+        <p id="latihan-23-prompt">Mengapa algoritma Closest Pair menggunakan pendekatan Divide and Conquer daripada Brute Force?</p>
+        <fieldset class="choices" aria-labelledby="latihan-23-prompt" aria-describedby="latihan-23-status">
+          <label><input type="radio" name="latihan-23" value="A"><span>A. Karena lebih mudah diimplementasikan</span></label>
+          <label><input type="radio" name="latihan-23" value="B"><span>B. Karena kompleksitasnya lebih efisien</span></label>
+          <label><input type="radio" name="latihan-23" value="C"><span>C. Karena tidak membutuhkan pengurutan</span></label>
+          <label><input type="radio" name="latihan-23" value="D"><span>D. Karena tidak memerlukan rekursi</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-23-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-23-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-23-solution" hidden>
+          <p><strong>B. Karena kompleksitasnya lebih efisien</strong></p>
+          <p>Brute Force memeriksa n(n−1)/2 pasangan sehingga biayanya \(\Theta(n^2)\). Divide and Conquer menyelesaikan dua bagian secara rekursif dan hanya memeriksa kandidat relevan pada strip untuk pasangan lintas batas. Jika urutan y dipertahankan, biaya totalnya \(\Theta(n \log n)\). Untuk contoh angka, n = 1.000 menghasilkan 499.500 pasangan Brute Force. Versi rekursif menghindari pemeriksaan seluruh pasangan itu.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A membahas kemudahan pemrograman. Brute Force justru sederhana karena cukup memakai dua gelung.</li>
+          <li>C keliru karena versi efisien menyiapkan urutan x dan y.</li>
+          <li>D keliru karena Divide and Conquer tetap memanggil algoritme secara rekursif pada kedua bagian.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-24-title" data-storage-key="analgor-k8-pdf-latihan-24" data-correct="B">
+        <h3 id="latihan-24-title">Soal 24</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=4">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 4 · Nomor 24</p>
+        <p id="latihan-24-prompt">Dalam algoritma FindClosestPair2, variabel d1 dan d2 digunakan untuk…</p>
+        <fieldset class="choices" aria-labelledby="latihan-24-prompt" aria-describedby="latihan-24-status">
+          <label><input type="radio" name="latihan-24" value="A"><span>A. Menyimpan nilai jarak maksimum</span></label>
+          <label><input type="radio" name="latihan-24" value="B"><span>B. Menyimpan hasil jarak dari masing-masing subhimpunan</span></label>
+          <label><input type="radio" name="latihan-24" value="C"><span>C. Menentukan garis batas</span></label>
+          <label><input type="radio" name="latihan-24" value="D"><span>D. Menyimpan jumlah titik</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-24-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-24-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-24-solution" hidden>
+          <p><strong>B. Menyimpan hasil jarak dari masing-masing subhimpunan</strong></p>
+          <p>d1 adalah jarak minimum dari pasangan yang keduanya berada di S1 dan d2 dari pasangan yang keduanya berada di S2. Keduanya diperoleh dari dua pemanggilan rekursif. Gunakan d = min(d1, d2) sebagai batas awal. Contoh d1 = 4 dan d2 = 6 memberi d = 4, sehingga pencarian lintas sisi hanya perlu mempertimbangkan kandidat yang dapat memperbaiki 4.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A membalik pengertian nilai ekstrem yang dicari.</li>
+          <li>C mencampurkan jarak dengan garis L. L ditetapkan pada tahap Divide.</li>
+          <li>D mencampurkan jarak dengan ukuran subhimpunan, misalnya n/2.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-25-title" data-storage-key="analgor-k8-pdf-latihan-25" data-correct="C">
+        <h3 id="latihan-25-title">Soal 25</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=4">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 4 · Nomor 25</p>
+        <p id="latihan-25-prompt">Jika tidak ditemukan pasangan lintas batas dengan jarak lebih kecil dari d, maka nilai d akhir adalah…</p>
+        <fieldset class="choices" aria-labelledby="latihan-25-prompt" aria-describedby="latihan-25-status">
+          <label><input type="radio" name="latihan-25" value="A"><span>A. 0</span></label>
+          <label><input type="radio" name="latihan-25" value="B"><span>B. Rata-rata d1 dan d2</span></label>
+          <label><input type="radio" name="latihan-25" value="C"><span>C. Nilai minimum dari d1 dan d2</span></label>
+          <label><input type="radio" name="latihan-25" value="D"><span>D. Nilai maksimum dari d1 dan d2</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-25-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-25-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-25-solution" hidden>
+          <p><strong>C. Nilai minimum dari d1 dan d2</strong></p>
+          <p>Dari hasil rekursi, hitung d awal = min(d1, d2). Tahap Combine hanya dapat menurunkan d jika menemukan kandidat lintas sisi lebih kecil. Jika d1 = 5 dan d2 = 8, ambang awalnya 5. Bila seluruh pasangan lintas sisi yang relevan berjarak setidaknya 5, jarak akhir tetap 5. Pasangan yang tepat berjarak 5 hanya memberi seri.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A bernilai benar hanya jika sudah ditemukan dua titik yang berimpit, bukan untuk semua masukan.</li>
+          <li>B menghasilkan 6,5 pada contoh. Nilai itu tidak merepresentasikan jarak minimum yang tersedia.</li>
+          <li>D menghasilkan 8 dan mengabaikan pasangan berjarak 5 yang sudah ditemukan.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-26-title" data-storage-key="analgor-k8-pdf-latihan-26" data-correct="A">
+        <h3 id="latihan-26-title">Soal 26</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=4">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 4 · Nomor 26</p>
+        <p id="latihan-26-prompt">Mengapa tahap Combine penting dalam Divide and Conquer?</p>
+        <fieldset class="choices" aria-labelledby="latihan-26-prompt" aria-describedby="latihan-26-status">
+          <label><input type="radio" name="latihan-26" value="A"><span>A. Karena memastikan solusi rekursif digabung menjadi solusi keseluruhan</span></label>
+          <label><input type="radio" name="latihan-26" value="B"><span>B. Karena mempercepat proses pemecahan masalah</span></label>
+          <label><input type="radio" name="latihan-26" value="C"><span>C. Karena menghindari rekursi ganda</span></label>
+          <label><input type="radio" name="latihan-26" value="D"><span>D. Karena mengurangi kompleksitas ruang</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-26-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-26-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-26-solution" hidden>
+          <p><strong>A. Karena memastikan solusi rekursif digabung menjadi solusi keseluruhan</strong></p>
+          <p>Hasil dua pemanggilan rekursif berlaku untuk bagian masing-masing. Combine menentukan solusi induk. Sebagai contoh, jika pada MinMaks masing-masing bagian menghasilkan (2,8) dan (1,6), hasil induk adalah (min(2,1), max(8,6)) = (1,8). Pada Closest Pair, Combine juga mengecek apakah ada pasangan lintas sisi yang mengalahkan dua solusi lokal.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>B dapat menjadi akibat desain Combine yang efisien, tetapi tujuan tahap ini adalah membentuk solusi keseluruhan.</li>
+          <li>C mengabaikan bahwa Combine biasanya dijalankan setelah pemanggilan pada kedua anak.</li>
+          <li>D adalah salah satu pertimbangan implementasi. Combine pada Merge Sort lazim memakai penyangga tambahan.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-27-title" data-storage-key="analgor-k8-pdf-latihan-27" data-correct="B">
+        <h3 id="latihan-27-title">Soal 27</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=4">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 4 · Nomor 27</p>
+        <p id="latihan-27-prompt">Dalam implementasi pseudocode, perulangan for dalam tahap Combine pada Closest Pair digunakan untuk…</p>
+        <fieldset class="choices" aria-labelledby="latihan-27-prompt" aria-describedby="latihan-27-status">
+          <label><input type="radio" name="latihan-27" value="A"><span>A. Memeriksa semua pasangan titik secara acak</span></label>
+          <label><input type="radio" name="latihan-27" value="B"><span>B. Menemukan pasangan titik dalam strip dengan jarak minimum</span></label>
+          <label><input type="radio" name="latihan-27" value="C"><span>C. Menghapus titik-titik yang tidak relevan</span></label>
+          <label><input type="radio" name="latihan-27" value="D"><span>D. Menggabungkan hasil dari tahap pengurutan</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-27-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-27-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-27-solution" hidden>
+          <p><strong>B. Menemukan pasangan titik dalam strip dengan jarak minimum</strong></p>
+          <p>Daftar titik dalam strip dipindai menurut y. Untuk titik p, periksa titik berikutnya yang selisih ordinatnya masih kurang dari jarak terbaik d. Saat selisih y mencapai d, jarak Euclidean untuk pasangan itu dan titik sesudahnya tidak mungkin lebih kecil dari d. Misalnya, jika d = 4, kandidat dengan selisih y tepat 4 sudah dapat dilewati meskipun absisnya sama.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A keliru karena pemindaian memakai urutan dan batas jarak yang jelas.</li>
+          <li>C menggambarkan efek penyaringan. Tujuan gelungnya adalah mencari jarak minimum pada kandidat strip.</li>
+          <li>D lebih cocok menggambarkan penggabungan dua daftar urut pada Merge Sort.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-28-title" data-storage-key="analgor-k8-pdf-latihan-28" data-correct="B">
+        <h3 id="latihan-28-title">Soal 28</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=4">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 4 · Nomor 28</p>
+        <p id="latihan-28-prompt">Kondisi if n ≤ n0 pada Divide and Conquer biasanya digunakan untuk…</p>
+        <fieldset class="choices" aria-labelledby="latihan-28-prompt" aria-describedby="latihan-28-status">
+          <label><input type="radio" name="latihan-28" value="A"><span>A. Mengatur batasan iterasi</span></label>
+          <label><input type="radio" name="latihan-28" value="B"><span>B. Menghentikan proses rekursi saat masalah cukup kecil</span></label>
+          <label><input type="radio" name="latihan-28" value="C"><span>C. Mengatur jumlah variabel</span></label>
+          <label><input type="radio" name="latihan-28" value="D"><span>D. Mengubah nilai fungsi</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-28-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-28-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-28-solution" hidden>
+          <p><strong>B. Menghentikan proses rekursi saat masalah cukup kecil</strong></p>
+          <p>Kondisi n ≤ n0 adalah pemeriksaan kasus dasar. Selama n lebih besar dari ambang, algoritme membagi masalah dan memanggil dirinya pada ukuran yang lebih kecil. Begitu n mencapai ambang, hasil dihitung langsung dan rantai pemanggilan berhenti. Misalnya, jika n0 = 2, maka n = 2 masuk kasus dasar karena tanda ≤ juga mencakup kesamaan.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A mengacu pada batas gelung iteratif. Di sini yang dikendalikan adalah keberlanjutan rekursi.</li>
+          <li>C membahas banyak variabel, sedangkan n menyatakan ukuran masukan.</li>
+          <li>D tidak menggambarkan mekanismenya. Pemeriksaan hanya memilih cabang penyelesaian langsung atau rekursi.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-29-title" data-storage-key="analgor-k8-pdf-latihan-29" data-correct="B">
+        <h3 id="latihan-29-title">Soal 29</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=5">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 5 · Nomor 29</p>
+        <p id="latihan-29-prompt">Salah satu contoh penerapan Divide and Conquer selain Closest Pair adalah…</p>
+        <fieldset class="choices" aria-labelledby="latihan-29-prompt" aria-describedby="latihan-29-status">
+          <label><input type="radio" name="latihan-29" value="A"><span>A. Bubble Sort</span></label>
+          <label><input type="radio" name="latihan-29" value="B"><span>B. Quick Sort</span></label>
+          <label><input type="radio" name="latihan-29" value="C"><span>C. Sequential Search</span></label>
+          <label><input type="radio" name="latihan-29" value="D"><span>D. Linear Regression</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-29-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-29-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-29-solution" hidden>
+          <p><strong>B. Quick Sort</strong></p>
+          <p>Quick Sort mempartisi larik terhadap pivot dan menyelesaikan bagian di kiri dan kanan melalui pemanggilan Quick Sort yang sama. Setelah keduanya terurut, relasi nilai yang dibentuk partisi membuat seluruh rentang terurut. Urutan ini memenuhi Divide, Conquer, dan Combine.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A mengurutkan lewat perbandingan dan pertukaran tetangga secara berulang tanpa memecah larik menjadi persoalan pengurutan rekursif.</li>
+          <li>C memeriksa elemen secara berurutan untuk mencari target.</li>
+          <li>D adalah metode pemodelan hubungan antarvariabel, bukan contoh algoritme pecah-dan-gabung yang dibahas pada bab ini.</li>
+          </ul>
+        </div>
+      </article>
+      <article aria-labelledby="latihan-30-title" data-storage-key="analgor-k8-pdf-latihan-30" data-correct="B">
+        <h3 id="latihan-30-title">Soal 30</h3>
+        <p class="source"><a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf#page=5">Latihan Soal K8 - Divide &amp; Conquer.pdf</a> · Halaman 5 · Nomor 30</p>
+        <p id="latihan-30-prompt">Jika waktu pemrosesan tahap Combine adalah O(n) dan pembagian masalah menghasilkan dua submasalah berukuran n/2, maka kompleksitas totalnya adalah…</p>
+        <fieldset class="choices" aria-labelledby="latihan-30-prompt" aria-describedby="latihan-30-status">
+          <label><input type="radio" name="latihan-30" value="A"><span>A. O(n²)</span></label>
+          <label><input type="radio" name="latihan-30" value="B"><span>B. O(n log n)</span></label>
+          <label><input type="radio" name="latihan-30" value="C"><span>C. O(n³)</span></label>
+          <label><input type="radio" name="latihan-30" value="D"><span>D. O(log n)</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="latihan-30-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-30-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="latihan-30-solution" hidden>
+          <p><strong>B. \(O(n \log n)\)</strong></p>
+          <p>Dua upa-masalah berukuran n/2 memberi suku 2T(n/2). Untuk penggabungan linear dan pembagian yang biayanya paling banyak linear, kerja di luar rekursi adalah \(O(n)\). Teorema Master membandingkannya dengan \(n^{\log_{2} 2}\) = n. Jika biaya gabung \(\Theta(n)\), hasil ketatnya \(\Theta(n \log n)\). Jika \(O(n)\) hanya diketahui sebagai batas atas, \(O(n \log n)\) tetap merupakan batas atas yang sah.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+          <li>A dan C dapat menjadi batas atas yang longgar karena \(O(n \log n)\) tumbuh lebih lambat. Pilihan B menyatakan orde yang lebih tajam.</li>
+          <li>D hanya mencerminkan kedalaman pohon. Setiap tingkat juga mengerjakan gabungan beberapa upa-masalah, dan total kerjanya \(\Theta(n)\) per tingkat saat penggabungan linear.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    
+    function renderMath(target = document.body) {
+      if (typeof renderMathInElement !== "function") return;
+      renderMathInElement(target, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\[", right: "\]", display: true },
+          { left: "\(", right: "\)", display: false }
+        ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+        throwOnError: false
+      });
+    }
+
+const themeButton = document.getElementById("theme");
+    const root = document.documentElement;
+    const themeKey = "analgor-k8-minmaks-theme";
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function read(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+
+    function save(key, value) {
+      try {
+        if (value) localStorage.setItem(key, value);
+        else localStorage.removeItem(key);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    for (const question of document.querySelectorAll("[data-storage-key]")) {
+      const storageKey = question.dataset.storageKey;
+      const choices = [...question.querySelectorAll('input[type="radio"]')];
+      const accepted = (question.dataset.correct || "").split(" ");
+      const correctChoices = choices.filter((choice) => accepted.includes(choice.value));
+      const correctLabel = correctChoices
+        .map((choice) => choice.labels[0].querySelector("span").textContent)
+        .join(" / ");
+      const partialKey = question.hasAttribute("data-partial-key");
+      const draft = question.querySelector("textarea");
+      const status = question.querySelector('[role="status"]');
+      const solution = question.querySelector(".solution");
+      const keyButton = question.querySelector("[aria-controls]");
+      const resetButton = question.querySelector(".reset");
+      const showLabel = keyButton.textContent;
+      const hideLabel = showLabel.replace("Tampilkan", "Sembunyikan");
+      const saved = read(storageKey);
+
+      if (draft) draft.value = saved || "";
+      for (const choice of choices) choice.checked = choice.value === saved;
+      let isSaved = Boolean(saved);
+
+      function answer() {
+        return draft ? draft.value : choices.find((choice) => choice.checked)?.value || "";
+      }
+
+      function updateStatus() {
+        const value = answer().trim();
+        if (correctChoices.length && value) {
+          const correct = accepted.includes(value);
+          question.dataset.result = partialKey ? "partial" : correct ? "correct" : "incorrect";
+
+          if (partialKey) {
+            status.textContent = correct
+              ? "Tepat untuk opsi yang terbaca. Opsi kelima terpotong di arsip."
+              : "Kurang tepat untuk opsi yang terbaca. Pilihan pertama sesuai pembahasan. Opsi kelima terpotong di arsip.";
+          } else {
+            status.textContent = correct ? "Benar." : "Kurang tepat. Jawaban yang diterima: " + correctLabel;
+          }
+          return;
+        }
+
+        delete question.dataset.result;
+        if (!solution.hidden) status.textContent = "Kunci Dibuka";
+        else if (!value) status.textContent = "Belum Dijawab";
+        else status.textContent = isSaved ? "Draf Tersimpan" : "Draf Sementara";
+      }
+
+      function setSolution(open) {
+        solution.hidden = !open;
+        if (open) renderMath(solution);
+        keyButton.setAttribute("aria-expanded", String(open));
+        keyButton.textContent = open ? hideLabel : showLabel;
+        updateStatus();
+      }
+
+      function saveAnswer() {
+        const value = answer();
+        isSaved = save(storageKey, value.trim() ? value : "");
+        updateStatus();
+      }
+
+      draft?.addEventListener("input", saveAnswer);
+      for (const choice of choices) choice.addEventListener("change", saveAnswer);
+      keyButton.addEventListener("click", () => setSolution(solution.hidden));
+      resetButton.addEventListener("click", () => {
+        if (draft) draft.value = "";
+        for (const choice of choices) choice.checked = false;
+        isSaved = false;
+        save(storageKey, "");
+        setSolution(false);
+        (draft || choices[0]).focus();
+      });
+      updateStatus();
+    }
+
+    function updateThemeLabel() {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
+      themeButton.textContent = dark ? "Tema terang" : "Tema gelap";
+    }
+
+    const savedTheme = read(themeKey);
+    if (savedTheme === "dark" || savedTheme === "light") root.dataset.theme = savedTheme;
+    updateThemeLabel();
+
+    themeButton.addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      save(themeKey, root.dataset.theme);
+      updateThemeLabel();
+    });
+
+    systemTheme.addEventListener("change", updateThemeLabel);
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => renderMath());
+    } else {
+      renderMath();
+    }
+    window.addEventListener("load", () => renderMath());
+  </script>
+</body>
+</html>

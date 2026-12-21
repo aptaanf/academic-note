@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K10 Mass Storage Structure | Bank Soal Sistem Operasi</title>
+    <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --obsidian-bg: light-dark(#fafafa, #272b34);
+      --obsidian-text: light-dark(#383a42, #dcddde);
+      --obsidian-border: light-dark(#dbdbdc, #424958);
+      --surface: light-dark(#ffffff, #20242b);
+      --surface-alt: light-dark(#eaeaeb, #1a1e24);
+      --accent: light-dark(#1592ff, #61afef);
+      --accent-hover: light-dark(#097add, #70bdfc);
+      --on-accent: light-dark(#ffffff, #1a1e24);
+      --muted: light-dark(#696c77, #abb2bf);
+      --interactive-hover: light-dark(#dbdbdc, #353b47);
+      --success: light-dark(#2e7d32, #98c379);
+      --error: light-dark(#c9372c, #e06c75);
+      --warning: light-dark(#986800, #e5c07b);
+      --warn-bg: light-dark(#fff6e5, #2b2720);
+      --warn-border: light-dark(#d49a2a, #e5c07b);
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main { width: min(100% - 2rem, 50rem); margin: 2.2rem auto 3rem; }
+    header { border-bottom: 1px solid var(--obsidian-border); padding-bottom: 1.25rem; }
+    .header-row, .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    h1, h2 { line-height: 1.25; }
+    h1 { font-size: clamp(1.75rem, 5.5vw, 2.55rem); margin: .45rem 0; letter-spacing: -.03em; }
+    h2 { font-size: 1.05rem; margin: 0 0 .45rem; }
+    p { margin: .55rem 0; }
+    .course, .source, .muted { color: var(--muted); }
+    .course { margin: 0; font-weight: 600; }
+    .source { font-size: .88rem; margin-bottom: .75rem; }
+    article, .solution, .summary-box {
+      padding: clamp(1rem, 3vw, 1.4rem);
+      margin-top: 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .75rem;
+    }
+    .summary-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+    .solution { background: var(--obsidian-bg); margin-top: .95rem; }
+    .notice {
+      padding: .65rem .85rem;
+      border-radius: .5rem;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      font-size: .9rem;
+      margin: .65rem 0;
+    }
+    .quiz-nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .85rem; font-size: .92rem; }
+    a { color: var(--accent); }
+    ol, ul { padding-inline-start: 1.4rem; margin: .5rem 0 0; }
+    li + li { margin-top: .35rem; }
+    .choices { border: 0; margin: .75rem 0 0; padding: 0; }
+    .choices label {
+      display: flex;
+      gap: .65rem;
+      align-items: baseline;
+      font-weight: 400;
+      margin-bottom: .45rem;
+      cursor: pointer;
+    }
+    .choices input { accent-color: var(--accent); flex: none; }
+    input[type="text"], input[type="number"], select {
+      padding: .45rem .65rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .45rem;
+      background: var(--obsidian-bg);
+      color: var(--obsidian-text);
+      font: inherit;
+    }
+    input[type="text"], input[type="number"] { width: min(100%, 16rem); }
+    .match-grid { display: grid; gap: .6rem; margin-top: .8rem; }
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .75rem;
+      align-items: center;
+      padding: .55rem .75rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      background: var(--obsidian-bg);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .92em;
+      padding: .1rem .3rem;
+      border-radius: .25rem;
+      background: var(--obsidian-bg);
+    }
+    .actions { margin-top: .85rem; }
+    button {
+      background: var(--surface);
+      color: var(--obsidian-text);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .45rem;
+      font: inherit;
+      font-weight: 600;
+      padding: .42rem .78rem;
+      cursor: pointer;
+    }
+    .primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    [role="status"] { color: var(--muted); margin: 0; font-size: .93rem; }
+    article[data-result="correct"] { --feedback-color: var(--accent); border-color: var(--accent); }
+    article[data-result="incorrect"] { --feedback-color: light-dark(#a2212a, #ffb4b8); border-color: var(--feedback-color); }
+    article[data-result="partial"] { --feedback-color: light-dark(#7a5900, #f2d88a); border-color: var(--feedback-color); }
+    article[data-result] [role="status"],
+    article[data-result] .choices label:has(input:checked) {
+      color: var(--feedback-color);
+      font-weight: 650;
+    }
+    @media (max-width: 36rem) {
+      .match-row { grid-template-columns: 1fr; }
+    }
+
+    .katex { font-size: 1.04em; color: var(--obsidian-text); }
+    .katex-display { margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+    .solution {
+      background: color-mix(in srgb, var(--accent) 5%, var(--surface-alt));
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--obsidian-border));
+      border-radius: .5rem;
+    }
+    .course {
+      display: inline-block;
+      padding: .18rem .6rem;
+      border-radius: .35rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--obsidian-border);
+      color: var(--warning);
+      font-size: .84rem;
+    }
+    .quiz-nav a {
+      padding: .24rem .65rem;
+      border-radius: .45rem;
+      background: var(--surface);
+      border: 1px solid var(--obsidian-border);
+      text-decoration: none;
+    }
+    .quiz-nav a:hover { background: var(--interactive-hover); border-color: var(--accent); }
+    article[data-result="correct"] { --feedback-color: var(--success); border-color: color-mix(in srgb, var(--success) 55%, var(--obsidian-border)); }
+    article[data-result="incorrect"] { --feedback-color: var(--error); border-color: color-mix(in srgb, var(--error) 55%, var(--obsidian-border)); }
+    article[data-result="partial"] { --feedback-color: var(--warning); border-color: color-mix(in srgb, var(--warning) 55%, var(--obsidian-border)); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="header-row">
+        <p class="course">Sistem Operasi (KOM1313 / KOM204) · Pertemuan K10</p>
+        <button id="theme" type="button">Tema gelap</button>
+      </div>
+      <h1>K10: Mass Storage Structure — Latihan Kisi-Kisi UAS</h1>
+      <p class="muted">
+        Komposisi <strong>8 soal terarah Kisi-Kisi UAS</strong> (belum ada berkas arsip UAS):
+        3 Isian Angka · 2 Pilihan Ganda Tunggal · 2 Pilihan Ganda Multi-Jawaban · 1 Menjodohkan.
+      </p>
+      <div class="summary-box">
+        <span id="global-progress">Progress: 0/8 soal dijawab</span>
+        <button id="reset-all" type="button">Reset Semua Jawaban</button>
+      </div>
+      <nav class="quiz-nav" aria-label="Navigasi soal">
+        <a href="#soal-1">Soal 1 (SCAN)</a>
+        <a href="#soal-2">Soal 2 (LOOK)</a>
+        <a href="#soal-3">Soal 3 (C-SCAN)</a>
+        <a href="#soal-4">Soal 4 (Pilih RAID)</a>
+        <a href="#soal-5">Soal 5 (Disk &amp; NVM)</a>
+        <a href="#soal-6">Soal 6 (NAND Flash)</a>
+        <a href="#soal-7">Soal 7 (Evaluasi RAID)</a>
+        <a href="#soal-8">Soal 8 (Menjodohkan)</a>
+      </nav>
+    </header>
+
+    <!-- SOAL 1: ISIAN ANGKA - SCAN -->
+    <article id="soal-1" data-type="numeric" data-storage-key="so-k10-q1" data-correct="280">
+      <h2>Soal 1 — Isian Angka (Penjadwalan Disk: SCAN)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K10 · Menghitung total pergerakan head</p>
+      <p>
+        Sebuah HDD memiliki silinder bernomor <code>0</code> hingga <code>199</code>. Posisi awal <em>head</em> berada di silinder <strong>100</strong>
+        dan sedang bergerak ke arah <strong>bawah (menuju silinder 0)</strong>. Antrean permintaan yang menunggu adalah:
+      </p>
+      <p><code>35, 180, 20, 140, 55, 115</code></p>
+      <p><label for="q1-input">Mengikuti konvensi kisi-kisi (SCAN bergerak sampai silinder ujung sebelum berbalik), berapakah total pergerakan <em>head</em> dengan algoritme <strong>SCAN</strong>? (Isi bilangan bulat tanpa satuan)</label></p>
+      <input id="q1-input" type="number" inputmode="numeric" placeholder="Contoh: 280">
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q1-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q1-sol" hidden>
+        <p><strong>Kunci: <code>280</code></strong></p>
+        <ul>
+          <li>Urutan layanan SCAN (arah awal ke <code>0</code>): <code>100 &rarr; 55 &rarr; 35 &rarr; 20 &rarr; 0 &rarr; 115 &rarr; 140 &rarr; 180</code>.</li>
+          <li>Karena SCAN wajib menyentuh silinder ujung <code>0</code> sebelum berbalik: total jarak = \((100 - 0) + (180 - 0) = 100 + 180 = 280\) silinder.</li>
+          <li><em>Sebagai pembanding:</em> FCFS = <code>635</code>, SSTF = <code>240</code>.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 2: ISIAN ANGKA - LOOK -->
+    <article id="soal-2" data-type="numeric" data-storage-key="so-k10-q2" data-correct="240">
+      <h2>Soal 2 — Isian Angka (Penjadwalan Disk: LOOK)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K10 · Menghitung total pergerakan head</p>
+      <p>
+        Dengan data silinder (<code>0..199</code>), posisi awal <em>head</em> <strong>100</strong> bergerak menuju <strong>bawah (arah 0)</strong>,
+        dan antrean <code>35, 180, 20, 140, 55, 115</code> seperti pada Soal 1:
+      </p>
+      <p><label for="q2-input">Berapakah total pergerakan <em>head</em> menggunakan algoritme <strong>LOOK</strong>? (Bilangan bulat tanpa satuan)</label></p>
+      <input id="q2-input" type="number" inputmode="numeric" placeholder="Contoh: 240">
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q2-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q2-sol" hidden>
+        <p><strong>Kunci: <code>240</code></strong></p>
+        <ul>
+          <li>Urutan layanan LOOK: <code>100 &rarr; 55 &rarr; 35 &rarr; 20 &rarr; 115 &rarr; 140 &rarr; 180</code>.</li>
+          <li>LOOK langsung berbalik pada permintaan terjauh (<code>20</code>) tanpa menyentuh silinder <code>0</code>: total jarak = \((100 - 20) + (180 - 20) = 80 + 160 = 240\) silinder.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 3: ISIAN ANGKA - C-SCAN -->
+    <article id="soal-3" data-type="numeric" data-storage-key="so-k10-q3" data-correct="383">
+      <h2>Soal 3 — Isian Angka (Penjadwalan Disk: C-SCAN)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K10 · Menghitung total pergerakan head</p>
+      <p>
+        Masih dengan data Soal 1 (silinder <code>0..199</code>, <em>head</em> awal di <strong>100</strong> bergerak awal ke arah <strong>bawah menuju 0</strong>,
+        antrean <code>35, 180, 20, 140, 55, 115</code>):
+      </p>
+      <p><label for="q3-input">Mengikuti konvensi Silberschatz (C-SCAN menyentuh ujung <code>0</code> lalu kembali ke ujung <code>199</code> tanpa melayani permintaan saat balik, kemudian menyapu ke bawah lagi), berapakah total pergerakan <em>head</em>? (Bilangan bulat tanpa satuan)</label></p>
+      <input id="q3-input" type="number" inputmode="numeric" placeholder="Contoh: 383">
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q3-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q3-sol" hidden>
+        <p><strong>Kunci: <code>383</code></strong></p>
+        <ul>
+          <li>Urutan gerak C-SCAN (arah sapuan ke bawah): <code>100 &rarr; 55 &rarr; 35 &rarr; 20 &rarr; 0 &rarr; 199 &rarr; 180 &rarr; 140 &rarr; 115</code>.</li>
+          <li>Total pergerakan = \((100 - 0) + (199 - 0) + (199 - 115) = 100 + 199 + 84 = 383\) silinder.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 4: PG TUNGGAL - PEMILIHAN LEVEL RAID -->
+    <article id="soal-4" data-type="single" data-storage-key="so-k10-q4" data-correct="D">
+      <h2>Soal 4 — Pilihan Ganda Tunggal (Pemilihan Level RAID)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K10 · Memilih level RAID untuk suatu kebutuhan</p>
+      <p id="q4-prompt">
+        Sebuah klaster basis data transaksional (OLTP) memiliki 6 disk identik dan mengalami beban tulis acak (<em>random write</em>) yang sangat tinggi.
+        Tim infrastruktur memprioritaskan performa tulis maksimal sekaligus ketahanan kegagalan disk tinggi (siap mengorbankan 50% kapasitas mentah).
+        Level RAID manakah yang <strong>paling tepat</strong>?
+      </p>
+      <fieldset class="choices" aria-labelledby="q4-prompt">
+        <label><input type="radio" name="q4" value="A"><span>A. RAID 0 (non-redundant striping)</span></label>
+        <label><input type="radio" name="q4" value="B"><span>B. RAID 4 (dedicated parity disk)</span></label>
+        <label><input type="radio" name="q4" value="C"><span>C. RAID 5 (distributed parity)</span></label>
+        <label><input type="radio" name="q4" value="D"><span>D. RAID 1+0 (striped mirrors)</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q4-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q4-sol" hidden>
+        <p><strong>Kunci: D. RAID 1+0 (striped mirrors)</strong></p>
+        <ul>
+          <li><strong>RAID 1+0</strong> menggabungkan kecepatan <em>striping</em> dan ketahanan <em>mirroring</em> per disk tanpa penalti kalkulasi paritas pada <em>random write</em>, dengan kapasitas efektif 50% (3N dari 6 disk).</li>
+          <li><strong>A keliru:</strong> RAID 0 tidak punya toleransi kerusakan sama sekali (0 disk).</li>
+          <li><strong>B &amp; C keliru:</strong> RAID 4 mengalami <em>bottleneck</em> di disk paritas tunggal; RAID 5 cocok untuk kapasitas efisien dan baca/tulis umum, namun <em>random write</em> kecil tetap mahal karena harus membaca-hitung-tulis paritas.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 5: MULTI-JAWABAN - PERBANDINGAN ALGORITME DISK & NVM -->
+    <article id="soal-5" data-type="multi" data-storage-key="so-k10-q5" data-correct="A C E">
+      <h2>Soal 5 — Pilihan Ganda Multi-Jawaban (Perbandingan Penjadwalan Disk &amp; NVM)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K10 · Membandingkan algoritme penjadwalan HDD dan NVM</p>
+      <div class="notice">
+        <strong>Aturan Multi-Jawaban Kisi-Kisi:</strong> Centang semua pernyataan yang benar (opsi salah mengurangi nilai).
+      </div>
+      <p id="q5-prompt">Manakah pernyataan yang <strong>BENAR</strong> mengenai algoritme penjadwalan HDD dan NVM?</p>
+      <fieldset class="choices" aria-labelledby="q5-prompt">
+        <label><input type="checkbox" name="q5" value="A"><span>A. SSTF dapat menyebabkan <em>starvation</em> pada permintaan silinder yang jauh apabila permintaan lokal terus berdatangan.</span></label>
+        <label><input type="checkbox" name="q5" value="B"><span>B. SCAN menghasilkan waktu tunggu paling seragam di seluruh silinder dibandingkan C-SCAN.</span></label>
+        <label><input type="checkbox" name="q5" value="C"><span>C. Penjadwalan NVM (seperti NOOP) tidak memerlukan optimasi <em>seek time</em> karena SSD tidak memiliki komponen mekanis bergerak, melainkan cukup menggabungkan LBA yang berdekatan.</span></label>
+        <label><input type="checkbox" name="q5" value="D"><span>D. HDD umumnya unggul pada IOPS beban <em>random I/O</em> dibandingkan perangkat NVM berbasis NVMe.</span></label>
+        <label><input type="checkbox" name="q5" value="E"><span>E. Fenomena <em>write amplification</em> dapat menurunkan keunggulan performa tulis pada perangkat NVM.</span></label>
+      </fieldset>
+      <div class="actions">
+        <button class="check-multi" type="button">Periksa Multi-Jawaban</button>
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q5-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q5-sol" hidden>
+        <p><strong>Kunci: A, C, dan E</strong></p>
+        <ul>
+          <li><strong>A, C, E benar:</strong> SSTF berisiko <em>starvation</em>; NVM memakai antrean sederhana + penggabungan LBA berdekatan (NOOP) dan rentan <em>write amplification</em> akibat <em>garbage collection</em>.</li>
+          <li><strong>B salah:</strong> Justru <strong>C-SCAN</strong> yang memberikan waktu tunggu lebih seragam dibanding SCAN.</li>
+          <li><strong>D salah:</strong> NVM unggul telak pada <em>random I/O</em> dan IOPS (ratusan ribu vs ratusan pada HDD).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 6: PG TUNGGAL - STRUKTUR NAND FLASH -->
+    <article id="soal-6" data-type="single" data-storage-key="so-k10-q6" data-correct="C">
+      <h2>Soal 6 — Pilihan Ganda Tunggal (Struktur NAND Flash / NVM)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K10 · Struktur HDD dan NVM (NAND flash)</p>
+      <p id="q6-prompt">
+        Mengapa pengontrol SSD berbasis NAND flash memerlukan tabel <strong>Flash Translation Layer (FTL)</strong>, proses <em>garbage collection</em>, dan algoritme <em>wear leveling</em>?
+      </p>
+      <fieldset class="choices" aria-labelledby="q6-prompt">
+        <label><input type="radio" name="q6" value="A"><span>A. Karena NAND flash memiliki silinder magnetik yang harus diselaraskan dengan kecepatan rotasi spindle.</span></label>
+        <label><input type="radio" name="q6" value="B"><span>B. Karena NAND flash hanya bisa membaca dalam satuan blok besar, sedangkan penghapusan dilakukan per halaman.</span></label>
+        <label><input type="radio" name="q6" value="C"><span>C. Karena halaman NAND tidak bisa ditimpa langsung (<em>no overwrite in-place</em>), penghapusan harus dilakukan per blok besar, dan tiap sel memiliki batas siklus hapus.</span></label>
+        <label><input type="radio" name="q6" value="D"><span>D. Karena SSD bersifat volatil seperti DRAM sehingga isinya harus dipindahkan ke <em>swap space</em> secara berkala.</span></label>
+      </fieldset>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q6-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q6-sol" hidden>
+        <p><strong>Kunci: C</strong></p>
+        <p>Pada NAND flash, baca/tulis berlangsung dalam satuan <em>page</em>, tetapi penimpaan langsung tidak dimungkinkan; data lama menjadi <em>invalid</em> dan harus dihapus dalam satuan <em>block</em> besar yang umurnya terbatas (~100.000 siklus hapus). Karena itu diperlukan FTL (pemetaan LBA ke <em>page</em> valid), GC (membersihkan blok berisi <em>invalid page</em>), dan <em>wear leveling</em> (meratakan keausan).</p>
+      </div>
+    </article>
+
+    <!-- SOAL 7: MULTI-JAWABAN - EVALUASI RAID -->
+    <article id="soal-7" data-type="multi" data-storage-key="so-k10-q7" data-correct="A C D">
+      <h2>Soal 7 — Pilihan Ganda Multi-Jawaban (Kapasitas &amp; Ketahanan RAID)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K10 · Memilih dan mengevaluasi level RAID</p>
+      <div class="notice">
+        <strong>Aturan Multi-Jawaban Kisi-Kisi:</strong> Centang semua pernyataan yang benar (opsi salah mengurangi nilai).
+      </div>
+      <p id="q7-prompt">Diberikan 6 disk identik masing-masing berkapasitas <strong>2 TB</strong>. Manakah pernyataan yang <strong>BENAR</strong>?</p>
+      <fieldset class="choices" aria-labelledby="q7-prompt">
+        <label><input type="checkbox" name="q7" value="A"><span>A. Konfigurasi RAID 5 menghasilkan kapasitas efektif 10 TB dan tahan terhadap kegagalan maksimal 1 disk.</span></label>
+        <label><input type="checkbox" name="q7" value="B"><span>B. Konfigurasi RAID 0+1 lebih tahan terhadap kegagalan dua disk sekaligus dibandingkan RAID 1+0.</span></label>
+        <label><input type="checkbox" name="q7" value="C"><span>C. Konfigurasi RAID 6 menghasilkan kapasitas efektif 8 TB dan tetap utuh jika 2 disk mati bersamaan.</span></label>
+        <label><input type="checkbox" name="q7" value="D"><span>D. RAID 5 menyebarkan blok paritas ke seluruh disk sehingga menghindari <em>bottleneck</em> disk paritas tunggal milik RAID 4.</span></label>
+        <label><input type="checkbox" name="q7" value="E"><span>E. Menggunakan RAID 1 sudah cukup menggantikan kebutuhan <em>backup</em> terhadap penghapusan file tak sengaja.</span></label>
+      </fieldset>
+      <div class="actions">
+        <button class="check-multi" type="button">Periksa Multi-Jawaban</button>
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q7-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q7-sol" hidden>
+        <p><strong>Kunci: A, C, dan D</strong></p>
+        <ul>
+          <li><strong>A benar:</strong> RAID 5 memakai kapasitas \((N - 1) \times C = 5 \times 2 = 10 \text{TB}\), toleransi 1 disk.</li>
+          <li><strong>C benar:</strong> RAID 6 (redundansi P+Q) memakai \((N - 2) \times C = 4 \times 2 = 8 \text{TB}\), toleransi 2 disk bersamaan.</li>
+          <li><strong>D benar:</strong> Paritas terdistribusi pada RAID 5 menghilangkan <em>write bottleneck</em> disk paritas khusus milik RAID 4.</li>
+          <li><strong>B salah:</strong> Sebaliknya, <strong>RAID 1+0</strong> yang jauh lebih tahan gagal dibanding RAID 0+1.</li>
+          <li><strong>E salah:</strong> RAID hanya melindungi dari kerusakan fisik disk, bukan penghapusan logis/korupsi oleh pengguna.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SOAL 8: MENJODOHKAN - LOGICAL FORMATTING, SWAP, NAS, SAN -->
+    <article id="soal-8" data-type="matching" data-storage-key="so-k10-q8">
+      <h2>Soal 8 — Menjodohkan (Formatting, Swap Space, NAS, dan SAN)</h2>
+      <p class="source">Latihan terarah Kisi-Kisi UAS KOM1313 · K10 · Logical formatting, swap space, SAN, dan NAS</p>
+      <p>Jodohkan setiap istilah manajemen penyimpanan berikut dengan deskripsi yang tepat dari daftar <code>A</code>–<code>D</code>:</p>
+      <ul>
+        <li><strong>A.</strong> Menuliskan struktur data awal <em>file system</em> (direktori &amp; peta ruang kosong) ke dalam partisi disk.</li>
+        <li><strong>B.</strong> Partisi mentah atau berkas sekunder untuk menampung halaman/proses dari DRAM, dengan <em>raw partition</em> lebih cepat karena bebas overhead <em>file system</em>.</li>
+        <li><strong>C.</strong> Penyimpanan bersama tingkat berkas (<em>file-level</em>) yang diakses lewat jaringan LAN/WAN memakai protokol seperti NFS atau CIFS.</li>
+        <li><strong>D.</strong> Jaringan penyimpanan tingkat blok berkecepatan tinggi (Fibre Channel / InfiniBand) yang terpisah dari LAN/WAN dan memakai <em>LUN masking</em>.</li>
+      </ul>
+      <div class="match-grid">
+        <div class="match-row" data-correct="A">
+          <span><strong>1. Logical Formatting</strong></span>
+          <select aria-label="Deskripsi Logical Formatting">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="B">
+          <span><strong>2. Swap Space</strong></span>
+          <select aria-label="Deskripsi Swap Space">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="C">
+          <span><strong>3. NAS (Network-Attached Storage)</strong></span>
+          <select aria-label="Deskripsi NAS">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+        <div class="match-row" data-correct="D">
+          <span><strong>4. SAN (Storage Area Network)</strong></span>
+          <select aria-label="Deskripsi SAN">
+            <option value="">Pilih...</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <p role="status">Belum Dijawab</p>
+        <button class="reset" type="button">Reset Jawaban</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" aria-expanded="false" aria-controls="q8-sol">Tampilkan Kunci &amp; Pembahasan</button>
+      </div>
+      <div class="solution" id="q8-sol" hidden>
+        <p><strong>Kunci:</strong> 1 &rarr; <strong>A</strong> (Logical Formatting); 2 &rarr; <strong>B</strong> (Swap Space); 3 &rarr; <strong>C</strong> (NAS); 4 &rarr; <strong>D</strong> (SAN).</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById("theme");
+    const themeKey = "so-k10-mass-storage-theme";
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const progressEl = document.getElementById("global-progress");
+    const resetAllBtn = document.getElementById("reset-all");
+
+    function read(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function save(key, value) {
+      try {
+        if (value) localStorage.setItem(key, value);
+        else localStorage.removeItem(key);
+      } catch {}
+    }
+
+    const cards = [...document.querySelectorAll("article[data-storage-key]")];
+    const updaters = [];
+
+    function refreshGlobalProgress() {
+      const answered = cards.filter((c) => {
+        const type = c.dataset.type;
+        if (type === "numeric") return c.querySelector("input").value.trim() !== "";
+        if (type === "single") return Boolean(c.querySelector('input[type="radio"]:checked'));
+        if (type === "multi") return c.querySelectorAll('input[type="checkbox"]:checked').length > 0;
+        if (type === "matching") return [...c.querySelectorAll("select")].every((s) => s.value !== "");
+        return false;
+      }).length;
+      progressEl.textContent = `Progress: ${answered}/${cards.length} soal dijawab`;
+    }
+
+    for (const q of cards) {
+      const type = q.dataset.type;
+      const key = q.dataset.storageKey;
+      const status = q.querySelector('[role="status"]');
+      const solution = q.querySelector(".solution");
+      const keyBtn = q.querySelector("[aria-controls]");
+      const resetBtn = q.querySelector(".reset");
+      const showLabel = keyBtn.textContent;
+      const hideLabel = showLabel.replace("Tampilkan", "Sembunyikan");
+
+      function setSolution(open) {
+        solution.hidden = !open;
+        keyBtn.setAttribute("aria-expanded", String(open));
+        keyBtn.textContent = open ? hideLabel : showLabel;
+        if (open && !q.dataset.result) {
+          status.textContent = "Kunci Dibuka";
+        } else if (!open && !q.dataset.result) {
+          updateNeutralStatus();
+        }
+      }
+
+      function updateNeutralStatus() {
+        if (!solution.hidden) {
+          status.textContent = "Kunci Dibuka";
+          return;
+        }
+        const savedVal = read(key);
+        status.textContent = savedVal ? "Draf Tersimpan" : "Belum Dijawab";
+      }
+
+      if (type === "numeric") {
+        const input = q.querySelector("input");
+        input.value = read(key) || "";
+        const evalNumeric = () => {
+          const val = input.value.trim();
+          save(key, val);
+          if (!val) {
+            delete q.dataset.result;
+            updateNeutralStatus();
+          } else if (val === q.dataset.correct) {
+            q.dataset.result = "correct";
+            status.textContent = "Benar.";
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = "Kurang tepat. Periksa kembali perhitungan dan konvensi tanpa satuan.";
+          }
+          refreshGlobalProgress();
+        };
+        input.addEventListener("input", evalNumeric);
+        evalNumeric();
+        updaters.push(() => {
+          input.value = "";
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "single") {
+        const radios = [...q.querySelectorAll('input[type="radio"]')];
+        const saved = read(key);
+        for (const r of radios) r.checked = r.value === saved;
+        const evalSingle = () => {
+          const checked = radios.find((r) => r.checked)?.value || "";
+          save(key, checked);
+          if (!checked) {
+            delete q.dataset.result;
+            updateNeutralStatus();
+          } else if (checked === q.dataset.correct) {
+            q.dataset.result = "correct";
+            status.textContent = "Benar.";
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = "Kurang tepat.";
+          }
+          refreshGlobalProgress();
+        };
+        for (const r of radios) r.addEventListener("change", evalSingle);
+        evalSingle();
+        updaters.push(() => {
+          for (const r of radios) r.checked = false;
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "multi") {
+        const boxes = [...q.querySelectorAll('input[type="checkbox"]')];
+        const checkBtn = q.querySelector(".check-multi");
+        const correctSet = new Set((q.dataset.correct || "").split(" ").filter(Boolean));
+        const saved = (read(key) || "").split(" ").filter(Boolean);
+        for (const b of boxes) b.checked = saved.includes(b.value);
+
+        const saveBoxes = () => {
+          const chosen = boxes.filter((b) => b.checked).map((b) => b.value);
+          save(key, chosen.join(" "));
+          delete q.dataset.result;
+          updateNeutralStatus();
+          refreshGlobalProgress();
+        };
+        const evalMulti = () => {
+          const chosen = boxes.filter((b) => b.checked).map((b) => b.value);
+          if (chosen.length === 0) {
+            delete q.dataset.result;
+            status.textContent = "Pilih minimal satu opsi terlebih dahulu.";
+            return;
+          }
+          let hits = 0;
+          let penalties = 0;
+          for (const val of chosen) {
+            if (correctSet.has(val)) hits++;
+            else penalties++;
+          }
+          const rawScore = Math.max(0, hits - penalties);
+          if (hits === correctSet.size && penalties === 0) {
+            q.dataset.result = "correct";
+            status.textContent = `Benar sempurna (${rawScore}/${correctSet.size} poin).`;
+          } else if (rawScore > 0) {
+            q.dataset.result = "partial";
+            status.textContent = `Parsial: ${hits} benar, ${penalties} salah (penalti) -> skor ${rawScore}/${correctSet.size}.`;
+          } else {
+            q.dataset.result = "incorrect";
+            status.textContent = `Skor 0/${correctSet.size} (${hits} benar, ${penalties} salah terkena penalti).`;
+          }
+        };
+        for (const b of boxes) b.addEventListener("change", saveBoxes);
+        checkBtn.addEventListener("click", evalMulti);
+        if (saved.length > 0) status.textContent = "Draf Tersimpan";
+        updaters.push(() => {
+          for (const b of boxes) b.checked = false;
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      } else if (type === "matching") {
+        const rows = [...q.querySelectorAll(".match-row")];
+        const selects = rows.map((r) => r.querySelector("select"));
+        const saved = read(key) ? JSON.parse(read(key)) : [];
+        selects.forEach((s, i) => { if (saved[i]) s.value = saved[i]; });
+
+        const evalMatching = () => {
+          const vals = selects.map((s) => s.value);
+          save(key, vals.some(Boolean) ? JSON.stringify(vals) : "");
+          if (vals.some((v) => !v)) {
+            delete q.dataset.result;
+            updateNeutralStatus();
+          } else {
+            const correctCount = rows.filter((r, i) => r.dataset.correct === vals[i]).length;
+            if (correctCount === rows.length) {
+              q.dataset.result = "correct";
+              status.textContent = `Benar semua (${correctCount}/${rows.length}).`;
+            } else if (correctCount > 0) {
+              q.dataset.result = "partial";
+              status.textContent = `Parsial: ${correctCount}/${rows.length} pasangan benar.`;
+            } else {
+              q.dataset.result = "incorrect";
+              status.textContent = `Kurang tepat (0/${rows.length}).`;
+            }
+          }
+          refreshGlobalProgress();
+        };
+        for (const s of selects) s.addEventListener("change", evalMatching);
+        evalMatching();
+        updaters.push(() => {
+          for (const s of selects) s.value = "";
+          save(key, "");
+          delete q.dataset.result;
+          setSolution(false);
+          updateNeutralStatus();
+        });
+      }
+
+      keyBtn.addEventListener("click", () => setSolution(solution.hidden));
+      resetBtn.addEventListener("click", () => {
+        const idx = cards.indexOf(q);
+        updaters[idx]();
+        refreshGlobalProgress();
+      });
+    }
+
+    resetAllBtn.addEventListener("click", () => {
+      updaters.forEach((fn) => fn());
+      refreshGlobalProgress();
+    });
+
+    function updateThemeLabel() {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
+      themeButton.textContent = dark ? "Tema terang" : "Tema gelap";
+    }
+    const savedTheme = read(themeKey);
+    if (savedTheme === "dark" || savedTheme === "light") root.dataset.theme = savedTheme;
+    updateThemeLabel();
+    themeButton.addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      save(themeKey, root.dataset.theme);
+      updateThemeLabel();
+    });
+    systemTheme.addEventListener("change", updateThemeLabel);
+    refreshGlobalProgress();
+  </script>
+
+  <script>
+    (function () {
+      let mathTimer = null;
+      function renderMath(target) {
+        if (typeof renderMathInElement !== "function") return;
+        renderMathInElement(target || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\[", right: "\]", display: true },
+            { left: "\(", right: "\)", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+          throwOnError: false
+        });
+      }
+      window.renderMath = renderMath;
+      function scheduleMath() {
+        clearTimeout(mathTimer);
+        mathTimer = setTimeout(() => renderMath(document.body), 25);
+      }
+      function startObserver() {
+        renderMath(document.body);
+        const obs = new MutationObserver((muts) => {
+          for (const m of muts) {
+            if (m.type === "attributes" && (m.attributeName === "hidden" || m.attributeName === "class")) {
+              scheduleMath();
+              return;
+            }
+            if (m.addedNodes && m.addedNodes.length) {
+              for (const n of m.addedNodes) {
+                if (n.nodeType === 1 && !n.classList.contains("katex") && !n.closest?.(".katex")) {
+                  scheduleMath();
+                  return;
+                }
+              }
+            }
+          }
+        });
+        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startObserver);
+      } else {
+        startObserver();
+      }
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>

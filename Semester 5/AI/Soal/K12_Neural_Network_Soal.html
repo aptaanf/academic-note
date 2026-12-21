@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal K12 AI: Neural Network (UAS AI 2021 &amp; UAS AI 2023)</title>
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <style>
+:root {
+  --bg-primary: var(--obsidian-bg, #272b34);
+  --bg-secondary: #20242b;
+  --bg-card: #20242b;
+  --bg-hover: #353b47;
+  --text-primary: var(--obsidian-text, #dcddde);
+  --text-muted: #abb2bf;
+  --accent: #61afef;
+  --accent-strong: #56b6c2;
+  --success: #98c379;
+  --success-bg: rgba(152, 195, 121, 0.14);
+  --warning: #e5c07b;
+  --warning-bg: rgba(229, 192, 123, 0.14);
+  --danger: #e06c75;
+  --mauve: #c678dd;
+  --border: var(--obsidian-border, #424958);
+  --btn-text: #1a1e24;
+  --code-bg: #1a1e24;
+  --svg-bg: #ffffff;
+  --svg-ink: #111827;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="light"] {
+  --bg-primary: #fafafa;
+  --bg-secondary: #eaeaeb;
+  --bg-card: #ffffff;
+  --bg-hover: #dbdbdc;
+  --text-primary: #383a42;
+  --text-muted: #696c77;
+  --accent: #1592ff;
+  --accent-strong: #0084bc;
+  --success: #2e7d32;
+  --success-bg: rgba(46, 125, 50, 0.10);
+  --warning: #986800;
+  --warning-bg: rgba(152, 104, 0, 0.10);
+  --danger: #c9372c;
+  --mauve: #a625a4;
+  --border: #dbdbdc;
+  --btn-text: #ffffff;
+  --code-bg: #eaeaeb;
+  --svg-bg: #ffffff;
+  --svg-ink: #111827;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 18px;
+  line-height: 1.65;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container { max-width: 900px; margin: 0 auto; }
+
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+
+.badge {
+  display: inline-block;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge.source { color: var(--mauve); border-color: var(--mauve); }
+.badge.format { color: var(--success); border-color: var(--success); }
+
+h1 { font-size: 1.35rem; margin-bottom: 4px; font-weight: 700; }
+p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+.theme-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 7px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.theme-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tab-btn:hover { color: var(--text-primary); border-color: var(--accent); }
+.tab-btn.active {
+  background: var(--accent);
+  color: var(--btn-text);
+  border-color: var(--accent);
+}
+
+.question-panel { display: none; }
+.question-panel.active { display: block; }
+
+.table-wrap { overflow-x: auto; margin-bottom: 14px; }
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+}
+table.data-table th, table.data-table td {
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  text-align: center;
+}
+table.data-table th {
+  background: var(--bg-secondary);
+  color: var(--accent);
+}
+
+.subq-list {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.subq-list p { margin-bottom: 6px; }
+.subq-list p:last-child { margin-bottom: 0; }
+
+.status-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status-left { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.status-pill {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+.status-pill.saved { color: var(--warning); border-color: var(--warning); background: var(--warning-bg); }
+.status-pill.opened { color: var(--success); border-color: var(--success); background: var(--success-bg); }
+
+.status-hint { font-size: 0.84rem; color: var(--text-muted); }
+
+.reset-btn {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.q-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--accent-strong);
+  border: 1px solid var(--border);
+}
+.q-tag.ref { color: var(--mauve); }
+
+.q-stem { font-size: 0.98rem; margin-bottom: 16px; }
+.q-stem .section-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+.q-stem p { margin-bottom: 8px; }
+
+.workspace-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
+textarea.essay-input {
+  width: 100%;
+  min-height: 190px;
+  background: var(--code-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+textarea.essay-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.action-row {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.primary-btn:hover { opacity: 0.9; }
+
+.feedback-box {
+  display: none;
+  margin-top: 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--success);
+  border-radius: 10px;
+  padding: 18px;
+}
+.feedback-box.visible { display: block; }
+
+.fb-header {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fb-block { margin-bottom: 16px; }
+.fb-block:last-child { margin-bottom: 0; }
+.fb-block h3 {
+  font-size: 0.95rem;
+  color: var(--accent-strong);
+  margin-bottom: 8px;
+}
+.fb-block p, .fb-block li { font-size: 0.92rem; }
+.fb-block ul, .fb-block ol { margin-left: 20px; margin-top: 6px; }
+.fb-block li { margin-bottom: 6px; }
+
+.svg-box {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 10px;
+  text-align: center;
+  overflow-x: auto;
+}
+.svg-box svg { max-width: 100%; height: auto; }
+
+pre.math-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  margin: 8px 0;
+  color: var(--text-primary);
+}
+
+table.rubric-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+table.rubric-table th, table.rubric-table td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+table.rubric-table th {
+  background: var(--bg-card);
+  color: var(--accent);
+}
+
+.katex { font-size: 1.03em; color: var(--text-primary); }
+.katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+.math-prose-block {
+  background: var(--code-bg);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: 0.93rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+.math-prose-block .math-line { margin: 2px 0; }
+.feedback-box {
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border)) !important;
+  background: color-mix(in srgb, var(--accent) 5%, var(--code-bg)) !important;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="badge-row">
+        <span class="badge">Kecerdasan Buatan (KOM321)</span>
+        <span class="badge">K12: Artificial Neural Network</span>
+        <span class="badge format">2 Soal Esai UAS</span>
+        <span class="badge source">UAS AI 2021 &amp; UAS AI 2023</span>
+      </div>
+      <h1>Evaluasi Bab K12: Perceptron, Arsitektur Neural Network, &amp; Generalisasi</h1>
+      <p class="subtitle">Salinan arsip soal esai UAS AI 2021 (Ide &amp; Arsitektur NN) dan UAS AI 2023 Kode KPR (Perceptron, Bobot w, Overfitting, &amp; ML vs DL).</p>
+    </div>
+    <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">Mode Terang</button>
+  </header>
+
+  <div class="tab-bar" role="tablist">
+    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)">Soal 1: UAS 2021 (Ide &amp; Arsitektur NN)</button>
+    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)">Soal 2: UAS 2023 KPR (Perceptron &amp; Bobot w)</button>
+  </div>
+
+  <div class="status-banner">
+    <div class="status-left">
+      <span class="status-pill" id="status-pill">Status: Belum Dijawab</span>
+      <span class="status-hint" id="status-hint">Uraikan prinsip kerja Neural Network beserta skema arsitekturnya sebelum membuka kunci.</span>
+    </div>
+    <button class="reset-btn" onclick="resetCurrentEssay()">Reset Jawaban Soal Ini</button>
+  </div>
+
+  <!-- PANEL 1: UAS 2021 -->
+  <section class="question-panel active" id="panel-1">
+  <article class="question-card">
+    <div class="q-meta">
+      <span class="q-tag">Soal Esai 1 &bull; Utuh</span>
+      <span class="q-tag ref">Sumber: UAS AI 2021.pdf &bull; Bagian Neural Network dan Deep Learning &bull; Soal No. 1</span>
+    </div>
+
+    <div class="q-stem">
+      <h2 class="section-title">Neural Network dan Deep Learning</h2>
+      <p><strong>1.</strong> Jelaskan ide yang mendasari algoritme Neural Network dan gambarkan arsitektur Neural Network!</p>
+    </div>
+
+    <label class="workspace-label" for="essay-draft-1">Draf Jawaban Esai Mandiri Soal 1 (Ide Dasar Algoritme &amp; Deskripsi/Sketsa Arsitektur):</label>
+    <textarea class="essay-input" id="essay-draft-1" placeholder="Tuliskan inspirasi biologis, formulasi neuron (bobot, bias, fungsi aktivasi), mekanisme Forward & Backward Propagation (Gradient Descent), serta lapisan-lapisan arsitektur MLP..."></textarea>
+
+    <div class="action-row">
+      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+    </div>
+
+    <div class="feedback-box" id="feedback-box-1">
+      <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Pembahasan Rinci (Soal 1)</h2>
+
+      <div class="fb-block">
+        <h3>1. Ide Dasar yang Mendasari Algoritme Neural Network</h3>
+        <ol>
+          <li><strong>Inspirasi Neurobiologis (Sel Saraf Otak):</strong> <em>Artificial Neural Network</em> (ANN) meniru cara kerja jaringan neuron biologis manusia dalam memproses informasi:
+            <ul>
+              <li><em>Dendrit &rarr; Masukan (<code>x<sub>i</sub></code>):</em> menerima sinyal dari lingkungan luar atau dari neuron lain.</li>
+              <li><em>Sinapsis &rarr; Bobot (<code>w<sub>i</sub></code>):</em> mengatur kekuatan sinyal (<em>w<sub>i</sub> &gt; 0</em> bersifat eksitatori/menguatkan, <em>w<sub>i</sub> &lt; 0</em> bersifat inhibitori/melemahkan).</li>
+              <li><em>Badan Sel (Soma) &rarr; Penjumlahan Linier + Bias (<code>z = &sum; w<sub>i</sub>x<sub>i</sub> + b</code>):</em> mengagregasikan seluruh sinyal terbobot lalu menambahkan ambang geser (<em>bias</em>).</li>
+              <li><em>Akson &rarr; Fungsi Aktivasi &amp; Keluaran (<code>a = f(z)</code>):</em> menentukan apakah sinyal diteruskan ke lapisan berikutnya.</li>
+            </ul>
+          </li>
+          <li><strong>Peran Krusial Aktivasi Non-Linear:</strong> Tanpa fungsi aktivasi non-linear (seperti <code>Sigmoid</code>, <code>Tanh</code>, atau <code>ReLU</code>), tumpukan beberapa lapis neuron secara matematis hanyalah satu transformasi linier tunggal (<code>W<sub>2</sub>(W<sub>1</sub>x) = W'x</code>) dan tidak bisa menyelesaikan data tak terpisahkan secara linier seperti <strong>XOR</strong>. Aktivasi non-linear memampukan jaringan &ldquo;membengkokkan&rdquo; batas keputusan (<em>decision boundary</em>) di ruang fitur.</li>
+          <li><strong>Mekanisme Pembelajaran Iteratif (<em>Forward &amp; Backward Propagation</em>):</strong>
+            <ul>
+              <li><em>Forward Propagation:</em> Vektor input dialirkan lapis demi lapis (<code>Input &rarr; Hidden &rarr; Output</code>) hingga menghasilkan prediksi <code>y&#770;</code>.</li>
+              <li><em>Evaluasi Loss Function:</em> Selisih antara prediksi <code>y&#770;</code> dan target <code>t</code> dihitung memakai fungsi kerugian, misalnya <em>Mean Squared Error</em> <code>L = &frac12;(y&#770; &minus; t)<sup>2</sup></code>.</li>
+              <li><em>Backward Propagation &amp; Gradient Descent:</em> Galat dirambatkan mundur dari <em>output</em> ke <em>input</em> menggunakan aturan rantai (<em>chain rule</em>) kalkulus untuk mencari kontribusi kesalahan tiap bobot (<code>&part;L/&part;w<sub>ij</sub></code>). Bobot kemudian diperbarui ke arah turunnya gradien: <code>w<sub>ij</sub> &larr; w<sub>ij</sub> &minus; &eta;(&part;L/&part;w<sub>ij</sub>)</code> dengan laju belajar <code>&eta;</code> hingga galat konvergen ke minimum.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="fb-block">
+        <h3>2. Arsitektur Neural Network (Multilayer Perceptron / MLP)</h3>
+        <p>Arsitektur standar ANN berbentuk graf asiklik berarah berlapis-lapis yang saling terhubung penuh (<em>fully connected</em>):</p>
+        <ul>
+          <li><strong>Input Layer (Lapisan Masukan):</strong> Terdiri dari neuron-neuron yang menerima fitur mentah (<code>x<sub>1</sub>, x<sub>2</sub>, &hellip;, x<sub>N</sub></code>) tanpa komputasi aktivasi.</li>
+          <li><strong>Hidden Layer(s) (Lapisan Tersembunyi):</strong> Satu atau lebih lapisan antara masukan dan keluaran yang mengekstrak kombinasi fitur dan menerapkan transformasi non-linear.</li>
+          <li><strong>Output Layer (Lapisan Keluaran):</strong> Menghasilkan prediksi akhir (<code>y<sub>1</sub>, &hellip;, y<sub>M</sub></code>), misalnya 1 neuron Sigmoid untuk klasifikasi biner atau <em>M</em> neuron Softmax untuk multikelas.</li>
+        </ul>
+        <div class="svg-box">
+          <svg viewBox="0 0 660 280" width="620" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+            <defs>
+              <marker id="nn-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+            </defs>
+            <!-- Layer Labels -->
+            <text x="90" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">Input Layer</text>
+            <text x="260" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Hidden Layer 1</text>
+            <text x="430" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Hidden Layer 2</text>
+            <text x="580" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#be123c">Output Layer</text>
+
+            <!-- Connections Input -> Hidden 1 -->
+            <g stroke="#94a3b8" stroke-width="1.3">
+              <line x1="112" y1="80" x2="238" y2="65"/><line x1="112" y1="80" x2="238" y2="125"/><line x1="112" y1="80" x2="238" y2="185"/><line x1="112" y1="80" x2="238" y2="245"/>
+              <line x1="112" y1="150" x2="238" y2="65"/><line x1="112" y1="150" x2="238" y2="125"/><line x1="112" y1="150" x2="238" y2="185"/><line x1="112" y1="150" x2="238" y2="245"/>
+              <line x1="112" y1="220" x2="238" y2="65"/><line x1="112" y1="220" x2="238" y2="125"/><line x1="112" y1="220" x2="238" y2="185"/><line x1="112" y1="220" x2="238" y2="245"/>
+
+              <!-- Connections Hidden 1 -> Hidden 2 -->
+              <line x1="282" y1="65" x2="408" y2="65"/><line x1="282" y1="65" x2="408" y2="125"/><line x1="282" y1="65" x2="408" y2="185"/><line x1="282" y1="65" x2="408" y2="245"/>
+              <line x1="282" y1="125" x2="408" y2="65"/><line x1="282" y1="125" x2="408" y2="125"/><line x1="282" y1="125" x2="408" y2="185"/><line x1="282" y1="125" x2="408" y2="245"/>
+              <line x1="282" y1="185" x2="408" y2="65"/><line x1="282" y1="185" x2="408" y2="125"/><line x1="282" y1="185" x2="408" y2="185"/><line x1="282" y1="185" x2="408" y2="245"/>
+              <line x1="282" y1="245" x2="408" y2="65"/><line x1="282" y1="245" x2="408" y2="125"/><line x1="282" y1="245" x2="408" y2="185"/><line x1="282" y1="245" x2="408" y2="245"/>
+
+              <!-- Connections Hidden 2 -> Output -->
+              <line x1="452" y1="65" x2="558" y2="115"/><line x1="452" y1="65" x2="558" y2="195"/>
+              <line x1="452" y1="125" x2="558" y2="115"/><line x1="452" y1="125" x2="558" y2="195"/>
+              <line x1="452" y1="185" x2="558" y2="115"/><line x1="452" y1="185" x2="558" y2="195"/>
+              <line x1="452" y1="245" x2="558" y2="115"/><line x1="452" y1="245" x2="558" y2="195"/>
+            </g>
+
+            <!-- Input Arrows & Nodes -->
+            <line x1="35" y1="80" x2="66" y2="80" stroke="#475569" stroke-width="1.8" marker-end="url(#nn-arr)"/>
+            <line x1="35" y1="150" x2="66" y2="150" stroke="#475569" stroke-width="1.8" marker-end="url(#nn-arr)"/>
+            <line x1="35" y1="220" x2="66" y2="220" stroke="#475569" stroke-width="1.8" marker-end="url(#nn-arr)"/>
+            <circle cx="90" cy="80" r="21" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="90" y="85" text-anchor="middle" font-size="13" font-weight="bold">x1</text>
+            <circle cx="90" cy="150" r="21" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="90" y="155" text-anchor="middle" font-size="13" font-weight="bold">x2</text>
+            <circle cx="90" cy="220" r="21" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="90" y="225" text-anchor="middle" font-size="13" font-weight="bold">x3</text>
+
+            <!-- Hidden Layer 1 Nodes -->
+            <circle cx="260" cy="65" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="260" y="70" text-anchor="middle" font-size="12" font-weight="bold">h1,1</text>
+            <circle cx="260" cy="125" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="260" y="130" text-anchor="middle" font-size="12" font-weight="bold">h1,2</text>
+            <circle cx="260" cy="185" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="260" y="190" text-anchor="middle" font-size="12" font-weight="bold">h1,3</text>
+            <circle cx="260" cy="245" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="260" y="250" text-anchor="middle" font-size="12" font-weight="bold">h1,4</text>
+
+            <!-- Hidden Layer 2 Nodes -->
+            <circle cx="430" cy="65" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="430" y="70" text-anchor="middle" font-size="12" font-weight="bold">h2,1</text>
+            <circle cx="430" cy="125" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="430" y="130" text-anchor="middle" font-size="12" font-weight="bold">h2,2</text>
+            <circle cx="430" cy="185" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="430" y="190" text-anchor="middle" font-size="12" font-weight="bold">h2,3</text>
+            <circle cx="430" cy="245" r="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="430" y="250" text-anchor="middle" font-size="12" font-weight="bold">h2,4</text>
+
+            <!-- Output Nodes & Arrows -->
+            <circle cx="580" cy="115" r="21" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+            <text x="580" y="120" text-anchor="middle" font-size="13" font-weight="bold">y1</text>
+            <circle cx="580" cy="195" r="21" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+            <text x="580" y="200" text-anchor="middle" font-size="13" font-weight="bold">y2</text>
+            <line x1="602" y1="115" x2="635" y2="115" stroke="#475569" stroke-width="1.8" marker-end="url(#nn-arr)"/>
+            <line x1="602" y1="195" x2="635" y2="195" stroke="#475569" stroke-width="1.8" marker-end="url(#nn-arr)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="fb-block">
+        <h3>Rubrik Penilaian Mandiri</h3>
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>Komponen Evaluasi</th>
+              <th>Bobot</th>
+              <th>Kriteria Kunci</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Inspirasi Biologis &amp; Model Neuron</td>
+              <td>30%</td>
+              <td>Menjelaskan analogi dendrit/sinapsis/akson ke masukan, bobot <code>w</code>, bias <code>b</code>, penjumlahan linier, dan fungsi aktivasi non-linear.</td>
+            </tr>
+            <tr>
+              <td>Mekanisme Pembelajaran (Forward &amp; Backprop)</td>
+              <td>35%</td>
+              <td>Menguraikan aliran <em>Forward Propagation</em>, perhitungan <em>Loss</em>, dan pembaruan bobot via <em>Backpropagation + Gradient Descent</em>.</td>
+            </tr>
+            <tr>
+              <td>Penggambaran Arsitektur Neural Network</td>
+              <td>35%</td>
+              <td>Menggambarkan dan melabeli <em>Input Layer</em>, <em>Hidden Layer(s)</em>, <em>Output Layer</em>, serta koneksi berarah berbobot antar-neuron.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  </section>
+
+  <!-- PANEL 2: UAS 2023 KPR -->
+  <section class="question-panel" id="panel-2">
+    <article class="question-card">
+      <div class="q-meta">
+        <span class="q-tag">Soal Esai 2 &bull; Utuh Poin a&ndash;d (K12 &amp; K13)</span>
+        <span class="q-tag ref">Sumber: UAS AI 2023.pdf &bull; Kode soal KPR &bull; Soal No. 4</span>
+      </div>
+
+      <div class="q-stem">
+        <h2 class="section-title">Kode soal KPR &mdash; 4. Neural Network and Deep Learning</h2>
+        <p>Perhatikan data boolean pada tabel dibawah ini:</p>
+
+        <div class="table-wrap" style="max-width:300px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th><em>x</em><sub>1</sub></th>
+                <th><em>x</em><sub>2</sub></th>
+                <th><em>y</em> = &not;<em>x</em><sub>1</sub> &cup; <em>x</em><sub>2</sub></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>1</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="subq-list">
+          <p><strong>a.</strong> Apakah data tersebut dapat dikelompokkan dengan menggunakan perceptron? Jelaskan!</p>
+          <p><strong>b.</strong> Tentukan nilai w!</p>
+          <p><strong>c.</strong> Jelaskan underfitting and overfitting? Berikan penjelasan menggunakan ilustrasi gambar</p>
+          <p><strong>d.</strong> Jelaskan perbedaan machine learning dan deep learning? Berikan penjelasan dengan ilustrasi gambar!</p>
+        </div>
+      </div>
+
+      <label class="workspace-label" for="essay-draft-2">Draf Jawaban Esai Mandiri Soal 2 (Perceptron, Nilai w, Underfitting/Overfitting, &amp; ML vs DL):</label>
+      <textarea class="essay-input" id="essay-draft-2" placeholder="Tuliskan analisis linear separability (a), penentuan bobot w0/w1/w2 beserta verifikasi 4 baris (b), penjelasan + sketsa underfitting/overfitting (c), serta perbedaan ML vs DL (d)..."></textarea>
+
+      <div class="action-row">
+        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      </div>
+
+      <div class="feedback-box" id="feedback-box-2">
+        <h2 class="fb-header">Kunci Jawaban Terverifikasi &amp; Pembahasan Rinci (Soal 2)</h2>
+
+        <div class="fb-block">
+          <h3>a. Apakah Data Dapat Dikelompokkan Menggunakan Perceptron?</h3>
+          <p><strong>Ya, dapat.</strong> Secara logika Boolean, fungsi <code>y = &not;x<sub>1</sub> &cup; x<sub>2</sub></code> ekuivalen dengan implikasi <code>x<sub>1</sub> &rArr; x<sub>2</sub></code>: hasilnya bernilai <code>0</code> hanya pada satu kombinasi yaitu <code>(x<sub>1</sub>=1, x<sub>2</sub>=0)</code>, sedangkan tiga kombinasi lainnya <code>(0,0)</code>, <code>(0,1)</code>, dan <code>(1,1)</code> bernilai <code>1</code>.</p>
+          <p style="margin-top:6px;"><em>Single-Layer Perceptron</em> membentuk batas keputusan berupa persamaan garis lurus (<em>hyperplane</em>) <code>w<sub>0</sub> + w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> = 0</code>, sehingga ia dapat mengelompokkan data apabila kedua kelas bersifat <strong>terpisahkan secara linier (<em>linearly separable</em>)</strong>. Pada bidang 2D berikut, titik merah <code>(1,0)</code> berada di satu sisi garis dan ketiga titik hijau berada di sisi berlawanan (berbeda dengan gerbang XOR yang bersilangan diagonal sehingga tidak dapat dipisahkan satu garis lurus):</p>
+          <div class="svg-box">
+            <svg viewBox="0 0 340 250" width="320" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+              <!-- Axes -->
+              <line x1="60" y1="205" x2="295" y2="205" stroke="#334155" stroke-width="1.6"/>
+              <line x1="60" y1="205" x2="60" y2="25" stroke="#334155" stroke-width="1.6"/>
+              <text x="302" y="209" font-size="12" font-weight="bold">x1</text>
+              <text x="55" y="18" font-size="12" font-weight="bold">x2</text>
+              <text x="56" y="223" text-anchor="middle" font-size="11">0</text>
+              <text x="200" y="223" text-anchor="middle" font-size="11">1</text>
+              <text x="45" y="70" text-anchor="end" font-size="11">1</text>
+              <!-- Grid guides -->
+              <line x1="200" y1="65" x2="200" y2="205" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+              <line x1="60" y1="65" x2="200" y2="65" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+              <!-- Decision boundary: x2 = x1 - 0.5 -> (0.5,0) at (130,205) to (1.5,1) at (270,65) -->
+              <line x1="102" y1="233" x2="275" y2="60" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6,4"/>
+              <text x="225" y="54" font-size="11" font-weight="bold" fill="#1d4ed8">1 - 2x1 + 2x2 = 0</text>
+              <!-- Points y=1 -->
+              <circle cx="60" cy="205" r="7" fill="#16a34a"/>
+              <text x="72" y="196" font-size="11" font-weight="bold" fill="#166534">(0,0): y=1</text>
+              <circle cx="60" cy="65" r="7" fill="#16a34a"/>
+              <text x="72" y="58" font-size="11" font-weight="bold" fill="#166534">(0,1): y=1</text>
+              <circle cx="200" cy="65" r="7" fill="#16a34a"/>
+              <text x="165" y="52" font-size="11" font-weight="bold" fill="#166534">(1,1): y=1</text>
+              <!-- Point y=0 -->
+              <circle cx="200" cy="205" r="7" fill="#dc2626"/>
+              <text x="210" y="196" font-size="11" font-weight="bold" fill="#991b1b">(1,0): y=0</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="fb-block">
+          <h3>b. Menentukan Nilai Bobot <code>w</code> (Cara Analitik &amp; Simulasi Perceptron Learning Rule)</h3>
+          <p>Model Perceptron menerima input bias konstan <code>x<sub>0</sub> = 1</code> dengan bobot bias <code>w<sub>0</sub></code>, sehingga keluaran aktivasi <em>step</em> adalah <code>y&#770; = 1</code> jika <code>z = w<sub>0</sub> + w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> &gt; 0</code>, dan <code>0</code> jika <code>z &le; 0</code>.</p>
+          <p style="margin-top:6px;"><strong>Cara 1 &mdash; Sistem Pertidaksamaan Analitik (Paling Cepat di Ujian):</strong></p>
+          <div class="math-prose-block">
+<div class="math-line"><strong>1.</strong> \(\text{Baris} (0, 0) \to y = 1 : w_0 + 0\cdot w_1 + 0\cdot w_2 > 0 \Rightarrow w_0 > 0\)</div>
+<div class="math-line"><strong>2.</strong> \(\text{Baris} (0, 1) \to y = 1 : w_0 + 0\cdot w_1 + 1\cdot w_2 > 0 \Rightarrow w_0 + w_2 > 0\)</div>
+<div class="math-line"><strong>3.</strong> \(\text{Baris} (1, 0) \to y = 0 : w_0 + 1\cdot w_1 + 0\cdot w_2 \le 0 \Rightarrow w_0 + w_1 \le 0 (\text{atau} < 0 \text{agar} \text{aman} \text{di} \text{batas})\)</div>
+<div class="math-line"><strong>4.</strong> \(\text{Baris} (1, 1) \to y = 1 : w_0 + 1\cdot w_1 + 1\cdot w_2 > 0 \Rightarrow w_0 + w_1 + w_2 > 0\)</div>
+</div>
+          <p>Pilih <code>w<sub>0</sub> = 1</code> (memenuhi syarat 1). Dari syarat 3 agar <code>1 + w<sub>1</sub> &lt; 0</code>, pilih <code>w<sub>1</sub> = &minus;2</code>. Dari syarat 4 agar <code>1 + (&minus;2) + w<sub>2</sub> &gt; 0</code>, pilih <code>w<sub>2</sub> = 2</code>. Jadi diperoleh bobot bulat yang memenuhi baik aturan <code>z &gt; 0</code> maupun <code>z &ge; 0</code>: <strong><code>w = (w<sub>0</sub>=1, w<sub>1</sub>=&minus;2, w<sub>2</sub>=2)</code></strong>.</p>
+          <div class="math-prose-block">
+<div class="math-line">Verifikasi keempat baris data untuk w = [1, &minus;2, 2]:</div>
+<div class="math-line">(0, 0): z = 1 + (&minus;2)(0) + 2(0) =  1  (&gt; 0) &rArr; \(\hat{y}\) = 1 = y  (Benar)</div>
+<div class="math-line">(0, 1): z = 1 + (&minus;2)(0) + 2(1) =  3  (&gt; 0) &rArr; \(\hat{y}\) = 1 = y  (Benar)</div>
+<div class="math-line">(1, 0): z = 1 + (&minus;2)(1) + 2(0) = &minus;1  (&le; 0) &rArr; \(\hat{y}\) = 0 = y  (Benar)</div>
+<div class="math-line">(1, 1): z = 1 + (&minus;2)(1) + 2(1) =  1  (&gt; 0) &rArr; \(\hat{y}\) = 1 = y  (Benar)</div>
+</div>
+          <p style="margin-top:6px;"><strong>Cara 2 &mdash; Jika Menggunakan <em>Perceptron Learning Rule</em> (<code>w &larr; w + &eta;(y &minus; y&#770;)x</code>):</strong> Mulai dari <code>w = [0, 0, 0]</code> dan <code>&eta; = 1</code> dengan ambang <code>z &gt; 0</code>, bobot diperbarui tiap ada selisih <code>(y &minus; y&#770;)</code> hingga konvergen pada <strong>epoch ke-4/5</strong> di <code>w = [1, &minus;1, 2]</code> (atau <code>w = [0, &minus;1, 2]</code> untuk ambang <code>z &ge; 0</code>). Nilai <code>w</code> tidak tunggal karena ada tak hingga garis pemisah yang valid.</p>
+        </div>
+
+        <div class="fb-block">
+          <h3>c. Penjelasan Underfitting dan Overfitting Beserta Ilustrasi &amp; Solusinya</h3>
+          <ul>
+            <li><strong>Underfitting (<em>High Bias</em>):</strong> Model terlalu sederhana/kapasitas terlalu rendah (misal garis lurus untuk data kuadratik) sehingga gagal mempelajari struktur pola sejati. <em>Gejala:</em> error pada data latih maupun data uji sama-sama tinggi. <em>Solusi:</em> tingkatkan kompleksitas model (tambah lapisan/neuron, fitur polinomial), kurangi regularisasi, atau latih lebih lama.</li>
+            <li><strong>Overfitting (<em>High Variance</em>):</strong> Model terlalu kompleks sehingga ikut menghafal derau (<em>noise</em>) dan keunikan acak data latih. <em>Gejala:</em> error data latih sangat rendah (mendekati 0), tetapi error data validasi/uji melonjak tinggi (generalisasi buruk). <em>Solusi:</em> perbanyak data latih, terapkan regularisasi (L1/L2, <em>dropout</em>), <em>early stopping</em>, atau sederhanakan arsitektur.</li>
+            <li><strong>Optimal Fit (Keseimbangan Bias&ndash;Variance):</strong> Kapasitas model tepat untuk menangkap pola umum data tanpa tersesat oleh derau sehingga <em>generalization error</em> minimal.</li>
+          </ul>
+          <div class="svg-box">
+            <svg viewBox="0 0 640 185" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+              <!-- Panel 1: Underfitting -->
+              <rect x="10" y="10" width="190" height="165" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="105" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">Underfitting (High Bias)</text>
+              <line x1="28" y1="145" x2="182" y2="145" stroke="#475569" stroke-width="1.2"/>
+              <line x1="28" y1="145" x2="28" y2="45" stroke="#475569" stroke-width="1.2"/>
+              <circle cx="45" cy="128" r="3.5" fill="#1e293b"/><circle cx="68" cy="100" r="3.5" fill="#1e293b"/>
+              <circle cx="95" cy="78" r="3.5" fill="#1e293b"/><circle cx="122" cy="70" r="3.5" fill="#1e293b"/>
+              <circle cx="148" cy="78" r="3.5" fill="#1e293b"/><circle cx="170" cy="96" r="3.5" fill="#1e293b"/>
+              <line x1="35" y1="115" x2="176" y2="80" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="105" y="164" text-anchor="middle" font-size="10.5" fill="#475569">Model terlalu sederhana (garis lurus)</text>
+
+              <!-- Panel 2: Optimal Fit -->
+              <rect x="225" y="10" width="190" height="165" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="320" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">Optimal Fit (Good Generalization)</text>
+              <line x1="243" y1="145" x2="397" y2="145" stroke="#475569" stroke-width="1.2"/>
+              <line x1="243" y1="145" x2="243" y2="45" stroke="#475569" stroke-width="1.2"/>
+              <circle cx="260" cy="128" r="3.5" fill="#1e293b"/><circle cx="283" cy="100" r="3.5" fill="#1e293b"/>
+              <circle cx="310" cy="78" r="3.5" fill="#1e293b"/><circle cx="337" cy="70" r="3.5" fill="#1e293b"/>
+              <circle cx="363" cy="78" r="3.5" fill="#1e293b"/><circle cx="385" cy="96" r="3.5" fill="#1e293b"/>
+              <path d="M 255 134 Q 325 46 390 100" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+              <text x="320" y="164" text-anchor="middle" font-size="10.5" fill="#475569">Mengikuti pola sejati data</text>
+
+              <!-- Panel 3: Overfitting -->
+              <rect x="440" y="10" width="190" height="165" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="535" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">Overfitting (High Variance)</text>
+              <line x1="458" y1="145" x2="612" y2="145" stroke="#475569" stroke-width="1.2"/>
+              <line x1="458" y1="145" x2="458" y2="45" stroke="#475569" stroke-width="1.2"/>
+              <circle cx="475" cy="128" r="3.5" fill="#1e293b"/><circle cx="498" cy="100" r="3.5" fill="#1e293b"/>
+              <circle cx="525" cy="78" r="3.5" fill="#1e293b"/><circle cx="552" cy="70" r="3.5" fill="#1e293b"/>
+              <circle cx="578" cy="78" r="3.5" fill="#1e293b"/><circle cx="600" cy="96" r="3.5" fill="#1e293b"/>
+              <path d="M 470 135 L 475 128 C 485 112, 488 122, 498 100 C 508 75, 514 95, 525 78 C 536 58, 542 82, 552 70 C 562 55, 568 92, 578 78 C 588 64, 592 108, 600 96" fill="none" stroke="#dc2626" stroke-width="2"/>
+              <text x="535" y="164" text-anchor="middle" font-size="10.5" fill="#475569">Menghafal seluruh noise latih</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="fb-block">
+          <h3>d. Perbedaan Machine Learning dan Deep Learning Beserta Ilustrasi</h3>
+          <ul>
+            <li><strong>Hierarki &amp; Kedalaman Model:</strong> <em>Deep Learning</em> (DL) adalah sub-bidang khusus dari <em>Machine Learning</em> (ML) yang memakai jaringan saraf tiruan dengan banyak lapisan tersembunyi (<em>many hidden layers</em>), sedangkan ML tradisional mencakup algoritma non-dalam (SVM, Decision Tree, Naive Bayes, atau Neural Network dangkal 1 <em>hidden layer</em>).</li>
+            <li><strong>Rekayasa Fitur (<em>Feature Engineering</em>):</strong> Pada ML tradisional, manusia/pakar harus merancang ekstraksi fitur secara manual (<em>handcrafted features</em>) terlebih dahulu sebelum diteruskan ke algoritma klasifikasi. Pada DL, seluruh alur berjalan secara <strong><em>end-to-end</em> otomatis</strong>: lapisan awal mempelajari fitur sederhana (tepi/garis), lapisan tengah menyusunnya menjadi tekstur, dan lapisan akhir membentuk konsep bagian/objek hingga keputusan kelas.</li>
+            <li><strong>Skala Data, Komputasi, &amp; Interpretabilitas:</strong> ML tradisional hemat komputasi (cukup CPU), cocok untuk data tabular kecil&ndash;menengah dan lebih mudah diinterpretasi; DL unggul luar biasa pada data tak terstruktur berdimensi tinggi (citra, audio, teks, video) ketika tersedia dataset masif serta akselerator GPU/TPU.</li>
+          </ul>
+          <div class="svg-box">
+            <svg viewBox="0 0 640 190" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+              <defs>
+                <marker id="ml-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                </marker>
+              </defs>
+              <text x="16" y="22" font-size="12.5" font-weight="bold" fill="#1e40af">Machine Learning (Feature Extraction Manual)</text>
+              <rect x="20" y="34" width="95" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="67" y="58" text-anchor="middle" font-size="11.5" font-weight="bold">Input Data</text>
+              <line x1="115" y1="54" x2="155" y2="54" stroke="#334155" stroke-width="1.6" marker-end="url(#ml-arr)"/>
+              <rect x="157" y="34" width="150" height="40" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+              <text x="232" y="51" text-anchor="middle" font-size="11" font-weight="bold">Feature Extraction</text>
+              <text x="232" y="66" text-anchor="middle" font-size="10" fill="#475569">(Manual / Handcrafted)</text>
+              <line x1="307" y1="54" x2="347" y2="54" stroke="#334155" stroke-width="1.6" marker-end="url(#ml-arr)"/>
+              <rect x="349" y="34" width="140" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="419" y="58" text-anchor="middle" font-size="11.5" font-weight="bold">Classification</text>
+              <line x1="489" y1="54" x2="529" y2="54" stroke="#334155" stroke-width="1.6" marker-end="url(#ml-arr)"/>
+              <rect x="531" y="34" width="90" height="40" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+              <text x="576" y="58" text-anchor="middle" font-size="11.5" font-weight="bold">Output</text>
+
+              <line x1="16" y1="94" x2="624" y2="94" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+
+              <text x="16" y="116" font-size="12.5" font-weight="bold" fill="#0f766e">Deep Learning (End-to-End Automatic Feature Learning + Classification)</text>
+              <rect x="20" y="128" width="95" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="67" y="154" text-anchor="middle" font-size="11.5" font-weight="bold">Input Data</text>
+              <line x1="115" y1="150" x2="155" y2="150" stroke="#334155" stroke-width="1.6" marker-end="url(#ml-arr)"/>
+              <rect x="157" y="128" width="332" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+              <text x="323" y="147" text-anchor="middle" font-size="11.5" font-weight="bold">Deep Neural Network (Banyak Hidden Layers)</text>
+              <text x="323" y="163" text-anchor="middle" font-size="10.5" fill="#0f766e">Feature Extraction Otomatis &amp; Hierarkis + Classification</text>
+              <line x1="489" y1="150" x2="529" y2="150" stroke="#334155" stroke-width="1.6" marker-end="url(#ml-arr)"/>
+              <rect x="531" y="128" width="90" height="44" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+              <text x="576" y="154" text-anchor="middle" font-size="11.5" font-weight="bold">Output</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="fb-block">
+          <h3>Rubrik Penilaian Mandiri</h3>
+          <table class="rubric-table">
+            <thead>
+              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Poin a: Linear Separability</td><td>20%</td><td>Menyatakan <strong>dapat</strong> dan menjelaskan bahwa <code>(1,0)</code> terpisah secara linier dari tiga titik lainnya.</td></tr>
+              <tr><td>Poin b: Penentuan Bobot <code>w</code></td><td>30%</td><td>Memberikan nilai <code>(w₀, w₁, w₂)</code> valid (misal <code>1, &minus;2, 2</code>) dan membuktikan keempat baris tabel benar.</td></tr>
+              <tr><td>Poin c: Underfitting vs Overfitting</td><td>25%</td><td>Menjelaskan <em>high bias</em> vs <em>high variance</em> disertai ilustrasi kurva fitting yang jelas.</td></tr>
+              <tr><td>Poin d: ML vs Deep Learning</td><td>25%</td><td>Menjelaskan <em>handcrafted features</em> vs <em>end-to-end</em> banyak <em>hidden layers</em>, skala data/komputasi, beserta diagram alur.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+  </section>
+</div>
+
+<script>
+const STORAGE_DRAFT_KEYS = {
+  1: "k12-neural-network-essay-draft",
+  2: "k12-neural-network-uas2023-draft"
+};
+const STORAGE_THEME_KEY = "k12-neural-network-soal-theme";
+let activeTab = 1;
+const keyVisible = { 1: false, 2: false };
+
+function initTheme() {
+  const saved = localStorage.getItem(STORAGE_THEME_KEY);
+  if (saved === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  if (isLight) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem(STORAGE_THEME_KEY, "dark");
+    document.getElementById("theme-toggle").textContent = "Mode Terang";
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem(STORAGE_THEME_KEY, "light");
+    document.getElementById("theme-toggle").textContent = "Mode Gelap";
+  }
+}
+
+function switchTab(idx) {
+  activeTab = idx;
+  document.getElementById("tab-q1").classList.toggle("active", idx === 1);
+  document.getElementById("tab-q2").classList.toggle("active", idx === 2);
+  document.getElementById("panel-1").classList.toggle("active", idx === 1);
+  document.getElementById("panel-2").classList.toggle("active", idx === 2);
+  updateStatus();
+}
+
+function updateStatus() {
+  const draft = document.getElementById(`essay-draft-${activeTab}`).value.trim();
+  const pill = document.getElementById("status-pill");
+  const hint = document.getElementById("status-hint");
+
+  pill.classList.remove("saved", "opened");
+  if (keyVisible[activeTab]) {
+    pill.textContent = `Soal ${activeTab}: Kunci Dibuka`;
+    pill.classList.add("opened");
+    hint.textContent = "Bandingkan jawaban Anda dengan kunci terverifikasi dan ilustrasi di bawah.";
+  } else if (draft.length > 0) {
+    pill.textContent = `Soal ${activeTab}: Draf Tersimpan`;
+    pill.classList.add("saved");
+    hint.textContent = "Draf jawaban tersimpan otomatis di browser. Buka kunci jika sudah siap.";
+  } else {
+    pill.textContent = `Soal ${activeTab}: Belum Dijawab`;
+    hint.textContent = activeTab === 1
+      ? "Uraikan prinsip kerja Neural Network beserta skema arsitekturnya sebelum membuka kunci."
+      : "Tentukan linear separability, nilai bobot w, serta jelaskan overfitting dan ML vs DL.";
+  }
+}
+
+function toggleAnswerKey(idx) {
+  keyVisible[idx] = !keyVisible[idx];
+  const box = document.getElementById(`feedback-box-${idx}`);
+  const btn = document.getElementById(`toggle-key-btn-${idx}`);
+  box.classList.toggle("visible", keyVisible[idx]);
+  btn.textContent = keyVisible[idx]
+    ? "Sembunyikan Kunci & Rubrik Pembahasan"
+    : "Tampilkan Kunci & Rubrik Pembahasan";
+  if (idx === activeTab) updateStatus();
+}
+
+function resetCurrentEssay() {
+  const idx = activeTab;
+  document.getElementById(`essay-draft-${idx}`).value = "";
+  localStorage.removeItem(STORAGE_DRAFT_KEYS[idx]);
+  if (keyVisible[idx]) {
+    toggleAnswerKey(idx);
+  } else {
+    updateStatus();
+  }
+}
+
+function initEssays() {
+  [1, 2].forEach((idx) => {
+    const textarea = document.getElementById(`essay-draft-${idx}`);
+    const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEYS[idx]);
+    if (savedDraft) {
+      textarea.value = savedDraft;
+    }
+    textarea.addEventListener("input", () => {
+      localStorage.setItem(STORAGE_DRAFT_KEYS[idx], textarea.value);
+      if (idx === activeTab) updateStatus();
+    });
+  });
+  updateStatus();
+}
+
+initTheme();
+initEssays();
+</script>
+
+  <script>
+    (function () {
+      let mathTimer = null;
+      function renderMath(target) {
+        if (typeof renderMathInElement !== "function") return;
+        renderMathInElement(target || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\[", right: "\]", display: true },
+            { left: "\(", right: "\)", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+          throwOnError: false
+        });
+      }
+      window.renderMath = renderMath;
+      function scheduleMath() {
+        clearTimeout(mathTimer);
+        mathTimer = setTimeout(() => renderMath(document.body), 25);
+      }
+      function startObserver() {
+        renderMath(document.body);
+        const obs = new MutationObserver((muts) => {
+          for (const m of muts) {
+            if (m.type === "attributes" && (m.attributeName === "hidden" || m.attributeName === "class")) {
+              scheduleMath();
+              return;
+            }
+            if (m.addedNodes && m.addedNodes.length) {
+              for (const n of m.addedNodes) {
+                if (n.nodeType === 1 && !n.classList.contains("katex") && !n.closest?.(".katex")) {
+                  scheduleMath();
+                  return;
+                }
+              }
+            }
+          }
+        });
+        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startObserver);
+      } else {
+        startObserver();
+      }
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>

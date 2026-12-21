@@ -1,4 +1,19 @@
+# Obsidian config, plugins & potential API keys/tokens (NEVER commit)
+.obsidian/
+.copilot/
+.opencode/
+copilot/
+.trash/
+
+# Local tool caches & personal non-academic folders
+.impeccable/
+**/.impeccable/
+watchlist/
+Untitled*.base
+
+# OS & Python artifacts
 __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+desktop.ini
