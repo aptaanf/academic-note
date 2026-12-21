@@ -30,9 +30,25 @@
 
 ## Arsitektur & Alur Kerja
 
-<p align="center">
-  <img src="./.github/assets/vault-architecture.svg" alt="Arsitektur dan Alur Kerja Repositori Academic Notes" width="100%" />
-</p>
+```mermaid
+flowchart LR
+    S1("<b>01 · Materi Kuliah</b><br/>Slide PDF, PPTX &amp; kisi-kisi<br/>Arsip kuis, LKP &amp; UTS/UAS<br/><i>60 PDF · Materi/</i>")
+    S2("<b>02 · Catatan Inti</b><br/>Markdown + YAML + TOC<br/>Rumus LaTeX &amp; callout aktif<br/><i>62 MD · Obsidian Notes/</i>")
+    S3("<b>03 · Peta &amp; Cheatsheet</b><br/>Diagram Mermaid flowchart<br/>Ringkasan SKS &amp; cetak PDF<br/><i>cheatsheet/ · SKS/</i>")
+    S4("<b>04 · Bank Soal HTML</b><br/>Offline-first &amp; KaTeX / MathML<br/>Atom Dark / Light · WCAG AA<br/><i>24 HTML · Soal/</i>")
+
+    S1 --> S2 --> S3 --> S4
+
+    classDef input fill:#19363a,stroke:#56b6c2,stroke-width:1.5px,color:#dcddde
+    classDef obsidian fill:#1f3045,stroke:#61afef,stroke-width:1.5px,color:#dcddde
+    classDef sintesis fill:#31233a,stroke:#c678dd,stroke-width:1.5px,color:#dcddde
+    classDef interaktif fill:#1e3324,stroke:#98c379,stroke-width:1.5px,color:#dcddde
+
+    class S1 input
+    class S2 obsidian
+    class S3 sintesis
+    class S4 interaktif
+```
 
 ---
 
