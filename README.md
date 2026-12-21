@@ -39,15 +39,9 @@ flowchart LR
 
     S1 --> S2 --> S3 --> S4
 
-    classDef input fill:#19363a,stroke:#56b6c2,stroke-width:1.5px,color:#dcddde
-    classDef obsidian fill:#1f3045,stroke:#61afef,stroke-width:1.5px,color:#dcddde
-    classDef sintesis fill:#31233a,stroke:#c678dd,stroke-width:1.5px,color:#dcddde
-    classDef interaktif fill:#1e3324,stroke:#98c379,stroke-width:1.5px,color:#dcddde
-
-    class S1 input
-    class S2 obsidian
-    class S3 sintesis
-    class S4 interaktif
+    classDef stage fill:#272B34,stroke:#E6EDF3,stroke-width:1.5px,color:#FFFFFF
+    class S1,S2,S3,S4 stage
+    linkStyle default stroke:#ABB2BF,stroke-width:1.6px
 ```
 
 ---
