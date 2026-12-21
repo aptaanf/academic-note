@@ -1,6 +1,37 @@
-# Academic Notes
+<p align="center">
+  <img src="./.github/assets/readme-banner.svg" alt="Academic Notes — Obsidian Vault Lintas Semester" width="100%" />
+</p>
 
-Kumpulan catatan perkuliahan lintas semester berbasis **Obsidian (Markdown)** lengkap dengan rumus LaTeX, diagram Mermaid, aset visual, *cheatsheet*, serta **bank soal evaluasi interaktif HTML** (*offline-first* dengan tema **Obsidian Atom** dan **KaTeX lokal**).
+<p align="center">
+  <img src="https://img.shields.io/badge/Obsidian-Vault-7C3AED?style=for-the-badge&logo=obsidian&logoColor=white&labelColor=20242b" alt="Obsidian Vault" />
+  <img src="https://img.shields.io/badge/Markdown-Notes-0859ac?style=for-the-badge&logo=markdown&logoColor=white&labelColor=20242b" alt="Markdown Notes" />
+  <img src="https://img.shields.io/badge/LaTeX-KaTeX%20%2F%20MathML-006694?style=for-the-badge&logo=latex&logoColor=white&labelColor=20242b" alt="LaTeX KaTeX MathML" />
+  <img src="https://img.shields.io/badge/Mermaid-Diagrams-891e87?style=for-the-badge&logo=mermaid&logoColor=white&labelColor=20242b" alt="Mermaid Diagrams" />
+  <img src="https://img.shields.io/badge/HTML5-Bank%20Soal-236927?style=for-the-badge&logo=html5&logoColor=white&labelColor=20242b" alt="HTML5 Bank Soal Interaktif" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Semester-4%20%26%205-006694?style=flat-square&labelColor=20242b" alt="Semester 4 dan 5" />
+  <img src="https://img.shields.io/badge/Mata%20Kuliah-9-236927?style=flat-square&labelColor=20242b" alt="9 Mata Kuliah" />
+  <img src="https://img.shields.io/badge/Catatan-62%20Markdown-0859ac?style=flat-square&labelColor=20242b" alt="62 Catatan Markdown" />
+  <img src="https://img.shields.io/badge/Bank%20Soal-24%20HTML%20Interaktif-9a6700?style=flat-square&labelColor=20242b" alt="24 Bank Soal HTML Interaktif" />
+  <a href="https://github.com/aptaanf/academic-note/commits">
+    <img src="https://img.shields.io/github/last-commit/aptaanf/academic-note?style=flat-square&label=Last%20Commit&color=891e87&labelColor=20242b" alt="Last Commit" />
+  </a>
+  <img src="https://img.shields.io/github/repo-size/aptaanf/academic-note?style=flat-square&label=Repo%20Size&color=0859ac&labelColor=20242b" alt="Repository Size" />
+</p>
+
+<p align="center">
+  Kumpulan catatan perkuliahan lintas semester berbasis <strong>Obsidian (Markdown)</strong> lengkap dengan rumus LaTeX, diagram Mermaid, aset visual, <em>cheatsheet</em>, serta <strong>bank soal evaluasi interaktif HTML</strong> (<em>offline-first</em> dengan tema <strong>Obsidian Atom</strong> dan <strong>KaTeX lokal</strong>).
+</p>
+
+---
+
+## Arsitektur & Alur Kerja
+
+<p align="center">
+  <img src="./.github/assets/vault-architecture.svg" alt="Arsitektur dan Alur Kerja Repositori Academic Notes" width="100%" />
+</p>
 
 ---
 
