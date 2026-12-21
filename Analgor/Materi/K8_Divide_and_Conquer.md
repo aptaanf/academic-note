@@ -15,7 +15,7 @@ date_created: 2026-12-14
 > **Sebelumnya** [[Sesi UTS_Analgor#📚 Pertemuan 7: Algoritme Pengurutan (Sorting)|K7 Algoritme Pengurutan]] · **Indeks mata kuliah** [[Sesi UTS_Analgor|Analisis Algoritme]] · **Selanjutnya** [[Analgor/Materi/Pertemuan 9 - Pengenalan_Dynamic_Programming.pptx|K9 Dynamic Programming (slide)]]
 
 > [!abstract] Ringkasan Eksekutif
-> *Divide and conquer* (bagi dan taklukkan) menyelesaikan persoalan dengan memecahnya menjadi upa-masalah sejenis, menyelesaikan kasus dasar atau melakukan rekursi, lalu menggabungkan hasilnya. MinMaks mengurangi jumlah perbandingan meskipun waktu tetap linear. *Merge Sort* dan *Quick Sort* sama-sama mengurutkan dua bagian, dengan biaya utama masing-masing pada penggabungan dan partisi. Pada pemasangan tromino, satu ubin tengah menjaga syarat rekursi di empat kuadran. Pada *Closest Pair*, strip di sekitar garis pemisah membatasi kandidat lintas sisi sehingga tahap penggabungan dapat berjalan dalam waktu linear.
+> *Divide and conquer* (bagi dan taklukkan) menyelesaikan persoalan dengan memecahnya menjadi upa-masalah sejenis, menyelesaikan kasus dasar atau melakukan rekursi, lalu menggabungkan hasilnya. MinMaks mengurangi jumlah perbandingan meskipun waktu tetap linear. *Merge Sort* dan *Quick Sort* sama-sama mengurutkan dua bagian, dengan biaya utama masing-masing pada penggabungan dan partisi. Pada pemasangan tromino, satu ubin tengah menjaga syarat rekursi di empat kuadran. Pada *Closest Pair*, strip di sekitar garis pemisah membatasi kandidat lintas sisi sehingga tahap penggabungan dapat berjalan dalam waktu linear. Pada *Maximum Subarray Sum*, tahap penggabungan memindai subarray lintas titik tengah dalam waktu linear untuk melengkapi solusi paruh kiri dan kanan.
 
 **Sumber materi.** [[Analgor/Soal/pertemuan ke-8 divide and conquer.pptx|Slide kuliah Pertemuan 08]] (slide 7–51), [[Analgor/Materi/Responsi P8 Analgor Algoritma-Divide-and-Conquer (1).ppt|Slide responsi Pertemuan 08]] (slide 2–22), dan modul `08 Algoritma-Divide-and-Conquer.pdf` di folder materi Analisis Algoritme.
 
@@ -39,6 +39,11 @@ date_created: 2026-12-14
 >   - [[#5.1 Jarak dan Pembagian Titik|5.1 Jarak dan Pembagian Titik]]
 >   - [[#5.2 Strip dan Pemindaian Kandidat|5.2 Strip dan Pemindaian Kandidat]]
 >   - [[#5.3 Contoh dan Kompleksitas|5.3 Contoh dan Kompleksitas]]
+> - [[#6. Maximum Subarray Sum|6. Maximum Subarray Sum]]
+>   - [[#6.1 Tiga Kasus Subarray dan Langkah Crossing|6.1 Tiga Kasus Subarray dan Langkah Crossing]]
+>   - [[#6.2 Pseudocode dan Perbedaan Paruh vs Crossing|6.2 Pseudocode dan Perbedaan Paruh vs Crossing]]
+>   - [[#6.3 Simulasi Trace 8 Hari|6.3 Simulasi Trace 8 Hari]]
+>   - [[#6.4 Relasi Rekurensi, Kompleksitas, dan Jebakan Ujian|6.4 Relasi Rekurensi, Kompleksitas, dan Jebakan Ujian]]
 > - [[#Latihan Soal Evaluasi Bab|Latihan Soal Evaluasi Bab]]
 > - [[#Peta Konsep Holistik|Peta Konsep Holistik]]
 
@@ -278,7 +283,148 @@ $$
 $T_{\mathrm{pair}}(n)$ adalah biaya rekursi untuk $n$ titik dengan daftar terurut yang telah tersedia. $\Theta(n)$ meliputi pemisahan daftar $y$, seleksi strip, serta pemeriksaan kandidat dengan banyak perbandingan terbatas per titik. Pengurutan awal memerlukan $\Theta(n\log n)$, sehingga orde waktunya tetap sama. Apabila strip diurutkan ulang pada setiap pemanggilan, biaya gabung terburuk bisa menjadi $\Theta(n\log n)$ per simpul berukuran $n$, dan total terburuk naik menjadi $\Theta(n\log^2 n)$.
 
 > [!navigasi] Navigasi Subbab
-> [[#4. Pemasangan Ubin Tromino|Sebelumnya ke Pemasangan Ubin Tromino]] · [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] · [[#Latihan Soal Evaluasi Bab|Selanjutnya ke Latihan Soal Evaluasi Bab]]
+> [[#4. Pemasangan Ubin Tromino|Sebelumnya ke Pemasangan Ubin Tromino]] · [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] · [[#6. Maximum Subarray Sum|Selanjutnya ke Maximum Subarray Sum]]
+
+---
+
+## 6. Maximum Subarray Sum
+
+### 6.1 Tiga Kasus Subarray dan Langkah Crossing
+
+Diberikan larik $A[1 \dots n]$ berisi bilangan bulat (mencakup nilai positif dan negatif), misalnya catatan perubahan atau laba/rugi harian selama $n$ hari. Tujuannya adalah menemukan **subarray berurutan (*contiguous*)** $A[i \dots j]$ dengan $1 \le i \le j \le n$ yang memaksimumkan jumlah elemennya.
+
+Saat larik $A[\mathrm{low} \dots \mathrm{high}]$ dibelah di titik tengah $\mathrm{mid} = \lfloor (\mathrm{low} + \mathrm{high}) / 2 \rfloor$, subarray maksimum pasti berada di salah satu dari tiga posisi berikut:
+
+1. **Sepenuhnya di paruh kiri** $A[\mathrm{low} \dots \mathrm{mid}]$ (diselesaikan secara rekursif sebagai `leftSum`).
+2. **Sepenuhnya di paruh kanan** $A[\mathrm{mid}+1 \dots \mathrm{high}]$ (diselesaikan secara rekursif sebagai `rightSum`).
+3. **Melintasi titik tengah (*crossing*)**, yaitu subarray $A[i \dots j]$ dengan $\mathrm{low} \le i \le \mathrm{mid} < j \le \mathrm{high}$ sehingga wajib memuat $A[\mathrm{mid}]$ dan $A[\mathrm{mid}+1]$.
+
+Pada tahap *combine*, subarray lintas tengah dicari dengan dua pemindaian linear yang saling menyambung di batas tengah:
+- Pindai **mundur** dari $\mathrm{mid}$ ke $\mathrm{low}$ untuk mencari jumlah *suffix* maksimum kiri (`maxLeft`).
+- Pindai **maju** dari $\mathrm{mid}+1$ ke $\mathrm{high}$ untuk mencari jumlah *prefix* maksimum kanan (`maxRight`).
+- Gabungkan keduanya: $\mathrm{crossSum} = \mathrm{maxLeft} + \mathrm{maxRight}$, lalu ambil nilai terbesar di antara `leftSum`, `rightSum`, dan `crossSum`.
+
+```mermaid
+flowchart TD
+    A["Larik A[low..high]"] --> B{"low = high?"}
+    B -- Ya --> C["Kembalikan (low, high, A[low])"]
+    B -- Belum --> D["Bagi di mid = floor((low + high) / 2)"]
+    D --> E["Rekursi paruh kiri → leftSum"]
+    D --> F["Rekursi paruh kanan → rightSum"]
+    D --> G["Pindai crossing: mundur dari mid + maju dari mid+1 → crossSum"]
+    E --> H["Pilih max(leftSum, rightSum, crossSum)"]
+    F --> H
+    G --> H
+```
+
+### 6.2 Pseudocode dan Perbedaan Paruh vs Crossing
+
+```text
+FindMaxCrossing(A, low, mid, high):
+    maxLeft ← -∞
+    sum ← 0
+    untuk i ← mid turun ke low:
+        sum ← sum + A[i]
+        jika sum > maxLeft:
+            maxLeft ← sum
+            leftIdx ← i
+
+    maxRight ← -∞
+    sum ← 0
+    untuk j ← mid + 1 sampai high:
+        sum ← sum + A[j]
+        jika sum > maxRight:
+            maxRight ← sum
+            rightIdx ← j
+
+    kembalikan (leftIdx, rightIdx, maxLeft + maxRight)
+
+FindMaxSubarray(A, low, high):
+    jika low = high:
+        kembalikan (low, high, A[low])
+
+    mid ← floor((low + high) / 2)
+    (lLo, lHi, leftSum)  ← FindMaxSubarray(A, low, mid)
+    (rLo, rHi, rightSum) ← FindMaxSubarray(A, mid + 1, high)
+    (cLo, cHi, crossSum) ← FindMaxCrossing(A, low, mid, high)
+
+    kembalikan tuple dengan jumlah terbesar di antara leftSum, rightSum, dan crossSum
+```
+
+Dalam soal ujian cerita (misalnya data 8 hari dibagi menjadi Hari 1–4 dan Hari 5–8), penting membedakan dua pasangan nilai "kiri" dan "kanan" yang sering tertukar:
+
+| Istilah | Makna | Syarat Posisi (untuk $n = 8$, $\mathrm{mid} = 4$) |
+|---|---|---|
+| **Maksimum Paruh Kiri (`leftSum`)** | Solusi rekursif terbaik di dalam paruh kiri | Boleh di rentang mana saja dalam Hari 1–4; **tidak wajib** menyentuh Hari 4 |
+| **Maksimum Paruh Kanan (`rightSum`)** | Solusi rekursif terbaik di dalam paruh kanan | Boleh di rentang mana saja dalam Hari 5–8; **tidak wajib** menyentuh Hari 5 |
+| **Crossing Kiri (`maxLeft`)** | Jumlah *suffix* terbesar dari batas tengah ke kiri | **Wajib berakhir di Hari 4** (dihitung mundur $4 \to 3 \to 2 \to 1$) |
+| **Crossing Kanan (`maxRight`)** | Jumlah *prefix* terbesar dari batas tengah ke kanan | **Wajib mulai di Hari 5** (dihitung maju $5 \to 6 \to 7 \to 8$) |
+| **Crossing Tengah (`crossSum`)** | Solusi lintas batas Hari 4–5 | $\mathrm{maxLeft} + \mathrm{maxRight}$ pada rentang `leftIdx..rightIdx` |
+
+### 6.3 Simulasi Trace 8 Hari
+
+Misalkan data perusahaan selama $n = 8$ hari adalah:
+
+| Hari | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Nilai $A[i]$** | $4$ | $-5$ | $6$ | $-2$ | $3$ | $5$ | $-9$ | $10$ |
+
+Dengan $\mathrm{mid} = \lfloor (1 + 8)/2 \rfloor = 4$, larik dibagi menjadi **paruh kiri** $A[1 \dots 4] = [4, -5, 6, -2]$ dan **paruh kanan** $A[5 \dots 8] = [3, 5, -9, 10]$.
+
+1. **Paruh kiri $A[1 \dots 4] = [4, -5, 6, -2]$ ($\mathrm{mid} = 2$):**
+   - $A[1 \dots 2] = [4, -5]$: kiri $4$, kanan $-5$, crossing $4 + (-5) = -1 \implies$ terbaik $4$ (Hari 1).
+   - $A[3 \dots 4] = [6, -2]$: kiri $6$, kanan $-2$, crossing $6 + (-2) = 4 \implies$ terbaik $6$ (Hari 3).
+   - Crossing di $\mathrm{mid} = 2$: mundur dari Hari 2 memberi $-5 \to -1$ (`maxLeft` $= -1$, Hari 1–2); maju dari Hari 3 memberi $6 \to 4$ (`maxRight` $= 6$, Hari 3); sehingga `crossSum` $= -1 + 6 = 5$ (Hari 1–3).
+   - Hasil paruh kiri: `leftSum` $= \max(4, 6, 5) = 6$ pada **Hari 3** ($[6]$).
+
+2. **Paruh kanan $A[5 \dots 8] = [3, 5, -9, 10]$ ($\mathrm{mid} = 6$):**
+   - $A[5 \dots 6] = [3, 5]$: kiri $3$, kanan $5$, crossing $3 + 5 = 8 \implies$ terbaik $8$ (Hari 5–6).
+   - $A[7 \dots 8] = [-9, 10]$: kiri $-9$, kanan $10$, crossing $-9 + 10 = 1 \implies$ terbaik $10$ (Hari 8).
+   - Crossing di $\mathrm{mid} = 6$: mundur dari Hari 6 memberi $5 \to 8$ (`maxLeft` $= 8$, Hari 5–6); maju dari Hari 7 memberi $-9 \to 1$ (`maxRight` $= 1$, Hari 7–8); sehingga `crossSum` $= 8 + 1 = 9$ (Hari 5–8).
+   - Hasil paruh kanan: `rightSum` $= \max(8, 10, 9) = 10$ pada **Hari 8** ($[10]$).
+
+3. **Crossing utama di $\mathrm{mid} = 4$:**
+   - **Pindai mundur (Hari 4 ke Hari 1):**
+     - Hari 4: $-2$
+     - Hari 3–4: $-2 + 6 = \mathbf{4}$ (maksimum, `leftIdx = 3`)
+     - Hari 2–4: $4 + (-5) = -1$
+     - Hari 1–4: $-1 + 4 = 3$
+     - Diperoleh `maxLeft` $= 4$ (Hari 3–4), berbeda dari `leftSum` $= 6$.
+   - **Pindai maju (Hari 5 ke Hari 8):**
+     - Hari 5: $3$
+     - Hari 5–6: $3 + 5 = 8$
+     - Hari 5–7: $8 + (-9) = -1$
+     - Hari 5–8: $-1 + 10 = \mathbf{9}$ (maksimum, `rightIdx = 8`)
+     - Diperoleh `maxRight` $= 9$ (Hari 5–8), berbeda dari `rightSum` $= 10$.
+   - **Total crossing utama:** `crossSum` $= 4 + 9 = 13$ pada **Hari 3–8** ($[6, -2, 3, 5, -9, 10]$).
+
+4. **Keputusan akhir:** $\max(6, 10, 13) = 13$ pada rentang **Hari 3–8**.
+
+### 6.4 Relasi Rekurensi, Kompleksitas, dan Jebakan Ujian
+
+Tahap *divide* berjalan dalam $\Theta(1)$, tahap *conquer* memanggil dua upa-masalah berukuran $n/2$, dan `FindMaxCrossing` memeriksa setiap elemen tepat sekali sehingga biaya *combine* adalah $\Theta(n)$.
+
+$$
+T_{\mathrm{sub}}(n) = 2T_{\mathrm{sub}}(n/2) + \Theta(n) = \Theta(n\log n), \qquad T_{\mathrm{sub}}(1) = \Theta(1).
+$$
+
+$T_{\mathrm{sub}}(n)$ adalah waktu eksekusi *Maximum Subarray Sum* berbasis *divide and conquer* untuk larik berukuran $n$. Dengan Teorema Master ($a = 2$, $b = 2 \implies \log_2 2 = 1$, dan $f(n) = \Theta(n^1)$ sehingga masuk Kasus 2), diperoleh waktu $\Theta(n\log n)$ dan ruang tambahan $\Theta(\log n)$ untuk tumpukan rekursi (*call stack*).
+
+| Pendekatan | Kompleksitas Waktu | Kompleksitas Ruang | Inti Strategi |
+|---|---|---|---|
+| *Brute Force* (tanpa *running sum*) | $\Theta(n^3)$ | $\Theta(1)$ | Uji semua pasangan $(i, j)$ dan jumlahkan ulang tiap rentang |
+| *Brute Force* (dengan *running sum*) | $\Theta(n^2)$ | $\Theta(1)$ | Akumulasi jumlah saat memperluas indeks akhir $j$ |
+| **Divide and Conquer** | $\Theta(n\log n)$ | $\Theta(\log n)$ | Ambil $\max(\mathrm{leftSum}, \mathrm{rightSum}, \mathrm{crossSum})$ |
+| *Dynamic Programming* (Kadane) | $\Theta(n)$ | $\Theta(1)$ | $\mathrm{dp}[i] = \max(A[i],\, \mathrm{dp}[i-1] + A[i])$ |
+
+**Jebakan umum saat mengerjakan soal ujian:**
+- **Inisialisasi `maxLeft` dan `maxRight` dengan $0$:** keliru jika seluruh elemen bernilai negatif karena subarray harus tidak kosong; selalu mulai dari $-\infty$.
+- **Berhenti memindai terlalu cepat saat *crossing*:** meskipun jumlah sementara sempat turun karena elemen negatif, pemindaian harus tetap diteruskan sampai batas `low` atau `high` karena elemen di ujung masih bisa menaikkan total.
+- **Menjumlahkan `leftSum + rightSum` sebagai `crossSum`:** keliru karena `leftSum` dan `rightSum` belum tentu menyentuh batas tengah `mid` dan `mid+1`.
+- **Data mentah tanpa nilai negatif:** bila soal memberikan harga/nilai mentah yang seluruhnya positif dan menanyakan selisih/kenaikan maksimum, ubah dulu ke larik selisih harian $D[i] = P[i] - P[i-1]$. Selalu tuliskan **total nilai** beserta **rentang indeks/harinya**.
+
+> [!navigasi] Navigasi Subbab
+> [[#5. Pasangan Titik Terdekat|Sebelumnya ke Pasangan Titik Terdekat]] · [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] · [[#Latihan Soal Evaluasi Bab|Selanjutnya ke Latihan Soal Evaluasi Bab]]
 
 ---
 
@@ -286,7 +432,7 @@ $T_{\mathrm{pair}}(n)$ adalah biaya rekursi untuk $n$ titik dengan daftar teruru
 
 > [!info] Bank Soal Interaktif
 > Latihan memuat lima soal pilihan ganda (nomor 1–5) dari [[Analgor/Soal/UAS Analisis Algoritme 2021.pdf|UAS Analisis Algoritme 2021]] dan satu esai MinMaks (nomor 1) dari [[Analgor/Soal/UAS Analisis Algoritme 2022.pdf|UAS Analisis Algoritme 2022]]. Pilihan kelima pada soal nomor 5 terpotong dalam arsip. Pilihan ganda dikoreksi saat opsi dipilih. Pembahasan tersedia per soal, beserta rubrik untuk esai.
-> Latihan tambahan memuat 30 soal pilihan ganda dari [[Analgor/Soal/Latihan Soal K8 - Divide & Conquer.pdf|PDF Latihan Soal K8]], dengan kunci dan pembahasan di HTML.
+> Latihan tambahan memuat **4 soal esai simulasi ujian + 5 pilihan ganda cek cepat khusus *Maximum Subarray Sum*** (format cerita perusahaan 8 hari) serta 30 soal pilihan ganda dari [[Analgor/Soal/Latihan Soal K8 - Divide & Conquer.pdf|PDF Latihan Soal K8]], lengkap dengan kunci, rubrik 10 poin, dan pembahasan di HTML.
 
 ![[Analgor/Soal/K8_Divide_and_Conquer_Soal.html]]
 
@@ -294,7 +440,7 @@ $T_{\mathrm{pair}}(n)$ adalah biaya rekursi untuk $n$ titik dengan daftar teruru
 > [Buka latihan soal K8](../Soal/K8_Divide_and_Conquer_Soal.html).
 
 > [!navigasi] Navigasi Subbab
-> [[#5. Pasangan Titik Terdekat|Sebelumnya ke Pasangan Titik Terdekat]] · [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] · [[#Peta Konsep Holistik|Selanjutnya ke Peta Konsep Holistik]]
+> [[#6. Maximum Subarray Sum|Sebelumnya ke Maximum Subarray Sum]] · [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] · [[#Peta Konsep Holistik|Selanjutnya ke Peta Konsep Holistik]]
 
 ---
 
@@ -308,6 +454,7 @@ flowchart TD
     K --> C["`**Pengurutan**`"]
     K --> D["`**Pemasangan tromino**`"]
     K --> E["`**Pasangan titik terdekat**`"]
+    K --> F["`**Maximum Subarray Sum**`"]
 
     A --> A1["`**Rekursi**
     Bagi hingga kasus dasar.
@@ -343,6 +490,13 @@ flowchart TD
     E --> E2["`**Solusi lintas sisi**
     Pindai strip dengan urutan y.
     Cek sejumlah tetap kandidat per titik.`"]
+
+    F --> F1["`**Tiga kandidat**
+    Paruh kiri, paruh kanan,
+    atau melintasi titik tengah.`"]
+    F --> F2["`**Pemindaian crossing**
+    Mundur dari mid, maju dari mid+1.
+    Waktu total O(n log n).`"]
 ```
 
 > [!navigasi] Navigasi Subbab

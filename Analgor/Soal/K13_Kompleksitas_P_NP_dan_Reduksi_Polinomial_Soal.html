@@ -50,6 +50,38 @@
     }
     ol, ul { padding-inline-start: 1.45rem; margin: .65rem 0 0; }
     li + li { margin-top: .35rem; }
+    .answer { margin-top: 1.4rem; }
+    label { display: block; margin-bottom: .4rem; font-weight: 650; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 11rem;
+      padding: .8rem 1rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      background: var(--surface);
+      color: var(--obsidian-text);
+      font: inherit;
+      resize: vertical;
+    }
+    .table-wrap { overflow-x: auto; margin: .65rem 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--obsidian-border); }
+    th { color: var(--muted); font-weight: 650; }
+    .diagram-frame {
+      margin: .85rem 0;
+      padding: .65rem;
+      background: var(--obsidian-bg);
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      overflow-x: auto;
+    }
+    .diagram-frame svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin-inline: auto;
+    }
     pre {
       overflow-x: auto;
       padding: .85rem 1rem;
@@ -105,9 +137,10 @@
       <h1>P, NP, NP-Complete, &amp; Reduksi Polinomial</h1>
       <nav class="quiz-nav" aria-label="Bagian bank soal">
         <a href="#pilihan-ganda">7 pilihan ganda UAS</a>
+        <a href="#reduksi-esai">3 esai Reduksi Vertex Cover ↔ Clique</a>
         <a href="#tambahan">30 soal latihan K13</a>
       </nav>
-      <p class="source">Pilih jawaban untuk melihat koreksi langsung pada seluruh soal pilihan ganda.</p>
+      <p class="source">Pilih jawaban untuk melihat koreksi langsung pada pilihan ganda, atau tulis draf pada soal esai.</p>
     </header>
 
     <section class="question-group" aria-labelledby="pilihan-ganda">
@@ -285,6 +318,282 @@
         <div class="solution" id="uas21-35-solution" hidden>
           <p><strong>True</strong></p>
           <p>Algoritme tersebut menggunakan struktur baku algoritme nondeterministik (gaya Horowitz&ndash;Sahni) yang terdiri atas dua fase: fase <em>guessing</em>/menerka lewat primitif <code>Pilih(1, n)</code> dan fase <em>verification</em> lewat <code>if (A[k] = x)</code> diikuti sinyal <code>Sukses()</code> atau <code>Gagal()</code>.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="question-group" aria-labelledby="reduksi-esai">
+      <h2 id="reduksi-esai">Esai Latihan · Reduksi Vertex Cover &harr; Clique (Graf Komplemen G&prime;)</h2>
+      <p class="source">3 soal esai simulasi ujian susulan K13 · Konstruksi graf komplemen, uji YES/NO, &amp; pembuktian NP-Complete</p>
+
+      <article aria-labelledby="k13-esai-1-title" data-storage-key="analgor-k13-vc-esai-1">
+        <h3 id="k13-esai-1-title">Esai Reduksi 1 (Graf 5 Simpul A–E — Konstruksi Graf Komplemen G&prime;)</h3>
+        <p class="source">Latihan Esai K13 · Reduksi CLIQUE &le;<sub>P</sub> VERTEX COVER</p>
+        <p>Perhatikan graf tak berarah <code>G = (V, E)</code> dengan 5 simpul <code>V = {A, B, C, D, E}</code> dan 6 sisi <code>E = {(A,B), (A,C), (B,C), (A,D), (C,E), (D,E)}</code> berikut:</p>
+        <div class="diagram-frame">
+          <svg viewBox="0 0 380 215" width="380" role="img" aria-label="Graf G 5 simpul A, B, C, D, E dengan clique A-B-C">
+            <g stroke="var(--obsidian-text)" stroke-width="1.8">
+              <line x1="115" y1="45" x2="55" y2="115"/>
+              <line x1="115" y1="45" x2="175" y2="115"/>
+              <line x1="55" y1="115" x2="175" y2="115"/>
+              <line x1="115" y1="45" x2="295" y2="45"/>
+              <line x1="175" y1="115" x2="295" y2="175"/>
+              <line x1="295" y1="45" x2="295" y2="175"/>
+            </g>
+            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+              <circle cx="115" cy="45" r="16"/>
+              <circle cx="55" cy="115" r="16"/>
+              <circle cx="175" cy="115" r="16"/>
+              <circle cx="295" cy="45" r="16"/>
+              <circle cx="295" cy="175" r="16"/>
+            </g>
+            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+              <text x="115" y="45">A</text>
+              <text x="55" y="115">B</text>
+              <text x="175" y="115">C</text>
+              <text x="295" y="45">D</text>
+              <text x="295" y="175">E</text>
+            </g>
+          </svg>
+        </div>
+        <ol type="a">
+          <li>Tentukan apakah graf <code>G</code> memiliki <strong>Clique</strong> berukuran <code>k = 3</code> (jawab <code>YES</code>/<code>NO</code> dan sebutkan himpunan simpul <code>S</code>).</li>
+          <li>Konstruksikan <strong>graf komplemen <code>G&prime; = (V, E&prime;)</code></strong> dengan menuliskan seluruh sisi <code>E&prime;</code> (ingat: total pasangan untuk 5 simpul adalah <code>C(5,2) = 10</code>).</li>
+          <li>Dengan menggunakan relasi reduksi <code>|S&prime;| = |V| &minus; k</code>, tentukan himpunan <strong>Vertex Cover <code>S&prime; = V \ S</code></strong> pada <code>G&prime;</code> dan verifikasi satu per satu bahwa seluruh sisi di <code>E&prime;</code> tersentuh oleh <code>S&prime;</code>!</li>
+        </ol>
+        <div class="answer">
+          <label for="k13-esai-1-draft">Draf jawaban</label>
+          <textarea id="k13-esai-1-draft" rows="8" aria-describedby="k13-esai-1-status" placeholder="Tulis Clique ukuran 3 di G, daftar sisi komplemen E', Vertex Cover S' di G', dan verifikasi tiap sisi E'..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="k13-esai-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="k13-esai-1-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="k13-esai-1-solution" hidden>
+          <h4>a. Clique Berukuran k = 3 pada G</h4>
+          <p><strong>YES.</strong> Himpunan <strong><code>S = {A, B, C}</code></strong> membentuk Clique berukuran 3 karena ketiga pasangannya saling terhubung langsung oleh sisi <code>(A,B)</code>, <code>(A,C)</code>, dan <code>(B,C)</code>.</p>
+
+          <h4>b. Graf Komplemen G&prime; = (V, E&prime;)</h4>
+          <p>Dari <code>C(5,2) = 10</code> kemungkinan pasangan simpul, 6 pasangan ada di <code>E</code>, sehingga 4 pasangan sisanya menjadi sisi komplemen <code>E&prime;</code>:</p>
+          <p><strong><code>E&prime; = {(A, E), (B, D), (B, E), (C, D)}</code></strong>.</p>
+          <div class="diagram-frame">
+            <svg viewBox="0 0 680 235" width="680" role="img" aria-label="Perbandingan Graf Asli G (kiri, Clique A-B-C) dan Graf Komplemen G aksen (kanan, Vertex Cover D-E)">
+              <!-- Panel Kiri: G -->
+              <text x="165" y="20" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">Graf Asli G — Clique {A, B, C}</text>
+              <g stroke="var(--obsidian-text)" stroke-width="1.8">
+                <line x1="95" y1="62" x2="265" y2="62"/>
+                <line x1="150" y1="130" x2="265" y2="190"/>
+                <line x1="265" y1="62" x2="265" y2="190"/>
+              </g>
+              <g stroke="var(--accent)" stroke-width="2.6">
+                <line x1="95" y1="62" x2="40" y2="130"/>
+                <line x1="95" y1="62" x2="150" y2="130"/>
+                <line x1="40" y1="130" x2="150" y2="130"/>
+              </g>
+              <g fill="var(--accent)" stroke="var(--accent)" stroke-width="2">
+                <circle cx="95" cy="62" r="16"/>
+                <circle cx="40" cy="130" r="16"/>
+                <circle cx="150" cy="130" r="16"/>
+              </g>
+              <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+                <circle cx="265" cy="62" r="16"/>
+                <circle cx="265" cy="190" r="16"/>
+              </g>
+              <g font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <text x="95" y="62" fill="var(--on-accent)">A</text>
+                <text x="40" y="130" fill="var(--on-accent)">B</text>
+                <text x="150" y="130" fill="var(--on-accent)">C</text>
+                <text x="265" y="62" fill="var(--obsidian-text)">D</text>
+                <text x="265" y="190" fill="var(--obsidian-text)">E</text>
+              </g>
+
+              <!-- Panah Pemisah -->
+              <text x="340" y="128" fill="var(--muted)" font-size="22" font-weight="700" text-anchor="middle">&harr;</text>
+
+              <!-- Panel Kanan: G' (posisi simpul identik) -->
+              <text x="515" y="20" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">Graf Komplemen G&prime; — Vertex Cover {D, E}</text>
+              <g stroke="var(--obsidian-text)" stroke-width="1.8">
+                <line x1="445" y1="62" x2="615" y2="190"/>
+                <line x1="390" y1="130" x2="615" y2="62"/>
+                <line x1="390" y1="130" x2="615" y2="190"/>
+                <line x1="500" y1="130" x2="615" y2="62"/>
+              </g>
+              <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+                <circle cx="445" cy="62" r="16"/>
+                <circle cx="390" cy="130" r="16"/>
+                <circle cx="500" cy="130" r="16"/>
+              </g>
+              <g fill="var(--accent)" stroke="var(--accent)" stroke-width="2">
+                <circle cx="615" cy="62" r="16"/>
+                <circle cx="615" cy="190" r="16"/>
+              </g>
+              <g font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <text x="445" y="62" fill="var(--obsidian-text)">A</text>
+                <text x="390" y="130" fill="var(--obsidian-text)">B</text>
+                <text x="500" y="130" fill="var(--obsidian-text)">C</text>
+                <text x="615" y="62" fill="var(--on-accent)">D</text>
+                <text x="615" y="190" fill="var(--on-accent)">E</text>
+              </g>
+            </svg>
+          </div>
+
+          <h4>c. Vertex Cover S&prime; pada G&prime; (Ukuran |V| &minus; k = 5 &minus; 3 = 2)</h4>
+          <p>Komplemen himpunan simpulnya adalah <strong><code>S&prime; = V \ {A, B, C} = {D, E}</code></strong> (berukuran 2). Verifikasi seluruh sisi di <code>E&prime;</code>:</p>
+          <ul>
+            <li>Sisi <code>(A, E)</code> &rarr; tersentuh oleh <code>E &isin; S&prime;</code></li>
+            <li>Sisi <code>(B, D)</code> &rarr; tersentuh oleh <code>D &isin; S&prime;</code></li>
+            <li>Sisi <code>(B, E)</code> &rarr; tersentuh oleh <code>E &isin; S&prime;</code></li>
+            <li>Sisi <code>(C, D)</code> &rarr; tersentuh oleh <code>D &isin; S&prime;</code></li>
+          </ul>
+          <p>Seluruh sisi di <code>G&prime;</code> tertutup tepat oleh 2 simpul <code>{D, E}</code>, sehingga terbukti ekuivalensi <em>Clique ukuran 3 di G</em> &hArr; <em>Vertex Cover ukuran 2 di G&prime;</em>.</p>
+          <p><strong>Rubrik 10 poin:</strong> Identifikasi Clique <code>{A,B,C}</code> tepat (2), daftar 4 sisi komplemen <code>E&prime;</code> tepat (4), penentuan <code>S&prime; = {D,E}</code> ukuran <code>5&minus;3=2</code> dan verifikasi seluruh sisi <code>E&prime;</code> (4).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="k13-esai-2-title" data-storage-key="analgor-k13-vc-esai-2">
+        <h3 id="k13-esai-2-title">Esai Reduksi 2 (Graf 6 Simpul — Uji YES/NO Vertex Cover &amp; Clique Komplemen)</h3>
+        <p class="source">Latihan Esai K13 · Kasus NO pada k Kecil &amp; Reduksi VERTEX COVER &le;<sub>P</sub> CLIQUE</p>
+        <p>Perhatikan graf tak berarah <code>G</code> dengan 6 simpul <code>{1, 2, 3, 4, 5, 6}</code> dan 6 sisi <code>E = {(1,2), (3,4), (5,6), (2,3), (2,5), (4,5)}</code>:</p>
+        <div class="diagram-frame">
+          <svg viewBox="0 0 420 190" width="420" role="img" aria-label="Graf G 6 simpul 1 hingga 6 dengan tiga sisi saling lepas (1,2), (3,4), (5,6)">
+            <g stroke="var(--obsidian-text)" stroke-width="1.8">
+              <line x1="60" y1="50" x2="150" y2="50"/>
+              <line x1="255" y1="50" x2="355" y2="50"/>
+              <line x1="150" y1="50" x2="255" y2="50"/>
+              <line x1="150" y1="50" x2="210" y2="145"/>
+              <line x1="355" y1="50" x2="210" y2="145"/>
+              <line x1="210" y1="145" x2="335" y2="145"/>
+            </g>
+            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+              <circle cx="60" cy="50" r="16"/>
+              <circle cx="150" cy="50" r="16"/>
+              <circle cx="255" cy="50" r="16"/>
+              <circle cx="355" cy="50" r="16"/>
+              <circle cx="210" cy="145" r="16"/>
+              <circle cx="335" cy="145" r="16"/>
+            </g>
+            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+              <text x="60" y="50">1</text>
+              <text x="150" y="50">2</text>
+              <text x="255" y="50">3</text>
+              <text x="355" y="50">4</text>
+              <text x="210" y="145">5</text>
+              <text x="335" y="145">6</text>
+            </g>
+          </svg>
+        </div>
+        <ol type="a">
+          <li>Apakah <code>G</code> memiliki <strong>Vertex Cover</strong> berukuran <code>k = 2</code>? Jawab <code>YES</code>/<code>NO</code> beserta alasan singkat yang kuat!</li>
+          <li>Apakah <code>G</code> memiliki <strong>Vertex Cover</strong> berukuran <code>k = 3</code>? Jika <code>YES</code>, sebutkan satu himpunan <code>S</code> yang sah dan periksa semua 6 sisinya.</li>
+          <li>Dari jawaban bagian (b), tentukan langsung satu <strong>Clique berukuran <code>6 &minus; 3 = 3</code></strong> pada graf komplemen <code>G&prime;</code>, lalu jelaskan mengapa ketiga simpul tersebut pasti saling terhubung di <code>G&prime;</code>!</li>
+        </ol>
+        <div class="answer">
+          <label for="k13-esai-2-draft">Draf jawaban</label>
+          <textarea id="k13-esai-2-draft" rows="8" aria-describedby="k13-esai-2-status" placeholder="Tulis bukti NO untuk k=2, solusi YES untuk k=3, serta Clique berukuran 3 di G'..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="k13-esai-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="k13-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="k13-esai-2-solution" hidden>
+          <h4>a. Uji Vertex Cover k = 2</h4>
+          <p><strong>NO.</strong> Graf <code>G</code> memuat tiga sisi yang <strong>saling lepas</strong> (tidak berbagi satu pun simpul ujung): <code>(1,2)</code>, <code>(3,4)</code>, dan <code>(5,6)</code>. Satu simpul hanya dapat menutupi paling banyak satu dari ketiga sisi saling lepas tersebut, sehingga mutlak dibutuhkan minimal <strong>3 simpul</strong>.</p>
+
+          <h4>b. Uji Vertex Cover k = 3</h4>
+          <p><strong>YES.</strong> Salah satu solusi sah adalah <strong><code>S = {2, 4, 5}</code></strong> (solusi lain yang juga sah: <code>{2, 3, 5}</code>, <code>{1, 3, 5}</code>, atau <code>{2, 4, 6}</code>). Verifikasi untuk <code>S = {2, 4, 5}</code>:</p>
+          <ul>
+            <li><code>(1,2)</code> &rarr; 2; <code>(2,3)</code> &rarr; 2; <code>(2,5)</code> &rarr; 2 &amp; 5; <code>(3,4)</code> &rarr; 4; <code>(4,5)</code> &rarr; 4 &amp; 5; <code>(5,6)</code> &rarr; 5. Seluruh 6 sisi tertutup!</li>
+          </ul>
+
+          <h4>c. Clique Berukuran 3 pada Graf Komplemen G&prime;</h4>
+          <p>Ambil komplemen dari <code>S = {2, 4, 5}</code>, yaitu <strong><code>C = V \ S = {1, 3, 6}</code></strong> (berukuran <code>6 &minus; 3 = 3</code>). Karena <code>S</code> sudah menyentuh seluruh sisi di <code>G</code>, maka tidak ada satu pun sisi di <code>G</code> yang kedua ujungnya sama-sama berada di luar <code>S</code> — artinya <code>(1,3)</code>, <code>(1,6)</code>, dan <code>(3,6)</code> <strong>tidak ada di <code>G</code></strong>. Akibatnya, pada graf komplemen <code>G&prime;</code> ketiga sisi tersebut <strong>semuanya ada</strong>, sehingga <code>{1, 3, 6}</code> membentuk segitiga (Clique berukuran 3) di <code>G&prime;</code>!</p>
+          <div class="diagram-frame">
+            <svg viewBox="0 0 420 215" width="420" role="img" aria-label="Graf Komplemen G aksen dengan Clique segitiga 1-3-6 disorot">
+              <text x="210" y="18" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">Graf Komplemen G&prime; — Segitiga {1, 3, 6} adalah Clique</text>
+              <g fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3">
+                <path d="M 60 62 Q 208 16 355 62"/>
+                <line x1="60" y1="62" x2="210" y2="170"/>
+                <path d="M 150 62 Q 252 24 355 62"/>
+                <line x1="150" y1="62" x2="335" y2="170"/>
+                <line x1="255" y1="62" x2="210" y2="170"/>
+                <line x1="355" y1="62" x2="335" y2="170"/>
+              </g>
+              <g fill="none" stroke="var(--accent)" stroke-width="2.6">
+                <path d="M 60 62 Q 158 26 255 62"/>
+                <line x1="60" y1="62" x2="335" y2="170"/>
+                <line x1="255" y1="62" x2="335" y2="170"/>
+              </g>
+              <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+                <circle cx="150" cy="62" r="16"/>
+                <circle cx="355" cy="62" r="16"/>
+                <circle cx="210" cy="170" r="16"/>
+              </g>
+              <g fill="var(--accent)" stroke="var(--accent)" stroke-width="2">
+                <circle cx="60" cy="62" r="16"/>
+                <circle cx="255" cy="62" r="16"/>
+                <circle cx="335" cy="170" r="16"/>
+              </g>
+              <g font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <text x="60" y="62" fill="var(--on-accent)">1</text>
+                <text x="150" y="62" fill="var(--obsidian-text)">2</text>
+                <text x="255" y="62" fill="var(--on-accent)">3</text>
+                <text x="355" y="62" fill="var(--obsidian-text)">4</text>
+                <text x="210" y="170" fill="var(--obsidian-text)">5</text>
+                <text x="335" y="170" fill="var(--on-accent)">6</text>
+              </g>
+            </svg>
+          </div>
+          <p><strong>Rubrik 10 poin:</strong> Bukti <code>NO</code> pada k=2 memakai 3 sisi saling lepas (3), solusi <code>YES</code> pada k=3 + verifikasi 6 sisi (3), penentuan Clique <code>V \ S</code> di <code>G&prime;</code> + penjelasan tidak ada sisi antar-anggota di <code>G</code> (4).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="k13-esai-3-title" data-storage-key="analgor-k13-vc-esai-3">
+        <h3 id="k13-esai-3-title">Esai Reduksi 3 (Pembuktian 2 Langkah VERTEX COVER &isin; NP-Complete)</h3>
+        <p class="source">Latihan Esai K13 · Pembuktian Formal &amp; Arah Reduksi</p>
+        <p>Diketahui bahwa persoalan <code>CLIQUE</code> sudah terbukti termasuk dalam kelas <strong>NP-Complete</strong>. Buktikan bahwa persoalan <code>VERTEX COVER</code> juga termasuk dalam kelas <strong>NP-Complete</strong> dengan menjawab langkah berikut secara runtut:</p>
+        <ol type="a">
+          <li>Tuliskan <strong>dua syarat utama</strong> yang harus dibuktikan agar suatu persoalan <code>X</code> sah dinyatakan sebagai NP-Complete, dan pastikan <strong>arah panah reduksi</strong> antara CLIQUE dan VERTEX COVER ditulis dengan benar!</li>
+          <li>Buktikan syarat pertama (<code>VERTEX COVER &isin; NP</code>): sebutkan bentuk <em>certificate</em> (bukti kandidat solusi), algoritma verifikasinya, dan kompleksitas waktu verifikasinya.</li>
+          <li>Buktikan syarat kedua (<code>CLIQUE &le;<sub>P</sub> VERTEX COVER</code>): tuliskan aturan transformasi instans <code>(G, k) &rarr; (G&prime;, |V| &minus; k)</code>, kompleksitas transformasinya, serta bukti singkat dua arah (&rArr; dan &lArr;).</li>
+        </ol>
+        <div class="answer">
+          <label for="k13-esai-3-draft">Draf jawaban</label>
+          <textarea id="k13-esai-3-draft" rows="9" aria-describedby="k13-esai-3-status" placeholder="Tulis 2 syarat NP-Complete, bukti VC in NP (certificate + verifikator polinomial), dan bukti CLIQUE <=_P VC..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="k13-esai-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="k13-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="k13-esai-3-solution" hidden>
+          <h4>a. Dua Syarat NP-Complete &amp; Arah Reduksi</h4>
+          <ol>
+            <li><code>VERTEX COVER &isin; NP</code> (kandidat solusi dapat diverifikasi dalam waktu polinomial).</li>
+            <li><code>CLIQUE &le;<sub>P</sub> VERTEX COVER</code> (reduksi polinomial <strong>dari</strong> masalah yang sudah diketahui NP-Complete menuju masalah target, sehingga <code>VERTEX COVER</code> minimal sama sulitnya dengan <code>CLIQUE</code>).</li>
+          </ol>
+
+          <h4>b. Bukti VERTEX COVER &isin; NP</h4>
+          <ul>
+            <li><strong>Certificate:</strong> sebuah subset simpul <code>S &sube; V</code>.</li>
+            <li><strong>Verifikator polinomial:</strong> (1) cek apakah <code>|S| &le; k</code> dalam <code>O(|V|)</code>; (2) tandai keanggotaan simpul <code>S</code> pada larik boolean berukuran <code>|V|</code>; (3) pindai setiap sisi <code>(u, v) &isin; E</code> dan pastikan <code>u &isin; S</code> atau <code>v &isin; S</code>. Jika seluruh sisi terpenuhi, kembalikan <code>YES</code>, selainnya <code>NO</code>.</li>
+            <li><strong>Kompleksitas verifikasi:</strong> <code>O(|V| + |E|)</code> — jelas polinomial, sehingga <code>VERTEX COVER &isin; NP</code>.</li>
+          </ul>
+
+          <h4>c. Bukti Reduksi Polinomial CLIQUE &le;<sub>P</sub> VERTEX COVER</h4>
+          <ul>
+            <li><strong>Transformasi:</strong> diberikan instans <code>CLIQUE(G, k)</code> dengan <code>G = (V, E)</code>, bangun graf komplemen <code>G&prime; = (V, E&prime;)</code> di mana <code>(u, v) &isin; E&prime; &hArr; (u, v) &notin; E</code>, lalu bentuk instans <code>VERTEX COVER(G&prime;, |V| &minus; k)</code>. Memeriksa seluruh pasangan simpul memerlukan waktu <strong><code>O(|V|²)</code></strong> (polinomial).</li>
+            <li><strong>Arah (&rArr;):</strong> jika <code>S</code> adalah Clique berukuran <code>k</code> di <code>G</code>, maka setiap pasang <code>u, v &isin; S</code> memiliki sisi di <code>E</code>, sehingga <em>tidak ada</em> sisi di <code>E&prime;</code> yang menghubungkan dua simpul di <code>S</code>. Artinya setiap sisi <code>(x, y) &isin; E&prime;</code> minimal memiliki satu ujung di <code>S&prime; = V \ S</code>. Maka <code>S&prime;</code> adalah Vertex Cover di <code>G&prime;</code> berukuran <code>|V| &minus; k</code>.</li>
+            <li><strong>Arah (&lArr;):</strong> jika <code>S&prime;</code> adalah Vertex Cover berukuran <code>|V| &minus; k</code> di <code>G&prime;</code>, maka untuk sembarang dua simpul <code>u, v &isin; S = V \ S&prime;</code> tidak mungkin <code>(u, v) &isin; E&prime;</code> (karena tidak tertutup <code>S&prime;</code>), sehingga pasti <code>(u, v) &isin; E</code>. Maka <code>S</code> adalah Clique di <code>G</code> berukuran <code>k</code>.</li>
+          </ul>
+          <p><strong>Rubrik 10 poin:</strong> Dua syarat &amp; arah panah <code>CLIQUE &le;<sub>P</sub> VC</code> tepat (2), certificate &amp; verifikator <code>O(|V|+|E|)</code> tepat (3), transformasi <code>G&prime;</code> dalam <code>O(|V|²)</code> (2), bukti dua arah &rArr; dan &lArr; tepat (3).</p>
         </div>
       </article>
     </section>
@@ -1012,6 +1321,7 @@
         .map((choice) => choice.labels[0].querySelector("span").textContent)
         .join(" / ");
       const status = question.querySelector('[role="status"]');
+      const draft = question.querySelector("textarea");
       const solution = question.querySelector(".solution");
       const keyButton = question.querySelector("[aria-controls]");
       const resetButton = question.querySelector(".reset");
@@ -1019,10 +1329,12 @@
       const hideLabel = showLabel.replace("Tampilkan", "Sembunyikan");
       const saved = read(storageKey);
 
+      if (draft) draft.value = saved || "";
       for (const choice of choices) choice.checked = choice.value === saved;
+      let isSaved = Boolean(saved);
 
       function answer() {
-        return choices.find((choice) => choice.checked)?.value || "";
+        return draft ? draft.value : choices.find((choice) => choice.checked)?.value || "";
       }
 
       function updateStatus() {
@@ -1035,7 +1347,9 @@
         }
 
         delete question.dataset.result;
-        status.textContent = !solution.hidden ? "Kunci Dibuka" : "Belum Dijawab";
+        if (!solution.hidden) status.textContent = "Kunci Dibuka";
+        else if (!value) status.textContent = "Belum Dijawab";
+        else status.textContent = isSaved ? "Draf Tersimpan" : "Draf Sementara";
       }
 
       function setSolution(open) {
@@ -1047,17 +1361,20 @@
 
       function saveAnswer() {
         const value = answer();
-        save(storageKey, value.trim() ? value : "");
+        isSaved = save(storageKey, value.trim() ? value : "");
         updateStatus();
       }
 
+      draft?.addEventListener("input", saveAnswer);
       for (const choice of choices) choice.addEventListener("change", saveAnswer);
       keyButton.addEventListener("click", () => setSolution(solution.hidden));
       resetButton.addEventListener("click", () => {
+        if (draft) draft.value = "";
         for (const choice of choices) choice.checked = false;
+        isSaved = false;
         save(storageKey, "");
         setSolution(false);
-        choices[0].focus();
+        (draft || choices[0]).focus();
       });
       updateStatus();
     }

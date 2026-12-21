@@ -273,7 +273,7 @@ Berbeda dengan NP-Complete, sebuah persoalan dikatakan **NP-Hard** apabila setia
 ## Latihan Soal Evaluasi Bab
 
 > [!info] Bank Soal Interaktif
-> **37 soal** pilihan ganda mencakup 7 soal dari [[Analgor/Soal/UAS Analisis Algoritme 2021.pdf|UAS Analisis Algoritme 2021]] (nomor 29, 30, 31, 32, 33, 34, dan 35) serta 30 soal dari [[Analgor/Soal/Latihan Soal K13 - P, NP, NP-Complete, & Reduksi Polinomial.pdf|Latihan Soal K13 - P, NP, NP-Complete, & Reduksi Polinomial]]. *(Arsip UAS 2022 tidak memuat soal bab Kompleksitas P/NP.)*
+> **40 soal** mencakup 7 pilihan ganda dari [[Analgor/Soal/UAS Analisis Algoritme 2021.pdf|UAS Analisis Algoritme 2021]] (nomor 29, 30, 31, 32, 33, 34, dan 35), **3 esai simulasi Reduksi *Vertex Cover* $\leftrightarrow$ *Clique* (lengkap dengan graf SVG, uji YES/NO, dan pembuktian 2 langkah NP-Complete)**, serta 30 pilihan ganda dari [[Analgor/Soal/Latihan Soal K13 - P, NP, NP-Complete, & Reduksi Polinomial.pdf|Latihan Soal K13 - P, NP, NP-Complete, & Reduksi Polinomial]]. *(Arsip UAS 2022 tidak memuat soal bab Kompleksitas P/NP.)*
 
 ![[Analgor/Soal/K13_Kompleksitas_P_NP_dan_Reduksi_Polinomial_Soal.html]]
 

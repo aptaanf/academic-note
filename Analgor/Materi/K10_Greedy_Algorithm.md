@@ -514,7 +514,7 @@ Sebagai sintesis akhir dari kelima studi kasus utama pada Pertemuan 10, perhatik
 ## Latihan Soal Evaluasi Bab
 
 > [!info] Bank Soal Interaktif
-> **35 soal** mencakup 4 pilihan ganda dari [[Analgor/Soal/UAS Analisis Algoritme 2021.pdf|UAS Analisis Algoritme 2021]] (nomor 13, 14, 15, dan 19), 1 esai dari [[Analgor/Soal/UAS Analisis Algoritme 2022.pdf|UAS Analisis Algoritme 2022]] (nomor 3), serta 30 pilihan ganda dari [[Analgor/Soal/Latihan Soal K10 - Greedy.pdf|Latihan Soal K10 - Greedy]]. Pilihan ganda langsung dikoreksi otomatis, sementara esai menyediakan kolom draf jawaban beserta kunci dan rubrik penilaian.
+> **38 soal** mencakup 4 pilihan ganda dari [[Analgor/Soal/UAS Analisis Algoritme 2021.pdf|UAS Analisis Algoritme 2021]] (nomor 13, 14, 15, dan 19), 1 esai dari [[Analgor/Soal/UAS Analisis Algoritme 2022.pdf|UAS Analisis Algoritme 2022]] (nomor 3), **3 esai simulasi *Fractional Knapsack* (Greedy)**, serta 30 pilihan ganda dari [[Analgor/Soal/Latihan Soal K10 - Greedy.pdf|Latihan Soal K10 - Greedy]]. Pilihan ganda langsung dikoreksi otomatis, sementara esai menyediakan kolom draf jawaban beserta kunci dan rubrik penilaian.
 
 ![[Analgor/Soal/K10_Greedy_Algorithm_Soal.html]]
 

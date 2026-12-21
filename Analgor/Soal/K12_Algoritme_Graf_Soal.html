@@ -50,6 +50,24 @@
     }
     ol, ul { padding-inline-start: 1.45rem; margin: .65rem 0 0; }
     li + li { margin-top: .35rem; }
+    .answer { margin-top: 1.4rem; }
+    label { display: block; margin-bottom: .4rem; font-weight: 650; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 11rem;
+      padding: .8rem 1rem;
+      border: 1px solid var(--obsidian-border);
+      border-radius: .5rem;
+      background: var(--surface);
+      color: var(--obsidian-text);
+      font: inherit;
+      resize: vertical;
+    }
+    .table-wrap { overflow-x: auto; margin: .65rem 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--obsidian-border); }
+    th { color: var(--muted); font-weight: 650; }
     pre {
       overflow-x: auto;
       padding: .85rem 1rem;
@@ -119,9 +137,10 @@
       <h1>Algoritme Graf</h1>
       <nav class="quiz-nav" aria-label="Bagian bank soal">
         <a href="#pilihan-ganda">7 pilihan ganda UAS</a>
+        <a href="#dijkstra-esai">3 esai Dijkstra (dengan gambar graf)</a>
         <a href="#tambahan">30 soal latihan K12</a>
       </nav>
-      <p class="source">Pilih jawaban untuk melihat koreksi langsung pada seluruh soal pilihan ganda.</p>
+      <p class="source">Pilih jawaban untuk melihat koreksi langsung pada pilihan ganda, atau tulis draf pada soal esai.</p>
     </header>
 
     <section class="question-group" aria-labelledby="pilihan-ganda">
@@ -393,6 +412,276 @@ while T memiliki &lt; (n-1) edge:
         <div class="solution" id="uas21-28-solution" hidden>
           <p><strong>125</strong></p>
           <p>Berdasarkan rumus Cayley untuk graf lengkap K<sub>n</sub>, jumlah <em>spanning tree</em> adalah <code>n<sup>n&minus;2</sup></code>. Untuk n = 5, hasilnya <code>5<sup>5&minus;2</sup> = 5<sup>3</sup> = 125</code>.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="question-group" aria-labelledby="dijkstra-esai">
+      <h2 id="dijkstra-esai">Esai Latihan · Algoritme Dijkstra (Shortest Path)</h2>
+      <p class="source">3 soal esai simulasi ujian susulan K12 · Dilengkapi gambar graf berbobot &amp; tabel relaxation</p>
+
+      <article aria-labelledby="dijk-esai-1-title" data-storage-key="analgor-k12-dijk-esai-1">
+        <h3 id="dijk-esai-1-title">Esai Dijkstra 1 (Graf Tak Berarah 6 Simpul A–F — Trace Lengkap)</h3>
+        <p class="source">Latihan Esai Dijkstra · Format Standar Ujian Susulan</p>
+        <p>Perhatikan graf tak berarah berbobot berikut. Tentukan jarak terpendek dari simpul asal <code>A</code> menuju seluruh simpul lainnya (khususnya <code>F</code>) menggunakan <strong>Algoritme Dijkstra</strong>:</p>
+        <div class="diagram-frame">
+          <svg viewBox="0 0 480 230" width="480" role="img" aria-label="Graf tak berarah berbobot 6 simpul A hingga F">
+            <g stroke="var(--obsidian-text)" stroke-width="1.8">
+              <line x1="50" y1="115" x2="155" y2="45"/>
+              <line x1="50" y1="115" x2="155" y2="185"/>
+              <line x1="155" y1="45" x2="155" y2="185"/>
+              <line x1="155" y1="45" x2="310" y2="45"/>
+              <line x1="155" y1="185" x2="310" y2="45"/>
+              <line x1="155" y1="185" x2="310" y2="185"/>
+              <line x1="310" y1="45" x2="310" y2="185"/>
+              <line x1="310" y1="45" x2="425" y2="115"/>
+              <line x1="310" y1="185" x2="425" y2="115"/>
+            </g>
+            <g fill="var(--obsidian-text)" font-size="14" font-weight="600" text-anchor="middle">
+              <text x="92" y="68">2</text>
+              <text x="92" y="170">5</text>
+              <text x="142" y="118">1</text>
+              <text x="232" y="34">6</text>
+              <text x="220" y="108">3</text>
+              <text x="232" y="204">7</text>
+              <text x="324" y="118">2</text>
+              <text x="378" y="68">6</text>
+              <text x="378" y="170">2</text>
+            </g>
+            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+              <circle cx="50" cy="115" r="16"/>
+              <circle cx="155" cy="45" r="16"/>
+              <circle cx="155" cy="185" r="16"/>
+              <circle cx="310" cy="45" r="16"/>
+              <circle cx="310" cy="185" r="16"/>
+              <circle cx="425" cy="115" r="16"/>
+            </g>
+            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+              <text x="50" y="115">A</text>
+              <text x="155" y="45">B</text>
+              <text x="155" y="185">C</text>
+              <text x="310" y="45">D</text>
+              <text x="310" y="185">E</text>
+              <text x="425" y="115">F</text>
+            </g>
+          </svg>
+        </div>
+        <ol type="a">
+          <li>Buatlah tabel iterasi <strong>Dijkstra</strong> (mencatat simpul yang difinalisasi tiap langkah, serta nilai <code>dist[v]</code> dan pendahulu <code>prev[v]</code> setelah operasi <em>relaxation</em>).</li>
+          <li>Tuliskan urutan finalisasi simpul, jarak terpendek dari <code>A</code> ke setiap simpul, serta lintasan terpendek dari <code>A</code> ke <code>F</code>.</li>
+          <li>Sebutkan syarat bobot sisi agar Dijkstra dijamin optimal, serta kompleksitas waktunya (menggunakan <em>binary heap</em>).</li>
+        </ol>
+        <div class="answer">
+          <label for="dijk-esai-1-draft">Draf jawaban</label>
+          <textarea id="dijk-esai-1-draft" rows="9" aria-describedby="dijk-esai-1-status" placeholder="Tulis tabel iterasi Dijkstra (A..F), urutan finalisasi, rute A->F, syarat bobot, dan kompleksitas..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="dijk-esai-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="dijk-esai-1-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="dijk-esai-1-solution" hidden>
+          <h4>a. Tabel Iterasi Dijkstra (Asal = A)</h4>
+          <p>Format sel: <code>jarak (prev)</code>. Nilai <strong>tebal</strong> menandai simpul yang dikunci pada iterasi tersebut, sedangkan <code>✓</code> berarti sudah dikunci sebelumnya.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Iterasi</th><th scope="col">Simpul Dikunci</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+            <tbody>
+              <tr><td>Awal</td><td>—</td><td>0 (—)</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr>
+              <tr><td>1</td><td><strong>A (0)</strong></td><td><strong>0 (—)</strong></td><td>2 (A)</td><td>5 (A)</td><td>∞</td><td>∞</td><td>∞</td></tr>
+              <tr><td>2</td><td><strong>B (2)</strong></td><td>✓</td><td><strong>2 (A)</strong></td><td>3 (B)</td><td>8 (B)</td><td>∞</td><td>∞</td></tr>
+              <tr><td>3</td><td><strong>C (3)</strong></td><td>✓</td><td>✓</td><td><strong>3 (B)</strong></td><td>6 (C)</td><td>10 (C)</td><td>∞</td></tr>
+              <tr><td>4</td><td><strong>D (6)</strong></td><td>✓</td><td>✓</td><td>✓</td><td><strong>6 (C)</strong></td><td>8 (D)</td><td>12 (D)</td></tr>
+              <tr><td>5</td><td><strong>E (8)</strong></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td><strong>8 (D)</strong></td><td>10 (E)</td></tr>
+              <tr><td>6</td><td><strong>F (10)</strong></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td><strong>10 (E)</strong></td></tr>
+            </tbody>
+          </table></div>
+          <p><em>Relaxation kunci yang memperbarui estimasi:</em> <code>C: 5→3</code> (via B), <code>D: 8→6</code> (via C), <code>E: 10→8</code> (via D), dan <code>F: 12→10</code> (via E).</p>
+
+          <h4>b. Urutan Finalisasi, Jarak, dan Lintasan Terpendek</h4>
+          <ul>
+            <li><strong>Urutan finalisasi:</strong> <code>A → B → C → D → E → F</code>.</li>
+            <li><strong>Jarak &amp; rute dari A:</strong>
+              <code>B = 2</code> (A→B),
+              <code>C = 3</code> (A→B→C),
+              <code>D = 6</code> (A→B→C→D),
+              <code>E = 8</code> (A→B→C→D→E),
+              <strong><code>F = 10</code> (A→B→C→D→E→F)</strong>.
+            </li>
+          </ul>
+
+          <h4>c. Syarat &amp; Kompleksitas</h4>
+          <p><strong>Syarat:</strong> seluruh bobot sisi harus <strong>nonnegatif</strong> (<code>w(u, v) ≥ 0</code>). <strong>Kompleksitas waktu:</strong> <code>O((|V| + |E|) log |V|)</code> menggunakan <em>adjacency list</em> dan <em>min-heap</em> (atau <code>O(|V|²)</code> menggunakan <em>array</em> biasa).</p>
+          <p><strong>Rubrik 10 poin:</strong> Tabel iterasi &amp; 4 kali pembaruan relaxation benar (5), urutan finalisasi &amp; semua jarak/rute A→F = 10 benar (3), syarat bobot nonnegatif &amp; kompleksitas benar (2).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="dijk-esai-2-title" data-storage-key="analgor-k12-dijk-esai-2">
+        <h3 id="dijk-esai-2-title">Esai Dijkstra 2 (Graf Berarah / Digraf 6 Simpul S–T — Hati-hati Arah Panah!)</h3>
+        <p class="source">Latihan Esai Dijkstra · Variasi Graf Berarah</p>
+        <p>Perhatikan <strong>graf berarah (digraf)</strong> berbobot berikut. Perjalanan hanya boleh mengikuti arah panah. Tentukan jarak terpendek dari simpul asal <code>S</code> ke tujuan <code>T</code> menggunakan Algoritme Dijkstra:</p>
+        <div class="diagram-frame">
+          <svg viewBox="0 0 490 230" width="490" role="img" aria-label="Graf berarah berbobot 6 simpul S, A, B, C, D, T">
+            <defs>
+              <marker id="dijk-arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--obsidian-text)"/>
+              </marker>
+            </defs>
+            <g stroke="var(--obsidian-text)" stroke-width="1.8" marker-end="url(#dijk-arrow-2)">
+              <line x1="64" y1="106" x2="144" y2="54"/>
+              <line x1="64" y1="124" x2="144" y2="176"/>
+              <line x1="160" y1="168" x2="160" y2="64"/>
+              <line x1="176" y1="45" x2="296" y2="45"/>
+              <line x1="174" y1="175" x2="300" y2="57"/>
+              <line x1="176" y1="185" x2="296" y2="185"/>
+              <line x1="315" y1="62" x2="315" y2="167"/>
+              <line x1="329" y1="54" x2="416" y2="106"/>
+              <line x1="329" y1="176" x2="416" y2="124"/>
+            </g>
+            <g fill="var(--obsidian-text)" font-size="14" font-weight="600" text-anchor="middle">
+              <text x="95" y="68">4</text>
+              <text x="95" y="170">2</text>
+              <text x="145" y="118">1</text>
+              <text x="236" y="34">3</text>
+              <text x="225" y="108">5</text>
+              <text x="236" y="204">8</text>
+              <text x="330" y="118">2</text>
+              <text x="382" y="68">7</text>
+              <text x="382" y="170">3</text>
+            </g>
+            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+              <circle cx="50" cy="115" r="16"/>
+              <circle cx="160" cy="45" r="16"/>
+              <circle cx="160" cy="185" r="16"/>
+              <circle cx="315" cy="45" r="16"/>
+              <circle cx="315" cy="185" r="16"/>
+              <circle cx="430" cy="115" r="16"/>
+            </g>
+            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+              <text x="50" y="115">S</text>
+              <text x="160" y="45">A</text>
+              <text x="160" y="185">B</text>
+              <text x="315" y="45">C</text>
+              <text x="315" y="185">D</text>
+              <text x="430" y="115">T</text>
+            </g>
+          </svg>
+        </div>
+        <ol type="a">
+          <li>Susun tabel iterasi Dijkstra dari <code>S</code> sampai seluruh simpul difinalisasi (perhatikan bahwa panah <code>B → A</code> hanya satu arah dari <code>B</code> ke <code>A</code>).</li>
+          <li>Sebutkan <strong>urutan simpul yang difinalisasi</strong> (perhatikan mengapa <code>B</code> difinalisasi sebelum <code>A</code>!).</li>
+          <li>Tentukan jarak terpendek serta rute optimal dari <code>S</code> ke <code>T</code>.</li>
+        </ol>
+        <div class="answer">
+          <label for="dijk-esai-2-draft">Draf jawaban</label>
+          <textarea id="dijk-esai-2-draft" rows="9" aria-describedby="dijk-esai-2-status" placeholder="Tulis tabel iterasi digraf (S, A, B, C, D, T), urutan finalisasi, dan lintasan terpendek S -> T..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="dijk-esai-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="dijk-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="dijk-esai-2-solution" hidden>
+          <h4>a. Tabel Iterasi Dijkstra pada Digraf (Asal = S)</h4>
+          <p>Format sel: <code>jarak (prev)</code>; <strong>tebal</strong> = dikunci pada iterasi ini, <code>✓</code> = sudah dikunci.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Iterasi</th><th scope="col">Simpul Dikunci</th><th scope="col">S</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">T</th></tr></thead>
+            <tbody>
+              <tr><td>Awal</td><td>—</td><td>0 (—)</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr>
+              <tr><td>1</td><td><strong>S (0)</strong></td><td><strong>0 (—)</strong></td><td>4 (S)</td><td>2 (S)</td><td>∞</td><td>∞</td><td>∞</td></tr>
+              <tr><td>2</td><td><strong>B (2)</strong></td><td>✓</td><td>3 (B)</td><td><strong>2 (S)</strong></td><td>7 (B)</td><td>10 (B)</td><td>∞</td></tr>
+              <tr><td>3</td><td><strong>A (3)</strong></td><td>✓</td><td><strong>3 (B)</strong></td><td>✓</td><td>6 (A)</td><td>10 (B)</td><td>∞</td></tr>
+              <tr><td>4</td><td><strong>C (6)</strong></td><td>✓</td><td>✓</td><td>✓</td><td><strong>6 (A)</strong></td><td>8 (C)</td><td>13 (C)</td></tr>
+              <tr><td>5</td><td><strong>D (8)</strong></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td><strong>8 (C)</strong></td><td>11 (D)</td></tr>
+              <tr><td>6</td><td><strong>T (11)</strong></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td><strong>11 (D)</strong></td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>b. Urutan Finalisasi</h4>
+          <p><strong><code>S → B → A → C → D → T</code></strong>. Simpul <code>B</code> difinalisasi lebih dahulu daripada <code>A</code> karena setelah iterasi 1 nilai <code>dist[B] = 2 &lt; dist[A] = 4</code>. Saat <code>B</code> dikunci, sisi berarah <code>B → A (1)</code> langsung memperbaiki jarak <code>A</code> dari <code>4</code> menjadi <code>2 + 1 = 3</code>.</p>
+
+          <h4>c. Jarak &amp; Rute Terpendek S → T</h4>
+          <p>Jarak terpendek <strong><code>S → T = 11</code></strong> melalui rute <strong><code>S → B → A → C → D → T</code></strong> (<code>2 + 1 + 3 + 2 + 3 = 11</code>).</p>
+          <p><strong>Rubrik 10 poin:</strong> Tabel iterasi &amp; relaxation arah panah benar (5), urutan finalisasi S,B,A,C,D,T dan penjelasan B sebelum A (2), jarak 11 &amp; rute S→B→A→C→D→T tepat (3).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="dijk-esai-3-title" data-storage-key="analgor-k12-dijk-esai-3">
+        <h3 id="dijk-esai-3-title">Esai Dijkstra 3 (Mengapa Gagal pada Bobot Negatif &amp; Beda SPT vs MST)</h3>
+        <p class="source">Latihan Esai Dijkstra · Konsep &amp; Counterexample</p>
+        <p>Perhatikan digraf berbobot negatif berikut (sisi <code>C → B</code> berbobot <code>−4</code>):</p>
+        <div class="diagram-frame">
+          <svg viewBox="0 0 420 175" width="420" role="img" aria-label="Digraf 4 simpul A, B, C, D dengan sisi negatif C ke B berbobot -4">
+            <defs>
+              <marker id="dijk-arrow-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--obsidian-text)"/>
+              </marker>
+            </defs>
+            <g stroke="var(--obsidian-text)" stroke-width="1.8" marker-end="url(#dijk-arrow-3)">
+              <line x1="65" y1="80" x2="178" y2="40"/>
+              <line x1="65" y1="96" x2="178" y2="136"/>
+              <line x1="195" y1="124" x2="195" y2="54"/>
+              <line x1="212" y1="36" x2="342" y2="82"/>
+            </g>
+            <g fill="var(--obsidian-text)" font-size="14" font-weight="600" text-anchor="middle">
+              <text x="115" y="48">2</text>
+              <text x="115" y="132">5</text>
+              <text x="214" y="92">−4</text>
+              <text x="284" y="48">3</text>
+            </g>
+            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+              <circle cx="50" cy="88" r="16"/>
+              <circle cx="195" cy="36" r="16"/>
+              <circle cx="195" cy="140" r="16"/>
+              <circle cx="360" cy="88" r="16"/>
+            </g>
+            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+              <text x="50" y="88">A</text>
+              <text x="195" y="36">B</text>
+              <text x="195" y="140">C</text>
+              <text x="360" y="88">D</text>
+            </g>
+          </svg>
+        </div>
+        <ol type="a">
+          <li>Jalankan <strong>Dijkstra standar</strong> (simpul yang sudah dikunci tidak diproses ulang) dari simpul asal <code>A</code>. Bandingkan hasil jarak <code>A → B</code> dan <code>A → D</code> versi Dijkstra dengan jarak terpendek yang sebenarnya, lalu jelaskan mengapa Dijkstra gagal!</li>
+          <li>Berikan contoh graf segitiga tak berarah 3 simpul <code>(A, B, C)</code> berbobot positif yang membuktikan bahwa <strong>Minimum Spanning Tree (MST)</strong> berbeda dengan <strong>Shortest Path Tree (SPT)</strong> dari simpul <code>A</code>!</li>
+        </ol>
+        <div class="answer">
+          <label for="dijk-esai-3-draft">Draf jawaban</label>
+          <textarea id="dijk-esai-3-draft" rows="8" aria-describedby="dijk-esai-3-status" placeholder="Tulis jejak kegagalan Dijkstra pada sisi -4 dan contoh graf segitiga MST ≠ SPT..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="dijk-esai-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="dijk-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="dijk-esai-3-solution" hidden>
+          <h4>a. Kegagalan Dijkstra pada Bobot Negatif</h4>
+          <ul>
+            <li><strong>Langkah Dijkstra standar dari A:</strong>
+              (1) Kunci <code>A = 0</code> → <code>d[B] = 2, d[C] = 5</code>.
+              (2) Pilih minimum <code>B = 2</code>, kunci <code>B</code> → perbarui <code>d[D] = 2 + 3 = 5</code>.
+              (3) Kunci <code>C = 5</code> → meskipun <code>C → B (−4)</code> memberi <code>5 + (−4) = 1 &lt; 2</code>, simpul <code>B</code> <strong>sudah terlanjur dikunci</strong> sehingga tidak diperbarui.
+              (4) Kunci <code>D = 5</code>.
+            </li>
+            <li><strong>Hasil Dijkstra (salah):</strong> <code>A → B = 2</code> dan <code>A → D = 5</code>.</li>
+            <li><strong>Jarak sebenarnya:</strong> <code>A → C → B = 5 + (−4) =</code> <strong>1</strong> dan <code>A → C → B → D = 1 + 3 =</code> <strong>4</strong>.</li>
+            <li><strong>Alasan teoretis:</strong> invarian Greedy Dijkstra berasumsi bahwa sekali simpul berjarak terkecil dikunci, jalur lain lewat simpul belum dikunci tidak mungkin lebih pendek—asumsi ini runtuh jika terdapat bobot negatif. (Gunakan <em>Bellman–Ford</em> atau <em>Floyd–Warshall</em> untuk bobot negatif tanpa siklus negatif.)</li>
+          </ul>
+
+          <h4>b. Contoh Graf Segitiga: MST ≠ SPT (dari A)</h4>
+          <p>Ambil graf tak berarah dengan sisi <code>A–B (4)</code>, <code>A–C (4)</code>, dan <code>B–C (3)</code>:</p>
+          <ul>
+            <li><strong>MST (Prim/Kruskal):</strong> memilih sisi <code>B–C (3)</code> dan salah satu dari <code>A–B (4)</code> atau <code>A–C (4)</code> → total bobot pohon minimum <strong>7</strong>. Namun jarak <code>A → C</code> di MST menjadi <code>4 + 3 = 7</code> (bukan terpendek).</li>
+            <li><strong>SPT (Dijkstra dari A):</strong> memilih sisi <code>A–B (4)</code> dan <code>A–C (4)</code> → jarak <code>A → B = 4</code> dan <code>A → C = 4</code> (keduanya terpendek), meskipun total bobot pohonnya <strong>8</strong> (bukan MST).</li>
+          </ul>
+          <p><strong>Rubrik 10 poin:</strong> Jejak Dijkstra salah (B=2, D=5) vs asli (B=1, D=4) (4), alasan runtuhnya invarian greedy pada bobot negatif (2), contoh graf 3 simpul lengkap dengan perbandingan MST vs SPT (4).</p>
         </div>
       </article>
     </section>
@@ -1120,6 +1409,7 @@ while T memiliki &lt; (n-1) edge:
         .map((choice) => choice.labels[0].querySelector("span").textContent)
         .join(" / ");
       const status = question.querySelector('[role="status"]');
+      const draft = question.querySelector("textarea");
       const solution = question.querySelector(".solution");
       const keyButton = question.querySelector("[aria-controls]");
       const resetButton = question.querySelector(".reset");
@@ -1127,10 +1417,12 @@ while T memiliki &lt; (n-1) edge:
       const hideLabel = showLabel.replace("Tampilkan", "Sembunyikan");
       const saved = read(storageKey);
 
+      if (draft) draft.value = saved || "";
       for (const choice of choices) choice.checked = choice.value === saved;
+      let isSaved = Boolean(saved);
 
       function answer() {
-        return choices.find((choice) => choice.checked)?.value || "";
+        return draft ? draft.value : choices.find((choice) => choice.checked)?.value || "";
       }
 
       function updateStatus() {
@@ -1143,7 +1435,9 @@ while T memiliki &lt; (n-1) edge:
         }
 
         delete question.dataset.result;
-        status.textContent = !solution.hidden ? "Kunci Dibuka" : "Belum Dijawab";
+        if (!solution.hidden) status.textContent = "Kunci Dibuka";
+        else if (!value) status.textContent = "Belum Dijawab";
+        else status.textContent = isSaved ? "Draf Tersimpan" : "Draf Sementara";
       }
 
       function setSolution(open) {
@@ -1155,17 +1449,20 @@ while T memiliki &lt; (n-1) edge:
 
       function saveAnswer() {
         const value = answer();
-        save(storageKey, value.trim() ? value : "");
+        isSaved = save(storageKey, value.trim() ? value : "");
         updateStatus();
       }
 
+      draft?.addEventListener("input", saveAnswer);
       for (const choice of choices) choice.addEventListener("change", saveAnswer);
       keyButton.addEventListener("click", () => setSolution(solution.hidden));
       resetButton.addEventListener("click", () => {
+        if (draft) draft.value = "";
         for (const choice of choices) choice.checked = false;
+        isSaved = false;
         save(storageKey, "");
         setSolution(false);
-        choices[0].focus();
+        (draft || choices[0]).focus();
       });
       updateStatus();
     }

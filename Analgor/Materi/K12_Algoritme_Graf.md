@@ -374,7 +374,7 @@ def floyd_warshall(dist):
 ## Latihan Soal Evaluasi Bab
 
 > [!info] Bank Soal Interaktif
-> **37 soal** mencakup 7 pilihan ganda dari [[Analgor/Soal/UAS Analisis Algoritme 2021.pdf|UAS Analisis Algoritme 2021]] (nomor 22, 23, 24, 25, 26, 27, dan 28 — dilengkapi rekonstruksi vektor SVG graf berbobot 8 simpul yang setia pada naskah ujian) serta 30 pilihan ganda dari [[Analgor/Soal/Latihan Soal K12 - Algoritme Graf.pdf|Latihan Soal K12 - Algoritme Graf]]. *(Arsip UAS 2022 tidak memuat soal bab Algoritme Graf.)*
+> **40 soal** mencakup 7 pilihan ganda dari [[Analgor/Soal/UAS Analisis Algoritme 2021.pdf|UAS Analisis Algoritme 2021]] (nomor 22, 23, 24, 25, 26, 27, dan 28 — dilengkapi rekonstruksi vektor SVG graf berbobot 8 simpul yang setia pada naskah ujian), **3 esai simulasi Algoritme Dijkstra dengan gambar graf SVG &amp; tabel relaxation**, serta 30 pilihan ganda dari [[Analgor/Soal/Latihan Soal K12 - Algoritme Graf.pdf|Latihan Soal K12 - Algoritme Graf]]. *(Arsip UAS 2022 tidak memuat soal bab Algoritme Graf.)*
 
 ![[Analgor/Soal/K12_Algoritme_Graf_Soal.html]]
 

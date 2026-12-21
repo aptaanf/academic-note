@@ -423,6 +423,12 @@ dfs(0)
 
 Pada kasus terburuk tanpa pemangkasan yang efektif, jumlah assignment mencapai $K^{|V|}$ (dengan pemeriksaan tetangga sebesar $\deg(v)$ per langkah).
 
+> [!tip] Pola Soal Cerita Penjadwalan / Saluran (Graph Coloring)
+> Pada soal cerita (misalnya 5 tim $A, B, C, D, E$ berbagi peralatan olahraga dengan $K = 3$ jadwal/saluran $\{1, 2, 3\}$):
+> - Setiap pasangan tim yang **tidak boleh berbagi peralatan bersamaan** langsung dimodelkan sebagai **sisi graf konflik** $(u, v) \in E$, artinya kedua tim tidak boleh mendapat nomor saluran yang sama.
+> - Tuliskan terlebih dahulu daftar tetangga konflik `adj[v]` untuk tiap tim agar pengecekan cepat dan tidak terlewat.
+> - Lakukan *trace* berurutan $A \to B \to C \to D \to E$ dengan selalu mencoba saluran dari nomor terkecil ($1 \to 2 \to 3$). Bila suatu tim (misalnya $E$) bentrok dengan semua saluran $\{1, 2, 3\}$, algoritme **wajib *backtrack*** ke tim sebelumnya ($D$) untuk mencoba saluran berikutnya, lalu kembali menguji $E$.
+
 ### 5.2 Backtracking & Pruning Kelayakan pada 0/1 Knapsack
 
 Pada slide *Pertemuan 11 Backtracking*, persoalan **0/1 Knapsack** diformulasikan secara formal untuk instance $P = (p_1, p_2, \dots, p_n)$, $W = (w_1, w_2, \dots, w_n)$, dan kapasitas maksimum $M$:
@@ -517,7 +523,7 @@ Setiap rancangan *Complete Search* atau *Backtracking* wajib mendefinisikan lima
 ## Latihan Soal Evaluasi Bab
 
 > [!info] Bank Soal Interaktif
-> **37 soal** mencakup 6 pilihan ganda dari [[Analgor/Soal/UAS Analisis Algoritme 2021.pdf|UAS Analisis Algoritme 2021]] (nomor 16, 17, 18, 19, 20, dan 21 — opsi keempat pada nomor 20 terpotong pada halaman pindai arsip), 1 esai dari [[Analgor/Soal/UAS Analisis Algoritme 2022.pdf|UAS Analisis Algoritme 2022]] (nomor 5 mengenai pseudocode `solve(Node n)`), serta 30 pilihan ganda dari [[Analgor/Soal/Latihan Soal K11 - Backtracking.pdf|Latihan Soal K11 - Backtracking]]. Pilihan ganda langsung dikoreksi otomatis, sementara esai menyediakan kolom draf dan rubrik penilaian.
+> **40 soal** mencakup 6 pilihan ganda dari [[Analgor/Soal/UAS Analisis Algoritme 2021.pdf|UAS Analisis Algoritme 2021]] (nomor 16, 17, 18, 19, 20, dan 21 — opsi keempat pada nomor 20 terpotong pada halaman pindai arsip), 1 esai dari [[Analgor/Soal/UAS Analisis Algoritme 2022.pdf|UAS Analisis Algoritme 2022]] (nomor 5 mengenai pseudocode `solve(Node n)`), **3 esai simulasi *Graph Coloring Backtracking* (penjadwalan 5 tim & 3 saluran)**, serta 30 pilihan ganda dari [[Analgor/Soal/Latihan Soal K11 - Backtracking.pdf|Latihan Soal K11 - Backtracking]]. Pilihan ganda langsung dikoreksi otomatis, sementara esai menyediakan kolom draf dan rubrik penilaian.
 
 ![[Analgor/Soal/K11_Complete_Search_dan_Backtracking_Soal.html]]
 

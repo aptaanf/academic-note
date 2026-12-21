@@ -132,6 +132,7 @@
       <nav class="quiz-nav" aria-label="Bagian bank soal">
         <a href="#pilihan-ganda">10 pilihan ganda UAS</a>
         <a href="#esai">3 esai UAS</a>
+        <a href="#grid-dp">3 esai Grid Minimum Path + Penghalang</a>
         <a href="#tambahan">30 soal latihan K9</a>
       </nav>
       <p class="source">Pilih jawaban untuk melihat koreksi langsung pada soal pilihan ganda.</p>
@@ -446,6 +447,231 @@
   <div class="solution" id="uas22-4-solution" hidden><p>Vektor dimensinya p=(10,5,8,2,4). Tetapkan biaya satu matriks nol, lalu hitung m[1,2]=10×5×8=400, m[2,3]=5×8×2=80, dan m[3,4]=8×2×4=64.</p><p>Untuk m[1,3], pemisah k=1 memberi 0+80+10×5×2=180 dan k=2 memberi 400+0+10×8×2=560. Jadi m[1,3]=180 dengan A1(A2A3).</p><p>Untuk m[2,4], k=2 memberi 0+64+5×8×4=224 dan k=3 memberi 80+0+5×2×4=120. Jadi m[2,4]=120 dengan (A2A3)A4.</p><p>Rubrik 10 poin. Vektor dimensi dan kasus dasar (2), ketiga biaya pasangan (2), dua kandidat m[1,3] serta hasilnya (3), dua kandidat m[2,4] serta hasilnya (3).</p></div>
 </article>
 </section>
+
+<section class="question-group" aria-labelledby="grid-dp">
+<h2 id="grid-dp">Esai Latihan · Grid Minimum Path Sum dengan Penghalang</h2>
+<p class="source">3 soal esai simulasi ujian susulan K9 · Gerak hanya ke kanan dan ke bawah</p>
+
+<article aria-labelledby="grid-esai-1-title" data-storage-key="analgor-k9-grid-esai-1">
+  <h3 id="grid-esai-1-title">Esai Grid 1 (Grid 4×4 dengan Penghalang Interior &amp; Rekonstruksi Jalur)</h3>
+  <p class="source">Latihan Esai Grid DP · Minimum Path Sum + Penghalang</p>
+  <p>Sebuah robot pengiriman bergerak pada grid 4×4 dari sel pojok kiri atas <code>(0,0)</code> menuju sel pojok kanan bawah <code>(3,3)</code>. Pada setiap langkah, robot <strong>hanya boleh bergerak ke kanan atau ke bawah</strong>. Sel bertanda <code>X</code> adalah penghalang yang tidak dapat dilewati, sedangkan angka menyatakan biaya energi saat memasuki sel tersebut:</p>
+  <div class="table-wrap"><table class="matrix" aria-label="Grid biaya 4x4 Esai 1">
+    <thead><tr><th scope="col">i \ j</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">0</th><td>3</td><td>7</td><td>2</td><td>6</td></tr>
+      <tr><th scope="row">1</th><td>4</td><td><strong>X</strong></td><td>5</td><td>1</td></tr>
+      <tr><th scope="row">2</th><td>2</td><td>3</td><td><strong>X</strong></td><td>4</td></tr>
+      <tr><th scope="row">3</th><td>8</td><td>1</td><td>2</td><td>3</td></tr>
+    </tbody>
+  </table></div>
+  <ol type="a">
+    <li>Tuliskan definisi <em>state</em>, kasus dasar (termasuk aturan penghalang), dan relasi rekurensi <em>Dynamic Programming</em> <code>D(i,j)</code> untuk mencari biaya minimum.</li>
+    <li>Isi tabel <code>D(i,j)</code> berukuran 4×4 secara lengkap menggunakan pendekatan tabulasi (<em>bottom-up</em>), lalu tentukan total biaya minimumnya.</li>
+    <li>Rekonstruksi lintasan optimal dari <code>(0,0)</code> ke <code>(3,3)</code> dalam bentuk urutan koordinat dan urutan arah gerak (<code>Kanan</code>/<code>Bawah</code>), serta nyatakan kompleksitas waktu dan ruangnya.</li>
+  </ol>
+  <div class="answer">
+    <label for="grid-esai-1-draft">Draf jawaban</label>
+    <textarea id="grid-esai-1-draft" rows="9" aria-describedby="grid-esai-1-status" placeholder="Tulis rekurensi D(i,j), tabel 4x4, rekonstruksi jalur optimal, dan kompleksitas..."></textarea>
+  </div>
+  <div class="actions">
+    <p role="status" id="grid-esai-1-status">Belum Dijawab</p>
+    <button class="reset" type="button">Reset Jawaban</button>
+  </div>
+  <div class="actions">
+    <button class="primary" type="button" aria-expanded="false" aria-controls="grid-esai-1-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+  </div>
+  <div class="solution" id="grid-esai-1-solution" hidden>
+    <h4>a. State dan Relasi Rekurensi</h4>
+    <p>Definisikan <code>D(i,j)</code> sebagai total biaya minimum dari <code>(0,0)</code> sampai <code>(i,j)</code> termasuk kedua ujungnya. Sel penghalang diberi nilai <code>+∞</code> (karena ini persoalan minimasi):</p>
+    <p class="formula">D(i,j) = +∞, jika (i,j) penghalang<br>
+D(0,0) = A[0,0]<br>
+D(0,j) = A[0,j] + D(0,j−1)   (j &gt; 0)<br>
+D(i,0) = A[i,0] + D(i−1,0)   (i &gt; 0)<br>
+D(i,j) = A[i,j] + min(D(i−1,j), D(i,j−1))   (i &gt; 0, j &gt; 0)</p>
+
+    <h4>b. Tabel Tabulasi <code>D(i,j)</code></h4>
+    <div class="table-wrap"><table class="matrix" aria-label="Tabel DP 4x4 Esai 1">
+      <thead><tr><th scope="col">i \ j</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td>3</td><td>10</td><td>12</td><td>18</td></tr>
+        <tr><th scope="row">1</th><td>7</td><td>+∞</td><td>17</td><td>18</td></tr>
+        <tr><th scope="row">2</th><td>9</td><td>12</td><td>+∞</td><td>22</td></tr>
+        <tr><th scope="row">3</th><td>17</td><td>13</td><td>15</td><td><strong>18</strong></td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li>Contoh transisi penting: <code>D(1,2) = 5 + min(12, +∞) = 17</code>; <code>D(2,1) = 3 + min(+∞, 9) = 12</code>; <code>D(2,3) = 4 + min(18, +∞) = 22</code>; <code>D(3,2) = 2 + min(+∞, 13) = 15</code>; dan <code>D(3,3) = 3 + min(22, 15) = 18</code>.</li>
+      <li>Total biaya minimum adalah <strong>18</strong>.</li>
+    </ul>
+
+    <h4>c. Rekonstruksi Jalur &amp; Kompleksitas</h4>
+    <p>Telusuri mundur dari <code>(3,3)</code> dengan memilih pendahulu yang memenuhi <code>D(i,j) − A[i,j]</code>: <code>(3,3) ← (3,2) ← (3,1) ← (2,1) ← (2,0) ← (1,0) ← (0,0)</code>.</p>
+    <ul>
+      <li><strong>Urutan koordinat:</strong> <code>(0,0) → (1,0) → (2,0) → (2,1) → (3,1) → (3,2) → (3,3)</code></li>
+      <li><strong>Urutan gerak:</strong> <code>Bawah, Bawah, Kanan, Bawah, Kanan, Kanan</code></li>
+      <li><strong>Verifikasi jumlah:</strong> <code>3 + 4 + 2 + 3 + 1 + 2 + 3 = 18</code>.</li>
+      <li><strong>Kompleksitas:</strong> Waktu <code>Θ(NM)</code> karena tiap sel dievaluasi dalam <code>Θ(1)</code>; ruang <code>Θ(NM)</code> untuk menyimpan tabel penuh (atau <code>Θ(M)</code> bila hanya mencari nilainya tanpa rekonstruksi).</li>
+    </ul>
+
+    <h4>Rubrik penilaian mandiri (10 poin)</h4>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
+      <tbody>
+        <tr><td>Definisi state, kasus dasar, aturan <code>+∞</code> untuk penghalang, dan rekurensi <code>min</code> tepat.</td><td>3</td></tr>
+        <tr><td>Pengisian seluruh sel tabel 4×4 benar sampai <code>D(3,3) = 18</code>.</td><td>4</td></tr>
+        <tr><td>Rekonstruksi lintasan (koordinat dan/atau gerak Kanan/Bawah) benar.</td><td>2</td></tr>
+        <tr><td>Analisis kompleksitas waktu <code>Θ(NM)</code> dan ruang tepat.</td><td>1</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</article>
+
+<article aria-labelledby="grid-esai-2-title" data-storage-key="analgor-k9-grid-esai-2">
+  <h3 id="grid-esai-2-title">Esai Grid 2 (Grid 4×5 — Propagasi +∞ di Baris Pertama &amp; Jalur Optimal Ganda)</h3>
+  <p class="source">Latihan Esai Grid DP · Jebakan Baris/Kolom Tepi &amp; Sel Tak Terjangkau</p>
+  <p>Tentukan jalur berbiaya minimum dari <code>(0,0)</code> ke <code>(3,4)</code> dengan gerak hanya ke <strong>kanan</strong> atau ke <strong>bawah</strong> pada grid 4×5 berikut (<code>X</code> adalah penghalang):</p>
+  <div class="table-wrap"><table class="matrix" aria-label="Grid biaya 4x5 Esai 2">
+    <thead><tr><th scope="col">i \ j</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">0</th><td>1</td><td>4</td><td><strong>X</strong></td><td>2</td><td>5</td></tr>
+      <tr><th scope="row">1</th><td>3</td><td>2</td><td><strong>X</strong></td><td>1</td><td>4</td></tr>
+      <tr><th scope="row">2</th><td>6</td><td>5</td><td>3</td><td>2</td><td><strong>X</strong></td></tr>
+      <tr><th scope="row">3</th><td>2</td><td>1</td><td>4</td><td>3</td><td>2</td></tr>
+    </tbody>
+  </table></div>
+  <ol type="a">
+    <li>Isi tabel <code>D(i,j)</code> secara lengkap. Sebutkan sel mana saja yang <strong>bukan penghalang</strong> tetapi tetap bernilai <code>+∞</code>, lalu jelaskan alasannya!</li>
+    <li>Berapakah biaya minimum di <code>(3,4)</code>?</li>
+    <li>Apakah jalur optimalnya tunggal atau lebih dari satu? Tuliskan seluruh jalur optimal yang ada.</li>
+  </ol>
+  <div class="answer">
+    <label for="grid-esai-2-draft">Draf jawaban</label>
+    <textarea id="grid-esai-2-draft" rows="9" aria-describedby="grid-esai-2-status" placeholder="Tulis tabel D 4x5, daftar sel non-penghalang bernilai +∞ beserta alasannya, nilai optimum, dan semua jalur optimal..."></textarea>
+  </div>
+  <div class="actions">
+    <p role="status" id="grid-esai-2-status">Belum Dijawab</p>
+    <button class="reset" type="button">Reset Jawaban</button>
+  </div>
+  <div class="actions">
+    <button class="primary" type="button" aria-expanded="false" aria-controls="grid-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+  </div>
+  <div class="solution" id="grid-esai-2-solution" hidden>
+    <h4>a. Tabel <code>D(i,j)</code> dan Sel Tak Terjangkau</h4>
+    <div class="table-wrap"><table class="matrix" aria-label="Tabel DP 4x5 Esai 2">
+      <thead><tr><th scope="col">i \ j</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td>1</td><td>5</td><td>+∞</td><td>+∞</td><td>+∞</td></tr>
+        <tr><th scope="row">1</th><td>4</td><td>6</td><td>+∞</td><td>+∞</td><td>+∞</td></tr>
+        <tr><th scope="row">2</th><td>10</td><td>11</td><td>14</td><td>16</td><td>+∞</td></tr>
+        <tr><th scope="row">3</th><td>12</td><td>12</td><td>16</td><td>19</td><td><strong>21</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>Empat sel non-penghalang yang tetap bernilai <code>+∞</code> adalah <strong><code>(0,3)</code>, <code>(0,4)</code>, <code>(1,3)</code>, dan <code>(1,4)</code></strong>:</p>
+    <ul>
+      <li>Penghalang di <code>(0,2)</code> memutus seluruh baris 0 di kanannya karena gerak tidak boleh ke atas maupun ke kiri, sehingga <code>D(0,3) = +∞</code> dan <code>D(0,4) = +∞</code>.</li>
+      <li>Penghalang di <code>(1,2)</code> ditambah <code>D(0,3) = +∞</code> membuat kedua pendahulu <code>(1,3)</code> (atas dan kiri) sama-sama <code>+∞</code>, lalu merambat ke <code>(1,4)</code>.</li>
+    </ul>
+
+    <h4>b. Biaya Minimum</h4>
+    <p>Biaya minimum di tujuan adalah <strong><code>D(3,4) = 21</code></strong>.</p>
+
+    <h4>c. Seluruh Jalur Optimal (Ada 2 Jalur)</h4>
+    <p>Pada sel <code>(3,3)</code> terjadi seri antara pendahulu atas <code>D(2,3) = 16</code> dan pendahulu kiri <code>D(3,2) = 16</code> (<code>3 + min(16, 16) = 19</code>). Akibatnya terdapat <strong>dua jalur optimal berbeda</strong> dengan total biaya sama-sama 21:</p>
+    <ol>
+      <li><strong>Jalur 1:</strong> <code>(0,0) → (1,0) → (1,1) → (2,1) → (2,2) → (2,3) → (3,3) → (3,4)</code> (<code>B, K, B, K, K, B, K</code>) → <code>1+3+2+5+3+2+3+2 = 21</code>.</li>
+      <li><strong>Jalur 2:</strong> <code>(0,0) → (1,0) → (1,1) → (2,1) → (3,1) → (3,2) → (3,3) → (3,4)</code> (<code>B, K, B, B, K, K, K</code>) → <code>1+3+2+5+1+4+3+2 = 21</code>.</li>
+    </ol>
+
+    <h4>Rubrik penilaian mandiri (10 poin)</h4>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
+      <tbody>
+        <tr><td>Tabel <code>D(i,j)</code> 4×5 seluruhnya benar, termasuk propagasi <code>+∞</code> pada 4 sel kanan atas.</td><td>4</td></tr>
+        <tr><td>Mengidentifikasi ke-4 sel non-penghalang bernilai <code>+∞</code> dan menjelaskan alasannya.</td><td>2</td></tr>
+        <tr><td>Menyebutkan biaya minimum <code>21</code>.</td><td>1</td></tr>
+        <tr><td>Menyadari adanya seri di <code>(3,3)</code> dan menuliskan kedua jalur optimal dengan benar.</td><td>3</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</article>
+
+<article aria-labelledby="grid-esai-3-title" data-storage-key="analgor-k9-grid-esai-3">
+  <h3 id="grid-esai-3-title">Esai Grid 3 (Greedy Gagal vs DP, Kasus Tanpa Jalur, dan Pseudocode)</h3>
+  <p class="source">Latihan Esai Grid DP · Analisis Kasus Tepi &amp; Perbandingan Algoritme</p>
+  <p>Perhatikan grid biaya 4×4 berikut dengan gerak hanya ke <strong>kanan</strong> atau ke <strong>bawah</strong> (<code>X</code> adalah penghalang):</p>
+  <div class="table-wrap"><table class="matrix" aria-label="Grid biaya 4x4 Esai 3">
+    <thead><tr><th scope="col">i \ j</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">0</th><td>2</td><td>1</td><td>9</td><td>8</td></tr>
+      <tr><th scope="row">1</th><td>3</td><td>2</td><td><strong>X</strong></td><td>4</td></tr>
+      <tr><th scope="row">2</th><td>1</td><td><strong>X</strong></td><td>3</td><td>2</td></tr>
+      <tr><th scope="row">3</th><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+    </tbody>
+  </table></div>
+  <ol type="a">
+    <li>Tunjukkan mengapa strategi <em>Greedy</em> lokal (selalu memilih tetangga kanan atau bawah dengan biaya sel terkecil yang tidak terhalang) <strong>gagal</strong> pada grid ini, lalu selesaikan menggunakan tabel DP untuk menemukan biaya minimum dan jalur optimalnya!</li>
+    <li>Jika sel <code>(0,3)</code> dan <code>(3,0)</code> ikut berubah menjadi penghalang <code>X</code>, tunjukkan bagaimana tabel DP mendeteksi bahwa tidak ada jalur yang sah menuju <code>(3,3)</code>.</li>
+    <li>Tuliskan pseudocode tabulasi <em>bottom-up</em> untuk masalah ini, dan jelaskan mengapa sel penghalang harus diinisialisasi <code>+∞</code> (bukan <code>0</code> atau <code>−∞</code>).</li>
+  </ol>
+  <div class="answer">
+    <label for="grid-esai-3-draft">Draf jawaban</label>
+    <textarea id="grid-esai-3-draft" rows="9" aria-describedby="grid-esai-3-status" placeholder="Tulis jejak kegagalan Greedy, tabel DP, kondisi tanpa jalur, pseudocode, dan alasan inisialisasi +∞..."></textarea>
+  </div>
+  <div class="actions">
+    <p role="status" id="grid-esai-3-status">Belum Dijawab</p>
+    <button class="reset" type="button">Reset Jawaban</button>
+  </div>
+  <div class="actions">
+    <button class="primary" type="button" aria-expanded="false" aria-controls="grid-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+  </div>
+  <div class="solution" id="grid-esai-3-solution" hidden>
+    <h4>a. Kegagalan Greedy vs Solusi DP</h4>
+    <p><strong>Jejak Greedy:</strong> Dari <code>(0,0)=2</code>, bandingkan kanan <code>(0,1)=1</code> vs bawah <code>(1,0)=3</code> → pilih <code>(0,1)</code>. Dari <code>(0,1)</code>, bandingkan kanan <code>(0,2)=9</code> vs bawah <code>(1,1)=2</code> → pilih <code>(1,1)</code>. Di <code>(1,1)</code>, kanan <code>(1,2)=X</code> dan bawah <code>(2,1)=X</code> keduanya penghalang → <strong>Greedy terjebak buntu</strong> dan gagal mencapai tujuan!</p>
+    <p><strong>Tabel DP:</strong></p>
+    <div class="table-wrap"><table class="matrix" aria-label="Tabel DP 4x4 Esai 3">
+      <thead><tr><th scope="col">i \ j</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td>2</td><td>3</td><td>12</td><td>20</td></tr>
+        <tr><th scope="row">1</th><td>5</td><td>5</td><td>+∞</td><td>24</td></tr>
+        <tr><th scope="row">2</th><td>6</td><td>+∞</td><td>+∞</td><td>26</td></tr>
+        <tr><th scope="row">3</th><td>8</td><td>9</td><td>10</td><td><strong>11</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p><em>Catatan:</em> sel <code>(2,2)</code> yang berisi angka <code>3</code> tetap menjadi <code>+∞</code> karena atasnya <code>(1,2)</code> dan kirinya <code>(2,1)</code> keduanya penghalang. Hasil DP: biaya minimum <strong>11</strong> pada jalur <code>(0,0) → (1,0) → (2,0) → (3,0) → (3,1) → (3,2) → (3,3)</code> (<code>B, B, B, K, K, K</code>, jumlah <code>2+3+1+2+1+1+1 = 11</code>).</p>
+
+    <h4>b. Deteksi Kondisi Tanpa Jalur</h4>
+    <p>Ketika <code>(0,3)</code> dan <code>(3,0)</code> juga menjadi <code>X</code>, terbentuk tembok anti-diagonal lengkap <code>(0,3)–(1,2)–(2,1)–(3,0)</code>. Akibatnya seluruh sel di sisi kanan bawah tembok, termasuk <code>D(1,3), D(2,3), D(3,1), D(3,2)</code>, hingga <strong><code>D(3,3) = +∞</code></strong>. Nilai <code>+∞</code> pada sel tujuan menjadi sinyal pasti bahwa tidak ada lintasan valid dari <code>(0,0)</code> ke <code>(3,3)</code>.</p>
+
+    <h4>c. Pseudocode &amp; Alasan Inisialisasi <code>+∞</code></h4>
+    <p class="formula">MinPathWithObstacles(A, N, M):<br>
+&nbsp;&nbsp;buat tabel D[0..N−1][0..M−1] diisi +∞<br>
+&nbsp;&nbsp;jika A[0][0] = X: kembalikan +∞<br>
+&nbsp;&nbsp;D[0][0] ← A[0][0]<br>
+&nbsp;&nbsp;untuk i ← 0 sampai N−1:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;untuk j ← 0 sampai M−1:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;jika (i = 0 dan j = 0) atau A[i][j] = X: lanjut<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atas ← D[i−1][j] jika i &gt; 0 selainnya +∞<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;kiri ← D[i][j−1] jika j &gt; 0 selainnya +∞<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sebelum ← min(atas, kiri)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;jika sebelum &lt; +∞: D[i][j] ← A[i][j] + sebelum<br>
+&nbsp;&nbsp;kembalikan D[N−1][M−1]</p>
+    <p><strong>Mengapa harus <code>+∞</code>?</strong> Karena operasi transisi memakai <code>min</code>. Nilai <code>+∞</code> adalah elemen identitas dari operasi <code>min</code> (<code>min(x, +∞) = x</code>), sehingga cabang dari sel penghalang pasti diabaikan selama ada cabang valid lain. Jika penghalang diisi <code>0</code> atau <code>−∞</code>, operator <code>min</code> justru akan <em>memilih</em> melewati penghalang karena nilainya lebih kecil daripada biaya jalur sah!</p>
+
+    <h4>Rubrik penilaian mandiri (10 poin)</h4>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
+      <tbody>
+        <tr><td>Menunjukkan jejak Greedy buntu di <code>(1,1)</code> dan mengisi tabel DP dengan benar (termasuk <code>D(2,2) = +∞</code>) hingga <code>D(3,3) = 11</code>.</td><td>4</td></tr>
+        <tr><td>Menunjukkan tembok anti-diagonal menyebabkan <code>D(3,3) = +∞</code> (tidak ada jalur).</td><td>2</td></tr>
+        <tr><td>Pseudocode tabulasi <em>bottom-up</em> benar dan menangani sel penghalang serta batas indeks.</td><td>2</td></tr>
+        <tr><td>Penjelasan mengapa penghalang harus <code>+∞</code> (identitas <code>min</code>) dan bahaya memakai <code>0</code> / <code>−∞</code>.</td><td>2</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</article>
+</section>
+
 <section class="question-group" aria-labelledby="tambahan">
 <h2 id="tambahan">Latihan Tambahan K9</h2>
 <article aria-labelledby="tambahan-1-title" data-storage-key="analgor-k9-tambahan-1" data-correct="B">

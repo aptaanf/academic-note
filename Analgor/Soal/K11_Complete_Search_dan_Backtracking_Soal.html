@@ -123,6 +123,7 @@
       <nav class="quiz-nav" aria-label="Bagian bank soal">
         <a href="#pilihan-ganda">6 pilihan ganda UAS</a>
         <a href="#esai">1 esai UAS</a>
+        <a href="#graph-coloring-esai">3 esai Graph Coloring (5 Tim, 3 Saluran)</a>
         <a href="#tambahan">30 soal latihan K11</a>
       </nav>
       <p class="source">Pilih jawaban untuk melihat koreksi langsung pada soal pilihan ganda, atau tulis draf pada soal esai.</p>
@@ -334,6 +335,161 @@
             <li><strong>Baris (9)&ndash;(10):</strong> Jika seluruh anak <code>c</code> telah dicoba dan tidak satu pun berhasil, kembalikan <code>false</code> (<em>backtrack</em> ke induk <code>n</code>) lalu tutup blok <code>else</code> dan fungsi.</li>
           </ul>
           <p><strong>Rubrik 10 poin:</strong> Tanda tangan &amp; nilai balik fungsi (1), blok <em>base case leaf node</em> baris 2&ndash;5 (3), iterasi anak &amp; pemanggilan rekursif baris 6&ndash;8 (4), pengembalian <code>false</code> / mekanisme <em>backtrack</em> baris 9&ndash;10 (2).</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="question-group" aria-labelledby="graph-coloring-esai">
+      <h2 id="graph-coloring-esai">Esai Latihan · Graph Coloring Backtracking (5 Tim, 3 Saluran)</h2>
+      <p class="source">3 soal esai simulasi ujian susulan K11 · Pemodelan graf konflik &amp; penelusuran A → B → C → D → E</p>
+
+      <article aria-labelledby="gc-esai-1-title" data-storage-key="analgor-k11-gc-esai-1">
+        <h3 id="gc-esai-1-title">Esai Graph Coloring 1 (5 Tim Berbagi Peralatan, 3 Saluran — Tanpa Backtrack)</h3>
+        <p class="source">Latihan Esai Graph Coloring · Format Cerita Ujian Susulan</p>
+        <p>Terdapat 5 tim olahraga <code>A, B, C, D, E</code> yang berbagi peralatan latihan, dan tersedia 3 jadwal/saluran bernomor <code>1, 2, 3</code>. Diketahui pasangan tim berikut <strong>tidak boleh</strong> menggunakan peralatan secara bersamaan (<strong>tidak boleh</strong> mendapat saluran yang sama):</p>
+        <p><strong>Konflik (tidak boleh bareng):</strong> <code>(A, B)</code>, <code>(A, C)</code>, <code>(B, C)</code>, <code>(B, D)</code>, <code>(C, E)</code>, dan <code>(D, E)</code>.</p>
+        <ol type="a">
+          <li>Modelkan permasalahan sebagai <strong>graf konflik</strong> (tuliskan daftar tetangga konflik <code>adj[v]</code> untuk masing-masing tim <code>A, B, C, D, E</code>).</li>
+          <li>Lakukan trace algoritme <strong>Backtracking</strong> secara berurutan <code>A → B → C → D → E</code>, dengan selalu mencoba saluran dari nomor terkecil (<code>1 → 2 → 3</code>), sampai menemukan solusi valid pertama.</li>
+          <li>Jawab secara eksplisit: <strong>saluran pertama apa yang bisa diberikan ke tim D</strong> dan <strong>saluran pertama apa yang bisa diberikan ke tim E</strong>? Tuliskan jadwal lengkap seluruh tim.</li>
+        </ol>
+        <div class="answer">
+          <label for="gc-esai-1-draft">Draf jawaban</label>
+          <textarea id="gc-esai-1-draft" rows="9" aria-describedby="gc-esai-1-status" placeholder="Tulis daftar tetangga konflik adj[v], trace langkah A -> B -> C -> D -> E, serta saluran pertama untuk D dan E..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="gc-esai-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="gc-esai-1-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="gc-esai-1-solution" hidden>
+          <h4>a. Graf Konflik (Daftar Tetangga Konflik)</h4>
+          <p>Setiap pasangan yang tidak boleh bareng langsung menjadi sisi graf: <code>(A,B), (A,C), (B,C), (B,D), (C,E), (D,E)</code>.</p>
+          <ul>
+            <li><code>adj[A] = {B, C}</code></li>
+            <li><code>adj[B] = {A, C, D}</code></li>
+            <li><code>adj[C] = {A, B, E}</code></li>
+            <li><code>adj[D] = {B, E}</code></li>
+            <li><code>adj[E] = {C, D}</code></li>
+          </ul>
+
+          <h4>b. Trace Backtracking (Urutan A → B → C → D → E, Saluran 1 → 2 → 3)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Tim</th><th scope="col">Konflik dgn Tim Sudah Terjadwal</th><th scope="col">Uji Saluran</th><th scope="col">Keputusan</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A</strong></td><td>Belum ada</td><td>Coba <code>1</code> → aman</td><td><strong>A = 1</strong></td></tr>
+              <tr><td><strong>B</strong></td><td><code>A(1)</code></td><td>Coba <code>1</code> → tolak (konflik A); coba <code>2</code> → aman</td><td><strong>B = 2</strong></td></tr>
+              <tr><td><strong>C</strong></td><td><code>A(1), B(2)</code></td><td>Coba <code>1</code> → tolak (A); <code>2</code> → tolak (B); <code>3</code> → aman</td><td><strong>C = 3</strong></td></tr>
+              <tr><td><strong>D</strong></td><td><code>B(2)</code> *(tidak konflik dgn A &amp; C)*</td><td>Coba <code>1</code> → aman</td><td><strong>D = 1</strong></td></tr>
+              <tr><td><strong>E</strong></td><td><code>C(3), D(1)</code> *(tidak konflik dgn A &amp; B)*</td><td>Coba <code>1</code> → tolak (konflik D); coba <code>2</code> → aman</td><td><strong>E = 2</strong></td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>c. Jawaban Spesifik</h4>
+          <ul>
+            <li><strong>Saluran pertama yang bisa diberikan ke tim D:</strong> <strong>Saluran 1</strong> (karena D hanya konflik dengan B yang memakai saluran 2).</li>
+            <li><strong>Saluran pertama yang bisa diberikan ke tim E:</strong> <strong>Saluran 2</strong> (saluran 1 ditolak karena konflik dengan D=1; saluran 2 aman karena E tidak konflik dengan B).</li>
+            <li><strong>Jadwal akhir valid pertama (tanpa backtrack):</strong> <code>A = 1, B = 2, C = 3, D = 1, E = 2</code>.</li>
+          </ul>
+          <p><strong>Rubrik 10 poin:</strong> Daftar tetangga konflik <code>adj[v]</code> tepat (2), trace A–E dengan pruning konflik tepat (5), jawaban saluran pertama D = 1, E = 2, dan jadwal akhir lengkap (3).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="gc-esai-2-title" data-storage-key="analgor-k11-gc-esai-2">
+        <h3 id="gc-esai-2-title">Esai Graph Coloring 2 (5 Tim, 3 Saluran — Kasus Wajib Terjadi Backtrack di Tim E!)</h3>
+        <p class="source">Latihan Esai Graph Coloring · Jebakan Backtrack ke Simpul Sebelumnya</p>
+        <p>Masih pada skenario 5 tim <code>A, B, C, D, E</code> dengan 3 saluran <code>{1, 2, 3}</code>, kali ini pasangan berikut <strong>tidak boleh</strong> berbagi peralatan bersamaan (saling konflik):</p>
+        <p><strong>Konflik (tidak boleh bareng):</strong> <code>(A, B)</code>, <code>(A, C)</code>, <code>(B, C)</code>, <code>(B, D)</code>, <code>(B, E)</code>, <code>(C, E)</code>, dan <code>(D, E)</code>.</p>
+        <ol type="a">
+          <li>Tuliskan daftar tetangga konflik <code>adj[v]</code> untuk kelima tim.</li>
+          <li>Lakukan trace <strong>Backtracking</strong> urut <code>A → B → C → D → E</code> (coba saluran <code>1 → 2 → 3</code>). Tunjukkan secara eksplisit <strong>di mana terjadi jalan buntu (dead end)</strong> dan <strong>bagaimana proses backtrack memperbaiki penugasan sebelumnya</strong>!</li>
+          <li>Setelah backtrack selesai, <strong>saluran pertama apa yang akhirnya bisa diberikan ke tim E</strong>, dan apa jadwal akhir <code>(A, B, C, D, E)</code>?</li>
+        </ol>
+        <div class="answer">
+          <label for="gc-esai-2-draft">Draf jawaban</label>
+          <textarea id="gc-esai-2-draft" rows="9" aria-describedby="gc-esai-2-status" placeholder="Tulis daftar konflik, trace sampai E buntu, langkah backtrack ke D, lalu penugasan ulang D dan E..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="gc-esai-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="gc-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="gc-esai-2-solution" hidden>
+          <h4>a. Daftar Tetangga Konflik (7 Sisi Konflik)</h4>
+          <ul>
+            <li><code>adj[A] = {B, C}</code></li>
+            <li><code>adj[B] = {A, C, D, E}</code></li>
+            <li><code>adj[C] = {A, B, E}</code></li>
+            <li><code>adj[D] = {B, E}</code></li>
+            <li><code>adj[E] = {B, C, D}</code></li>
+          </ul>
+
+          <h4>b. Trace Backtracking Lengkap (Termasuk Dead End &amp; Backtrack)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Langkah</th><th scope="col">Tim</th><th scope="col">Uji Saluran</th><th scope="col">Status &amp; Aksi</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>A</td><td>Coba <code>1</code> → aman</td><td>Pilih <strong>A = 1</strong></td></tr>
+              <tr><td>2</td><td>B</td><td><code>1</code> (konflik A), <code>2</code> → aman</td><td>Pilih <strong>B = 2</strong></td></tr>
+              <tr><td>3</td><td>C</td><td><code>1</code> (A), <code>2</code> (B), <code>3</code> → aman</td><td>Pilih <strong>C = 3</strong></td></tr>
+              <tr><td>4</td><td>D</td><td><code>1</code> → aman *(tidak konflik dgn A)*</td><td>Pilih sementara <strong>D = 1</strong></td></tr>
+              <tr><td>5</td><td>E</td><td>Konflik dgn <code>B(2), C(3), D(1)</code>: coba <code>1</code> (tolak D), <code>2</code> (tolak B), <code>3</code> (tolak C)</td><td><strong>BUNTU! Backtrack ke D</strong></td></tr>
+              <tr><td>6</td><td>D</td><td>Batalkan <code>D = 1</code>; coba <code>2</code> (tolak B); coba <code>3</code> → aman *(tidak konflik dgn C)*</td><td>Ganti menjadi <strong>D = 3</strong></td></tr>
+              <tr><td>7</td><td>E</td><td>Sekarang konflik dgn <code>B(2), C(3), D(3)</code>: coba <code>1</code> → aman *(tidak konflik dgn A)*</td><td>Pilih <strong>E = 1</strong> (SOLUSI!)</td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>c. Hasil Akhir</h4>
+          <ul>
+            <li><strong>Saluran pertama yang akhirnya bisa diberikan ke tim E:</strong> <strong>Saluran 1</strong> (baru terbuka setelah tim D di-<em>backtrack</em> dari saluran 1 menjadi saluran 3).</li>
+            <li><strong>Jadwal akhir valid pertama:</strong> <strong><code>A = 1, B = 2, C = 3, D = 3, E = 1</code></strong>.</li>
+          </ul>
+          <p><strong>Rubrik 10 poin:</strong> Daftar konflik <code>adj[v]</code> tepat (2), trace awal sampai E buntu tepat (3), mekanisme backtrack membatalkan D=1 → D=3 tepat (3), saluran E = 1 dan jadwal akhir (1,2,3,3,1) tepat (2).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="gc-esai-3-title" data-storage-key="analgor-k11-gc-esai-3">
+        <h3 id="gc-esai-3-title">Esai Graph Coloring 3 (Kasus Tidak Ada Solusi dengan 3 Saluran &amp; Pseudocode Pruning)</h3>
+        <p class="source">Latihan Esai Graph Coloring · Deteksi Kegagalan &amp; Jumlah Saluran Minimum</p>
+        <p>Pada 5 tim <code>A, B, C, D, E</code> dengan 3 saluran <code>{1, 2, 3}</code>, diketahui pasangan berikut <strong>tidak boleh</strong> berbagi peralatan bersamaan (saling konflik):</p>
+        <p><strong>Konflik (tidak boleh bareng):</strong> <code>(A, B)</code>, <code>(A, C)</code>, <code>(A, D)</code>, <code>(B, C)</code>, <code>(B, D)</code>, <code>(C, D)</code>, dan <code>(D, E)</code>.</p>
+        <ol type="a">
+          <li>Tuliskan daftar tetangga konfliknya dan tunjukkan pada trace <code>A → B → C → D → E</code> mengapa cabang pertama langsung gagal di <strong>tim D</strong>.</li>
+          <li>Apakah ada jadwal yang valid jika hanya tersedia <code>K = 3</code> saluran? Jelaskan alasan strukturalnya, lalu tentukan <strong>jumlah saluran minimum</strong> yang diperlukan beserta satu contoh jadwal sahnya!</li>
+          <li>Tuliskan pseudocode <em>backtracking</em> untuk <em>K-Coloring</em> dengan <em>pruning</em> konflik tetangga serta kompleksitas kasus terburuknya.</li>
+        </ol>
+        <div class="answer">
+          <label for="gc-esai-3-draft">Draf jawaban</label>
+          <textarea id="gc-esai-3-draft" rows="9" aria-describedby="gc-esai-3-status" placeholder="Tulis graf konflik, trace gagal di D, alasan klik K4, jumlah saluran minimum, dan pseudocode K-Coloring..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="gc-esai-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="gc-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="gc-esai-3-solution" hidden>
+          <h4>a. Graf Konflik &amp; Kegagalan di Tim D</h4>
+          <p>Pasangan konflik: <code>(A,B), (A,C), (A,D), (B,C), (B,D), (C,D), (D,E)</code>. Pada trace awal: <code>A = 1</code>, <code>B = 2</code>, <code>C = 3</code>. Saat masuk ke <strong>D</strong>, D konflik dengan <code>A(1), B(2), C(3)</code> sehingga seluruh saluran <code>1, 2, 3</code> ditolak → buntu dan <em>backtrack</em>.</p>
+
+          <h4>b. Ketidakmungkinan K = 3 &amp; Jumlah Saluran Minimum</h4>
+          <p><strong>Tidak ada solusi untuk K = 3.</strong> Keempat tim <code>{A, B, C, D}</code> saling berkonflik satu sama lain membentuk graf lengkap <strong>K<sub>4</sub></strong> (klik berukuran 4), sehingga keempatnya wajib memiliki saluran yang semuanya berbeda. Oleh karena itu, jumlah saluran minimum adalah <strong><code>K = 4</code></strong>. Contoh jadwal valid: <code>A = 1, B = 2, C = 3, D = 4, E = 1</code> (karena E hanya konflik dengan D).</p>
+
+          <h4>c. Pseudocode K-Coloring dengan Pruning &amp; Kompleksitas</h4>
+          <p class="formula">GraphColoring(v, K):<br>
+&nbsp;&nbsp;jika v = N: kembalikan TRUE   // semua tim terjadwal<br>
+&nbsp;&nbsp;untuk c ← 1 sampai K:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;jika tidak ada tetangga u ∈ adj[v] dengan color[u] = c:   // pruning<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color[v] ← c           // choose<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;jika GraphColoring(v + 1, K): kembalikan TRUE   // explore<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color[v] ← 0           // undo (backtrack)<br>
+&nbsp;&nbsp;kembalikan FALSE</p>
+          <p><strong>Kompleksitas kasus terburuk:</strong> <code>O(K<sup>|V|</sup>)</code> (atau <code>O(|V| · K<sup>|V|</sup>)</code> jika menghitung pengecekan tetangga di tiap simpul), tetap eksponensial secara asimtotik meskipun <em>pruning</em> memangkas banyak cabang secara praktis.</p>
+          <p><strong>Rubrik 10 poin:</strong> Daftar konflik &amp; trace gagal di D (3), identifikasi klik K<sub>4</sub> + K minimum = 4 + contoh jadwal sah (3), pseudocode choose–explore–undo dengan pruning (3), kompleksitas worst-case O(K<sup>|V|</sup>) (1).</p>
         </div>
       </article>
     </section>

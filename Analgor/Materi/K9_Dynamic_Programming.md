@@ -30,6 +30,7 @@ date_created: 2026-12-14
 >   - [[#2.1 Membentuk rekurensi|2.1 Membentuk rekurensi]]
 >   - [[#2.2 Penelusuran tabel dari slide|2.2 Penelusuran tabel dari slide]]
 >   - [[#2.3 Kompleksitas dan penghalang|2.3 Kompleksitas dan penghalang]]
+>   - [[#2.4 Minimum Path Sum dengan Penghalang|2.4 Minimum Path Sum dengan Penghalang]]
 > - [[#3. Coin Change, Rod Cutting, dan Knapsack|3. Coin Change, Rod Cutting, dan Knapsack]]
 >   - [[#3.1 Minimum Coin Change|3.1 Minimum Coin Change]]
 >   - [[#3.2 Rod Cutting|3.2 Rod Cutting]]
@@ -143,7 +144,43 @@ Untuk merekonstruksi jalur, mulai di tujuan dan bergerak ke pendahulu yang memen
 
 Ada $NM$ state. Masing-masing memilih paling banyak dua kandidat, sehingga waktu dan ruang tabel penuh berorde $\Theta(NM)$. Jika hanya mencari nilainya, satu baris berukuran $M$ cukup. Saat bergerak ke kanan, entri pada kolom saat ini masih menyimpan nilai atas, sedangkan entri di kirinya sudah diperbarui. Untuk rekonstruksi jalur standar, simpan tabel lengkap atau informasi pendahulu.
 
-Sel yang terhalang diberi nilai $-\infty$. Terapkan aturan yang sama jika semua pendahulu tidak terjangkau. Jika penghalang berada di antara dua sel, keluarkan transisi melalui sisi tersebut. Nilai $-\infty$ juga menghindari anggapan bahwa jalur belum terjangkau memiliki nilai awal nol, yang dapat merusak perhitungan jika kotak bernilai negatif.
+Sel yang terhalang diberi nilai $-\infty$ (untuk maksimasi) atau $+\infty$ (untuk minimasi). Terapkan aturan yang sama jika semua pendahulu tidak terjangkau. Jika penghalang berada di antara dua sel, keluarkan transisi melalui sisi tersebut. Nilai $\pm\infty$ juga menghindari anggapan bahwa jalur belum terjangkau memiliki nilai awal nol, yang dapat merusak perhitungan.
+
+### 2.4 Minimum Path Sum dengan Penghalang
+
+Untuk versi **biaya minimum** (*Minimum Path Sum*) dari $(0,0)$ ke $(N-1, M-1)$ dengan gerak hanya **ke kanan** atau **ke bawah** serta keberadaan **sel penghalang** (ditandai `X`), relasi rekurensinya menggunakan operator $\min$ dan nilai $+\infty$ untuk sel penghalang atau sel yang tidak terjangkau:
+
+$$
+D(i,j)=
+\begin{cases}
++\infty,&\text{jika }(i,j)\text{ penghalang},\\
+A_{0,0},&i=j=0\text{ dan bukan penghalang},\\
+A_{0,j}+D(0,j-1),&i=0,\ j>0\text{ (dengan }A_{0,j}+\infty=+\infty\text{)},\\
+A_{i,0}+D(i-1,0),&j=0,\ i>0\text{ (dengan }A_{i,0}+\infty=+\infty\text{)},\\
+A_{i,j}+\min\{D(i-1,j),\,D(i,j-1)\},&i>0,\ j>0.
+\end{cases}
+$$
+
+$A_{i,j}$ adalah biaya sel pada baris $i$, kolom $j$, sedangkan $D(i,j)$ adalah biaya minimum dari $(0,0)$ ke $(i,j)$. Dua konsekuensi penting dari penghalang pada versi minimum:
+1. **Propagasi di baris pertama atau kolom pertama:** jika $(0,2)$ penghalang (`X`), maka semua sel di kanannya pada baris $0$, yaitu $(0,3), (0,4), \dots$, otomatis bernilai $+\infty$ karena pada baris $0$ satu-satunya pendahulu berasal dari kiri. Hal serupa berlaku di kolom $0$ ke arah bawah.
+2. **Sel terkunci (*unreachable*):** sel interior yang bukan penghalang tetap bernilai $+\infty$ bila pendahulu atas maupun kirinya sama-sama $+\infty$. Jika $D(N-1, M-1) = +\infty$, artinya tidak ada jalur yang sah menuju tujuan.
+
+#### Contoh penelusuran grid $4\times4$ dengan penghalang
+
+Misalkan grid biaya $A$ memiliki penghalang `X` di $(0,2)$ dan $(2,1)$:
+
+| Baris $i$ | Nilai $A$ (kolom $0, 1, 2, 3$) | Tabel $D$ (kolom $0, 1, 2, 3$) |
+|---|---|---|
+| $0$ | $2,\ 5,\ \text{X},\ 3$ | $2,\ 7,\ +\infty,\ +\infty$ |
+| $1$ | $4,\ 1,\ 6,\ 2$ | $6,\ 7,\ 13,\ 15$ |
+| $2$ | $3,\ \text{X},\ 2,\ 4$ | $9,\ +\infty,\ 15,\ 19$ |
+| $3$ | $7,\ 5,\ 1,\ 3$ | $16,\ 21,\ 16,\ \mathbf{19}$ |
+
+- Pada baris $0$, penghalang di $(0,2)$ membuat $D(0,2)=+\infty$ dan menyebar ke $D(0,3)=+\infty$.
+- Pada $D(1,1)=1+\min(D(0,1),D(1,0))=1+\min(7,6)=7$ (memilih jalur dari kiri).
+- Pada $D(1,2)=6+\min(+\infty,7)=13$ dan $D(2,2)=2+\min(13,+\infty)=15$.
+- Di tujuan, $D(3,3)=3+\min(19,16)=\mathbf{19}$. Rekonstruksi balik menghasilkan jalur $(0,0)\to(1,0)\to(1,1)\to(1,2)\to(2,2)\to(3,2)\to(3,3)$ (langkah: **Bawah, Kanan, Kanan, Bawah, Bawah, Kanan**) dengan total $2+4+1+6+2+1+3=19$.
+- Sebagai pembanding, strategi *greedy* lokal (selalu pilih tetangga kanan/bawah terkecil) dari $(1,2)$ akan memilih $(1,3)=2$ alih-alih $(2,2)=2$ lalu terjebak melewati $(2,3)=4$ sehingga totalnya $22$ (suboptimal).
 
 > [!navigasi] Navigasi Subbab
 > [[#1. Fondasi Dynamic Programming|Sebelumnya ke 1. Fondasi Dynamic Programming]] · [[#Daftar Isi & Navigasi Cepat Bab|Kembali ke Daftar Isi]] · [[#3. Coin Change, Rod Cutting, dan Knapsack|Selanjutnya ke 3. Coin Change, Rod Cutting, dan Knapsack]]
@@ -312,7 +349,7 @@ Pada UAS 2021, baris dan kolom menggunakan indeks karakter mulai dari 0. Indeks 
 ## Latihan Soal Evaluasi Bab
 
 > [!info] Bank Soal Interaktif
-> **43 soal** mencakup 10 pilihan ganda dari [[Analgor/Soal/UAS Analisis Algoritme 2021.pdf|UAS Analisis Algoritme 2021]], 3 esai dari [[Analgor/Soal/UAS Analisis Algoritme 2022.pdf|UAS Analisis Algoritme 2022]], dan 30 pilihan ganda dari [[Analgor/Soal/Latihan Soal K9 - Dynamic Programming.pdf|PDF Latihan Soal K9]]. Pilihan ganda langsung dikoreksi. Buka kunci untuk melihat pembahasan bertahap. Opsi kelima pada soal UAS 2021 nomor 5 terpotong di arsip.
+> **46 soal** mencakup 10 pilihan ganda dari [[Analgor/Soal/UAS Analisis Algoritme 2021.pdf|UAS Analisis Algoritme 2021]], 3 esai dari [[Analgor/Soal/UAS Analisis Algoritme 2022.pdf|UAS Analisis Algoritme 2022]], **3 esai simulasi *Minimum Path Sum* pada Grid dengan Penghalang**, dan 30 pilihan ganda dari [[Analgor/Soal/Latihan Soal K9 - Dynamic Programming.pdf|PDF Latihan Soal K9]]. Pilihan ganda langsung dikoreksi. Buka kunci untuk melihat pembahasan bertahap dan rubrik esai. Opsi kelima pada soal UAS 2021 nomor 5 terpotong di arsip.
 
 ![[Analgor/Soal/K9_Dynamic_Programming_Soal.html]]
 

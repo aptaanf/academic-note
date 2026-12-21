@@ -119,6 +119,7 @@
       <nav class="quiz-nav" aria-label="Bagian bank soal">
         <a href="#pilihan-ganda">4 pilihan ganda UAS</a>
         <a href="#esai">1 esai UAS</a>
+        <a href="#knapsack-esai">3 esai Fractional Knapsack</a>
         <a href="#tambahan">30 soal latihan K10</a>
       </nav>
       <p class="source">Pilih jawaban untuk melihat koreksi langsung pada soal pilihan ganda, atau tulis draf pada soal esai.</p>
@@ -303,6 +304,156 @@
           <h4>Alasan Mengapa Greedy Optimal</h4>
           <p>Setiap koin lebih besar merupakan kelipatan bulat dari koin tepat di bawahnya (493 = 17 &times; 29 dan 29 = 29 &times; 1). Setiap himpunan 29 Knut dapat ditukar menjadi 1 Sickle (mengurangi 28 koin) dan setiap 17 Sickle menjadi 1 Galleon (mengurangi 16 koin). Karena itu solusi optimal pasti memiliki kurang dari 29 Knut dan kurang dari 17 Sickle. Representasi berbasis basis campuran tersebut unik untuk 2017, sehingga pilihan Greedy pasti optimal.</p>
           <p><strong>Rubrik 10 poin:</strong> Konversi denominasi (2), perhitungan komposisi Greedy (4), alasan optimalitas sistem kelipatan (3), total jumlah koin (1).</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="question-group" aria-labelledby="knapsack-esai">
+      <h2 id="knapsack-esai">Esai Latihan · Fractional Knapsack (Greedy)</h2>
+      <p class="source">3 soal esai simulasi ujian susulan K10 · Rasio nilai per bobot (v<sub>i</sub> / w<sub>i</sub>)</p>
+
+      <article aria-labelledby="fk-esai-1-title" data-storage-key="analgor-k10-fk-esai-1">
+        <h3 id="fk-esai-1-title">Esai Knapsack 1 (Fractional Knapsack 5 Barang + Pecahan Akhir)</h3>
+        <p class="source">Latihan Esai Fractional Knapsack · Format Standar Ujian</p>
+        <p>Sebuah truk pengangkut memiliki kapasitas maksimum <code>W = 50 kg</code>. Terdapat 5 jenis bahan curah (boleh diambil sebagian/pecahan) sebagai berikut:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Barang</th><th scope="col">Berat w<sub>i</sub> (kg)</th><th scope="col">Nilai v<sub>i</sub> (juta Rp)</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>10</td><td>60</td></tr>
+            <tr><td>B</td><td>20</td><td>100</td></tr>
+            <tr><td>C</td><td>30</td><td>120</td></tr>
+            <tr><td>D</td><td>15</td><td>105</td></tr>
+            <tr><td>E</td><td>25</td><td>75</td></tr>
+          </tbody>
+        </table></div>
+        <ol type="a">
+          <li>Hitung rasio nilai per bobot (<code>v<sub>i</sub> / w<sub>i</sub></code>) untuk setiap barang dan urutkan dari terbesar ke terkecil.</li>
+          <li>Tunjukkan langkah pengambilan barang secara bertahap (tabel barang, fraksi yang diambil, berat masuk, sisa kapasitas, dan nilai yang diperoleh) hingga kapasitas penuh.</li>
+          <li>Tentukan <strong>total nilai maksimum</strong> yang dapat diangkut serta nyatakan <strong>kompleksitas waktu</strong> algoritme Greedy untuk <em>Fractional Knapsack</em>.</li>
+        </ol>
+        <div class="answer">
+          <label for="fk-esai-1-draft">Draf jawaban</label>
+          <textarea id="fk-esai-1-draft" rows="8" aria-describedby="fk-esai-1-status" placeholder="Tulis rasio v/w tiap barang, urutan menurun, tabel pengambilan bertahap, total profit, dan kompleksitas..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="fk-esai-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="fk-esai-1-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="fk-esai-1-solution" hidden>
+          <h4>a. Rasio Nilai per Bobot &amp; Pengurutan Menurun</h4>
+          <ul>
+            <li><code>D</code>: 105 / 15 = <strong>7</strong></li>
+            <li><code>A</code>: 60 / 10 = <strong>6</strong></li>
+            <li><code>B</code>: 100 / 20 = <strong>5</strong></li>
+            <li><code>C</code>: 120 / 30 = <strong>4</strong></li>
+            <li><code>E</code>: 75 / 25 = <strong>3</strong></li>
+          </ul>
+          <p>Urutan prioritas: <strong>D → A → B → C → E</strong>.</p>
+
+          <h4>b. Tabel Pengambilan Bertahap (Kapasitas W = 50 kg)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Langkah</th><th scope="col">Barang</th><th scope="col">Rasio</th><th scope="col">Fraksi Diambil</th><th scope="col">Berat Masuk</th><th scope="col">Sisa Kapasitas</th><th scope="col">Nilai Diperoleh</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>D</td><td>7</td><td>1 (utuh)</td><td>15 kg</td><td>35 kg</td><td>105</td></tr>
+              <tr><td>2</td><td>A</td><td>6</td><td>1 (utuh)</td><td>10 kg</td><td>25 kg</td><td>60</td></tr>
+              <tr><td>3</td><td>B</td><td>5</td><td>1 (utuh)</td><td>20 kg</td><td>5 kg</td><td>100</td></tr>
+              <tr><td>4</td><td>C</td><td>4</td><td>5 / 30 = <strong>1/6</strong></td><td>5 kg</td><td>0 kg</td><td>(1/6) × 120 = <strong>20</strong></td></tr>
+              <tr><td>5</td><td>E</td><td>3</td><td>tidak diambil (penuh)</td><td>—</td><td>0 kg</td><td>0</td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>c. Total Nilai Maksimum &amp; Kompleksitas</h4>
+          <p>Total nilai maksimum = <code>105 + 60 + 100 + 20 =</code> <strong>285 juta Rp</strong> (komposisi: 100% D, 100% A, 100% B, dan 1/6 bagian C).</p>
+          <p><strong>Kompleksitas waktu:</strong> <code>O(n log n)</code> karena didominasi satu kali pengurutan <em>n</em> barang menurut rasio <code>v<sub>i</sub>/w<sub>i</sub></code>, diikuti pemindaian linear <code>O(n)</code>. (Jika masukan sudah terurut, cukup <code>O(n)</code>.)</p>
+          <p><strong>Rubrik 10 poin:</strong> Perhitungan rasio &amp; urutan tepat (2), tabel pengambilan bertahap &amp; pecahan 1/6 barang C benar (5), total nilai 285 tepat (2), kompleksitas O(n log n) benar (1).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="fk-esai-2-title" data-storage-key="analgor-k10-fk-esai-2">
+        <h3 id="fk-esai-2-title">Esai Knapsack 2 (Perbandingan 3 Strategi Greedy &amp; Exchange Argument)</h3>
+        <p class="source">Latihan Esai Fractional Knapsack · Uji Selection Rule</p>
+        <p>Diberikan kapasitas <code>W = 30 kg</code> dan 4 barang yang boleh dipecah:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Barang</th><th scope="col">Berat w<sub>i</sub> (kg)</th><th scope="col">Nilai v<sub>i</sub></th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>12</td><td>96</td></tr>
+            <tr><td>B</td><td>10</td><td>60</td></tr>
+            <tr><td>C</td><td>20</td><td>100</td></tr>
+            <tr><td>D</td><td>8</td><td>32</td></tr>
+          </tbody>
+        </table></div>
+        <ol type="a">
+          <li>Hitung total nilai yang dihasilkan oleh <strong>tiga strategi Greedy</strong> berikut pada <em>Fractional Knapsack</em>: (1) nilai <code>v<sub>i</sub></code> terbesar dahulu, (2) berat <code>w<sub>i</sub></code> terkecil dahulu, dan (3) rasio <code>v<sub>i</sub> / w<sub>i</sub></code> terbesar dahulu.</li>
+          <li>Strategi mana yang menghasilkan nilai optimum? Jelaskan secara singkat mengapa strategi tersebut dijamin optimal untuk <em>Fractional Knapsack</em> (menggunakan intuisi <em>exchange argument</em>).</li>
+        </ol>
+        <div class="answer">
+          <label for="fk-esai-2-draft">Draf jawaban</label>
+          <textarea id="fk-esai-2-draft" rows="8" aria-describedby="fk-esai-2-status" placeholder="Tulis hasil ketiga strategi Greedy (by value, by weight, by ratio) dan alasan exchange argument..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="fk-esai-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="fk-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="fk-esai-2-solution" hidden>
+          <h4>a. Hasil Tiga Strategi Greedy (W = 30 kg)</h4>
+          <p>Rasio <code>v<sub>i</sub> / w<sub>i</sub></code>: A = 8, B = 6, C = 5, D = 4.</p>
+          <ol>
+            <li><strong>Nilai terbesar (<code>v<sub>i</sub></code>) dahulu (urutan C, A, B, D):</strong>
+              ambil C penuh (20 kg, nilai 100), sisa 10 kg diisi <code>10/12 = 5/6</code> bagian A (nilai <code>(5/6) × 96 = 80</code>). Total = <strong>180</strong>.
+            </li>
+            <li><strong>Berat terkecil (<code>w<sub>i</sub></code>) dahulu (urutan D, B, A, C):</strong>
+              ambil D penuh (8 kg, nilai 32), B penuh (10 kg, nilai 60), A penuh (12 kg, nilai 96); total berat <code>8 + 10 + 12 = 30 kg</code>. Total = <code>32 + 60 + 96 =</code> <strong>188</strong>.
+            </li>
+            <li><strong>Rasio (<code>v<sub>i</sub> / w<sub>i</sub></code>) terbesar dahulu (urutan A, B, C, D):</strong>
+              ambil A penuh (12 kg, nilai 96), B penuh (10 kg, nilai 60), sisa 8 kg diisi <code>8/20 = 0,4</code> bagian C (nilai <code>0,4 × 100 = 40</code>). Total = <code>96 + 60 + 40 =</code> <strong>196</strong>.
+            </li>
+          </ol>
+
+          <h4>b. Strategi Optimal &amp; Exchange Argument</h4>
+          <p>Strategi <strong>rasio <code>v<sub>i</sub> / w<sub>i</sub></code> terbesar</strong> adalah yang optimal (196). Dengan <em>exchange argument</em>: andaikan solusi optimal memuat <code>ε &gt; 0</code> kg dari barang berasio lebih rendah sementara barang berasio lebih tinggi masih tersisa, menukar <code>ε</code> kg tersebut ke barang berasio lebih tinggi menjaga total berat tetap <code>≤ W</code> sekaligus menaikkan total nilai sebesar <code>ε × (rasio_tinggi − rasio_rendah) &gt; 0</code>. Pertukaran selalu sah karena barang boleh dipecah kontinu.</p>
+          <p><strong>Rubrik 10 poin:</strong> Hasil by Value = 180 (2), by Weight = 188 (2), by Ratio = 196 (3), penjelasan Exchange Argument tepat (3).</p>
+        </div>
+      </article>
+
+      <article aria-labelledby="fk-esai-3-title" data-storage-key="analgor-k10-fk-esai-3">
+        <h3 id="fk-esai-3-title">Esai Knapsack 3 (Fractional vs 0/1 Knapsack — Mengapa Greedy Gagal di 0/1)</h3>
+        <p class="source">Latihan Esai Fractional Knapsack · Counterexample 0/1 Knapsack</p>
+        <p>Tinjau kapasitas <code>W = 50 kg</code> dan 3 barang: <code>A (w = 10, v = 60)</code>, <code>B (w = 20, v = 100)</code>, dan <code>C (w = 30, v = 120)</code>.</p>
+        <ol type="a">
+          <li>Hitung nilai optimal <strong>Fractional Knapsack</strong> menggunakan strategi rasio <code>v<sub>i</sub> / w<sub>i</sub></code>.</li>
+          <li>Jika aturan berubah menjadi <strong>0/1 Knapsack</strong> (barang tidak boleh dipecah), bandingkan hasil <strong>Greedy (berdasarkan rasio)</strong> dengan <strong>solusi optimal sejati</strong>.</li>
+          <li>Jelaskan secara singkat mengapa strategi rasio selalu optimal pada <em>Fractional Knapsack</em> tetapi bisa gagal pada <em>0/1 Knapsack</em>.</li>
+        </ol>
+        <div class="answer">
+          <label for="fk-esai-3-draft">Draf jawaban</label>
+          <textarea id="fk-esai-3-draft" rows="8" aria-describedby="fk-esai-3-status" placeholder="Tulis hasil Fractional Knapsack, Greedy 0/1, Optimal 0/1, dan alasan perbedaannya..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="fk-esai-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="fk-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <div class="solution" id="fk-esai-3-solution" hidden>
+          <h4>a. Fractional Knapsack (Rasio: A = 6, B = 5, C = 4)</h4>
+          <p>Ambil A penuh (10 kg, nilai 60), B penuh (20 kg, nilai 100), dan sisa 20 kg dari C yaitu <code>20/30 = 2/3</code> bagian (nilai <code>(2/3) × 120 = 80</code>). Total = <code>60 + 100 + 80 =</code> <strong>240</strong>.</p>
+
+          <h4>b. 0/1 Knapsack: Greedy Rasio vs Optimal Sejati</h4>
+          <ul>
+            <li><strong>Greedy Rasio pada 0/1:</strong> ambil A (10 kg, 60), ambil B (20 kg, 100) → sisa 20 kg tidak cukup untuk C (30 kg). Total = <strong>160</strong> (ada ruang sisa 20 kg terbuang).</li>
+            <li><strong>Optimal Sejati 0/1 (DP):</strong> tinggalkan A, ambil <strong>B + C</strong> (berat <code>20 + 30 = 50 kg</code> pas). Total = <code>100 + 120 =</code> <strong>220</strong>.</li>
+          </ul>
+
+          <h4>c. Alasan Perbedaan</h4>
+          <p>Pada Fractional Knapsack, setiap kilogram kapasitas sisa selalu bisa diisi penuh oleh barang berasio tertinggi berikutnya sehingga tidak ada kapasitas terbuang. Pada 0/1 Knapsack, barang tidak dapat dipecah sehingga memilih barang berasio tertinggi (A) dapat meninggalkan sisa kapasitas (<em>slack</em>) yang gagal menampung kombinasi barang utuh bernilai total lebih tinggi (B + C). Karena itu 0/1 Knapsack memerlukan <em>Dynamic Programming</em> atau <em>Branch &amp; Bound</em>.</p>
+          <p><strong>Rubrik 10 poin:</strong> Fractional Knapsack = 240 (3), Greedy 0/1 = 160 (2), Optimal 0/1 = 220 dengan B+C (2), penjelasan slack/tidak bisa dipecah (3).</p>
         </div>
       </article>
     </section>

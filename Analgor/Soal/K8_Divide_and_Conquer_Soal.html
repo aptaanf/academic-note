@@ -130,6 +130,7 @@
       <nav class="quiz-nav" aria-label="Jenis soal">
         <a href="#pilihan-ganda">5 pilihan ganda UAS</a>
         <a href="#esai">1 esai UAS</a>
+        <a href="#max-subarray">4 esai &amp; 5 PG Maximum Subarray Sum</a>
         <a href="#latihan-tambahan">30 soal latihan tambahan</a>
       </nav>
       <p class="source">Pilih jawaban untuk langsung melihat koreksi pada soal pilihan ganda.</p>
@@ -381,6 +382,478 @@
     </section>
       </article>
     </section>
+
+    <section class="question-group" aria-labelledby="max-subarray">
+      <h2 id="max-subarray">Latihan Maximum Subarray Sum (Divide &amp; Conquer)</h2>
+      <p class="source">4 esai simulasi ujian susulan (prioritas utama) &amp; 5 pilihan ganda cek cepat · K8</p>
+
+      <article aria-labelledby="mss-esai-title" data-storage-key="analgor-k8-mss-esai-draft">
+        <h3 id="mss-esai-title">Esai 1 (Perusahaan 8 Hari — Solusi Crossing Menang)</h3>
+        <p class="source">Latihan Esai Maximum Subarray Sum · Format Ujian Susulan</p>
+        <p>Sebuah perusahaan mendata perubahan/selisih anggaran gaji harian (dalam juta rupiah) selama 8 hari operasional sebagai berikut:</p>
+        <div class="table-wrap"><table class="input-values" aria-label="Data esai 1 (8 hari)">
+          <thead><tr><th>Hari 1</th><th>Hari 2</th><th>Hari 3</th><th>Hari 4</th><th>Hari 5</th><th>Hari 6</th><th>Hari 7</th><th>Hari 8</th></tr></thead>
+          <tbody><tr><td>−2</td><td>6</td><td>−3</td><td>4</td><td>−5</td><td>7</td><td>2</td><td>−4</td></tr></tbody>
+        </table></div>
+        <ol>
+          <li>Terapkan algoritme <em>Maximum Subarray Sum</em> berbasis <em>Divide and Conquer</em> dengan membagi larik di tengah (<code>mid = 4</code>). Tunjukkan penelusuran rekursif untuk memperoleh nilai <strong>maksimum paruh kiri (<code>leftSum</code>)</strong> dan <strong>maksimum paruh kanan (<code>rightSum</code>)</strong> beserta rentang harinya.</li>
+          <li>Lakukan pemindaian <code>FindMaxCrossing</code> pada tingkat utama (<code>mid = 4</code>) untuk menentukan <strong><code>maxLeft</code></strong>, <strong><code>maxRight</code></strong>, dan <strong><code>crossSum</code></strong>, lalu simpulkan <strong>total subarray maksimum global</strong> beserta rentang harinya.</li>
+          <li>Tuliskan relasi rekurensi algoritme tersebut dan buktikan kompleksitas waktunya menggunakan <strong>Teorema Master</strong>.</li>
+        </ol>
+        <div class="answer">
+          <label for="mss-esai-draft">Draf jawaban</label>
+          <textarea id="mss-esai-draft" rows="9" aria-describedby="mss-esai-status" placeholder="Tulis hasil trace paruh kiri, paruh kanan, crossing (maxLeft, maxRight, crossSum), hasil akhir, dan Teorema Master..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="mss-esai-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-esai-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <section class="solution" id="mss-esai-solution" aria-labelledby="mss-esai-solution-heading" hidden>
+          <h3 id="mss-esai-solution-heading">Kunci &amp; Rubrik Pembahasan</h3>
+
+          <h4>1. Trace Paruh Kiri dan Paruh Kanan</h4>
+          <p>Larik <code>A[1..8] = [−2, 6, −3, 4, −5, 7, 2, −4]</code> dibelah di <code>mid = 4</code> menjadi paruh kiri <code>A[1..4] = [−2, 6, −3, 4]</code> dan paruh kanan <code>A[5..8] = [−5, 7, 2, −4]</code>.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Rentang</th><th scope="col">Kiri</th><th scope="col">Kanan</th><th scope="col">Crossing</th><th scope="col">Hasil Terbaik</th></tr></thead>
+            <tbody>
+              <tr><td>Hari 1–2 <code>[−2, 6]</code></td><td>−2 (H1)</td><td>6 (H2)</td><td>−2 + 6 = 4 (H1–2)</td><td><strong>6</strong> (Hari 2)</td></tr>
+              <tr><td>Hari 3–4 <code>[−3, 4]</code></td><td>−3 (H3)</td><td>4 (H4)</td><td>−3 + 4 = 1 (H3–4)</td><td><strong>4</strong> (Hari 4)</td></tr>
+              <tr><td><strong>Paruh Kiri</strong> Hari 1–4 (<code>mid = 2</code>)</td><td>6 (H2)</td><td>4 (H4)</td><td><code>maxLeft</code> = 6 (H2), <code>maxRight</code> = −3+4 = 1 (H3–4) → <strong>7</strong> (H2–4)</td><td><strong>leftSum = 7</strong> (Hari 2–4)</td></tr>
+              <tr><td>Hari 5–6 <code>[−5, 7]</code></td><td>−5 (H5)</td><td>7 (H6)</td><td>−5 + 7 = 2 (H5–6)</td><td><strong>7</strong> (Hari 6)</td></tr>
+              <tr><td>Hari 7–8 <code>[2, −4]</code></td><td>2 (H7)</td><td>−4 (H8)</td><td>2 + (−4) = −2 (H7–8)</td><td><strong>2</strong> (Hari 7)</td></tr>
+              <tr><td><strong>Paruh Kanan</strong> Hari 5–8 (<code>mid = 6</code>)</td><td>7 (H6)</td><td>2 (H7)</td><td><code>maxLeft</code> = 7 (H6), <code>maxRight</code> = 2 (H7) → <strong>9</strong> (H6–7)</td><td><strong>rightSum = 9</strong> (Hari 6–7)</td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>2. Crossing Utama (<code>mid = 4</code>) dan Keputusan Akhir</h4>
+          <ul>
+            <li><strong>Pindai mundur dari Hari 4 ke Hari 1:</strong>
+              Hari 4 = <code>4</code> → Hari 3–4 = <code>4 + (−3) = 1</code> → Hari 2–4 = <code>1 + 6 = 7</code> (maksimum) → Hari 1–4 = <code>7 + (−2) = 5</code>. Diperoleh <strong><code>maxLeft = 7</code> (Hari 2–4)</strong>.
+            </li>
+            <li><strong>Pindai maju dari Hari 5 ke Hari 8:</strong>
+              Hari 5 = <code>−5</code> → Hari 5–6 = <code>−5 + 7 = 2</code> → Hari 5–7 = <code>2 + 2 = 4</code> (maksimum) → Hari 5–8 = <code>4 + (−4) = 0</code>. Diperoleh <strong><code>maxRight = 4</code> (Hari 5–7)</strong>. <em>(Berbeda dari <code>rightSum = 9</code> karena wajib memuat Hari 5 = −5.)</em>
+            </li>
+            <li><strong>Total Crossing Utama:</strong> <code>crossSum = 7 + 4 = 11</code> pada rentang <strong>Hari 2–7</strong> (<code>[6, −3, 4, −5, 7, 2]</code>).</li>
+            <li><strong>Keputusan Akhir:</strong> <code>max(leftSum, rightSum, crossSum) = max(7, 9, 11) = 11</code> pada <strong>Hari 2 sampai Hari 7</strong>.</li>
+          </ul>
+
+          <h4>3. Relasi Rekurensi &amp; Teorema Master</h4>
+          <p>Tahap <em>Divide</em> memerlukan Θ(1), tahap <em>Conquer</em> memecah menjadi dua upa-masalah berukuran n/2, dan tahap <em>Combine</em> (<code>FindMaxCrossing</code>) memindai seluruh n elemen sekali jalan dalam Θ(n):</p>
+          <p class="formula">T(n) = 2T(n/2) + Θ(n),   T(1) = Θ(1).</p>
+          <p>Dengan parameter Teorema Master <code>a = 2</code>, <code>b = 2</code>, diperoleh <code>n<sup>log<sub>2</sub> 2</sup> = n</code>. Karena <code>f(n) = Θ(n)</code> seorde dengan <code>n<sup>log<sub>b</sub> a</sup></code>, berlaku <strong>Kasus 2 Teorema Master</strong> sehingga kompleksitas waktunya adalah <strong>Θ(n log n)</strong> (dan kompleksitas ruang Θ(log n) untuk <em>call stack</em>).</p>
+
+          <h4>Rubrik penilaian mandiri (10 poin)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
+            <tbody>
+              <tr><td>Trace paruh kiri benar sampai memperoleh <code>leftSum = 7</code> (Hari 2–4).</td><td>2</td></tr>
+              <tr><td>Trace paruh kanan benar sampai memperoleh <code>rightSum = 9</code> (Hari 6–7).</td><td>2</td></tr>
+              <tr><td>Pemindaian crossing utama benar: <code>maxLeft = 7</code> (Hari 2–4), <code>maxRight = 4</code> (Hari 5–7), <code>crossSum = 11</code> (Hari 2–7).</td><td>3</td></tr>
+              <tr><td>Keputusan akhir global tepat: <code>11</code> pada Hari 2–7.</td><td>1</td></tr>
+              <tr><td>Relasi rekurensi <code>T(n) = 2T(n/2) + Θ(n)</code> dan pembuktian Kasus 2 Teorema Master → <code>Θ(n log n)</code>.</td><td>2</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </article>
+
+      <article aria-labelledby="mss-esai-2-title" data-storage-key="analgor-k8-mss-esai-2-draft">
+        <h3 id="mss-esai-2-title">Esai 2 (Perusahaan 8 Hari — Solusi Paruh Kanan Menang &amp; Crossing Berbeda)</h3>
+        <p class="source">Latihan Esai Maximum Subarray Sum · Variasi Non-Crossing Optimal</p>
+        <p>Sebuah perusahaan mencatat selisih laba/rugi bersih setelah beban gaji selama 8 hari (dalam juta rupiah) sebagai berikut:</p>
+        <div class="table-wrap"><table class="input-values" aria-label="Data esai 2 (8 hari)">
+          <thead><tr><th>Hari 1</th><th>Hari 2</th><th>Hari 3</th><th>Hari 4</th><th>Hari 5</th><th>Hari 6</th><th>Hari 7</th><th>Hari 8</th></tr></thead>
+          <tbody><tr><td>7</td><td>−9</td><td>4</td><td>−2</td><td>−6</td><td>8</td><td>−1</td><td>5</td></tr></tbody>
+        </table></div>
+        <ol>
+          <li>Bagi larik di titik tengah (<code>mid = 4</code>) dan lakukan trace <em>Divide and Conquer</em> lengkap untuk mencari <strong><code>leftSum</code></strong> (bagian kiri Hari 1–4) dan <strong><code>rightSum</code></strong> (bagian kanan Hari 5–8) beserta rentang harinya.</li>
+          <li>Hitung <strong><code>maxLeft</code></strong>, <strong><code>maxRight</code></strong>, dan <strong><code>crossSum</code></strong> pada tahap <em>Combine</em> utama (<code>mid = 4</code>). Jelaskan mengapa nilai <code>maxLeft</code> berbeda dari <code>leftSum</code> dan <code>maxRight</code> berbeda dari <code>rightSum</code>.</li>
+          <li>Tentukan <strong>total maksimum global</strong> beserta rentang harinya, lalu sebutkan kandidat mana yang terpilih (kiri, kanan, atau crossing).</li>
+        </ol>
+        <div class="answer">
+          <label for="mss-esai-2-draft">Draf jawaban</label>
+          <textarea id="mss-esai-2-draft" rows="9" aria-describedby="mss-esai-2-status" placeholder="Tulis trace paruh kiri, paruh kanan, crossing utama, perbandingan leftSum vs maxLeft dan rightSum vs maxRight, serta keputusan akhir..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="mss-esai-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <section class="solution" id="mss-esai-2-solution" aria-labelledby="mss-esai-2-solution-heading" hidden>
+          <h3 id="mss-esai-2-solution-heading">Kunci &amp; Rubrik Pembahasan</h3>
+
+          <h4>1. Trace Paruh Kiri dan Paruh Kanan</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Rentang</th><th scope="col">Kiri</th><th scope="col">Kanan</th><th scope="col">Crossing</th><th scope="col">Hasil Terbaik</th></tr></thead>
+            <tbody>
+              <tr><td>Hari 1–2 <code>[7, −9]</code></td><td>7 (H1)</td><td>−9 (H2)</td><td>7 + (−9) = −2 (H1–2)</td><td><strong>7</strong> (Hari 1)</td></tr>
+              <tr><td>Hari 3–4 <code>[4, −2]</code></td><td>4 (H3)</td><td>−2 (H4)</td><td>4 + (−2) = 2 (H3–4)</td><td><strong>4</strong> (Hari 3)</td></tr>
+              <tr><td><strong>Paruh Kiri</strong> Hari 1–4 (<code>mid = 2</code>)</td><td>7 (H1)</td><td>4 (H3)</td><td><code>maxLeft</code> = −9+7 = −2 (H1–2), <code>maxRight</code> = 4 (H3) → 2 (H1–3)</td><td><strong>leftSum = 7</strong> (Hari 1)</td></tr>
+              <tr><td>Hari 5–6 <code>[−6, 8]</code></td><td>−6 (H5)</td><td>8 (H6)</td><td>−6 + 8 = 2 (H5–6)</td><td><strong>8</strong> (Hari 6)</td></tr>
+              <tr><td>Hari 7–8 <code>[−1, 5]</code></td><td>−1 (H7)</td><td>5 (H8)</td><td>−1 + 5 = 4 (H7–8)</td><td><strong>5</strong> (Hari 8)</td></tr>
+              <tr><td><strong>Paruh Kanan</strong> Hari 5–8 (<code>mid = 6</code>)</td><td>8 (H6)</td><td>5 (H8)</td><td><code>maxLeft</code> = 8 (H6), <code>maxRight</code> = −1+5 = 4 (H7–8) → <strong>12</strong> (H6–8)</td><td><strong>rightSum = 12</strong> (Hari 6–8)</td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>2. Crossing Utama (<code>mid = 4</code>) dan Alasan Perbedaan</h4>
+          <ul>
+            <li><strong>Pindai mundur dari Hari 4 ke Hari 1:</strong>
+              Hari 4 = <code>−2</code> → Hari 3–4 = <code>−2 + 4 = 2</code> (maksimum) → Hari 2–4 = <code>2 + (−9) = −7</code> → Hari 1–4 = <code>−7 + 7 = 0</code>. Diperoleh <strong><code>maxLeft = 2</code> (Hari 3–4)</strong>.
+            </li>
+            <li><strong>Pindai maju dari Hari 5 ke Hari 8:</strong>
+              Hari 5 = <code>−6</code> → Hari 5–6 = <code>−6 + 8 = 2</code> → Hari 5–7 = <code>2 + (−1) = 1</code> → Hari 5–8 = <code>1 + 5 = 6</code> (maksimum). Diperoleh <strong><code>maxRight = 6</code> (Hari 5–8)</strong>.
+            </li>
+            <li><strong>Total Crossing Utama:</strong> <code>crossSum = 2 + 6 = 8</code> pada rentang <strong>Hari 3–8</strong>.</li>
+            <li><strong>Mengapa berbeda?</strong> <code>leftSum = 7</code> berada di Hari 1 (terpisah dari batas Hari 4 oleh angka besar negatif <code>−9</code> di Hari 2), sedangkan <code>maxLeft</code> wajib berakhir di Hari 4. Demikian pula <code>rightSum = 12</code> berada di Hari 6–8 tanpa Hari 5, sedangkan <code>maxRight</code> wajib menyertakan Hari 5 (<code>−6</code>) sehingga turun menjadi <code>6</code>.</li>
+          </ul>
+
+          <h4>3. Keputusan Akhir</h4>
+          <p><code>max(leftSum, rightSum, crossSum) = max(7, 12, 8) = 12</code>. Solusi global berasal dari <strong>paruh kanan (<code>rightSum</code>)</strong>, yaitu <strong>12</strong> pada rentang <strong>Hari 6 sampai Hari 8</strong> (<code>[8, −1, 5]</code>).</p>
+
+          <h4>Rubrik penilaian mandiri (10 poin)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
+            <tbody>
+              <tr><td>Trace paruh kiri benar → <code>leftSum = 7</code> (Hari 1).</td><td>2</td></tr>
+              <tr><td>Trace paruh kanan benar → <code>rightSum = 12</code> (Hari 6–8).</td><td>2</td></tr>
+              <tr><td>Pemindaian crossing utama benar → <code>maxLeft = 2</code> (H3–4), <code>maxRight = 6</code> (H5–8), <code>crossSum = 8</code> (H3–8).</td><td>3</td></tr>
+              <tr><td>Menjelaskan perbedaan <code>leftSum/rightSum</code> vs <code>maxLeft/maxRight</code> karena syarat kontinuitas di <code>mid</code>.</td><td>2</td></tr>
+              <tr><td>Keputusan akhir benar: <code>12</code> (Hari 6–8) berasal dari paruh kanan.</td><td>1</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </article>
+
+      <article aria-labelledby="mss-esai-3-title" data-storage-key="analgor-k8-mss-esai-3-draft">
+        <h3 id="mss-esai-3-title">Esai 3 (Data Total Harian Mentah → Konversi Selisih 8 Hari, Gaya CLRS)</h3>
+        <p class="source">Latihan Esai Maximum Subarray Sum · Variasi Data Positif Mentah</p>
+        <p>Sebuah perusahaan mencatat <strong>nilai indeks/saldo gaji harian</strong> (seluruhnya positif, dalam juta rupiah) dari akhir Hari 0 hingga akhir Hari 8:</p>
+        <div class="table-wrap"><table class="input-values" aria-label="Data saldo harian mentah Hari 0 sampai Hari 8">
+          <thead><tr><th>Hari 0</th><th>Hari 1</th><th>Hari 2</th><th>Hari 3</th><th>Hari 4</th><th>Hari 5</th><th>Hari 6</th><th>Hari 7</th><th>Hari 8</th></tr></thead>
+          <tbody><tr><td>20</td><td>23</td><td>18</td><td>25</td><td>22</td><td>28</td><td>27</td><td>31</td><td>24</td></tr></tbody>
+        </table></div>
+        <p>Perusahaan ingin mencari <strong>periode dengan kenaikan total terbesar</strong> menggunakan pendekatan <em>Maximum Subarray Sum</em> (<em>Divide and Conquer</em>).</p>
+        <ol>
+          <li>Konversikan data mentah di atas menjadi larik perubahan harian <code>D[1..8]</code> dengan rumus <code>D[i] = P[i] − P[i−1]</code>.</li>
+          <li>Dengan membagi <code>D[1..8]</code> di <code>mid = 4</code>, tentukan <strong><code>leftSum</code></strong>, <strong><code>rightSum</code></strong>, <strong><code>maxLeft</code></strong>, <strong><code>maxRight</code></strong>, <strong><code>crossSum</code></strong>, serta periode kenaikan terbesar dan nilainya.</li>
+          <li>Verifikasi hasil akhir Anda langsung pada tabel data mentah <code>P</code> (selisih nilai akhir dikurangi nilai awal periode), lalu bandingkan kompleksitas waktu <em>Divide and Conquer</em> dengan <em>Brute Force</em> dan <em>Dynamic Programming</em> (Kadane).</li>
+        </ol>
+        <div class="answer">
+          <label for="mss-esai-3-draft">Draf jawaban</label>
+          <textarea id="mss-esai-3-draft" rows="9" aria-describedby="mss-esai-3-status" placeholder="Tulis larik selisih D[1..8], trace Divide & Conquer, verifikasi P[akhir] - P[awal], dan perbandingan kompleksitas..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="mss-esai-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <section class="solution" id="mss-esai-3-solution" aria-labelledby="mss-esai-3-solution-heading" hidden>
+          <h3 id="mss-esai-3-solution-heading">Kunci &amp; Rubrik Pembahasan</h3>
+
+          <h4>1. Konversi ke Larik Selisih Harian <code>D[1..8]</code></h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Hari <code>i</code></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+            <tbody>
+              <tr><td><code>P[i] − P[i−1]</code></td><td>23−20</td><td>18−23</td><td>25−18</td><td>22−25</td><td>28−22</td><td>27−28</td><td>31−27</td><td>24−31</td></tr>
+              <tr><td><strong><code>D[i]</code></strong></td><td><strong>3</strong></td><td><strong>−5</strong></td><td><strong>7</strong></td><td><strong>−3</strong></td><td><strong>6</strong></td><td><strong>−1</strong></td><td><strong>4</strong></td><td><strong>−7</strong></td></tr>
+            </tbody>
+          </table></div>
+
+          <h4>2. Trace Divide and Conquer pada <code>D[1..8]</code> (<code>mid = 4</code>)</h4>
+          <ul>
+            <li><strong>Paruh kiri</strong> <code>D[1..4] = [3, −5, 7, −3]</code>:
+              <code>[3, −5] → 3</code> (H1); <code>[7, −3] → 7</code> (H3); crossing di <code>mid = 2</code>: <code>maxLeft = −5+3 = −2</code>, <code>maxRight = 7</code> → <code>5</code>.
+              Hasil: <strong><code>leftSum = 7</code> (Hari 3)</strong>.
+            </li>
+            <li><strong>Paruh kanan</strong> <code>D[5..8] = [6, −1, 4, −7]</code>:
+              <code>[6, −1] → 6</code> (H5); <code>[4, −7] → 4</code> (H7); crossing di <code>mid = 6</code>: <code>maxLeft = −1+6 = 5</code> (H5–6), <code>maxRight = 4</code> (H7) → <code>9</code> (H5–7).
+              Hasil: <strong><code>rightSum = 9</code> (Hari 5–7)</strong>.
+            </li>
+            <li><strong>Crossing utama di <code>mid = 4</code>:</strong>
+              <ul>
+                <li>Mundur dari Hari 4: <code>−3</code> → <code>−3 + 7 = 4</code> (maks, H3–4) → <code>4 − 5 = −1</code> → <code>−1 + 3 = 2</code>. Diperoleh <strong><code>maxLeft = 4</code> (Hari 3–4)</strong>.</li>
+                <li>Maju dari Hari 5: <code>6</code> → <code>6 − 1 = 5</code> → <code>5 + 4 = 9</code> (maks, H5–7) → <code>9 − 7 = 2</code>. Diperoleh <strong><code>maxRight = 9</code> (Hari 5–7)</strong>.</li>
+                <li><strong><code>crossSum = 4 + 9 = 13</code> (Hari 3–7: <code>[7, −3, 6, −1, 4]</code>)</strong>.</li>
+              </ul>
+            </li>
+            <li><strong>Solusi Global:</strong> <code>max(7, 9, 13) = 13</code> pada perubahan <strong>Hari 3 sampai Hari 7</strong>.</li>
+          </ul>
+
+          <h4>3. Verifikasi &amp; Perbandingan Kompleksitas</h4>
+          <p>Perubahan Hari 3 sampai Hari 7 berarti dimulai dari <strong>akhir Hari 2</strong> (<code>P[2] = 18</code>) hingga <strong>akhir Hari 7</strong> (<code>P[7] = 31</code>), dengan kenaikan bersih <code>31 − 18 = 13</code> (cocok dengan <code>crossSum</code>).</p>
+          <ul>
+            <li><strong>Brute Force:</strong> <code>Θ(n²)</code> (dengan <em>running sum</em>) atau <code>Θ(n³)</code> (tanpa <em>running sum</em>), ruang <code>Θ(1)</code>.</li>
+            <li><strong>Divide and Conquer:</strong> <code>Θ(n log n)</code>, ruang <code>Θ(log n)</code>.</li>
+            <li><strong>Dynamic Programming (Kadane):</strong> <code>Θ(n)</code>, ruang <code>Θ(1)</code> dengan <code>dp[i] = max(D[i], dp[i−1] + D[i])</code>.</li>
+          </ul>
+
+          <h4>Rubrik penilaian mandiri (10 poin)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
+            <tbody>
+              <tr><td>Konversi <code>D[1..8] = [3, −5, 7, −3, 6, −1, 4, −7]</code> tepat.</td><td>2</td></tr>
+              <tr><td>Trace <code>leftSum = 7</code> (H3) dan <code>rightSum = 9</code> (H5–7) tepat.</td><td>3</td></tr>
+              <tr><td>Trace crossing utama tepat: <code>maxLeft = 4</code>, <code>maxRight = 9</code>, <code>crossSum = 13</code> (H3–7).</td><td>3</td></tr>
+              <tr><td>Verifikasi <code>P[7] − P[2] = 31 − 18 = 13</code> serta perbandingan kompleksitas tiga pendekatan benar.</td><td>2</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </article>
+
+      <article aria-labelledby="mss-esai-4-title" data-storage-key="analgor-k8-mss-esai-4-draft">
+        <h3 id="mss-esai-4-title">Esai 4 (Pseudocode, Kasus Semua Negatif, dan Pembuktian Correctness)</h3>
+        <p class="source">Latihan Esai Maximum Subarray Sum · Teori &amp; Kasus Tepi</p>
+        <p>Jawablah pertanyaan berikut secara runtut:</p>
+        <ol>
+          <li>Tuliskan pseudocode <code>FindMaxCrossing(A, low, mid, high)</code> dan <code>FindMaxSubarray(A, low, high)</code>.</li>
+          <li>Misalkan selama 8 hari perusahaan mengalami defisit terus-menerus: <code>C = [−6, −2, −9, −4, −5, −1, −7, −3]</code>. Tentukan nilai <code>leftSum</code>, <code>rightSum</code>, <code>maxLeft</code>, <code>maxRight</code>, <code>crossSum</code>, dan hasil akhir untuk subarray <em>tak kosong</em>. Jelaskan apa kesalahan yang muncul jika <code>maxLeft</code> dan <code>maxRight</code> diinisialisasi dengan <code>0</code> alih-alih <code>−∞</code>.</li>
+          <li>Jelaskan mengapa pada tahap <em>Combine</em> kita <strong>tidak boleh</strong> menghitung <code>crossSum = leftSum + rightSum</code>.</li>
+        </ol>
+        <div class="answer">
+          <label for="mss-esai-4-draft">Draf jawaban</label>
+          <textarea id="mss-esai-4-draft" rows="9" aria-describedby="mss-esai-4-status" placeholder="Tulis pseudocode, trace kasus semua negatif, dampak inisialisasi 0, dan alasan mengapa crossSum ≠ leftSum + rightSum..."></textarea>
+        </div>
+        <div class="actions">
+          <p role="status" id="mss-esai-4-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-esai-4-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        </div>
+        <section class="solution" id="mss-esai-4-solution" aria-labelledby="mss-esai-4-solution-heading" hidden>
+          <h3 id="mss-esai-4-solution-heading">Kunci &amp; Rubrik Pembahasan</h3>
+
+          <h4>1. Pseudocode</h4>
+          <p class="formula">FindMaxCrossing(A, low, mid, high):<br>
+&nbsp;&nbsp;maxLeft ← −∞; sum ← 0<br>
+&nbsp;&nbsp;for i ← mid downto low:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sum ← sum + A[i]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if sum &gt; maxLeft: maxLeft ← sum; leftIdx ← i<br>
+&nbsp;&nbsp;maxRight ← −∞; sum ← 0<br>
+&nbsp;&nbsp;for j ← mid + 1 to high:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sum ← sum + A[j]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if sum &gt; maxRight: maxRight ← sum; rightIdx ← j<br>
+&nbsp;&nbsp;return (leftIdx, rightIdx, maxLeft + maxRight)<br><br>
+FindMaxSubarray(A, low, high):<br>
+&nbsp;&nbsp;if low = high: return (low, high, A[low])<br>
+&nbsp;&nbsp;mid ← floor((low + high) / 2)<br>
+&nbsp;&nbsp;L ← FindMaxSubarray(A, low, mid)<br>
+&nbsp;&nbsp;R ← FindMaxSubarray(A, mid + 1, high)<br>
+&nbsp;&nbsp;C ← FindMaxCrossing(A, low, mid, high)<br>
+&nbsp;&nbsp;return kandidat dengan jumlah terbesar di antara L, R, C</p>
+
+          <h4>2. Trace Kasus Semua Negatif <code>[−6, −2, −9, −4, −5, −1, −7, −3]</code></h4>
+          <ul>
+            <li><strong>Paruh kiri</strong> <code>[−6, −2, −9, −4]</code>: elemen terbesar adalah <code>−2</code> → <strong><code>leftSum = −2</code> (Hari 2)</strong>.</li>
+            <li><strong>Paruh kanan</strong> <code>[−5, −1, −7, −3]</code>: elemen terbesar adalah <code>−1</code> → <strong><code>rightSum = −1</code> (Hari 6)</strong>.</li>
+            <li><strong>Crossing utama (<code>mid = 4</code>):</strong>
+              mundur dari Hari 4 memberi <code>−4, −13, −15, −21</code> → <strong><code>maxLeft = −4</code> (Hari 4)</strong>;
+              maju dari Hari 5 memberi <code>−5, −6, −13, −16</code> → <strong><code>maxRight = −5</code> (Hari 5)</strong>;
+              sehingga <strong><code>crossSum = −4 + (−5) = −9</code> (Hari 4–5)</strong>.
+            </li>
+            <li><strong>Hasil akhir:</strong> <code>max(−2, −1, −9) = −1</code> pada <strong>Hari 6</strong>.</li>
+            <li><strong>Kesalahan jika inisialisasi 0:</strong> tidak ada akumulasi negatif yang lebih besar dari <code>0</code>, sehingga <code>maxLeft</code> dan <code>maxRight</code> tetap <code>0</code> dan <code>crossSum = 0</code>. Nilai <code>0</code> ini akan keliru mengalahkan <code>−1</code> dan mengembalikan subarray kosong (padahal syaratnya tak kosong).</li>
+          </ul>
+
+          <h4>3. Mengapa <code>crossSum</code> Tidak Boleh Dihitung sebagai <code>leftSum + rightSum</code></h4>
+          <p>Subarray hasil <code>leftSum</code> dan <code>rightSum</code> tidak dijamin berakhir di <code>mid</code> atau dimulai di <code>mid+1</code>. Jika keduanya tidak bersebelahan di batas tengah (misalnya Hari 2 dan Hari 6 pada contoh di atas), menjumlahkannya akan melompati elemen di antara keduanya sehingga melanggar definisi subarray yang harus <strong>berurutan (<em>contiguous</em>)</strong>.</p>
+
+          <h4>Rubrik penilaian mandiri (10 poin)</h4>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
+            <tbody>
+              <tr><td>Pseudocode <code>FindMaxCrossing</code> benar (inisialisasi <code>−∞</code>, loop mundur <code>mid..low</code> dan maju <code>mid+1..high</code>).</td><td>3</td></tr>
+              <tr><td>Pseudocode <code>FindMaxSubarray</code> benar (kasus dasar <code>low = high</code>, 2 rekursi, gabung 3 kandidat).</td><td>2</td></tr>
+              <tr><td>Trace kasus semua negatif benar (<code>leftSum = −2</code>, <code>rightSum = −1</code>, <code>crossSum = −9</code>, global <code>−1</code>) + penjelasan bug inisialisasi <code>0</code>.</td><td>3</td></tr>
+              <tr><td>Penjelasan alasan <code>crossSum ≠ leftSum + rightSum</code> (syarat kontinuitas / <em>contiguous</em>) jelas dan tepat.</td><td>2</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </article>
+
+      <article aria-labelledby="mss-1-title" data-storage-key="analgor-k8-mss-1" data-correct="B">
+        <h3 id="mss-1-title">PG Cek Cepat 1 (Trace Paruh Kiri &amp; Paruh Kanan)</h3>
+        <p class="source">Latihan Maximum Subarray Sum · Cerita Perusahaan 8 Hari</p>
+        <div class="table-wrap"><table class="input-values" aria-label="Data selisih gaji 8 hari">
+          <thead><tr><th>Hari 1</th><th>Hari 2</th><th>Hari 3</th><th>Hari 4</th><th>Hari 5</th><th>Hari 6</th><th>Hari 7</th><th>Hari 8</th></tr></thead>
+          <tbody><tr><td>3</td><td>−6</td><td>5</td><td>−1</td><td>4</td><td>2</td><td>−8</td><td>9</td></tr></tbody>
+        </table></div>
+        <p id="mss-1-prompt">Sebuah perusahaan mencatat selisih anggaran gaji harian (dalam juta rupiah) selama 8 hari seperti pada tabel di atas. Jika larik dibagi dua di titik tengah (<code>mid = 4</code>) menggunakan Divide and Conquer, berapakah nilai maksimum subarray pada <strong>paruh kiri (<code>leftSum</code>)</strong> dan <strong>paruh kanan (<code>rightSum</code>)</strong>?</p>
+        <fieldset class="choices" aria-labelledby="mss-1-prompt" aria-describedby="mss-1-status">
+          <label><input type="radio" name="mss-1" value="A"><span>A. leftSum = 4 (Hari 3–4) dan rightSum = 7 (Hari 5–8)</span></label>
+          <label><input type="radio" name="mss-1" value="B"><span>B. leftSum = 5 (Hari 3) dan rightSum = 9 (Hari 8)</span></label>
+          <label><input type="radio" name="mss-1" value="C"><span>C. leftSum = 5 (Hari 3) dan rightSum = 6 (Hari 5–6)</span></label>
+          <label><input type="radio" name="mss-1" value="D"><span>D. leftSum = 3 (Hari 1) dan rightSum = 9 (Hari 8)</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="mss-1-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-1-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="mss-1-solution" hidden>
+          <p><strong>B. leftSum = 5 (Hari 3) dan rightSum = 9 (Hari 8)</strong></p>
+          <p>Pada tahap Conquer, masing-masing paruh mencari subarray maksimum di dalam rentangnya sendiri (tidak wajib menyentuh batas tengah).</p>
+          <ul>
+            <li><strong>Paruh kiri</strong> <code>[3, −6, 5, −1]</code>: kandidat terbaik dari rekursi adalah <code>[3] = 3</code>, <code>[5] = 5</code>, dan crossing di <code>mid = 2</code> sebesar <code>(−6 + 3) + 5 = 2</code>. Jadi <code>leftSum = 5</code> (Hari 3).</li>
+            <li><strong>Paruh kanan</strong> <code>[4, 2, −8, 9]</code>: kandidat terbaik adalah <code>[4, 2] = 6</code>, <code>[9] = 9</code>, dan crossing di <code>mid = 6</code> sebesar <code>(2 + 4) + (−8 + 9) = 7</code>. Jadi <code>rightSum = 9</code> (Hari 8).</li>
+          </ul>
+          <p>Sebagai catatan, pada tahap Combine utama (<code>mid = 4</code>), <code>maxLeft = 4</code> (Hari 3–4) dan <code>maxRight = 7</code> (Hari 5–8), sehingga <code>crossSum = 11</code> (Hari 3–8) yang sekaligus menjadi solusi global.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+            <li>A tertukar dengan nilai <code>maxLeft = 4</code> dan <code>maxRight = 7</code> dari pemindaian crossing.</li>
+            <li>C melewatkan elemen tunggal <code>[9]</code> di Hari 8 pada paruh kanan.</li>
+            <li>D hanya mengambil elemen pertama <code>[3]</code> di paruh kiri dan mengabaikan <code>[5]</code> di Hari 3.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article aria-labelledby="mss-2-title" data-storage-key="analgor-k8-mss-2" data-correct="C">
+        <h3 id="mss-2-title">PG Cek Cepat 2 (Pemindaian Crossing di Titik Tengah)</h3>
+        <p class="source">Latihan Maximum Subarray Sum · Cerita Perusahaan 8 Hari</p>
+        <div class="table-wrap"><table class="input-values" aria-label="Data harian perusahaan 8 hari">
+          <thead><tr><th>Hari 1</th><th>Hari 2</th><th>Hari 3</th><th>Hari 4</th><th>Hari 5</th><th>Hari 6</th><th>Hari 7</th><th>Hari 8</th></tr></thead>
+          <tbody><tr><td>−4</td><td>7</td><td>−2</td><td>3</td><td>−5</td><td>6</td><td>−1</td><td>4</td></tr></tbody>
+        </table></div>
+        <p id="mss-2-prompt">Pada data 8 hari di atas dengan pembagian di tengah (<code>mid = 4</code>), berapakah nilai <strong><code>maxLeft</code></strong>, <strong><code>maxRight</code></strong>, dan <strong><code>crossSum</code></strong> yang dihasilkan oleh fungsi <code>FindMaxCrossing(A, 1, 4, 8)</code>?</p>
+        <fieldset class="choices" aria-labelledby="mss-2-prompt" aria-describedby="mss-2-status">
+          <label><input type="radio" name="mss-2" value="A"><span>A. maxLeft = 8, maxRight = 9, crossSum = 17</span></label>
+          <label><input type="radio" name="mss-2" value="B"><span>B. maxLeft = 3, maxRight = −5, crossSum = −2</span></label>
+          <label><input type="radio" name="mss-2" value="C"><span>C. maxLeft = 8, maxRight = 4, crossSum = 12</span></label>
+          <label><input type="radio" name="mss-2" value="D"><span>D. maxLeft = 4, maxRight = 4, crossSum = 8</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="mss-2-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-2-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="mss-2-solution" hidden>
+          <p><strong>C. maxLeft = 8, maxRight = 4, crossSum = 12</strong></p>
+          <p>Pemindaian crossing wajib menyambung dari <code>A[4]</code> ke kiri dan dari <code>A[5]</code> ke kanan tanpa melompati elemen.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Arah Pindai</th><th scope="col">Rentang</th><th scope="col">Akumulasi Jumlah</th><th scope="col">Maksimum Sementara</th></tr></thead>
+            <tbody>
+              <tr><td>Mundur dari Hari 4</td><td>Hari 4</td><td>3</td><td>3</td></tr>
+              <tr><td>Mundur</td><td>Hari 3–4</td><td>3 + (−2) = 1</td><td>3</td></tr>
+              <tr><td>Mundur</td><td>Hari 2–4</td><td>1 + 7 = <strong>8</strong></td><td><strong>8</strong> (Hari 2–4)</td></tr>
+              <tr><td>Mundur</td><td>Hari 1–4</td><td>8 + (−4) = 4</td><td>8</td></tr>
+              <tr><td>Maju dari Hari 5</td><td>Hari 5</td><td>−5</td><td>−5</td></tr>
+              <tr><td>Maju</td><td>Hari 5–6</td><td>−5 + 6 = 1</td><td>1</td></tr>
+              <tr><td>Maju</td><td>Hari 5–7</td><td>1 + (−1) = 0</td><td>1</td></tr>
+              <tr><td>Maju</td><td>Hari 5–8</td><td>0 + 4 = <strong>4</strong></td><td><strong>4</strong> (Hari 5–8)</td></tr>
+            </tbody>
+          </table></div>
+          <p>Jadi <code>maxLeft = 8</code>, <code>maxRight = 4</code>, dan <code>crossSum = 8 + 4 = 12</code> (Hari 2–8). Nilai ini lebih besar dari <code>leftSum = 8</code> dan <code>rightSum = 9</code>, sehingga menjadi solusi global.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+            <li>A memakai <code>rightSum = 9</code> (Hari 6–8) sebagai <code>maxRight</code>, padahal Hari 5 (<code>−5</code>) wajib ikut agar menyambung dengan paruh kiri.</li>
+            <li>B berhenti setelah satu elemen saja (<code>A[4]</code> dan <code>A[5]</code>) tanpa melanjutkan pemindaian sampai ujung.</li>
+            <li>D mengambil total sampai Hari 1 (<code>4</code>), bukan nilai maksimum sepanjang pemindaian mundur (<code>8</code>).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article aria-labelledby="mss-3-title" data-storage-key="analgor-k8-mss-3" data-correct="D">
+        <h3 id="mss-3-title">PG Cek Cepat 3 (Kasus Semua Elemen Negatif &amp; Inisialisasi)</h3>
+        <p class="source">Latihan Maximum Subarray Sum · Jebakan Kasus Dasar</p>
+        <div class="table-wrap"><table class="input-values" aria-label="Data seluruhnya negatif">
+          <tbody><tr><td>−8</td><td>−3</td><td>−5</td><td>−2</td><td>−6</td><td>−4</td><td>−9</td><td>−1</td></tr></tbody>
+        </table></div>
+        <p id="mss-3-prompt">Jika seluruh data 8 hari bernilai negatif seperti di atas dan kita mencari subarray <em>tak kosong</em> dengan jumlah maksimum, berapakah jawaban yang benar, serta mengapa <code>maxLeft</code> dan <code>maxRight</code> di <code>FindMaxCrossing</code> harus diinisialisasi dengan <code>−∞</code> (bukan <code>0</code>)?</p>
+        <fieldset class="choices" aria-labelledby="mss-3-prompt" aria-describedby="mss-3-status">
+          <label><input type="radio" name="mss-3" value="A"><span>A. Jawaban 0; inisialisasi 0 justru lebih cepat karena langsung berhenti saat bertemu angka negatif</span></label>
+          <label><input type="radio" name="mss-3" value="B"><span>B. Jawaban −8 (Hari 4–5); inisialisasi −∞ hanya diperlukan untuk mencegah overflow</span></label>
+          <label><input type="radio" name="mss-3" value="C"><span>C. Jawaban −2 (Hari 4); inisialisasi 0 membuat paruh kanan tidak pernah diperiksa</span></label>
+          <label><input type="radio" name="mss-3" value="D"><span>D. Jawaban −1 (Hari 8); jika diinisialisasi 0, crossSum salah menghasilkan 0 sehingga mengalahkan seluruh elemen negatif</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="mss-3-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-3-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="mss-3-solution" hidden>
+          <p><strong>D. Jawaban −1 (Hari 8); jika diinisialisasi 0, crossSum salah menghasilkan 0 sehingga mengalahkan seluruh elemen negatif</strong></p>
+          <p>Pada larik yang semua elemennya negatif, menambahkan elemen baru selalu memperkecil jumlah. Maka subarray tak kosong terbaik adalah satu elemen dengan nilai terbesar, yaitu <code>−1</code> pada Hari 8 (<code>leftSum = −2</code>, <code>rightSum = −1</code>, <code>crossSum = −2 + (−6) = −8</code>). Jika <code>maxLeft</code> dan <code>maxRight</code> dimulai dari <code>0</code>, kondisi <code>sum &gt; maxLeft</code> tidak pernah terpenuhi sehingga <code>crossSum = 0 + 0 = 0</code>—hasil yang keliru untuk subarray tak kosong.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+            <li>A mengembalikan nilai subarray kosong, bukan subarray tak kosong yang disyaratkan.</li>
+            <li>B mengambil nilai <code>crossSum = −8</code>, padahal <code>rightSum = −1</code> jauh lebih besar.</li>
+            <li>C hanya mengambil <code>leftSum = −2</code> dan melewatkan <code>rightSum = −1</code>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article aria-labelledby="mss-4-title" data-storage-key="analgor-k8-mss-4" data-correct="B">
+        <h3 id="mss-4-title">PG Cek Cepat 4 (Relasi Rekurensi &amp; Teorema Master)</h3>
+        <p class="source">Latihan Maximum Subarray Sum · Analisis Kompleksitas</p>
+        <p id="mss-4-prompt">Manakah pasangan relasi rekurensi, tahap berbiaya linear, dan kompleksitas waktu yang tepat untuk algoritme Maximum Subarray Sum berbasis Divide and Conquer?</p>
+        <fieldset class="choices" aria-labelledby="mss-4-prompt" aria-describedby="mss-4-status">
+          <label><input type="radio" name="mss-4" value="A"><span>A. T(n) = 2T(n/2) + Θ(1), tahap termahal Divide, kompleksitas Θ(n)</span></label>
+          <label><input type="radio" name="mss-4" value="B"><span>B. T(n) = 2T(n/2) + Θ(n), tahap termahal Combine (FindMaxCrossing), kompleksitas Θ(n log n)</span></label>
+          <label><input type="radio" name="mss-4" value="C"><span>C. T(n) = 3T(n/2) + Θ(n), tahap termahal Conquer (kiri, kanan, crossing rekursif), kompleksitas Θ(n<sup>log<sub>2</sub> 3</sup>)</span></label>
+          <label><input type="radio" name="mss-4" value="D"><span>D. T(n) = T(n−1) + Θ(n), tahap termahal Combine, kompleksitas Θ(n²)</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="mss-4-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-4-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="mss-4-solution" hidden>
+          <p><strong>B. T(n) = 2T(n/2) + Θ(n), tahap termahal Combine (FindMaxCrossing), kompleksitas Θ(n log n)</strong></p>
+          <p>Pembagian titik tengah hanya perlu Θ(1). Rekursi dipanggil dua kali pada paruh kiri dan paruh kanan berukuran n/2 (<code>a = 2, b = 2</code>). Tahap Combine menjalankan <code>FindMaxCrossing</code> yang memindai total n elemen tepat satu kali sehingga biayanya <code>f(n) = Θ(n)</code>. Karena <code>n<sup>log<sub>2</sub> 2</sup> = n</code> sama ordenya dengan <code>f(n)</code>, berlaku Kasus 2 Teorema Master sehingga <code>T(n) = Θ(n log n)</code>.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+            <li>A keliru karena <code>FindMaxCrossing</code> harus memindai seluruh elemen rentang, bukan Θ(1).</li>
+            <li>C keliru karena kasus crossing tidak dipanggil secara rekursif, melainkan dipindai iteratif dalam Θ(n).</li>
+            <li>D adalah pola pengurangan satu elemen (seperti kasus terburuk Quick Sort), bukan pembelahan dua seimbang.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article aria-labelledby="mss-5-title" data-storage-key="analgor-k8-mss-5" data-correct="A">
+        <h3 id="mss-5-title">PG Cek Cepat 5 (Alasan Validitas Combine &amp; Perbandingan Pendekatan)</h3>
+        <p class="source">Latihan Maximum Subarray Sum · Konsep Algoritme</p>
+        <p id="mss-5-prompt">Mengapa pada tahap Combine kita <strong>tidak boleh</strong> menghitung kandidat lintas tengah cukup dengan menjumlahkan <code>leftSum + rightSum</code>?</p>
+        <fieldset class="choices" aria-labelledby="mss-5-prompt" aria-describedby="mss-5-status">
+          <label><input type="radio" name="mss-5" value="A"><span>A. Karena subarray pembentuk leftSum dan rightSum belum tentu bersebelahan di batas mid dan mid+1, sehingga gabungannya tidak lagi berurutan (contiguous)</span></label>
+          <label><input type="radio" name="mss-5" value="B"><span>B. Karena menjumlahkan leftSum + rightSum membutuhkan waktu Θ(n²)</span></label>
+          <label><input type="radio" name="mss-5" value="C"><span>C. Karena leftSum dan rightSum selalu bernilai negatif pada pembagian seimbang</span></label>
+          <label><input type="radio" name="mss-5" value="D"><span>D. Karena Divide and Conquer hanya boleh membandingkan dua kandidat saja</span></label>
+        </fieldset>
+        <div class="actions">
+          <p role="status" id="mss-5-status">Belum Dijawab</p>
+          <button class="reset" type="button">Reset Jawaban</button>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" aria-expanded="false" aria-controls="mss-5-solution">Tampilkan Kunci &amp; Pembahasan</button>
+        </div>
+        <div class="solution" id="mss-5-solution" hidden>
+          <p><strong>A. Karena subarray pembentuk leftSum dan rightSum belum tentu bersebelahan di batas mid dan mid+1, sehingga gabungannya tidak lagi berurutan (contiguous)</strong></p>
+          <p>Syarat utama <em>Maximum Subarray Sum</em> adalah elemen-elemennya harus <strong>berurutan tanpa terputus</strong>. Jika <code>leftSum</code> berada di Hari 1–2 dan <code>rightSum</code> di Hari 7–8, penjumlahan keduanya melompati Hari 3–6 sehingga bukan subarray yang sah. Oleh sebab itu, <code>FindMaxCrossing</code> memaksa pemindaian berangkat tepat dari <code>mid</code> ke kiri dan <code>mid+1</code> ke kanan.</p>
+          <h4>Alasan pilihan lain</h4>
+          <ul>
+            <li>B keliru; penjumlahan dua bilangan hanyalah Θ(1), masalahnya ada pada kebenaran (<em>correctness</em>).</li>
+            <li>C keliru; nilai paruh kiri maupun kanan bisa positif, nol, atau negatif.</li>
+            <li>D keliru; Divide and Conquer bebas menggabungkan lebih dari dua kandidat selama valid dan terukur biayanya.</li>
+          </ul>
+        </div>
+      </article>
+
+    </section>
+
     <section class="question-group" aria-labelledby="latihan-tambahan">
       <h2 id="latihan-tambahan">Latihan Tambahan K8</h2>
       <p class="source">30 soal pilihan ganda · <a href="Latihan%20Soal%20K8%20-%20Divide%20%26%20Conquer.pdf">Buka PDF latihan asli</a></p>
