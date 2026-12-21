@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bank Soal K12 AI: Neural Network (UAS AI 2021 &amp; UAS AI 2023)</title>
-  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
 :root {
   --bg-primary: var(--obsidian-bg, #272b34);
@@ -423,6 +420,10 @@ table { font-variant-numeric: tabular-nums; }
   html { scroll-behavior: auto; }
 }
 
+
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
 </style>
 </head>
 <body>
@@ -701,18 +702,18 @@ table { font-variant-numeric: tabular-nums; }
           <p>Model Perceptron menerima input bias konstan <code>x<sub>0</sub> = 1</code> dengan bobot bias <code>w<sub>0</sub></code>, sehingga keluaran aktivasi <em>step</em> adalah <code>y&#770; = 1</code> jika <code>z = w<sub>0</sub> + w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> &gt; 0</code>, dan <code>0</code> jika <code>z &le; 0</code>.</p>
           <p style="margin-top:6px;"><strong>Cara 1 &mdash; Sistem Pertidaksamaan Analitik (Paling Cepat di Ujian):</strong></p>
           <div class="math-prose-block">
-<div class="math-line"><strong>1.</strong> \(\text{Baris} (0, 0) \to y = 1 : w_0 + 0\cdot w_1 + 0\cdot w_2 > 0 \Rightarrow w_0 > 0\)</div>
-<div class="math-line"><strong>2.</strong> \(\text{Baris} (0, 1) \to y = 1 : w_0 + 0\cdot w_1 + 1\cdot w_2 > 0 \Rightarrow w_0 + w_2 > 0\)</div>
-<div class="math-line"><strong>3.</strong> \(\text{Baris} (1, 0) \to y = 0 : w_0 + 1\cdot w_1 + 0\cdot w_2 \le 0 \Rightarrow w_0 + w_1 \le 0 (\text{atau} < 0 \text{agar} \text{aman} \text{di} \text{batas})\)</div>
-<div class="math-line"><strong>4.</strong> \(\text{Baris} (1, 1) \to y = 1 : w_0 + 1\cdot w_1 + 1\cdot w_2 > 0 \Rightarrow w_0 + w_1 + w_2 > 0\)</div>
+<div class="math-line"><strong>1.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Baris</mtext><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mo>→</mo><mi>y</mi><mo>=</mo><mn>1</mn><mo>:</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><mn>0</mn><mo>⋅</mo><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><mn>0</mn><mo>⋅</mo><msub><mi>w</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn><mo>⇒</mo><msub><mi>w</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\text{Baris} (0, 0) \to y = 1 : w_0 + 0\cdot w_1 + 0\cdot w_2 &gt; 0 \Rightarrow w_0 &gt; 0</annotation></semantics></math></div>
+<div class="math-line"><strong>2.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Baris</mtext><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>→</mo><mi>y</mi><mo>=</mo><mn>1</mn><mo>:</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><mn>0</mn><mo>⋅</mo><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn><mo>⋅</mo><msub><mi>w</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn><mo>⇒</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\text{Baris} (0, 1) \to y = 1 : w_0 + 0\cdot w_1 + 1\cdot w_2 &gt; 0 \Rightarrow w_0 + w_2 &gt; 0</annotation></semantics></math></div>
+<div class="math-line"><strong>3.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Baris</mtext><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mo>→</mo><mi>y</mi><mo>=</mo><mn>0</mn><mo>:</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn><mo>⋅</mo><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><mn>0</mn><mo>⋅</mo><msub><mi>w</mi><mn>2</mn></msub><mo>≤</mo><mn>0</mn><mo>⇒</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mo>≤</mo><mn>0</mn><mo stretchy="false">(</mo><mtext>atau</mtext><mo>&lt;</mo><mn>0</mn><mtext>agaramandibatas</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{Baris} (1, 0) \to y = 0 : w_0 + 1\cdot w_1 + 0\cdot w_2 \le 0 \Rightarrow w_0 + w_1 \le 0 (\text{atau} &lt; 0 \text{agar} \text{aman} \text{di} \text{batas})</annotation></semantics></math></div>
+<div class="math-line"><strong>4.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Baris</mtext><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>→</mo><mi>y</mi><mo>=</mo><mn>1</mn><mo>:</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn><mo>⋅</mo><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn><mo>⋅</mo><msub><mi>w</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn><mo>⇒</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\text{Baris} (1, 1) \to y = 1 : w_0 + 1\cdot w_1 + 1\cdot w_2 &gt; 0 \Rightarrow w_0 + w_1 + w_2 &gt; 0</annotation></semantics></math></div>
 </div>
           <p>Pilih <code>w<sub>0</sub> = 1</code> (memenuhi syarat 1). Dari syarat 3 agar <code>1 + w<sub>1</sub> &lt; 0</code>, pilih <code>w<sub>1</sub> = &minus;2</code>. Dari syarat 4 agar <code>1 + (&minus;2) + w<sub>2</sub> &gt; 0</code>, pilih <code>w<sub>2</sub> = 2</code>. Jadi diperoleh bobot bulat yang memenuhi baik aturan <code>z &gt; 0</code> maupun <code>z &ge; 0</code>: <strong><code>w = (w<sub>0</sub>=1, w<sub>1</sub>=&minus;2, w<sub>2</sub>=2)</code></strong>.</p>
           <div class="math-prose-block">
 <div class="math-line">Verifikasi keempat baris data untuk w = [1, &minus;2, 2]:</div>
-<div class="math-line">(0, 0): z = 1 + (&minus;2)(0) + 2(0) =  1  (&gt; 0) &rArr; \(\hat{y}\) = 1 = y  (Benar)</div>
-<div class="math-line">(0, 1): z = 1 + (&minus;2)(0) + 2(1) =  3  (&gt; 0) &rArr; \(\hat{y}\) = 1 = y  (Benar)</div>
-<div class="math-line">(1, 0): z = 1 + (&minus;2)(1) + 2(0) = &minus;1  (&le; 0) &rArr; \(\hat{y}\) = 0 = y  (Benar)</div>
-<div class="math-line">(1, 1): z = 1 + (&minus;2)(1) + 2(1) =  1  (&gt; 0) &rArr; \(\hat{y}\) = 1 = y  (Benar)</div>
+<div class="math-line">(0, 0): z = 1 + (&minus;2)(0) + 2(0) =  1  (&gt; 0) &rArr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math> = 1 = y  (Benar)</div>
+<div class="math-line">(0, 1): z = 1 + (&minus;2)(0) + 2(1) =  3  (&gt; 0) &rArr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math> = 1 = y  (Benar)</div>
+<div class="math-line">(1, 0): z = 1 + (&minus;2)(1) + 2(0) = &minus;1  (&le; 0) &rArr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math> = 0 = y  (Benar)</div>
+<div class="math-line">(1, 1): z = 1 + (&minus;2)(1) + 2(1) =  1  (&gt; 0) &rArr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math> = 1 = y  (Benar)</div>
 </div>
           <p style="margin-top:6px;"><strong>Cara 2 &mdash; Jika Menggunakan <em>Perceptron Learning Rule</em> (<code>w &larr; w + &eta;(y &minus; y&#770;)x</code>):</strong> Mulai dari <code>w = [0, 0, 0]</code> dan <code>&eta; = 1</code> dengan ambang <code>z &gt; 0</code>, bobot diperbarui tiap ada selisih <code>(y &minus; y&#770;)</code> hingga konvergen pada <strong>epoch ke-4/5</strong> di <code>w = [1, &minus;1, 2]</code> (atau <code>w = [0, &minus;1, 2]</code> untuk ambang <code>z &ge; 0</code>). Nilai <code>w</code> tidak tunggal karena ada tak hingga garis pemisah yang valid.</p>
         </div>
@@ -929,31 +930,5 @@ initTheme();
 initEssays();
 </script>
 
-  <script>
-    (function () {
-      function renderMath(target) {
-        if (typeof renderMathInElement !== "function") return;
-        const el = target || document.body;
-        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
-        renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "\\[", right: "\\]", display: true },
-            { left: "\\(", right: "\\)", display: false }
-          ],
-          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-          throwOnError: false
-        });
-        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
-      }
-      window.renderMath = renderMath;
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => renderMath(document.body));
-      } else {
-        renderMath(document.body);
-      }
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
 </body>
 </html>

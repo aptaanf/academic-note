@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K14 Virtualization | Bank Soal Sistem Operasi</title>
-    <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
@@ -262,7 +259,11 @@
       .quiz-nav a, .choices label, button { transition: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
+</style>
 </head>
 <body>
   <main>
@@ -448,8 +449,8 @@
       <div class="solution" id="q5-sol" hidden>
         <p><strong>Kunci: <code>60</code></strong></p>
         <ul>
-          <li>Total reservasi eksisting di Host-B = \(16 + 12 + 8 = 36 \text{GB}\).</li>
-          <li>Jika VM-D (<code>24 GB</code>) ikut masuk, total <em>memory reservation</em> menjadi <strong>\(36 + 24 = 60 \text{GB}\)</strong>.</li>
+          <li>Total reservasi eksisting di Host-B = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mo>+</mo><mn>12</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>36</mn><mtext>GB</mtext></mrow><annotation encoding="application/x-tex">16 + 12 + 8 = 36 \text{GB}</annotation></semantics></math>.</li>
+          <li>Jika VM-D (<code>24 GB</code>) ikut masuk, total <em>memory reservation</em> menjadi <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>36</mn><mo>+</mo><mn>24</mn><mo>=</mo><mn>60</mn><mtext>GB</mtext></mrow><annotation encoding="application/x-tex">36 + 24 = 60 \text{GB}</annotation></semantics></math></strong>.</li>
           <li>Karena <code>60 GB &gt; 56 GB</code> (kapasitas RAM tersedia untuk VM di Host-B), sistem menolak migrasi VM-D meskipun RAM aktif sebelumnya masih di angka <code>40 GB</code>—karena <em>reservation</em> adalah kontrak jaminan fisik eksklusif yang tidak boleh dilanggar.</li>
         </ul>
       </div>
@@ -803,40 +804,5 @@
     refreshGlobalProgress();
   </script>
 
-  <script>
-    (function () {
-      function renderMath(target) {
-        if (typeof renderMathInElement !== "function") return;
-        const el = target || document.body;
-        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
-        renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "\\[", right: "\\]", display: true },
-            { left: "\\(", right: "\\)", display: false }
-          ],
-          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-          throwOnError: false
-        });
-        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
-      }
-      window.renderMath = renderMath;
-      function initMath() {
-        renderMath(document.body);
-        document.querySelectorAll('button[aria-controls]').forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const target = document.getElementById(btn.getAttribute("aria-controls"));
-            if (target && !target.hidden) renderMath(target);
-          });
-        });
-      }
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initMath);
-      } else {
-        initMath();
-      }
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
 </body>
 </html>

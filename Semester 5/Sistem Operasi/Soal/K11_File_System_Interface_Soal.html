@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K11 File System Interface | Bank Soal Sistem Operasi</title>
-    <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
@@ -262,7 +259,11 @@
       .quiz-nav a, .choices label, button { transition: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
+</style>
 </head>
 <body>
   <main>
@@ -310,10 +311,10 @@
       <div class="solution" id="q1-sol" hidden>
         <p><strong>Kunci: <code>640</code></strong></p>
         <ul>
-          <li>Abaikan karakter ke-1 (<code>-</code> menandakan file biasa). Ambil 9 karakter izin: <code>rw-</code> | <code>r--</code> | \(---\).</li>
-          <li>Owner (<code>rw-</code>) = \(4 + 2 + 0 = 6\).</li>
-          <li>Group (<code>r--</code>) = \(4 + 0 + 0 = 4\).</li>
-          <li>Others (\(---\)) = \(0 + 0 + 0 = 0\) &rarr; mode oktal = <code>640</code>.</li>
+          <li>Abaikan karakter ke-1 (<code>-</code> menandakan file biasa). Ambil 9 karakter izin: <code>rw-</code> | <code>r--</code> | <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo>−</mo><mo>−</mo></mrow><annotation encoding="application/x-tex">---</annotation></semantics></math>.</li>
+          <li>Owner (<code>rw-</code>) = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">4 + 2 + 0 = 6</annotation></semantics></math>.</li>
+          <li>Group (<code>r--</code>) = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4 + 0 + 0 = 4</annotation></semantics></math>.</li>
+          <li>Others (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo>−</mo><mo>−</mo></mrow><annotation encoding="application/x-tex">---</annotation></semantics></math>) = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0 + 0 + 0 = 0</annotation></semantics></math> &rarr; mode oktal = <code>640</code>.</li>
         </ul>
       </div>
     </article>
@@ -343,8 +344,8 @@
         <p><strong>Kunci: <code>751</code></strong></p>
         <ul>
           <li>Owner: <code>rwx = 4 + 2 + 1 = 7</code>.</li>
-          <li>Group: \(r-x = 4 + 0 + 1 = 5\) (tanpa <code>w</code>).</li>
-          <li>Others: \(--x = 0 + 0 + 1 = 1\) (izin <code>x</code> pada direktori mengizinkan <em>traverse</em>/<code>cd</code> tanpa izin <code>r</code> untuk <code>ls</code>).</li>
+          <li>Group: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mi>x</mi><mo>=</mo><mn>4</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r-x = 4 + 0 + 1 = 5</annotation></semantics></math> (tanpa <code>w</code>).</li>
+          <li>Others: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo>−</mo><mi>x</mi><mo>=</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">--x = 0 + 0 + 1 = 1</annotation></semantics></math> (izin <code>x</code> pada direktori mengizinkan <em>traverse</em>/<code>cd</code> tanpa izin <code>r</code> untuk <code>ls</code>).</li>
           <li>Gabungan oktal: <code>751</code>.</li>
         </ul>
       </div>
@@ -797,40 +798,5 @@
     refreshGlobalProgress();
   </script>
 
-  <script>
-    (function () {
-      function renderMath(target) {
-        if (typeof renderMathInElement !== "function") return;
-        const el = target || document.body;
-        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
-        renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "\\[", right: "\\]", display: true },
-            { left: "\\(", right: "\\)", display: false }
-          ],
-          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-          throwOnError: false
-        });
-        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
-      }
-      window.renderMath = renderMath;
-      function initMath() {
-        renderMath(document.body);
-        document.querySelectorAll('button[aria-controls]').forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const target = document.getElementById(btn.getAttribute("aria-controls"));
-            if (target && !target.hidden) renderMath(target);
-          });
-        });
-      }
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initMath);
-      } else {
-        initMath();
-      }
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
 </body>
 </html>

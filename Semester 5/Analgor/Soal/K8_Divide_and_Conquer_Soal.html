@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K8 Divide and Conquer | Bank Soal</title>
-  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
@@ -316,7 +313,11 @@
       .quiz-nav a, textarea, button, .choices label { transition: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
+</style>
 </head>
 <body>
   <main>
@@ -399,7 +400,7 @@
         </div>
         <div class="solution" id="pg-2-solution" hidden>
           <p><strong>Pilihan pertama.</strong></p>
-          <p>Pada larik, Quick Sort standar melakukan partisi dengan menukar elemen di dalam larik asal. Penggabungan pada Merge Sort biasa menulis hasil ke penyangga berukuran sebanding dengan jumlah elemen. Itulah makna pilihan pertama. Tumpukan pemanggilan Quick Sort tetap memakai ruang, sekitar \(O(\log n)\) pada pembagian seimbang dan hingga \(O(n)\) pada implementasi rekursif biasa dengan pembagian ekstrem.</p>
+          <p>Pada larik, Quick Sort standar melakukan partisi dengan menukar elemen di dalam larik asal. Penggabungan pada Merge Sort biasa menulis hasil ke penyangga berukuran sebanding dengan jumlah elemen. Itulah makna pilihan pertama. Tumpukan pemanggilan Quick Sort tetap memakai ruang, sekitar <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math> pada pembagian seimbang dan hingga <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math> pada implementasi rekursif biasa dengan pembagian ekstrem.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
           <li>Pilihan 2 membalik mekanisme pembagian. Merge Sort membagi berdasarkan indeks tengah, sedangkan posisi pivot Quick Sort bergantung pada nilai data.</li>
@@ -429,7 +430,7 @@
         </div>
         <div class="solution" id="pg-3-solution" hidden>
           <p><strong>Divide.</strong></p>
-          <p>Pada tahap <em>Divide</em>, Quick Sort membandingkan elemen dengan pivot dan menempatkannya pada bagian yang sesuai. Dalam satu partisi berukuran n, skema Lomuto membandingkan n−1 elemen terhadap pivot, lalu meletakkan pivot pada posisi akhirnya. Kerja di luar pemanggilan rekursif ini berorde \(\Theta(n)\).</p>
+          <p>Pada tahap <em>Divide</em>, Quick Sort membandingkan elemen dengan pivot dan menempatkannya pada bagian yang sesuai. Dalam satu partisi berukuran n, skema Lomuto membandingkan n−1 elemen terhadap pivot, lalu meletakkan pivot pada posisi akhirnya. Kerja di luar pemanggilan rekursif ini berorde <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math>.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
           <li><em>Conquer</em> menerapkan Quick Sort pada dua bagian hasil partisi. Biaya keduanya tercatat pada suku rekursif.</li>
@@ -459,7 +460,7 @@
         </div>
         <div class="solution" id="pg-4-solution" hidden>
           <p><strong>Merge (tahap Combine).</strong></p>
-          <p><em>Combine</em> adalah nama tahapnya dan <em>Merge</em> adalah operasi pada tahap itu. Keduanya tersedia sebagai pilihan, sehingga keduanya diterima. Untuk menggabungkan <code>[2, 7]</code> dan <code>[4, 9]</code>, bandingkan kepala kedua bagian dan ambil nilai lebih kecil. Ambil 2, lalu 4, lalu 7. Karena bagian kiri habis, tambahkan 9 dan peroleh <code>[2, 4, 7, 9]</code>.</p><p>Untuk dua bagian tidak kosong dengan total n elemen, setiap elemen ditulis sekali ke hasil. Ada paling banyak n−1 perbandingan antarelemen sebelum salah satu bagian habis. Biaya penggabungan berorde \(\Theta(n)\).</p>
+          <p><em>Combine</em> adalah nama tahapnya dan <em>Merge</em> adalah operasi pada tahap itu. Keduanya tersedia sebagai pilihan, sehingga keduanya diterima. Untuk menggabungkan <code>[2, 7]</code> dan <code>[4, 9]</code>, bandingkan kepala kedua bagian dan ambil nilai lebih kecil. Ambil 2, lalu 4, lalu 7. Karena bagian kiri habis, tambahkan 9 dan peroleh <code>[2, 4, 7, 9]</code>.</p><p>Untuk dua bagian tidak kosong dengan total n elemen, setiap elemen ditulis sekali ke hasil. Ada paling banyak n−1 perbandingan antarelemen sebelum salah satu bagian habis. Biaya penggabungan berorde <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math>.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
           <li><em>Divide</em> menentukan indeks tengah. Dengan representasi rentang indeks, kerja ini konstan.</li>
@@ -492,7 +493,7 @@
           <h4>Alasan pilihan lain</h4>
           <ul>
           <li>Pilihan 2 sesuai dengan materi. DP mengeksploitasi masalah yang muncul kembali, sedangkan Quick Sort dan Merge Sort standar menghasilkan rentang terpisah.</li>
-          <li>Pilihan 3 benar. Saat menghitung \(F(5)\), \(F(3)\) muncul di jalur \(F(4)\) dan juga sebagai anak langsung dari \(F(5)\). Memoisasi menyimpan hasil \(F(3)\) pada kemunculan pertama.</li>
+          <li>Pilihan 3 benar. Saat menghitung <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(5)</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(3)</annotation></semantics></math> muncul di jalur <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(4)</annotation></semantics></math> dan juga sebagai anak langsung dari <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(5)</annotation></semantics></math>. Memoisasi menyimpan hasil <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(3)</annotation></semantics></math> pada kemunculan pertama.</li>
           <li>Pilihan 4 benar. Quick Sort mempartisi menurut pivot dan memanggil algoritme yang sama pada kedua bagian.</li>
           </ul>
         </div>
@@ -555,15 +556,15 @@
       <h3>b. Kompleksitas dengan Teorema Master</h3>
       <ol>
         <li><strong>Susun rekurensi.</strong> Dua pemanggilan menangani bagian seimbang, masing-masing berukuran n/2 dalam model Teorema Master. Pemilihan titik tengah dan penggabungan dua pasangan hasil memerlukan kerja konstan per simpul. Kasus dasar berukuran satu atau dua juga berbiaya konstan.</li>
-        <li><strong>Identifikasi parameter.</strong> Pada bentuk \(T(n) = aT(n/b) + f(n)\), diperoleh a = 2, b = 2, dan f(n) = \(\Theta(1)\).</li>
-        <li><strong>Bandingkan kerja lokal dengan \(n^{\log_{b} a}\).</strong> Karena \(\log_{2}\) 2 = 1, suku pembandingnya n. Kerja lokal f(n) = \(\Theta(1)\) memenuhi f(n) = O(\(n^{1-\varepsilon}\)) dengan ε = 1. Maka berlaku kasus pertama Teorema Master.</li>
+        <li><strong>Identifikasi parameter.</strong> Pada bentuk <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mi mathvariant="normal">/</mi><mi>b</mi><mo stretchy="false">)</mo><mo>+</mo><mi>f</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(n) = aT(n/b) + f(n)</annotation></semantics></math>, diperoleh a = 2, b = 2, dan f(n) = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math>.</li>
+        <li><strong>Bandingkan kerja lokal dengan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>b</mi></msub><mi>a</mi></mrow></msup></mrow><annotation encoding="application/x-tex">n^{\log_{b} a}</annotation></semantics></math>.</strong> Karena <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\log_{2}</annotation></semantics></math> 2 = 1, suku pembandingnya n. Kerja lokal f(n) = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math> memenuhi f(n) = O(<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mi>ε</mi></mrow></msup></mrow><annotation encoding="application/x-tex">n^{1-\varepsilon}</annotation></semantics></math>) dengan ε = 1. Maka berlaku kasus pertama Teorema Master.</li>
       </ol>
-      <div class="math-block">\[T(n) = 2T(n/2) + \Theta(1) = \Theta(n)\]</div>
-      <p>Untuk n ganjil, dua ukuran aktualnya \(\lfloor n/2\rfloor\) dan \(\lceil n/2\rceil\). Pohon tetap memiliki \(O(n)\) simpul dan setiap simpul melakukan kerja konstan. Jadi, orde waktunya tetap linear.</p>
+      <div class="math-block"><span class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(n) = 2T(n/2) + \Theta(1) = \Theta(n)</annotation></semantics></math></span></div>
+      <p>Untuk n ganjil, dua ukuran aktualnya <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌊</mo><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor n/2\rfloor</annotation></semantics></math> dan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌈</mo><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil n/2\rceil</annotation></semantics></math>. Pohon tetap memiliki <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math> simpul dan setiap simpul melakukan kerja konstan. Jadi, orde waktunya tetap linear.</p>
 
       <h4>Jumlah perbandingan secara tepat</h4>
-      <p>Jika C(n) menghitung perbandingan antarelemen, maka \(C(1) = 0\) dan \(C(2) = 1\). Untuk n berupa pangkat dua yang lebih besar dari dua, \(C(n) = 2C(n/2) + 2\). Pohon rekursi berhenti pada n/2 pasangan daun dan memiliki n/2 − 1 simpul gabung. Dengan demikian, jumlahnya adalah</p>
-      <div class="math-block">\[C(n) = \frac{n}{2} \cdot 1 + \left(\frac{n}{2} - 1\right) \cdot 2 = \frac{3n}{2} - 2\]</div>
+      <p>Jika C(n) menghitung perbandingan antarelemen, maka <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C(1) = 0</annotation></semantics></math> dan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C(2) = 1</annotation></semantics></math>. Untuk n berupa pangkat dua yang lebih besar dari dua, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>C</mi><mo stretchy="false">(</mo><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">C(n) = 2C(n/2) + 2</annotation></semantics></math>. Pohon rekursi berhenti pada n/2 pasangan daun dan memiliki n/2 − 1 simpul gabung. Dengan demikian, jumlahnya adalah</p>
+      <div class="math-block"><span class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>⋅</mo><mn>1</mn><mo>+</mo><mrow><mo fence="true">(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>−</mo><mn>1</mn><mo fence="true">)</mo></mrow><mo>⋅</mo><mn>2</mn><mo>=</mo><mfrac><mrow><mn>3</mn><mi>n</mi></mrow><mn>2</mn></mfrac><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">C(n) = \frac{n}{2} \cdot 1 + \left(\frac{n}{2} - 1\right) \cdot 2 = \frac{3n}{2} - 2</annotation></semantics></math></span></div>
       <p>Substitusi n = 8 memberi 10 perbandingan, konsisten dengan tabel. Rumus eksak ini memakai asumsi n adalah pangkat dua dan n ≥ 2. Untuk ukuran lain, hitung perbandingan sesuai ukuran masing-masing cabang.</p>
 
       <h3>Rubrik penilaian mandiri (10 poin)</h3>
@@ -574,7 +575,7 @@
             <tr><td>Memberi larik tak terurut dan menunjukkan pembagian rekursif.</td><td>2</td></tr>
             <tr><td>Menjelaskan kasus dasar, cara penggabungan, dan hasil minimum serta maksimum yang benar.</td><td>3</td></tr>
             <tr><td>Menulis rekurensi seimbang dan mengidentifikasi a, b, serta f(n).</td><td>3</td></tr>
-            <tr><td>Menerapkan kasus pertama Teorema Master dan menyimpulkan \(\Theta(n)\).</td><td>2</td></tr>
+            <tr><td>Menerapkan kasus pertama Teorema Master dan menyimpulkan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math>.</td><td>2</td></tr>
           </tbody>
         </table>
       </div>
@@ -620,29 +621,29 @@
             <tbody>
               <tr><td>Hari 1–2 <code>[−2, 6]</code></td><td>−2 (H1)</td><td>6 (H2)</td><td>−2 + 6 = 4 (H1–2)</td><td><strong>6</strong> (Hari 2)</td></tr>
               <tr><td>Hari 3–4 <code>[−3, 4]</code></td><td>−3 (H3)</td><td>4 (H4)</td><td>−3 + 4 = 1 (H3–4)</td><td><strong>4</strong> (Hari 4)</td></tr>
-              <tr><td><strong>Paruh Kiri</strong> Hari 1–4 (\(\mathrm{mid} = 2\))</td><td>6 (H2)</td><td>4 (H4)</td><td>\(\mathrm{maxLeft} = 6\) (H2), \(\mathrm{maxRight} = -3+4 = 1\) (H3–4) → <strong>7</strong> (H2–4)</td><td><strong>\(\mathrm{leftSum} = 7\)</strong> (Hari 2–4)</td></tr>
+              <tr><td><strong>Paruh Kiri</strong> Hari 1–4 (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\mathrm{mid} = 2</annotation></semantics></math>)</td><td>6 (H2)</td><td>4 (H4)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\mathrm{maxLeft} = 6</annotation></semantics></math> (H2), <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi></mrow><mo>=</mo><mo>−</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathrm{maxRight} = -3+4 = 1</annotation></semantics></math> (H3–4) → <strong>7</strong> (H2–4)</td><td><strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">m</mi></mrow><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\mathrm{leftSum} = 7</annotation></semantics></math></strong> (Hari 2–4)</td></tr>
               <tr><td>Hari 5–6 <code>[−5, 7]</code></td><td>−5 (H5)</td><td>7 (H6)</td><td>−5 + 7 = 2 (H5–6)</td><td><strong>7</strong> (Hari 6)</td></tr>
               <tr><td>Hari 7–8 <code>[2, −4]</code></td><td>2 (H7)</td><td>−4 (H8)</td><td>2 + (−4) = −2 (H7–8)</td><td><strong>2</strong> (Hari 7)</td></tr>
-              <tr><td><strong>Paruh Kanan</strong> Hari 5–8 (\(\mathrm{mid} = 6\))</td><td>7 (H6)</td><td>2 (H7)</td><td>\(\mathrm{maxLeft} = 7\) (H6), \(\mathrm{maxRight} = 2\) (H7) → <strong>9</strong> (H6–7)</td><td><strong>\(\mathrm{rightSum} = 9\)</strong> (Hari 6–7)</td></tr>
+              <tr><td><strong>Paruh Kanan</strong> Hari 5–8 (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\mathrm{mid} = 6</annotation></semantics></math>)</td><td>7 (H6)</td><td>2 (H7)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\mathrm{maxLeft} = 7</annotation></semantics></math> (H6), <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi></mrow><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\mathrm{maxRight} = 2</annotation></semantics></math> (H7) → <strong>9</strong> (H6–7)</td><td><strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">m</mi></mrow><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\mathrm{rightSum} = 9</annotation></semantics></math></strong> (Hari 6–7)</td></tr>
             </tbody>
           </table></div>
 
           <h4>2. Crossing Utama (<code>mid = 4</code>) dan Keputusan Akhir</h4>
           <ul>
             <li><strong>Pindai mundur dari Hari 4 ke Hari 1:</strong>
-              Hari 4 = <code>4</code> → Hari 3–4 = <code>4 + (−3) = 1</code> → Hari 2–4 = \(1 + 6 = 7\) (maksimum) → Hari 1–4 = <code>7 + (−2) = 5</code>. Diperoleh <strong><code>maxLeft = 7</code> (Hari 2–4)</strong>.
+              Hari 4 = <code>4</code> → Hari 3–4 = <code>4 + (−3) = 1</code> → Hari 2–4 = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">1 + 6 = 7</annotation></semantics></math> (maksimum) → Hari 1–4 = <code>7 + (−2) = 5</code>. Diperoleh <strong><code>maxLeft = 7</code> (Hari 2–4)</strong>.
             </li>
             <li><strong>Pindai maju dari Hari 5 ke Hari 8:</strong>
-              Hari 5 = <code>−5</code> → Hari 5–6 = <code>−5 + 7 = 2</code> → Hari 5–7 = \(2 + 2 = 4\) (maksimum) → Hari 5–8 = <code>4 + (−4) = 0</code>. Diperoleh <strong><code>maxRight = 4</code> (Hari 5–7)</strong>. <em>(Berbeda dari <code>rightSum = 9</code> karena wajib memuat Hari 5 = −5.)</em>
+              Hari 5 = <code>−5</code> → Hari 5–6 = <code>−5 + 7 = 2</code> → Hari 5–7 = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2 + 2 = 4</annotation></semantics></math> (maksimum) → Hari 5–8 = <code>4 + (−4) = 0</code>. Diperoleh <strong><code>maxRight = 4</code> (Hari 5–7)</strong>. <em>(Berbeda dari <code>rightSum = 9</code> karena wajib memuat Hari 5 = −5.)</em>
             </li>
             <li><strong>Total Crossing Utama:</strong> <code>crossSum = 7 + 4 = 11</code> pada rentang <strong>Hari 2–7</strong> (<code>[6, −3, 4, −5, 7, 2]</code>).</li>
             <li><strong>Keputusan Akhir:</strong> <code>max(leftSum, rightSum, crossSum) = max(7, 9, 11) = 11</code> pada <strong>Hari 2 sampai Hari 7</strong>.</li>
           </ul>
 
           <h4>3. Relasi Rekurensi &amp; Teorema Master</h4>
-          <p>Tahap <em>Divide</em> memerlukan \(\Theta(1)\), tahap <em>Conquer</em> memecah menjadi dua upa-masalah berukuran \(n/2\), dan tahap <em>Combine</em> (<code>FindMaxCrossing</code>) memindai seluruh \(n\) elemen sekali jalan dalam \(\Theta(n)\):</p>
-          <div class="math-block">\[T(n) = 2T(n/2) + \Theta(n), \qquad T(1) = \Theta(1)\]</div>
-          <p>Dengan parameter Teorema Master \(a = 2\), \(b = 2\), diperoleh \(n^{\log_2 2} = n\). Karena \(f(n) = \Theta(n)\) seorde dengan \(n^{\log_{b} a}\), berlaku <strong>Kasus 2 Teorema Master</strong> sehingga kompleksitas waktunya adalah <strong>\(\Theta(n \log n)\)</strong> (dan kompleksitas ruang \(\Theta(\log n)\) untuk <em>call stack</em>).</p>
+          <p>Tahap <em>Divide</em> memerlukan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math>, tahap <em>Conquer</em> memecah menjadi dua upa-masalah berukuran <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n/2</annotation></semantics></math>, dan tahap <em>Combine</em> (<code>FindMaxCrossing</code>) memindai seluruh <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> elemen sekali jalan dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math>:</p>
+          <div class="math-block"><span class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>T</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(n) = 2T(n/2) + \Theta(n), \qquad T(1) = \Theta(1)</annotation></semantics></math></span></div>
+          <p>Dengan parameter Teorema Master <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a = 2</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b = 2</annotation></semantics></math>, diperoleh <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mn>2</mn></mrow></msup><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n^{\log_2 2} = n</annotation></semantics></math>. Karena <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(n) = \Theta(n)</annotation></semantics></math> seorde dengan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>b</mi></msub><mi>a</mi></mrow></msup></mrow><annotation encoding="application/x-tex">n^{\log_{b} a}</annotation></semantics></math>, berlaku <strong>Kasus 2 Teorema Master</strong> sehingga kompleksitas waktunya adalah <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n \log n)</annotation></semantics></math></strong> (dan kompleksitas ruang <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(\log n)</annotation></semantics></math> untuk <em>call stack</em>).</p>
 
           <h4>Rubrik penilaian mandiri (10 poin)</h4>
           <div class="table-wrap"><table>
@@ -652,7 +653,7 @@
               <tr><td>Trace paruh kanan benar sampai memperoleh <code>rightSum = 9</code> (Hari 6–7).</td><td>2</td></tr>
               <tr><td>Pemindaian crossing utama benar: <code>maxLeft = 7</code> (Hari 2–4), <code>maxRight = 4</code> (Hari 5–7), <code>crossSum = 11</code> (Hari 2–7).</td><td>3</td></tr>
               <tr><td>Keputusan akhir global tepat: <code>11</code> pada Hari 2–7.</td><td>1</td></tr>
-              <tr><td>Relasi rekurensi \(T(n) = 2T(n/2) + \Theta(n)\) dan pembuktian Kasus 2 Teorema Master → \(\Theta(n \log n)\).</td><td>2</td></tr>
+              <tr><td>Relasi rekurensi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(n) = 2T(n/2) + \Theta(n)</annotation></semantics></math> dan pembuktian Kasus 2 Teorema Master → <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n \log n)</annotation></semantics></math>.</td><td>2</td></tr>
             </tbody>
           </table></div>
         </section>
@@ -691,10 +692,10 @@
             <tbody>
               <tr><td>Hari 1–2 <code>[7, −9]</code></td><td>7 (H1)</td><td>−9 (H2)</td><td>7 + (−9) = −2 (H1–2)</td><td><strong>7</strong> (Hari 1)</td></tr>
               <tr><td>Hari 3–4 <code>[4, −2]</code></td><td>4 (H3)</td><td>−2 (H4)</td><td>4 + (−2) = 2 (H3–4)</td><td><strong>4</strong> (Hari 3)</td></tr>
-              <tr><td><strong>Paruh Kiri</strong> Hari 1–4 (\(\mathrm{mid} = 2\))</td><td>7 (H1)</td><td>4 (H3)</td><td>\(\mathrm{maxLeft} = -9+7 = -2\) (H1–2), \(\mathrm{maxRight} = 4\) (H3) → 2 (H1–3)</td><td><strong>\(\mathrm{leftSum} = 7\)</strong> (Hari 1)</td></tr>
+              <tr><td><strong>Paruh Kiri</strong> Hari 1–4 (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\mathrm{mid} = 2</annotation></semantics></math>)</td><td>7 (H1)</td><td>4 (H3)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow><mo>=</mo><mo>−</mo><mn>9</mn><mo>+</mo><mn>7</mn><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\mathrm{maxLeft} = -9+7 = -2</annotation></semantics></math> (H1–2), <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\mathrm{maxRight} = 4</annotation></semantics></math> (H3) → 2 (H1–3)</td><td><strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">m</mi></mrow><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\mathrm{leftSum} = 7</annotation></semantics></math></strong> (Hari 1)</td></tr>
               <tr><td>Hari 5–6 <code>[−6, 8]</code></td><td>−6 (H5)</td><td>8 (H6)</td><td>−6 + 8 = 2 (H5–6)</td><td><strong>8</strong> (Hari 6)</td></tr>
               <tr><td>Hari 7–8 <code>[−1, 5]</code></td><td>−1 (H7)</td><td>5 (H8)</td><td>−1 + 5 = 4 (H7–8)</td><td><strong>5</strong> (Hari 8)</td></tr>
-              <tr><td><strong>Paruh Kanan</strong> Hari 5–8 (\(\mathrm{mid} = 6\))</td><td>8 (H6)</td><td>5 (H8)</td><td>\(\mathrm{maxLeft} = 8\) (H6), \(\mathrm{maxRight} = -1+5 = 4\) (H7–8) → <strong>12</strong> (H6–8)</td><td><strong>\(\mathrm{rightSum} = 12\)</strong> (Hari 6–8)</td></tr>
+              <tr><td><strong>Paruh Kanan</strong> Hari 5–8 (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\mathrm{mid} = 6</annotation></semantics></math>)</td><td>8 (H6)</td><td>5 (H8)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\mathrm{maxLeft} = 8</annotation></semantics></math> (H6), <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi></mrow><mo>=</mo><mo>−</mo><mn>1</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\mathrm{maxRight} = -1+5 = 4</annotation></semantics></math> (H7–8) → <strong>12</strong> (H6–8)</td><td><strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">m</mi></mrow><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">\mathrm{rightSum} = 12</annotation></semantics></math></strong> (Hari 6–8)</td></tr>
             </tbody>
           </table></div>
 
@@ -704,7 +705,7 @@
               Hari 4 = <code>−2</code> → Hari 3–4 = <code>−2 + 4 = 2</code> (maksimum) → Hari 2–4 = <code>2 + (−9) = −7</code> → Hari 1–4 = <code>−7 + 7 = 0</code>. Diperoleh <strong><code>maxLeft = 2</code> (Hari 3–4)</strong>.
             </li>
             <li><strong>Pindai maju dari Hari 5 ke Hari 8:</strong>
-              Hari 5 = <code>−6</code> → Hari 5–6 = <code>−6 + 8 = 2</code> → Hari 5–7 = <code>2 + (−1) = 1</code> → Hari 5–8 = \(1 + 5 = 6\) (maksimum). Diperoleh <strong><code>maxRight = 6</code> (Hari 5–8)</strong>.
+              Hari 5 = <code>−6</code> → Hari 5–6 = <code>−6 + 8 = 2</code> → Hari 5–7 = <code>2 + (−1) = 1</code> → Hari 5–8 = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">1 + 5 = 6</annotation></semantics></math> (maksimum). Diperoleh <strong><code>maxRight = 6</code> (Hari 5–8)</strong>.
             </li>
             <li><strong>Total Crossing Utama:</strong> <code>crossSum = 2 + 6 = 8</code> pada rentang <strong>Hari 3–8</strong>.</li>
             <li><strong>Mengapa berbeda?</strong> <code>leftSum = 7</code> berada di Hari 1 (terpisah dari batas Hari 4 oleh angka besar negatif <code>−9</code> di Hari 2), sedangkan <code>maxLeft</code> wajib berakhir di Hari 4. Demikian pula <code>rightSum = 12</code> berada di Hari 6–8 tanpa Hari 5, sedangkan <code>maxRight</code> wajib menyertakan Hari 5 (<code>−6</code>) sehingga turun menjadi <code>6</code>.</li>
@@ -760,7 +761,7 @@
             <thead><tr><th>Hari <code>i</code></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
             <tbody>
               <tr><td><code>P[i] − P[i−1]</code></td><td>23−20</td><td>18−23</td><td>25−18</td><td>22−25</td><td>28−22</td><td>27−28</td><td>31−27</td><td>24−31</td></tr>
-              <tr><td><strong>\(D[i]\)</strong></td><td><strong>3</strong></td><td><strong>−5</strong></td><td><strong>7</strong></td><td><strong>−3</strong></td><td><strong>6</strong></td><td><strong>−1</strong></td><td><strong>4</strong></td><td><strong>−7</strong></td></tr>
+              <tr><td><strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">D[i]</annotation></semantics></math></strong></td><td><strong>3</strong></td><td><strong>−5</strong></td><td><strong>7</strong></td><td><strong>−3</strong></td><td><strong>6</strong></td><td><strong>−1</strong></td><td><strong>4</strong></td><td><strong>−7</strong></td></tr>
             </tbody>
           </table></div>
 
@@ -777,7 +778,7 @@
             <li><strong>Crossing utama di <code>mid = 4</code>:</strong>
               <ul>
                 <li>Mundur dari Hari 4: <code>−3</code> → <code>−3 + 7 = 4</code> (maks, H3–4) → <code>4 − 5 = −1</code> → <code>−1 + 3 = 2</code>. Diperoleh <strong><code>maxLeft = 4</code> (Hari 3–4)</strong>.</li>
-                <li>Maju dari Hari 5: <code>6</code> → <code>6 − 1 = 5</code> → \(5 + 4 = 9\) (maks, H5–7) → <code>9 − 7 = 2</code>. Diperoleh <strong><code>maxRight = 9</code> (Hari 5–7)</strong>.</li>
+                <li>Maju dari Hari 5: <code>6</code> → <code>6 − 1 = 5</code> → <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">5 + 4 = 9</annotation></semantics></math> (maks, H5–7) → <code>9 − 7 = 2</code>. Diperoleh <strong><code>maxRight = 9</code> (Hari 5–7)</strong>.</li>
                 <li><strong><code>crossSum = 4 + 9 = 13</code> (Hari 3–7: <code>[7, −3, 6, −1, 4]</code>)</strong>.</li>
               </ul>
             </li>
@@ -785,11 +786,11 @@
           </ul>
 
           <h4>3. Verifikasi &amp; Perbandingan Kompleksitas</h4>
-          <p>Perubahan Hari 3 sampai Hari 7 berarti dimulai dari <strong>akhir Hari 2</strong> (\(P[2] = 18\)) hingga <strong>akhir Hari 7</strong> (\(P[7] = 31\)), dengan kenaikan bersih <code>31 − 18 = 13</code> (cocok dengan <code>crossSum</code>).</p>
+          <p>Perubahan Hari 3 sampai Hari 7 berarti dimulai dari <strong>akhir Hari 2</strong> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">[</mo><mn>2</mn><mo stretchy="false">]</mo><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">P[2] = 18</annotation></semantics></math>) hingga <strong>akhir Hari 7</strong> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">[</mo><mn>7</mn><mo stretchy="false">]</mo><mo>=</mo><mn>31</mn></mrow><annotation encoding="application/x-tex">P[7] = 31</annotation></semantics></math>), dengan kenaikan bersih <code>31 − 18 = 13</code> (cocok dengan <code>crossSum</code>).</p>
           <ul>
-            <li><strong>Brute Force:</strong> \(\Theta(n^2)\) (dengan <em>running sum</em>) atau \(\Theta(n^3)\) (tanpa <em>running sum</em>), ruang \(\Theta(1)\).</li>
-            <li><strong>Divide and Conquer:</strong> \(\Theta(n \log n)\), ruang \(\Theta(\log n)\).</li>
-            <li><strong>Dynamic Programming (Kadane):</strong> \(\Theta(n)\), ruang \(\Theta(1)\) dengan <code>dp[i] = max(D[i], dp[i−1] + D[i])</code>.</li>
+            <li><strong>Brute Force:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math> (dengan <em>running sum</em>) atau <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^3)</annotation></semantics></math> (tanpa <em>running sum</em>), ruang <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math>.</li>
+            <li><strong>Divide and Conquer:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n \log n)</annotation></semantics></math>, ruang <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(\log n)</annotation></semantics></math>.</li>
+            <li><strong>Dynamic Programming (Kadane):</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math>, ruang <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math> dengan <code>dp[i] = max(D[i], dp[i−1] + D[i])</code>.</li>
           </ul>
 
           <h4>Rubrik penilaian mandiri (10 poin)</h4>
@@ -868,7 +869,7 @@ FindMaxSubarray(A, low, high):
           <div class="table-wrap"><table>
             <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
             <tbody>
-              <tr><td>Pseudocode <code>FindMaxCrossing</code> benar (inisialisasi \(-\infty\), loop mundur <code>mid..low</code> dan maju <code>mid+1..high</code>).</td><td>3</td></tr>
+              <tr><td>Pseudocode <code>FindMaxCrossing</code> benar (inisialisasi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>, loop mundur <code>mid..low</code> dan maju <code>mid+1..high</code>).</td><td>3</td></tr>
               <tr><td>Pseudocode <code>FindMaxSubarray</code> benar (kasus dasar <code>low = high</code>, 2 rekursi, gabung 3 kandidat).</td><td>2</td></tr>
               <tr><td>Trace kasus semua negatif benar (<code>leftSum = −2</code>, <code>rightSum = −1</code>, <code>crossSum = −9</code>, global <code>−1</code>) + penjelasan bug inisialisasi <code>0</code>.</td><td>3</td></tr>
               <tr><td>Penjelasan alasan <code>crossSum ≠ leftSum + rightSum</code> (syarat kontinuitas / <em>contiguous</em>) jelas dan tepat.</td><td>2</td></tr>
@@ -938,7 +939,7 @@ FindMaxSubarray(A, low, high):
         </div>
         <div class="solution" id="mss-2-solution" hidden>
           <p><strong>C. maxLeft = 8, maxRight = 4, crossSum = 12</strong></p>
-          <p>Pemindaian crossing wajib menyambung dari \(A[4]\) ke kiri dan dari \(A[5]\) ke kanan tanpa melompati elemen.</p>
+          <p>Pemindaian crossing wajib menyambung dari <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false">[</mo><mn>4</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">A[4]</annotation></semantics></math> ke kiri dan dari <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false">[</mo><mn>5</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">A[5]</annotation></semantics></math> ke kanan tanpa melompati elemen.</p>
           <div class="table-wrap"><table>
             <thead><tr><th scope="col">Arah Pindai</th><th scope="col">Rentang</th><th scope="col">Akumulasi Jumlah</th><th scope="col">Maksimum Sementara</th></tr></thead>
             <tbody>
@@ -956,7 +957,7 @@ FindMaxSubarray(A, low, high):
           <h4>Alasan pilihan lain</h4>
           <ul>
             <li>A memakai <code>rightSum = 9</code> (Hari 6–8) sebagai <code>maxRight</code>, padahal Hari 5 (<code>−5</code>) wajib ikut agar menyambung dengan paruh kiri.</li>
-            <li>B berhenti setelah satu elemen saja (\(A[4]\) dan \(A[5]\)) tanpa melanjutkan pemindaian sampai ujung.</li>
+            <li>B berhenti setelah satu elemen saja (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false">[</mo><mn>4</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">A[4]</annotation></semantics></math> dan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false">[</mo><mn>5</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">A[5]</annotation></semantics></math>) tanpa melanjutkan pemindaian sampai ujung.</li>
             <li>D mengambil total sampai Hari 1 (<code>4</code>), bukan nilai maksimum sepanjang pemindaian mundur (<code>8</code>).</li>
           </ul>
         </div>
@@ -1012,12 +1013,12 @@ FindMaxSubarray(A, low, high):
           <button class="primary" type="button" aria-expanded="false" aria-controls="mss-4-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="mss-4-solution" hidden>
-          <p><strong>B. T(n) = 2T(n/2) + \(\Theta(n)\), tahap termahal Combine (FindMaxCrossing), kompleksitas \(\Theta(n \log n)\)</strong></p>
-          <p>Pembagian titik tengah hanya perlu \(\Theta(1)\). Rekursi dipanggil dua kali pada paruh kiri dan paruh kanan berukuran n/2 (<code>a = 2, b = 2</code>). Tahap Combine menjalankan <code>FindMaxCrossing</code> yang memindai total n elemen tepat satu kali sehingga biayanya \(f(n) = \Theta(n)\). Karena \(n^{\log_2 2} = n\) sama ordenya dengan \(f(n)\), berlaku Kasus 2 Teorema Master sehingga \(T(n) = \Theta(n \log n)\).</p>
+          <p><strong>B. T(n) = 2T(n/2) + <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math>, tahap termahal Combine (FindMaxCrossing), kompleksitas <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n \log n)</annotation></semantics></math></strong></p>
+          <p>Pembagian titik tengah hanya perlu <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math>. Rekursi dipanggil dua kali pada paruh kiri dan paruh kanan berukuran n/2 (<code>a = 2, b = 2</code>). Tahap Combine menjalankan <code>FindMaxCrossing</code> yang memindai total n elemen tepat satu kali sehingga biayanya <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(n) = \Theta(n)</annotation></semantics></math>. Karena <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mn>2</mn></mrow></msup><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n^{\log_2 2} = n</annotation></semantics></math> sama ordenya dengan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(n)</annotation></semantics></math>, berlaku Kasus 2 Teorema Master sehingga <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(n) = \Theta(n \log n)</annotation></semantics></math>.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
-            <li>A keliru karena <code>FindMaxCrossing</code> harus memindai seluruh elemen rentang, bukan \(\Theta(1)\).</li>
-            <li>C keliru karena kasus crossing tidak dipanggil secara rekursif, melainkan dipindai iteratif dalam \(\Theta(n)\).</li>
+            <li>A keliru karena <code>FindMaxCrossing</code> harus memindai seluruh elemen rentang, bukan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math>.</li>
+            <li>C keliru karena kasus crossing tidak dipanggil secara rekursif, melainkan dipindai iteratif dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math>.</li>
             <li>D adalah pola pengurangan satu elemen (seperti kasus terburuk Quick Sort), bukan pembelahan dua seimbang.</li>
           </ul>
         </div>
@@ -1045,7 +1046,7 @@ FindMaxSubarray(A, low, high):
           <p>Syarat utama <em>Maximum Subarray Sum</em> adalah elemen-elemennya harus <strong>berurutan tanpa terputus</strong>. Jika <code>leftSum</code> berada di Hari 1–2 dan <code>rightSum</code> di Hari 7–8, penjumlahan keduanya melompati Hari 3–6 sehingga bukan subarray yang sah. Oleh sebab itu, <code>FindMaxCrossing</code> memaksa pemindaian berangkat tepat dari <code>mid</code> ke kiri dan <code>mid+1</code> ke kanan.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
-            <li>B keliru; penjumlahan dua bilangan hanyalah \(\Theta(1)\), masalahnya ada pada kebenaran (<em>correctness</em>).</li>
+            <li>B keliru; penjumlahan dua bilangan hanyalah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math>, masalahnya ada pada kebenaran (<em>correctness</em>).</li>
             <li>C keliru; nilai paruh kiri maupun kanan bisa positif, nol, atau negatif.</li>
             <li>D keliru; Divide and Conquer bebas menggabungkan lebih dari dua kandidat selama valid dan terukur biayanya.</li>
           </ul>
@@ -1265,7 +1266,7 @@ FindMaxSubarray(A, low, high):
         </div>
         <div class="solution" id="latihan-8-solution" hidden>
           <p><strong>A. 2ⁿ × 2ⁿ</strong></p>
-          <p>Panjang sisi papan berbentuk \(2^{n}\), sehingga ukuran papan \(2^{n}\) × \(2^{n}\). Contohnya, untuk n = 3 sisi papan adalah 8. Pembagian di tengah menghasilkan empat papan 4 × 4, kemudian 2 × 2, lalu 1 × 1. Setiap pembagian mempertahankan ukuran sisi berupa pangkat dua.</p>
+          <p>Panjang sisi papan berbentuk <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^{n}</annotation></semantics></math>, sehingga ukuran papan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^{n}</annotation></semantics></math> × <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^{n}</annotation></semantics></math>. Contohnya, untuk n = 3 sisi papan adalah 8. Pembagian di tengah menghasilkan empat papan 4 × 4, kemudian 2 × 2, lalu 1 × 1. Setiap pembagian mempertahankan ukuran sisi berupa pangkat dua.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
           <li>B dan D hanya menyatakan papan persegi dengan panjang sisi berupa variabel, tanpa menyatakan syarat pangkat dua.</li>
@@ -1346,8 +1347,8 @@ FindMaxSubarray(A, low, high):
           <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-11-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="latihan-11-solution" hidden>
-          <p><strong>B. \(O(n^2)\)</strong></p>
-          <p>Titik pertama menyumbang n−1 pasangan. Titik kedua menyumbang n−2 pasangan baru karena pasangannya dengan titik pertama sudah dihitung. Lanjutkan hingga tersisa satu pasangan. Jumlahnya (n−1) + (n−2) + ⋯ + 1 = n(n−1)/2. Dengan biaya konstan per jarak 2D, Brute Force memerlukan \(\Theta(n^2)\).</p>
+          <p><strong>B. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></strong></p>
+          <p>Titik pertama menyumbang n−1 pasangan. Titik kedua menyumbang n−2 pasangan baru karena pasangannya dengan titik pertama sudah dihitung. Lanjutkan hingga tersisa satu pasangan. Jumlahnya (n−1) + (n−2) + ⋯ + 1 = n(n−1)/2. Dengan biaya konstan per jarak 2D, Brute Force memerlukan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math>.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
           <li>A adalah orde waktu versi Divide and Conquer yang tahap gabungnya linear.</li>
@@ -1402,7 +1403,7 @@ FindMaxSubarray(A, low, high):
         </div>
         <div class="solution" id="latihan-13-solution" hidden>
           <p><strong>B. Dua bagian dengan jumlah titik yang sama</strong></p>
-          <p>Setelah titik diurutkan menurut absis x, bagi berdasarkan peringkat tengah. Jika jumlah titik genap, diperoleh n/2 titik di kiri dan n/2 titik di kanan. Jika jumlahnya ganjil, gunakan ukuran \(\lfloor n/2\rfloor\) dan \(\lceil n/2\rceil\). Dengan demikian, kedua upa-masalah tetap hampir seimbang.</p>
+          <p>Setelah titik diurutkan menurut absis x, bagi berdasarkan peringkat tengah. Jika jumlah titik genap, diperoleh n/2 titik di kiri dan n/2 titik di kanan. Jika jumlahnya ganjil, gunakan ukuran <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌊</mo><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor n/2\rfloor</annotation></semantics></math> dan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌈</mo><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil n/2\rceil</annotation></semantics></math>. Dengan demikian, kedua upa-masalah tetap hampir seimbang.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
           <li>A menyiratkan pembagian tidak seimbang sebagai aturan, padahal ukuran bagian hanya dapat berbeda satu karena pembulatan.</li>
@@ -1430,7 +1431,7 @@ FindMaxSubarray(A, low, high):
         </div>
         <div class="solution" id="latihan-14-solution" hidden>
           <p><strong>A. L</strong></p>
-          <p>Dalam notasi slide, L adalah garis vertikal pemisah. Jika posisi horizontal garis ditulis \(x_{m}\), jarak horizontal titik p ke garis adalah |\(x_{p}\) − \(x_{m}\)|. Nilai ini dipakai untuk memilih titik yang masuk strip.</p>
+          <p>Dalam notasi slide, L adalah garis vertikal pemisah. Jika posisi horizontal garis ditulis <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">x_{m}</annotation></semantics></math>, jarak horizontal titik p ke garis adalah |<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">x_{p}</annotation></semantics></math> − <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">x_{m}</annotation></semantics></math>|. Nilai ini dipakai untuk memilih titik yang masuk strip.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
           <li>P, M, dan D bukan label garis pada diagram yang dirujuk. Huruf L menamai pemisah antara S1 dan S2.</li>
@@ -1594,8 +1595,8 @@ FindMaxSubarray(A, low, high):
           <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-20-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="latihan-20-solution" hidden>
-          <p><strong>B. \(O(n \log n)\)</strong></p>
-          <p>Pengurutan n titik berdasarkan x memerlukan \(O(n \log n)\) dengan metode berbasis perbandingan seperti Merge Sort. Pengurutan berdasarkan y memerlukan orde yang sama. Kedua tahap dijalankan berurutan sehingga biayanya dijumlahkan. Jika masing-masing berbiaya kira-kira c n log n, jumlahnya 2c n log n dan faktor 2 tidak mengubah orde.</p>
+          <p><strong>B. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math></strong></p>
+          <p>Pengurutan n titik berdasarkan x memerlukan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math> dengan metode berbasis perbandingan seperti Merge Sort. Pengurutan berdasarkan y memerlukan orde yang sama. Kedua tahap dijalankan berurutan sehingga biayanya dijumlahkan. Jika masing-masing berbiaya kira-kira c n log n, jumlahnya 2c n log n dan faktor 2 tidak mengubah orde.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
           <li>A dan C terlalu besar untuk menyatakan orde ketat dari pengurutan standar yang dipakai.</li>
@@ -1621,8 +1622,8 @@ FindMaxSubarray(A, low, high):
           <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-21-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="latihan-21-solution" hidden>
-          <p><strong>B. \(O(n \log n)\)</strong></p>
-          <p>Algoritme membagi n titik menjadi dua bagian seukuran n/2. Pengelompokan titik menurut y dan pemindaian strip dikerjakan dalam \(\Theta(n)\), sehingga T(n) = 2T(n/2) + \(\Theta(n)\). Pada Teorema Master, a = 2, b = 2, dan \(n^{\log_{2} 2}\) = n. Kerja gabung berada pada orde yang sama, sehingga kasus kedua memberi \(\Theta(n \log n)\). Pengurutan awal juga membutuhkan \(\Theta(n \log n)\), sehingga orde total tetap sama.</p>
+          <p><strong>B. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math></strong></p>
+          <p>Algoritme membagi n titik menjadi dua bagian seukuran n/2. Pengelompokan titik menurut y dan pemindaian strip dikerjakan dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math>, sehingga T(n) = 2T(n/2) + <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math>. Pada Teorema Master, a = 2, b = 2, dan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">n^{\log_{2} 2}</annotation></semantics></math> = n. Kerja gabung berada pada orde yang sama, sehingga kasus kedua memberi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n \log n)</annotation></semantics></math>. Pengurutan awal juga membutuhkan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n \log n)</annotation></semantics></math>, sehingga orde total tetap sama.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
           <li>A adalah biaya Brute Force yang memeriksa seluruh pasangan pada bidang, sedangkan versi rekursif memakai batas kandidat di strip.</li>
@@ -1678,7 +1679,7 @@ FindMaxSubarray(A, low, high):
         </div>
         <div class="solution" id="latihan-23-solution" hidden>
           <p><strong>B. Karena kompleksitasnya lebih efisien</strong></p>
-          <p>Brute Force memeriksa n(n−1)/2 pasangan sehingga biayanya \(\Theta(n^2)\). Divide and Conquer menyelesaikan dua bagian secara rekursif dan hanya memeriksa kandidat relevan pada strip untuk pasangan lintas batas. Jika urutan y dipertahankan, biaya totalnya \(\Theta(n \log n)\). Untuk contoh angka, n = 1.000 menghasilkan 499.500 pasangan Brute Force. Versi rekursif menghindari pemeriksaan seluruh pasangan itu.</p>
+          <p>Brute Force memeriksa n(n−1)/2 pasangan sehingga biayanya <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math>. Divide and Conquer menyelesaikan dua bagian secara rekursif dan hanya memeriksa kandidat relevan pada strip untuk pasangan lintas batas. Jika urutan y dipertahankan, biaya totalnya <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n \log n)</annotation></semantics></math>. Untuk contoh angka, n = 1.000 menghasilkan 499.500 pasangan Brute Force. Versi rekursif menghindari pemeriksaan seluruh pasangan itu.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
           <li>A membahas kemudahan pemrograman. Brute Force justru sederhana karena cukup memakai dua gelung.</li>
@@ -1873,12 +1874,12 @@ FindMaxSubarray(A, low, high):
           <button class="primary" type="button" aria-expanded="false" aria-controls="latihan-30-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="latihan-30-solution" hidden>
-          <p><strong>B. \(O(n \log n)\)</strong></p>
-          <p>Dua upa-masalah berukuran n/2 memberi suku 2T(n/2). Untuk penggabungan linear dan pembagian yang biayanya paling banyak linear, kerja di luar rekursi adalah \(O(n)\). Teorema Master membandingkannya dengan \(n^{\log_{2} 2}\) = n. Jika biaya gabung \(\Theta(n)\), hasil ketatnya \(\Theta(n \log n)\). Jika \(O(n)\) hanya diketahui sebagai batas atas, \(O(n \log n)\) tetap merupakan batas atas yang sah.</p>
+          <p><strong>B. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math></strong></p>
+          <p>Dua upa-masalah berukuran n/2 memberi suku 2T(n/2). Untuk penggabungan linear dan pembagian yang biayanya paling banyak linear, kerja di luar rekursi adalah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>. Teorema Master membandingkannya dengan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">n^{\log_{2} 2}</annotation></semantics></math> = n. Jika biaya gabung <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math>, hasil ketatnya <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n \log n)</annotation></semantics></math>. Jika <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math> hanya diketahui sebagai batas atas, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math> tetap merupakan batas atas yang sah.</p>
           <h4>Alasan pilihan lain</h4>
           <ul>
-          <li>A dan C dapat menjadi batas atas yang longgar karena \(O(n \log n)\) tumbuh lebih lambat. Pilihan B menyatakan orde yang lebih tajam.</li>
-          <li>D hanya mencerminkan kedalaman pohon. Setiap tingkat juga mengerjakan gabungan beberapa upa-masalah, dan total kerjanya \(\Theta(n)\) per tingkat saat penggabungan linear.</li>
+          <li>A dan C dapat menjadi batas atas yang longgar karena <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math> tumbuh lebih lambat. Pilihan B menyatakan orde yang lebih tajam.</li>
+          <li>D hanya mencerminkan kedalaman pohon. Setiap tingkat juga mengerjakan gabungan beberapa upa-masalah, dan total kerjanya <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math> per tingkat saat penggabungan linear.</li>
           </ul>
         </div>
       </article>
@@ -1886,20 +1887,7 @@ FindMaxSubarray(A, low, high):
   </main>
   <script>
     
-    function renderMath(target = document.body) {
-      if (typeof renderMathInElement !== "function" || !target) return;
-      if (target !== document.body && target.dataset?.mathRendered === "1") return;
-      renderMathInElement(target, {
-        delimiters: [
-          { left: "$$", right: "$$", display: true },
-          { left: "\\[", right: "\\]", display: true },
-          { left: "\\(", right: "\\)", display: false }
-        ],
-        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-        throwOnError: false
-      });
-      if (target !== document.body && target.dataset) target.dataset.mathRendered = "1";
-    }
+    function renderMath() {}
 
 const themeButton = document.getElementById("theme");
     const root = document.documentElement;

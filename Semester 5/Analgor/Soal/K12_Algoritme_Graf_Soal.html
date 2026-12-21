@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K12 Algoritme Graf | Bank Soal</title>
-  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
@@ -316,7 +313,11 @@
       .quiz-nav a, textarea, button, .choices label { transition: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
+</style>
 </head>
 <body>
   <main>
@@ -557,7 +558,7 @@ while T memiliki &lt; (n-1) edge:
         </div>
         <div class="solution" id="uas21-26-solution" hidden>
           <p><strong>dynamic programming</strong></p>
-          <p>Floyd&ndash;Warshall memakai <strong>Dynamic Programming</strong> tiga indeks \(D^{k}[i,j] = \min(D^{k-1}[i,j], D^{k-1}[i,k] + D^{k-1}[k,j])\) untuk menghitung jarak terpendek seluruh pasangan simpul dalam &Theta;(V&sup3;).</p>
+          <p>Floyd&ndash;Warshall memakai <strong>Dynamic Programming</strong> tiga indeks <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mi>k</mi></msup><mo stretchy="false">[</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">]</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi>D</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">[</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">]</mo><mo separator="true">,</mo><msup><mi>D</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">[</mo><mi>i</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">]</mo><mo>+</mo><msup><mi>D</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">[</mo><mi>k</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">]</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D^{k}[i,j] = \min(D^{k-1}[i,j], D^{k-1}[i,k] + D^{k-1}[k,j])</annotation></semantics></math> untuk menghitung jarak terpendek seluruh pasangan simpul dalam &Theta;(V&sup3;).</p>
         </div>
       </article>
 
@@ -603,7 +604,7 @@ while T memiliki &lt; (n-1) edge:
         </div>
         <div class="solution" id="uas21-28-solution" hidden>
           <p><strong>125</strong></p>
-          <p>Berdasarkan rumus Cayley untuk graf lengkap \(K_{n}\), jumlah <em>spanning tree</em> adalah \(n^{n-2}\). Untuk n = 5, hasilnya \(5^{5-2} = 5^{3} = 125\).</p>
+          <p>Berdasarkan rumus Cayley untuk graf lengkap <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">K_{n}</annotation></semantics></math>, jumlah <em>spanning tree</em> adalah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">n^{n-2}</annotation></semantics></math>. Untuk n = 5, hasilnya <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>5</mn><mrow><mn>5</mn><mo>−</mo><mn>2</mn></mrow></msup><mo>=</mo><msup><mn>5</mn><mn>3</mn></msup><mo>=</mo><mn>125</mn></mrow><annotation encoding="application/x-tex">5^{5-2} = 5^{3} = 125</annotation></semantics></math>.</p>
         </div>
       </article>
     </section>
@@ -680,10 +681,10 @@ while T memiliki &lt; (n-1) edge:
           <div class="table-wrap"><table>
             <thead><tr><th scope="col">Iterasi</th><th scope="col">Simpul Dikunci</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
             <tbody>
-              <tr><td>Awal</td><td>—</td><td>0 (—)</td><td>\(\infty\)</td><td>\(\infty\)</td><td>\(\infty\)</td><td>\(\infty\)</td><td>\(\infty\)</td></tr>
-              <tr><td>1</td><td><strong>A (0)</strong></td><td><strong>0 (—)</strong></td><td>2 (A)</td><td>5 (A)</td><td>\(\infty\)</td><td>\(\infty\)</td><td>\(\infty\)</td></tr>
-              <tr><td>2</td><td><strong>B (2)</strong></td><td>✓</td><td><strong>2 (A)</strong></td><td>3 (B)</td><td>8 (B)</td><td>\(\infty\)</td><td>\(\infty\)</td></tr>
-              <tr><td>3</td><td><strong>C (3)</strong></td><td>✓</td><td>✓</td><td><strong>3 (B)</strong></td><td>6 (C)</td><td>10 (C)</td><td>\(\infty\)</td></tr>
+              <tr><td>Awal</td><td>—</td><td>0 (—)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td></tr>
+              <tr><td>1</td><td><strong>A (0)</strong></td><td><strong>0 (—)</strong></td><td>2 (A)</td><td>5 (A)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td></tr>
+              <tr><td>2</td><td><strong>B (2)</strong></td><td>✓</td><td><strong>2 (A)</strong></td><td>3 (B)</td><td>8 (B)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td></tr>
+              <tr><td>3</td><td><strong>C (3)</strong></td><td>✓</td><td>✓</td><td><strong>3 (B)</strong></td><td>6 (C)</td><td>10 (C)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td></tr>
               <tr><td>4</td><td><strong>D (6)</strong></td><td>✓</td><td>✓</td><td>✓</td><td><strong>6 (C)</strong></td><td>8 (D)</td><td>12 (D)</td></tr>
               <tr><td>5</td><td><strong>E (8)</strong></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td><strong>8 (D)</strong></td><td>10 (E)</td></tr>
               <tr><td>6</td><td><strong>F (10)</strong></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td><strong>10 (E)</strong></td></tr>
@@ -704,7 +705,7 @@ while T memiliki &lt; (n-1) edge:
           </ul>
 
           <h4>c. Syarat &amp; Kompleksitas</h4>
-          <p><strong>Syarat:</strong> seluruh bobot sisi harus <strong>nonnegatif</strong> (\(w(u, v) \ge 0\)). <strong>Kompleksitas waktu:</strong> \(O((|V| + |E|) \log |V|)\) menggunakan <em>adjacency list</em> dan <em>min-heap</em> (atau \(O(|V|^2)\) menggunakan <em>array</em> biasa).</p>
+          <p><strong>Syarat:</strong> seluruh bobot sisi harus <strong>nonnegatif</strong> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w(u, v) \ge 0</annotation></semantics></math>). <strong>Kompleksitas waktu:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O((|V| + |E|) \log |V|)</annotation></semantics></math> menggunakan <em>adjacency list</em> dan <em>min-heap</em> (atau <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|V|^2)</annotation></semantics></math> menggunakan <em>array</em> biasa).</p>
           <p><strong>Rubrik 10 poin:</strong> Tabel iterasi &amp; 4 kali pembaruan relaxation benar (5), urutan finalisasi &amp; semua jarak/rute A→F = 10 benar (3), syarat bobot nonnegatif &amp; kompleksitas benar (2).</p>
         </div>
       </article>
@@ -782,10 +783,10 @@ while T memiliki &lt; (n-1) edge:
           <div class="table-wrap"><table>
             <thead><tr><th scope="col">Iterasi</th><th scope="col">Simpul Dikunci</th><th scope="col">S</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">T</th></tr></thead>
             <tbody>
-              <tr><td>Awal</td><td>—</td><td>0 (—)</td><td>\(\infty\)</td><td>\(\infty\)</td><td>\(\infty\)</td><td>\(\infty\)</td><td>\(\infty\)</td></tr>
-              <tr><td>1</td><td><strong>S (0)</strong></td><td><strong>0 (—)</strong></td><td>4 (S)</td><td>2 (S)</td><td>\(\infty\)</td><td>\(\infty\)</td><td>\(\infty\)</td></tr>
-              <tr><td>2</td><td><strong>B (2)</strong></td><td>✓</td><td>3 (B)</td><td><strong>2 (S)</strong></td><td>7 (B)</td><td>10 (B)</td><td>\(\infty\)</td></tr>
-              <tr><td>3</td><td><strong>A (3)</strong></td><td>✓</td><td><strong>3 (B)</strong></td><td>✓</td><td>6 (A)</td><td>10 (B)</td><td>\(\infty\)</td></tr>
+              <tr><td>Awal</td><td>—</td><td>0 (—)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td></tr>
+              <tr><td>1</td><td><strong>S (0)</strong></td><td><strong>0 (—)</strong></td><td>4 (S)</td><td>2 (S)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td></tr>
+              <tr><td>2</td><td><strong>B (2)</strong></td><td>✓</td><td>3 (B)</td><td><strong>2 (S)</strong></td><td>7 (B)</td><td>10 (B)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td></tr>
+              <tr><td>3</td><td><strong>A (3)</strong></td><td>✓</td><td><strong>3 (B)</strong></td><td>✓</td><td>6 (A)</td><td>10 (B)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td></tr>
               <tr><td>4</td><td><strong>C (6)</strong></td><td>✓</td><td>✓</td><td>✓</td><td><strong>6 (A)</strong></td><td>8 (C)</td><td>13 (C)</td></tr>
               <tr><td>5</td><td><strong>D (8)</strong></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td><strong>8 (C)</strong></td><td>11 (D)</td></tr>
               <tr><td>6</td><td><strong>T (11)</strong></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td><strong>11 (D)</strong></td></tr>
@@ -793,10 +794,10 @@ while T memiliki &lt; (n-1) edge:
           </table></div>
 
           <h4>b. Urutan Finalisasi</h4>
-          <p><strong><code>S → B → A → C → D → T</code></strong>. Simpul <code>B</code> difinalisasi lebih dahulu daripada <code>A</code> karena setelah iterasi 1 nilai <code>dist[B] = 2 &lt; dist[A] = 4</code>. Saat <code>B</code> dikunci, sisi berarah <code>B → A (1)</code> langsung memperbaiki jarak <code>A</code> dari <code>4</code> menjadi \(2 + 1 = 3\).</p>
+          <p><strong><code>S → B → A → C → D → T</code></strong>. Simpul <code>B</code> difinalisasi lebih dahulu daripada <code>A</code> karena setelah iterasi 1 nilai <code>dist[B] = 2 &lt; dist[A] = 4</code>. Saat <code>B</code> dikunci, sisi berarah <code>B → A (1)</code> langsung memperbaiki jarak <code>A</code> dari <code>4</code> menjadi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2 + 1 = 3</annotation></semantics></math>.</p>
 
           <h4>c. Jarak &amp; Rute Terpendek S → T</h4>
-          <p>Jarak terpendek <strong><code>S → T = 11</code></strong> melalui rute <strong><code>S → B → A → C → D → T</code></strong> (\(2 + 1 + 3 + 2 + 3 = 11\)).</p>
+          <p>Jarak terpendek <strong><code>S → T = 11</code></strong> melalui rute <strong><code>S → B → A → C → D → T</code></strong> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">2 + 1 + 3 + 2 + 3 = 11</annotation></semantics></math>).</p>
           <p><strong>Rubrik 10 poin:</strong> Tabel iterasi &amp; relaxation arah panah benar (5), urutan finalisasi S,B,A,C,D,T dan penjelasan B sebelum A (2), jarak 11 &amp; rute S→B→A→C→D→T tepat (3).</p>
         </div>
       </article>
@@ -857,8 +858,8 @@ while T memiliki &lt; (n-1) edge:
           <h4>a. Kegagalan Dijkstra pada Bobot Negatif</h4>
           <ul>
             <li><strong>Langkah Dijkstra standar dari A:</strong>
-              (1) Kunci <code>A = 0</code> → \(d[B] = 2, d[C] = 5\).
-              (2) Pilih minimum <code>B = 2</code>, kunci <code>B</code> → perbarui \(d[D] = 2 + 3 = 5\).
+              (1) Kunci <code>A = 0</code> → <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false">[</mo><mi>B</mi><mo stretchy="false">]</mo><mo>=</mo><mn>2</mn><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">[</mo><mi>C</mi><mo stretchy="false">]</mo><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">d[B] = 2, d[C] = 5</annotation></semantics></math>.
+              (2) Pilih minimum <code>B = 2</code>, kunci <code>B</code> → perbarui <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false">[</mo><mi>D</mi><mo stretchy="false">]</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">d[D] = 2 + 3 = 5</annotation></semantics></math>.
               (3) Kunci <code>C = 5</code> → meskipun <code>C → B (−4)</code> memberi <code>5 + (−4) = 1 &lt; 2</code>, simpul <code>B</code> <strong>sudah terlanjur dikunci</strong> sehingga tidak diperbarui.
               (4) Kunci <code>D = 5</code>.
             </li>
@@ -870,7 +871,7 @@ while T memiliki &lt; (n-1) edge:
           <h4>b. Contoh Graf Segitiga: MST ≠ SPT (dari A)</h4>
           <p>Ambil graf tak berarah dengan sisi <code>A–B (4)</code>, <code>A–C (4)</code>, dan <code>B–C (3)</code>:</p>
           <ul>
-            <li><strong>MST (Prim/Kruskal):</strong> memilih sisi <code>B–C (3)</code> dan salah satu dari <code>A–B (4)</code> atau <code>A–C (4)</code> → total bobot pohon minimum <strong>7</strong>. Namun jarak <code>A → C</code> di MST menjadi \(4 + 3 = 7\) (bukan terpendek).</li>
+            <li><strong>MST (Prim/Kruskal):</strong> memilih sisi <code>B–C (3)</code> dan salah satu dari <code>A–B (4)</code> atau <code>A–C (4)</code> → total bobot pohon minimum <strong>7</strong>. Namun jarak <code>A → C</code> di MST menjadi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">4 + 3 = 7</annotation></semantics></math> (bukan terpendek).</li>
             <li><strong>SPT (Dijkstra dari A):</strong> memilih sisi <code>A–B (4)</code> dan <code>A–C (4)</code> → jarak <code>A → B = 4</code> dan <code>A → C = 4</code> (keduanya terpendek), meskipun total bobot pohonnya <strong>8</strong> (bukan MST).</li>
           </ul>
           <p><strong>Rubrik 10 poin:</strong> Jejak Dijkstra salah (B=2, D=5) vs asli (B=1, D=4) (4), alasan runtuhnya invarian greedy pada bobot negatif (2), contoh graf 3 simpul lengkap dengan perbandingan MST vs SPT (4).</p>
@@ -960,7 +961,7 @@ while T memiliki &lt; (n-1) edge:
           </table></div>
 
           <h4>b. Gambar Pohon MST Hasil Akhir &amp; Total Bobot</h4>
-          <p>Total bobot MST = \(2 + 4 + 3 + 1 + 2 =\) <strong>12</strong> (terdiri dari <code>|V| − 1 = 5</code> sisi tanpa siklus; garis tegas hijau = sisi MST, garis putus-putus = sisi tidak dipakai):</p>
+          <p>Total bobot MST = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">2 + 4 + 3 + 1 + 2 =</annotation></semantics></math> <strong>12</strong> (terdiri dari <code>|V| − 1 = 5</code> sisi tanpa siklus; garis tegas hijau = sisi MST, garis putus-putus = sisi tidak dipakai):</p>
           <div class="diagram-frame">
             <svg viewBox="0 0 490 235" width="490" role="img" aria-label="Pohon MST hasil Algoritme Prim dengan sisi A-C(2), A-B(4), B-D(3), D-E(1), E-F(2) total bobot 12">
               <g stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4">
@@ -1004,7 +1005,7 @@ while T memiliki &lt; (n-1) edge:
           </div>
 
           <h4>c. Kompleksitas Algoritme Prim</h4>
-          <p>Menggunakan <em>adjacency list</em> + <em>min-heap</em>: \(O((|V| + |E|) \log |V|)\) (atau \(O(|E| \log |V|)\) untuk graf terhubung). Menggunakan <em>adjacency matrix</em> + pencarian linear: \(O(|V|^2)\).</p>
+          <p>Menggunakan <em>adjacency list</em> + <em>min-heap</em>: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O((|V| + |E|) \log |V|)</annotation></semantics></math> (atau <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|E| \log |V|)</annotation></semantics></math> untuk graf terhubung). Menggunakan <em>adjacency matrix</em> + pencarian linear: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|V|^2)</annotation></semantics></math>.</p>
           <p><strong>Rubrik 10 poin:</strong> Urutan 5 sisi Prim tepat (A–C, A–B, B–D, D–E, E–F) beserta cut-nya (5), gambar/daftar pohon MST &amp; total bobot 12 tepat (3), kompleksitas waktu tepat (2).</p>
         </div>
       </article>
@@ -1088,7 +1089,7 @@ while T memiliki &lt; (n-1) edge:
           </table></div>
 
           <h4>c. Gambar Pohon MST Hasil Akhir, Total Bobot &amp; Kompleksitas</h4>
-          <p>Total bobot MST = \(1 + 2 + 3 + 4 + 7 =\) <strong>17</strong> (sisi hijau = MST, garis putus-putus = sisi ditolak/dilewati):</p>
+          <p>Total bobot MST = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>7</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">1 + 2 + 3 + 4 + 7 =</annotation></semantics></math> <strong>17</strong> (sisi hijau = MST, garis putus-putus = sisi ditolak/dilewati):</p>
           <div class="diagram-frame">
             <svg viewBox="0 0 490 235" width="490" role="img" aria-label="Pohon MST hasil Algoritme Kruskal dengan sisi D-E(1), B-C(2), A-B(3), C-D(4), E-F(7) total bobot 17">
               <g stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4">
@@ -1129,8 +1130,8 @@ while T memiliki &lt; (n-1) edge:
               </g>
             </svg>
           </div>
-          <p><strong>Kompleksitas waktu:</strong> \(O(|E| \log |E|)\) (setara \(O(|E| \log |V|)\)) karena didominasi pengurutan sisi, sedangkan operasi DSU (<em>union-by-rank + path compression</em>) berjalan hampir konstan \(O(\alpha(|V|))\) per sisi.</p>
-          <p><strong>Rubrik 10 poin:</strong> Urutan 9 sisi menaik benar (2), seleksi 5 sisi MST + penolakan siklus B–D dan A–C benar (5), total bobot 17 &amp; gambar/daftar pohon MST tepat (2), kompleksitas \(O(|E| \log |E|)\) benar (1).</p>
+          <p><strong>Kompleksitas waktu:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|E| \log |E|)</annotation></semantics></math> (setara <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|E| \log |V|)</annotation></semantics></math>) karena didominasi pengurutan sisi, sedangkan operasi DSU (<em>union-by-rank + path compression</em>) berjalan hampir konstan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>α</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\alpha(|V|))</annotation></semantics></math> per sisi.</p>
+          <p><strong>Rubrik 10 poin:</strong> Urutan 9 sisi menaik benar (2), seleksi 5 sisi MST + penolakan siklus B–D dan A–C benar (5), total bobot 17 &amp; gambar/daftar pohon MST tepat (2), kompleksitas <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|E| \log |E|)</annotation></semantics></math> benar (1).</p>
         </div>
       </article>
 
@@ -1197,17 +1198,17 @@ while T memiliki &lt; (n-1) edge:
           <button class="primary" type="button" aria-expanded="false" aria-controls="fw-esai-solution">Tampilkan Kunci, Gambar Tree &amp; Rubrik</button>
         </div>
         <div class="solution" id="fw-esai-solution" hidden>
-          <h4>a. Progresi Matriks \(D^{(0)}\) sampai \(D^{(4)}\)</h4>
-          <p>Rumus transisi: \(D^{(k)}[i,j] = \min(D^{(k-1)}[i,j], D^{(k-1)}[i,k] + D^{(k-1)}[k,j])\).</p>
+          <h4>a. Progresi Matriks <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(0)}</annotation></semantics></math> sampai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(4)}</annotation></semantics></math></h4>
+          <p>Rumus transisi: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">[</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">]</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">[</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">]</mo><mo separator="true">,</mo><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">[</mo><mi>i</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">]</mo><mo>+</mo><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">[</mo><mi>k</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">]</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D^{(k)}[i,j] = \min(D^{(k-1)}[i,j], D^{(k-1)}[i,k] + D^{(k-1)}[k,j])</annotation></semantics></math>.</p>
           <ul>
-            <li><strong>\(D^{(0)}\) (awal):</strong> baris 1 = \([0, 8, 3, \infty]\); baris 2 = \([\infty, 0, \infty, 3]\); baris 3 = \([\infty, 4, 0, 1]\); baris 4 = \([6, -2, \infty, 0]\).</li>
-            <li><strong>k = 1 (\(D^{(1)}\)):</strong> pembaruan \(D[4,3] = \min(\infty, 6+3) = 9\).</li>
-            <li><strong>k = 2 (\(D^{(2)}\)):</strong> pembaruan \(D[1,4] = \min(\infty, 8+3) = 11\).</li>
-            <li><strong>k = 3 (\(D^{(3)}\)):</strong> pembaruan \(D[1,2] = \min(8, 3+4) = 7\) dan \(D[1,4] = \min(11, 3+1) = 4\).</li>
-            <li><strong>k = 4 (\(D^{(4)}\)):</strong> pembaruan \(D[1,2] = \min(7, 4+(-2)) = 2\), \(D[2,1] = 3+6 = 9\), \(D[2,3] = 3+9 = 12\), \(D[3,1] = 1+6 = 7\), dan \(D[3,2] = \min(4, 1+(-2)) = -1\).</li>
+            <li><strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(0)}</annotation></semantics></math> (awal):</strong> baris 1 = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>8</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0, 8, 3, \infty]</annotation></semantics></math>; baris 2 = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\infty, 0, \infty, 3]</annotation></semantics></math>; baris 3 = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\infty, 4, 0, 1]</annotation></semantics></math>; baris 4 = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>6</mn><mo separator="true">,</mo><mo>−</mo><mn>2</mn><mo separator="true">,</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[6, -2, \infty, 0]</annotation></semantics></math>.</li>
+            <li><strong>k = 1 (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(1)}</annotation></semantics></math>):</strong> pembaruan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">[</mo><mn>4</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">]</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo><mn>6</mn><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">D[4,3] = \min(\infty, 6+3) = 9</annotation></semantics></math>.</li>
+            <li><strong>k = 2 (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(2)}</annotation></semantics></math>):</strong> pembaruan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">]</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo><mn>8</mn><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">D[1,4] = \min(\infty, 8+3) = 11</annotation></semantics></math>.</li>
+            <li><strong>k = 3 (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(3)}</annotation></semantics></math>):</strong> pembaruan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">]</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>8</mn><mo separator="true">,</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">D[1,2] = \min(8, 3+4) = 7</annotation></semantics></math> dan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">]</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>11</mn><mo separator="true">,</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">D[1,4] = \min(11, 3+1) = 4</annotation></semantics></math>.</li>
+            <li><strong>k = 4 (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(4)}</annotation></semantics></math>):</strong> pembaruan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">]</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>7</mn><mo separator="true">,</mo><mn>4</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">D[1,2] = \min(7, 4+(-2)) = 2</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">[</mo><mn>2</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo><mo>=</mo><mn>3</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">D[2,1] = 3+6 = 9</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">[</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">]</mo><mo>=</mo><mn>3</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">D[2,3] = 3+9 = 12</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">[</mo><mn>3</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">D[3,1] = 1+6 = 7</annotation></semantics></math>, dan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">[</mo><mn>3</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">]</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>4</mn><mo separator="true">,</mo><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D[3,2] = \min(4, 1+(-2)) = -1</annotation></semantics></math>.</li>
           </ul>
           <div class="table-wrap"><table class="matrix" aria-label="Matriks akhir D4 Floyd-Warshall">
-            <thead><tr><th scope="col">\(D^{(4)}\)</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+            <thead><tr><th scope="col"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(4)}</annotation></semantics></math></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
             <tbody>
               <tr><th scope="row">1</th><td>0</td><td><strong>2</strong></td><td>3</td><td>4</td></tr>
               <tr><th scope="row">2</th><td>9</td><td>0</td><td>12</td><td>3</td></tr>
@@ -1220,7 +1221,7 @@ while T memiliki &lt; (n-1) edge:
           <ul>
             <li><strong><code>1 → 2</code>:</strong> jarak <strong>2</strong> melalui rute <code>1 → 3 → 4 → 2</code> (<code>3 + 1 + (−2) = 2</code>).</li>
             <li><strong><code>3 → 2</code>:</strong> jarak <strong>−1</strong> melalui rute <code>3 → 4 → 2</code> (<code>1 + (−2) = −1</code>).</li>
-            <li><strong>Shortest Path Tree dari simpul 1:</strong> mencakup cabang <code>1 → 3 (3) → 4 (1) → 2 (−2)</code> (jarak akhir dari 1: ke \(3 = 3\), ke \(4 = 4\), ke \(2 = 2\)):</li>
+            <li><strong>Shortest Path Tree dari simpul 1:</strong> mencakup cabang <code>1 → 3 (3) → 4 (1) → 2 (−2)</code> (jarak akhir dari 1: ke <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3 = 3</annotation></semantics></math>, ke <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4 = 4</annotation></semantics></math>, ke <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2 = 2</annotation></semantics></math>):</li>
           </ul>
           <div class="diagram-frame">
             <svg viewBox="0 0 380 235" width="380" role="img" aria-label="Shortest Path Tree dari simpul 1 hasil Floyd-Warshall: 1 ke 3 (3), 3 ke 4 (1), 4 ke 2 (-2)">
@@ -1256,8 +1257,8 @@ while T memiliki &lt; (n-1) edge:
           </div>
 
           <h4>c. Validitas Bobot Negatif &amp; Kompleksitas</h4>
-          <p>Floyd–Warshall berbasis <em>Dynamic Programming</em> (tidak mengunci simpul secara serakah seperti Dijkstra) dan memeriksa seluruh kombinasi perantara <code>k = 1..|V|</code>, sehingga tetap valid selama <strong>tidak ada siklus negatif</strong> (terbukti seluruh diagonal \(D^{(4)}[i,i] = 0 \ge 0\); siklus <code>2→4→2</code> bernilai <code>3+(−2) = +1 &gt; 0</code>). <strong>Kompleksitas:</strong> waktu \(\Theta(|V|^3)\) (3 loop bersarang) dan ruang \(\Theta(|V|^2)\).</p>
-          <p><strong>Rubrik 10 poin:</strong> Matriks \(D^{(0)}\) hingga \(D^{(4)}\) tepat termasuk 5 pembaruan pada k=4 (5), rute <code>1→2=2</code>, <code>3→2=−1</code>, dan gambar SPT dari simpul 1 tepat (3), alasan validitas bobot negatif (tanpa negative cycle) &amp; kompleksitas \(\Theta(|V|^3)\)/\(\Theta(|V|^2)\) tepat (2).</p>
+          <p>Floyd–Warshall berbasis <em>Dynamic Programming</em> (tidak mengunci simpul secara serakah seperti Dijkstra) dan memeriksa seluruh kombinasi perantara <code>k = 1..|V|</code>, sehingga tetap valid selama <strong>tidak ada siklus negatif</strong> (terbukti seluruh diagonal <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">[</mo><mi>i</mi><mo separator="true">,</mo><mi>i</mi><mo stretchy="false">]</mo><mo>=</mo><mn>0</mn><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D^{(4)}[i,i] = 0 \ge 0</annotation></semantics></math>; siklus <code>2→4→2</code> bernilai <code>3+(−2) = +1 &gt; 0</code>). <strong>Kompleksitas:</strong> waktu <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(|V|^3)</annotation></semantics></math> (3 loop bersarang) dan ruang <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(|V|^2)</annotation></semantics></math>.</p>
+          <p><strong>Rubrik 10 poin:</strong> Matriks <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(0)}</annotation></semantics></math> hingga <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(4)}</annotation></semantics></math> tepat termasuk 5 pembaruan pada k=4 (5), rute <code>1→2=2</code>, <code>3→2=−1</code>, dan gambar SPT dari simpul 1 tepat (3), alasan validitas bobot negatif (tanpa negative cycle) &amp; kompleksitas <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(|V|^3)</annotation></semantics></math>/<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(|V|^2)</annotation></semantics></math> tepat (2).</p>
         </div>
       </article>
     </section>
@@ -1376,7 +1377,7 @@ while T memiliki &lt; (n-1) edge:
         </div>
         <div class="solution" id="tambahan-5-solution" hidden>
           <p><strong>B. Jumlah sisi yang dilalui</strong></p>
-          <p>Sesuai definisi pada slide kuliah (\(v_{1}, v_{2}, \dots, v_{N}\)), panjang lintasan adalah jumlah sisi di sepanjang lintasan tersebut, yakni <code>N &minus; 1</code>.</p>
+          <p>Sesuai definisi pada slide kuliah (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>v</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>v</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">v_{1}, v_{2}, \dots, v_{N}</annotation></semantics></math>), panjang lintasan adalah jumlah sisi di sepanjang lintasan tersebut, yakni <code>N &minus; 1</code>.</p>
         </div>
       </article>
 
@@ -1467,8 +1468,8 @@ while T memiliki &lt; (n-1) edge:
           <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-9-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="tambahan-9-solution" hidden>
-          <p><strong>C. \(O(V + E)\)</strong></p>
-          <p>Pada representasi <em>adjacency list</em>, setiap simpul dikunjungi paling banyak satu kali dan setiap sisi diperiksa paling banyak dua kali, sehingga waktunya \(O(V + E)\).</p>
+          <p><strong>C. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>V</mi><mo>+</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V + E)</annotation></semantics></math></strong></p>
+          <p>Pada representasi <em>adjacency list</em>, setiap simpul dikunjungi paling banyak satu kali dan setiap sisi diperiksa paling banyak dua kali, sehingga waktunya <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>V</mi><mo>+</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V + E)</annotation></semantics></math>.</p>
         </div>
       </article>
 
@@ -1858,8 +1859,8 @@ while T memiliki &lt; (n-1) edge:
           <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-26-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="tambahan-26-solution" hidden>
-          <p><strong>A. \(O(E \log V)\)</strong></p>
-          <p>Pengurutan <code>E</code> sisi membutuhkan waktu \(O(E \log E)\). Karena pada graf sederhana <code>E &le; V&sup2;</code>, maka <code>log E &le; 2 log V</code>, sehingga \(O(E \log E) = O(E \log V)\).</p>
+          <p><strong>A. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>E</mi><mi>log</mi><mo>⁡</mo><mi>V</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(E \log V)</annotation></semantics></math></strong></p>
+          <p>Pengurutan <code>E</code> sisi membutuhkan waktu <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>E</mi><mi>log</mi><mo>⁡</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(E \log E)</annotation></semantics></math>. Karena pada graf sederhana <code>E &le; V&sup2;</code>, maka <code>log E &le; 2 log V</code>, sehingga <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>E</mi><mi>log</mi><mo>⁡</mo><mi>E</mi><mo stretchy="false">)</mo><mo>=</mo><mi>O</mi><mo stretchy="false">(</mo><mi>E</mi><mi>log</mi><mo>⁡</mo><mi>V</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(E \log E) = O(E \log V)</annotation></semantics></math>.</p>
         </div>
       </article>
 
@@ -1881,8 +1882,8 @@ while T memiliki &lt; (n-1) edge:
           <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-27-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="tambahan-27-solution" hidden>
-          <p><strong>B. \(O(V^2)\)</strong></p>
-          <p>Dengan matriks ketetanggaan tanpa heap, setiap dari <code>V</code> iterasi memindai seluruh <code>V</code> entri untuk mencari nilai kunci minimum dan memperbarui tetangga dalam \(O(V)\), menghasilkan total \(O(V^2)\).</p>
+          <p><strong>B. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>V</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V^2)</annotation></semantics></math></strong></p>
+          <p>Dengan matriks ketetanggaan tanpa heap, setiap dari <code>V</code> iterasi memindai seluruh <code>V</code> entri untuk mencari nilai kunci minimum dan memperbarui tetangga dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V)</annotation></semantics></math>, menghasilkan total <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>V</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V^2)</annotation></semantics></math>.</p>
         </div>
       </article>
 
@@ -1958,20 +1959,7 @@ while T memiliki &lt; (n-1) edge:
   </main>
   <script>
     
-    function renderMath(target = document.body) {
-      if (typeof renderMathInElement !== "function" || !target) return;
-      if (target !== document.body && target.dataset?.mathRendered === "1") return;
-      renderMathInElement(target, {
-        delimiters: [
-          { left: "$$", right: "$$", display: true },
-          { left: "\\[", right: "\\]", display: true },
-          { left: "\\(", right: "\\)", display: false }
-        ],
-        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-        throwOnError: false
-      });
-      if (target !== document.body && target.dataset) target.dataset.mathRendered = "1";
-    }
+    function renderMath() {}
 
 const themeButton = document.getElementById("theme");
     const root = document.documentElement;

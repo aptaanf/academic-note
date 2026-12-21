@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bank Soal Evaluasi K14 — Manajemen Proyek &amp; Sistem Global</title>
-    <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -443,6 +440,10 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1
   body, button, .progress-fill { transition: none; }
   html { scroll-behavior: auto; }
 }
+
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
 </style>
 </head>
 <body>
@@ -893,31 +894,5 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1
     renderQuiz();
   </script>
 
-  <script>
-    (function () {
-      function renderMath(target) {
-        if (typeof renderMathInElement !== "function") return;
-        const el = target || document.body;
-        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
-        renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "\\[", right: "\\]", display: true },
-            { left: "\\(", right: "\\)", display: false }
-          ],
-          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-          throwOnError: false
-        });
-        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
-      }
-      window.renderMath = renderMath;
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => renderMath(document.body));
-      } else {
-        renderMath(document.body);
-      }
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
 </body>
 </html>

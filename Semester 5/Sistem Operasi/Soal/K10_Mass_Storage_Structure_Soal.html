@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K10 Mass Storage Structure | Bank Soal Sistem Operasi</title>
-    <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
@@ -262,7 +259,11 @@
       .quiz-nav a, .choices label, button { transition: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
+</style>
 </head>
 <body>
   <main>
@@ -314,7 +315,7 @@
         <p><strong>Kunci: <code>280</code></strong></p>
         <ul>
           <li>Urutan layanan SCAN (arah awal ke <code>0</code>): <code>100 &rarr; 55 &rarr; 35 &rarr; 20 &rarr; 0 &rarr; 115 &rarr; 140 &rarr; 180</code>.</li>
-          <li>Karena SCAN wajib menyentuh silinder ujung <code>0</code> sebelum berbalik: total jarak = \((100 - 0) + (180 - 0) = 100 + 180 = 280\) silinder.</li>
+          <li>Karena SCAN wajib menyentuh silinder ujung <code>0</code> sebelum berbalik: total jarak = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>100</mn><mo>−</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>180</mn><mo>−</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>100</mn><mo>+</mo><mn>180</mn><mo>=</mo><mn>280</mn></mrow><annotation encoding="application/x-tex">(100 - 0) + (180 - 0) = 100 + 180 = 280</annotation></semantics></math> silinder.</li>
           <li><em>Sebagai pembanding:</em> FCFS = <code>635</code>, SSTF = <code>240</code>.</li>
         </ul>
       </div>
@@ -341,7 +342,7 @@
         <p><strong>Kunci: <code>240</code></strong></p>
         <ul>
           <li>Urutan layanan LOOK: <code>100 &rarr; 55 &rarr; 35 &rarr; 20 &rarr; 115 &rarr; 140 &rarr; 180</code>.</li>
-          <li>LOOK langsung berbalik pada permintaan terjauh (<code>20</code>) tanpa menyentuh silinder <code>0</code>: total jarak = \((100 - 20) + (180 - 20) = 80 + 160 = 240\) silinder.</li>
+          <li>LOOK langsung berbalik pada permintaan terjauh (<code>20</code>) tanpa menyentuh silinder <code>0</code>: total jarak = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>100</mn><mo>−</mo><mn>20</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>180</mn><mo>−</mo><mn>20</mn><mo stretchy="false">)</mo><mo>=</mo><mn>80</mn><mo>+</mo><mn>160</mn><mo>=</mo><mn>240</mn></mrow><annotation encoding="application/x-tex">(100 - 20) + (180 - 20) = 80 + 160 = 240</annotation></semantics></math> silinder.</li>
         </ul>
       </div>
     </article>
@@ -367,7 +368,7 @@
         <p><strong>Kunci: <code>383</code></strong></p>
         <ul>
           <li>Urutan gerak C-SCAN (arah sapuan ke bawah): <code>100 &rarr; 55 &rarr; 35 &rarr; 20 &rarr; 0 &rarr; 199 &rarr; 180 &rarr; 140 &rarr; 115</code>.</li>
-          <li>Total pergerakan = \((100 - 0) + (199 - 0) + (199 - 115) = 100 + 199 + 84 = 383\) silinder.</li>
+          <li>Total pergerakan = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>100</mn><mo>−</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>199</mn><mo>−</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>199</mn><mo>−</mo><mn>115</mn><mo stretchy="false">)</mo><mo>=</mo><mn>100</mn><mo>+</mo><mn>199</mn><mo>+</mo><mn>84</mn><mo>=</mo><mn>383</mn></mrow><annotation encoding="application/x-tex">(100 - 0) + (199 - 0) + (199 - 115) = 100 + 199 + 84 = 383</annotation></semantics></math> silinder.</li>
         </ul>
       </div>
     </article>
@@ -489,8 +490,8 @@
       <div class="solution" id="q7-sol" hidden>
         <p><strong>Kunci: A, C, dan D</strong></p>
         <ul>
-          <li><strong>A benar:</strong> RAID 5 memakai kapasitas \((N - 1) \times C = 5 \times 2 = 10 \text{TB}\), toleransi 1 disk.</li>
-          <li><strong>C benar:</strong> RAID 6 (redundansi P+Q) memakai \((N - 2) \times C = 4 \times 2 = 8 \text{TB}\), toleransi 2 disk bersamaan.</li>
+          <li><strong>A benar:</strong> RAID 5 memakai kapasitas <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mi>C</mi><mo>=</mo><mn>5</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>10</mn><mtext>TB</mtext></mrow><annotation encoding="application/x-tex">(N - 1) \times C = 5 \times 2 = 10 \text{TB}</annotation></semantics></math>, toleransi 1 disk.</li>
+          <li><strong>C benar:</strong> RAID 6 (redundansi P+Q) memakai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>N</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>×</mo><mi>C</mi><mo>=</mo><mn>4</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>8</mn><mtext>TB</mtext></mrow><annotation encoding="application/x-tex">(N - 2) \times C = 4 \times 2 = 8 \text{TB}</annotation></semantics></math>, toleransi 2 disk bersamaan.</li>
           <li><strong>D benar:</strong> Paritas terdistribusi pada RAID 5 menghilangkan <em>write bottleneck</em> disk paritas khusus milik RAID 4.</li>
           <li><strong>B salah:</strong> Sebaliknya, <strong>RAID 1+0</strong> yang jauh lebih tahan gagal dibanding RAID 0+1.</li>
           <li><strong>E salah:</strong> RAID hanya melindungi dari kerusakan fisik disk, bukan penghapusan logis/korupsi oleh pengguna.</li>
@@ -787,40 +788,5 @@
     refreshGlobalProgress();
   </script>
 
-  <script>
-    (function () {
-      function renderMath(target) {
-        if (typeof renderMathInElement !== "function") return;
-        const el = target || document.body;
-        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
-        renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "\\[", right: "\\]", display: true },
-            { left: "\\(", right: "\\)", display: false }
-          ],
-          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-          throwOnError: false
-        });
-        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
-      }
-      window.renderMath = renderMath;
-      function initMath() {
-        renderMath(document.body);
-        document.querySelectorAll('button[aria-controls]').forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const target = document.getElementById(btn.getAttribute("aria-controls"));
-            if (target && !target.hidden) renderMath(target);
-          });
-        });
-      }
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initMath);
-      } else {
-        initMath();
-      }
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
 </body>
 </html>

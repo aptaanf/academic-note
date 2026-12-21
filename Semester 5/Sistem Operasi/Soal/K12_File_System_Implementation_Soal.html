@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K12 File System Implementation | Bank Soal Sistem Operasi</title>
-    <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
@@ -262,7 +259,11 @@
       .quiz-nav a, .choices label, button { transition: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
+</style>
 </head>
 <body>
   <main>
@@ -326,10 +327,10 @@
         <p><strong>Kunci: <code>3</code></strong></p>
         <ol>
           <li>Blok ke-1 = <code>4</code> (dari <em>start block</em> di entri direktori).</li>
-          <li>Blok ke-2 = \(\text{FAT}[4] = 11\).</li>
-          <li>Blok ke-3 = \(\text{FAT}[11] = 8\).</li>
-          <li>Blok ke-4 = \(\text{FAT}[8] = 3\).</li>
-          <li>Lanjutan rantai: \(\text{FAT}[3] = 7\) &rarr; \(\text{FAT}[7] = 10\) &rarr; \(\text{FAT}[10] = 6\) &rarr; \(\text{FAT}[6] = -1 (\text{EOF})\). Jadi rantai lengkapnya <code>[4, 11, 8, 3, 7, 10, 6]</code>, dan blok ke-4 adalah <strong>3</strong>.</li>
+          <li>Blok ke-2 = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>FAT</mtext><mo stretchy="false">[</mo><mn>4</mn><mo stretchy="false">]</mo><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">\text{FAT}[4] = 11</annotation></semantics></math>.</li>
+          <li>Blok ke-3 = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>FAT</mtext><mo stretchy="false">[</mo><mn>11</mn><mo stretchy="false">]</mo><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\text{FAT}[11] = 8</annotation></semantics></math>.</li>
+          <li>Blok ke-4 = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>FAT</mtext><mo stretchy="false">[</mo><mn>8</mn><mo stretchy="false">]</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\text{FAT}[8] = 3</annotation></semantics></math>.</li>
+          <li>Lanjutan rantai: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>FAT</mtext><mo stretchy="false">[</mo><mn>3</mn><mo stretchy="false">]</mo><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\text{FAT}[3] = 7</annotation></semantics></math> &rarr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>FAT</mtext><mo stretchy="false">[</mo><mn>7</mn><mo stretchy="false">]</mo><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\text{FAT}[7] = 10</annotation></semantics></math> &rarr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>FAT</mtext><mo stretchy="false">[</mo><mn>10</mn><mo stretchy="false">]</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\text{FAT}[10] = 6</annotation></semantics></math> &rarr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>FAT</mtext><mo stretchy="false">[</mo><mn>6</mn><mo stretchy="false">]</mo><mo>=</mo><mo>−</mo><mn>1</mn><mo stretchy="false">(</mo><mtext>EOF</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{FAT}[6] = -1 (\text{EOF})</annotation></semantics></math>. Jadi rantai lengkapnya <code>[4, 11, 8, 3, 7, 10, 6]</code>, dan blok ke-4 adalah <strong>3</strong>.</li>
         </ol>
       </div>
     </article>
@@ -352,7 +353,7 @@
       <div class="solution" id="q2-sol" hidden>
         <p><strong>Kunci: <code>29</code></strong></p>
         <ul>
-          <li>Hitung indeks blok logis: \(Q = \lfloor 9000 / 4096 \rfloor = 2\), dengan sisa offset \(R = 9000 \bmod 4096 = 808 \text{byte}\).</li>
+          <li>Hitung indeks blok logis: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mo stretchy="false">⌊</mo><mn>9000</mn><mi mathvariant="normal">/</mi><mn>4096</mn><mo stretchy="false">⌋</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">Q = \lfloor 9000 / 4096 \rfloor = 2</annotation></semantics></math>, dengan sisa offset <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>9000</mn><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mn>4096</mn><mo>=</mo><mn>808</mn><mtext>byte</mtext></mrow><annotation encoding="application/x-tex">R = 9000 \bmod 4096 = 808 \text{byte}</annotation></semantics></math>.</li>
           <li>Lihat entri indeks ke-2 (dimulai dari 0) pada <em>index block</em> 15: indeks <code>0 &rarr; 18</code>, indeks <code>1 &rarr; 4</code>, indeks <code>2 &rarr; 29</code>.</li>
           <li>Maka byte tersebut tersimpan di <strong>blok fisik 29</strong> (bukan blok 15, karena blok 15 adalah blok indeksnya).</li>
         </ul>
@@ -385,9 +386,9 @@
         <p><strong>Kunci: <code>37</code></strong></p>
         <ul>
           <li>Rumus standar: <code>(bit per word) &times; (jumlah word bernilai 0 di awal) + offset bit 1 pertama</code>.</li>
-          <li>Word 0 dan Word 1 bernilai nol penuh (total 2 word = \(16 \times 2 = 32\) blok terisi: blok 0 s.d. 31).</li>
+          <li>Word 0 dan Word 1 bernilai nol penuh (total 2 word = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">16 \times 2 = 32</annotation></semantics></math> blok terisi: blok 0 s.d. 31).</li>
           <li>Pada Word 2 (<code>0000 0101 0000 0000</code>), posisi bit ke-<code>0, 1, 2, 3, 4</code> bernilai <code>0</code>, dan bit <code>1</code> pertama berada pada <strong>offset 5</strong>.</li>
-          <li>Blok kosong pertama = \(16 \times 2 + 5 = 37\).</li>
+          <li>Blok kosong pertama = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>37</mn></mrow><annotation encoding="application/x-tex">16 \times 2 + 5 = 37</annotation></semantics></math>.</li>
         </ul>
       </div>
     </article>
@@ -409,10 +410,10 @@
       <div class="solution" id="q4-sol" hidden>
         <p><strong>Kunci: <code>16</code></strong></p>
         <ul>
-          <li>Jumlah blok = \(512 \times 2^30 / (4 \times 2^10) = 128 \times 2^20 = 2^27\) blok.</li>
-          <li>Setiap blok membutuhkan 1 bit &rarr; ukuran total = \(2^27\) bit.</li>
-          <li>Konversi ke byte: \(2^27 / 8 = 2^24 \text{byte}\).</li>
-          <li>Konversi ke MB: \(2^24 / 2^20 = 2^4 = 16 \text{MB}\).</li>
+          <li>Jumlah blok = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>512</mn><mo>×</mo><msup><mn>2</mn><mn>3</mn></msup><mn>0</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mo>×</mo><msup><mn>2</mn><mn>1</mn></msup><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>128</mn><mo>×</mo><msup><mn>2</mn><mn>2</mn></msup><mn>0</mn><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mn>7</mn></mrow><annotation encoding="application/x-tex">512 \times 2^30 / (4 \times 2^10) = 128 \times 2^20 = 2^27</annotation></semantics></math> blok.</li>
+          <li>Setiap blok membutuhkan 1 bit &rarr; ukuran total = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mn>7</mn></mrow><annotation encoding="application/x-tex">2^27</annotation></semantics></math> bit.</li>
+          <li>Konversi ke byte: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mn>7</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mn>4</mn><mtext>byte</mtext></mrow><annotation encoding="application/x-tex">2^27 / 8 = 2^24 \text{byte}</annotation></semantics></math>.</li>
+          <li>Konversi ke MB: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mn>4</mn><mi mathvariant="normal">/</mi><msup><mn>2</mn><mn>2</mn></msup><mn>0</mn><mo>=</mo><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn><mtext>MB</mtext></mrow><annotation encoding="application/x-tex">2^24 / 2^20 = 2^4 = 16 \text{MB}</annotation></semantics></math>.</li>
         </ul>
       </div>
     </article>
@@ -830,40 +831,5 @@
     refreshGlobalProgress();
   </script>
 
-  <script>
-    (function () {
-      function renderMath(target) {
-        if (typeof renderMathInElement !== "function") return;
-        const el = target || document.body;
-        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
-        renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "\\[", right: "\\]", display: true },
-            { left: "\\(", right: "\\)", display: false }
-          ],
-          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-          throwOnError: false
-        });
-        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
-      }
-      window.renderMath = renderMath;
-      function initMath() {
-        renderMath(document.body);
-        document.querySelectorAll('button[aria-controls]').forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const target = document.getElementById(btn.getAttribute("aria-controls"));
-            if (target && !target.hidden) renderMath(target);
-          });
-        });
-      }
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initMath);
-      } else {
-        initMath();
-      }
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
 </body>
 </html>

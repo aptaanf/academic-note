@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bank Soal K9 AI: Na&iuml;ve Bayes (UAS AI 2021, 2023, &amp; 2025)</title>
-  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
 :root {
   --bg-primary: var(--obsidian-bg, #272b34);
@@ -461,6 +458,10 @@ table { font-variant-numeric: tabular-nums; }
   html { scroll-behavior: auto; }
 }
 
+
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
 </style>
 </head>
 <body>
@@ -569,10 +570,10 @@ table { font-variant-numeric: tabular-nums; }
           </ul>
           <div class="math-prose-block">
 <div class="math-line">Probabilitas Marjinal (Prior &amp; Evidence):</div>
-<div class="math-line">\(P(\text{HIV}) = P(\text{Carry} \text{HIV}) = 5.000 / 1.000.000 = 0,005 (0,5\% \text{populasi})\)</div>
-<div class="math-line">\(P(\neg \text{HIV}) = P(\text{No} \text{HIV}) = 995.000 / 1.000.000 = 0,995 (99,5\% \text{populasi})\)</div>
-<div class="math-line">\(P(\text{test}+) = P(\text{Test} \text{Positive}) = 78.515 / 1.000.000 = 0,078515\)</div>
-<div class="math-line">\(P(\text{test}-) = P(\text{Test} \text{Negative}) = 921.485 / 1.000.000 = 0,921485\)</div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>HIV</mtext><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>CarryHIV</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>5.000</mn><mi mathvariant="normal">/</mi><mn>1.000.000</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>005</mn><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>5</mn><mi mathvariant="normal">%</mi><mtext>populasi</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\text{HIV}) = P(\text{Carry} \text{HIV}) = 5.000 / 1.000.000 = 0,005 (0,5\% \text{populasi})</annotation></semantics></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi mathvariant="normal">¬</mi><mtext>HIV</mtext><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>NoHIV</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>995.000</mn><mi mathvariant="normal">/</mi><mn>1.000.000</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>995</mn><mo stretchy="false">(</mo><mn>99</mn><mo separator="true">,</mo><mn>5</mn><mi mathvariant="normal">%</mi><mtext>populasi</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\neg \text{HIV}) = P(\text{No} \text{HIV}) = 995.000 / 1.000.000 = 0,995 (99,5\% \text{populasi})</annotation></semantics></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>test</mtext><mo>+</mo><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>TestPositive</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>78.515</mn><mi mathvariant="normal">/</mi><mn>1.000.000</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>078515</mn></mrow><annotation encoding="application/x-tex">P(\text{test}+) = P(\text{Test} \text{Positive}) = 78.515 / 1.000.000 = 0,078515</annotation></semantics></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>test</mtext><mo>−</mo><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>TestNegative</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>921.485</mn><mi mathvariant="normal">/</mi><mn>1.000.000</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>921485</mn></mrow><annotation encoding="application/x-tex">P(\text{test}-) = P(\text{Test} \text{Negative}) = 921.485 / 1.000.000 = 0,921485</annotation></semantics></math></div>
 </div>
         </div>
 
@@ -581,10 +582,10 @@ table { font-variant-numeric: tabular-nums; }
           <p><em>False negative</em> (FN = <strong>115 orang</strong>) terjadi saat seseorang benar-benar mengidap HIV namun hasil tes ELISA menyatakan negatif. Dalam statistika, pertanyaan ini dapat dibaca dalam dua konteks (cantumkan keduanya agar aman terhadap variasi rubrik):</p>
           <div class="math-prose-block">
 <div class="math-line">1. Peluang Gabungan (Joint Probability) di seluruh populasi (N = 1.000.000):</div>
-<div class="math-line" style="padding-left:1.35rem">\(P(\text{Carry} \text{HIV} \cap \text{Test} \text{Negative}) = \text{FN} / N = 115 / 1.000.000 = 0,000115 (0,0115\%)\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>CarryHIV</mtext><mo>∩</mo><mtext>TestNegative</mtext><mo stretchy="false">)</mo><mo>=</mo><mtext>FN</mtext><mi mathvariant="normal">/</mi><mi>N</mi><mo>=</mo><mn>115</mn><mi mathvariant="normal">/</mi><mn>1.000.000</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>000115</mn><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0115</mn><mi mathvariant="normal">%</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\text{Carry} \text{HIV} \cap \text{Test} \text{Negative}) = \text{FN} / N = 115 / 1.000.000 = 0,000115 (0,0115\%)</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">2. Laju False Negative Bersyarat (False Negative Rate / FNR = 1 &minus; Sensitivitas):</div>
-<div class="math-line" style="padding-left:1.35rem">\(P(\text{Test} \text{Negative} \mid \text{Carry} \text{HIV}) = \text{FN} / \text{Total} \text{Carry} \text{HIV} = 115 / 5.000 = 0,023 (2,3\%)\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>TestNegative</mtext><mo>∣</mo><mtext>CarryHIV</mtext><mo stretchy="false">)</mo><mo>=</mo><mtext>FN</mtext><mi mathvariant="normal">/</mi><mtext>TotalCarryHIV</mtext><mo>=</mo><mn>115</mn><mi mathvariant="normal">/</mi><mn>5.000</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>023</mn><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mi mathvariant="normal">%</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\text{Test} \text{Negative} \mid \text{Carry} \text{HIV}) = \text{FN} / \text{Total} \text{Carry} \text{HIV} = 115 / 5.000 = 0,023 (2,3\%)</annotation></semantics></math></div>
 </div>
         </div>
 
@@ -592,18 +593,18 @@ table { font-variant-numeric: tabular-nums; }
           <h3>b. Peluang <code>P(HIV | test+)</code> &mdash; Posterior Probabilitas Mengidap HIV Jika Hasil Tes Positif</h3>
           <div class="math-prose-block">
 <div class="math-line">&bull; Cara 1 &mdash; Langsung dari Tabel (Ruang Sampel Terbatas pada Baris/Kolom Test Positive = 78.515):</div>
-<div class="math-line" style="padding-left:0.90rem">\(P(\text{HIV} \mid \text{test}+) = P(\text{Carry} \text{HIV} \cap \text{Test} \text{Positive}) / P(\text{Test} \text{Positive})\)</div>
+<div class="math-line" style="padding-left:0.90rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>HIV</mtext><mo>∣</mo><mtext>test</mtext><mo>+</mo><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>CarryHIV</mtext><mo>∩</mo><mtext>TestPositive</mtext><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>P</mi><mo stretchy="false">(</mo><mtext>TestPositive</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\text{HIV} \mid \text{test}+) = P(\text{Carry} \text{HIV} \cap \text{Test} \text{Positive}) / P(\text{Test} \text{Positive})</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:5.40rem">= 4.885 / 78.515 &approx; 0,062217  (atau 6,22%)</div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">&bull; Cara 2 &mdash; Verifikasi Memakai Teorema Bayes:</div>
 <div class="math-line" style="padding-left:0.90rem">Diketahui:</div>
-<div class="math-line" style="padding-left:1.80rem">- Sensitivitas   \(P(\text{test}+ \mid \text{HIV}) = 4.885 / 5.000\)= 0,977</div>
-<div class="math-line" style="padding-left:1.80rem">- False Positive \(P(\text{test}+ \mid \neg \text{HIV}) = 73.630 / 995.000\)= 0,074</div>
+<div class="math-line" style="padding-left:1.80rem">- Sensitivitas   <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>test</mtext><mo>+</mo><mo>∣</mo><mtext>HIV</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>4.885</mn><mi mathvariant="normal">/</mi><mn>5.000</mn></mrow><annotation encoding="application/x-tex">P(\text{test}+ \mid \text{HIV}) = 4.885 / 5.000</annotation></semantics></math>= 0,977</div>
+<div class="math-line" style="padding-left:1.80rem">- False Positive <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>test</mtext><mo>+</mo><mo>∣</mo><mi mathvariant="normal">¬</mi><mtext>HIV</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>73.630</mn><mi mathvariant="normal">/</mi><mn>995.000</mn></mrow><annotation encoding="application/x-tex">P(\text{test}+ \mid \neg \text{HIV}) = 73.630 / 995.000</annotation></semantics></math>= 0,074</div>
 <div class="math-line">&nbsp;</div>
-<div class="math-line" style="padding-left:0.90rem">\(P(\text{HIV} \mid \text{test}+) = [P(\text{test}+ \mid \text{HIV}) \times P(\text{HIV})] / P(\text{test}+)\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= [0,977 \times 0,005] / [(0,977 \times 0,005) + (0,074 \times 0,995)]\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= 0,004885 / (0,004885 + 0,073630)\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= 0,004885 / 0,078515 \approx 0,062217 (6,22\%)\)</div>
+<div class="math-line" style="padding-left:0.90rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>HIV</mtext><mo>∣</mo><mtext>test</mtext><mo>+</mo><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">[</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>test</mtext><mo>+</mo><mo>∣</mo><mtext>HIV</mtext><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>HIV</mtext><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mi>P</mi><mo stretchy="false">(</mo><mtext>test</mtext><mo>+</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\text{HIV} \mid \text{test}+) = [P(\text{test}+ \mid \text{HIV}) \times P(\text{HIV})] / P(\text{test}+)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>977</mn><mo>×</mo><mn>0</mn><mo separator="true">,</mo><mn>005</mn><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>977</mn><mo>×</mo><mn>0</mn><mo separator="true">,</mo><mn>005</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>074</mn><mo>×</mo><mn>0</mn><mo separator="true">,</mo><mn>995</mn><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">= [0,977 \times 0,005] / [(0,977 \times 0,005) + (0,074 \times 0,995)]</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>004885</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>004885</mn><mo>+</mo><mn>0</mn><mo separator="true">,</mo><mn>073630</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 0,004885 / (0,004885 + 0,073630)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>004885</mn><mi mathvariant="normal">/</mi><mn>0</mn><mo separator="true">,</mo><mn>078515</mn><mo>≈</mo><mn>0</mn><mo separator="true">,</mo><mn>062217</mn><mo stretchy="false">(</mo><mn>6</mn><mo separator="true">,</mo><mn>22</mn><mi mathvariant="normal">%</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 0,004885 / 0,078515 \approx 0,062217 (6,22\%)</annotation></semantics></math></div>
 </div>
           <p><strong>Insight Penting (<em>Base Rate Fallacy</em>):</strong> Meskipun tes sangat akurat (sensitivitas 97,7%), seseorang yang hasil tesnya positif hanya berpeluang <strong>6,22%</strong> benar-benar mengidap HIV! Alasannya adalah prevalensi awal HIV sangat kecil (<code>0,5%</code>), sehingga 7,4% kesalahan positif dari 995.000 orang sehat menghasilkan <strong>73.630 <em>false positive</em></strong> yang jauh melampaui 4.885 <em>true positive</em>.</p>
         </div>
@@ -612,7 +613,7 @@ table { font-variant-numeric: tabular-nums; }
           <h3>c. Peluang Hasil Uji Positif Jika Menderita HIV &mdash; <code>P(test+ | HIV)</code></h3>
           <p>Besaran ini disebut <strong>Sensitivitas</strong> (<em>Sensitivity</em> / <em>True Positive Rate</em>), yaitu proporsi pengidap HIV (5.000 orang) yang berhasil terdeteksi positif oleh tes:</p>
           <div class="math-prose-block">
-<div class="math-line">\(P(\text{test}+ \mid \text{HIV}) =\)TP / Total Carry HIV = 4.885 / 5.000 = 0,977  (atau 97,7%)</div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>test</mtext><mo>+</mo><mo>∣</mo><mtext>HIV</mtext><mo stretchy="false">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">P(\text{test}+ \mid \text{HIV}) =</annotation></semantics></math>TP / Total Carry HIV = 4.885 / 5.000 = 0,977  (atau 97,7%)</div>
 </div>
         </div>
 
@@ -620,7 +621,7 @@ table { font-variant-numeric: tabular-nums; }
           <h3>d. Peluang Hasil Uji Negatif Jika Tidak Menderita HIV &mdash; <code>P(test&minus; | &not;HIV)</code></h3>
           <p>Besaran ini disebut <strong>Spesifisitas</strong> (<em>Specificity</em> / <em>True Negative Rate</em>), yaitu proporsi orang sehat tanpa HIV (995.000 orang) yang tepat dinyatakan negatif:</p>
           <div class="math-prose-block">
-<div class="math-line">\(P(\text{test}- \mid \neg \text{HIV}) =\)TN / Total No HIV = 921.370 / 995.000 = 0,926  (atau 92,6%)</div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>test</mtext><mo>−</mo><mo>∣</mo><mi mathvariant="normal">¬</mi><mtext>HIV</mtext><mo stretchy="false">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">P(\text{test}- \mid \neg \text{HIV}) =</annotation></semantics></math>TN / Total No HIV = 921.370 / 995.000 = 0,926  (atau 92,6%)</div>
 </div>
         </div>
 
@@ -705,8 +706,8 @@ table { font-variant-numeric: tabular-nums; }
         <div class="fb-block">
           <h3>Langkah 1 &mdash; Probabilitas Prior (N = 6)</h3>
           <div class="math-prose-block">
-<div class="math-line">Jumlah Good = 3 (baris No. 2, 3, 5)  &rArr;  \(P(\text{Good}) = 3/6\)= 0,5</div>
-<div class="math-line">Jumlah Poor = 3 (baris No. 1, 4, 6)  &rArr;  \(P(\text{Poor}) = 3/6\)= 0,5</div>
+<div class="math-line">Jumlah Good = 3 (baris No. 2, 3, 5)  &rArr;  <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>Good</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">P(\text{Good}) = 3/6</annotation></semantics></math>= 0,5</div>
+<div class="math-line">Jumlah Poor = 3 (baris No. 1, 4, 6)  &rArr;  <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>Poor</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">P(\text{Poor}) = 3/6</annotation></semantics></math>= 0,5</div>
 </div>
         </div>
 
@@ -852,8 +853,8 @@ table { font-variant-numeric: tabular-nums; }
           <p>Dengan asumsi independensi bersyarat <em>Na&iuml;ve Bayes</em>, fitur <code>a</code>, <code>b</code>, dan <code>c</code> diasumsikan saling bebas jika kelas <code>K</code> diketahui. Dari 8 baris tabel:</p>
           <div class="math-prose-block">
 <div class="math-line">&bull; Prior (N = 8):</div>
-<div class="math-line" style="padding-left:0.90rem">K = 1 muncul pada baris ke-1, 2, 6, 7 (4 baris) &rArr; \(P(K=1) = 4/8\)= 0,5</div>
-<div class="math-line" style="padding-left:0.90rem">K = 0 muncul pada baris ke-3, 4, 5, 8 (4 baris) &rArr; \(P(K=0) = 4/8\)= 0,5</div>
+<div class="math-line" style="padding-left:0.90rem">K = 1 muncul pada baris ke-1, 2, 6, 7 (4 baris) &rArr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">P(K=1) = 4/8</annotation></semantics></math>= 0,5</div>
+<div class="math-line" style="padding-left:0.90rem">K = 0 muncul pada baris ke-3, 4, 5, 8 (4 baris) &rArr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">P(K=0) = 4/8</annotation></semantics></math>= 0,5</div>
 </div>
           <p style="margin-top:8px;">Selanjutnya hitung frekuensi kemunculan tiap nilai fitur pada sub-kelompok <code>K=1</code> (<code>N<sub>1</sub>=4</code>) dan <code>K=0</code> (<code>N<sub>0</sub>=4</code>):</p>
           <div class="table-wrap" style="margin-top:8px;">
@@ -884,21 +885,21 @@ table { font-variant-numeric: tabular-nums; }
           <p>Menurut Teorema Bayes dengan asumsi independensi bersyarat Na&iuml;ve Bayes: <code>P(K=1 | a, b, c) = [P(K=1) P(a|K=1) P(b|K=1) P(c|K=1)] / P(a, b, c)</code>. Karena penyebut <code>P(a=1, b=1, c=0)</code> adalah jumlah skor kedua kelas, kita hitung dahulu skor tak ternormalisasi untuk <code>K=1</code> dan <code>K=0</code>:</p>
           <div class="math-prose-block">
 <div class="math-line">1. Skor tak ternormalisasi (pembilang Naive Bayes):</div>
-<div class="math-line" style="padding-left:1.35rem">\(S(K=1 \mid a=1, b=1, c=0) = P(K=1) \times P(a=1|K=1) \times P(b=1|K=1) \times P(c=0|K=1)\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= (4/8) \times (2/4) \times (1/4) \times (2/4)\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= (1/2) \times (1/2) \times (1/4) \times (1/2)\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= 1/32 = 0,03125\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mi>a</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>b</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>c</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>a</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>K</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>b</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>K</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>c</mi><mo>=</mo><mn>0</mn><mi mathvariant="normal">∣</mi><mi>K</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(K=1 \mid a=1, b=1, c=0) = P(K=1) \times P(a=1|K=1) \times P(b=1|K=1) \times P(c=0|K=1)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (4/8) \times (2/4) \times (1/4) \times (2/4)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (1/2) \times (1/2) \times (1/4) \times (1/2)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>32</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>03125</mn></mrow><annotation encoding="application/x-tex">= 1/32 = 0,03125</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
-<div class="math-line" style="padding-left:1.35rem">\(S(K=0 \mid a=1, b=1, c=0) = P(K=0) \times P(a=1|K=0) \times P(b=1|K=0) \times P(c=0|K=0)\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= (4/8) \times (2/4) \times (2/4) \times (1/4)\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= (1/2) \times (1/2) \times (1/2) \times (1/4)\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= 1/32 = 0,03125\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>0</mn><mo>∣</mo><mi>a</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>b</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>c</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>a</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>K</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>b</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>K</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>c</mi><mo>=</mo><mn>0</mn><mi mathvariant="normal">∣</mi><mi>K</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(K=0 \mid a=1, b=1, c=0) = P(K=0) \times P(a=1|K=0) \times P(b=1|K=0) \times P(c=0|K=0)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (4/8) \times (2/4) \times (2/4) \times (1/4)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (1/2) \times (1/2) \times (1/2) \times (1/4)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>32</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>03125</mn></mrow><annotation encoding="application/x-tex">= 1/32 = 0,03125</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">2. Normalisasi Posterior (membagi dengan total evidence P_NB(a=1,b=1,c=0)):</div>
-<div class="math-line" style="padding-left:1.35rem">\(P_\text{NB}(a=1, b=1, c=0) = S(K=1) + S(K=0) = 0,03125 + 0,03125 = 0,0625\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext>NB</mtext></msub><mo stretchy="false">(</mo><mi>a</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>b</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>c</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mi>S</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>03125</mn><mo>+</mo><mn>0</mn><mo separator="true">,</mo><mn>03125</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>0625</mn></mrow><annotation encoding="application/x-tex">P_\text{NB}(a=1, b=1, c=0) = S(K=1) + S(K=0) = 0,03125 + 0,03125 = 0,0625</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
-<div class="math-line" style="padding-left:1.35rem">\(P(K=1 \mid a=1 \land b=1 \land c=0) = 0,03125 / 0,0625\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= 1/2 = 0,5 (50\%)\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mi>a</mi><mo>=</mo><mn>1</mn><mo>∧</mo><mi>b</mi><mo>=</mo><mn>1</mn><mo>∧</mo><mi>c</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>03125</mn><mi mathvariant="normal">/</mi><mn>0</mn><mo separator="true">,</mo><mn>0625</mn></mrow><annotation encoding="application/x-tex">P(K=1 \mid a=1 \land b=1 \land c=0) = 0,03125 / 0,0625</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">(</mo><mn>50</mn><mi mathvariant="normal">%</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 1/2 = 0,5 (50\%)</annotation></semantics></math></div>
 </div>
           <p><strong>Interpretasi:</strong> Untuk input <code>(a=1, b=1, c=0)</code>, kedua kelas <code>K=1</code> dan <code>K=0</code> memperoleh peluang posterior yang sama persis (50% vs 50%) karena keunggulan <code>b=1</code> di kelas <code>K=0</code> tepat diimbangi oleh keunggulan <code>c=0</code> di kelas <code>K=1</code>.</p>
         </div>
@@ -908,19 +909,19 @@ table { font-variant-numeric: tabular-nums; }
           <p>Perhatikan bahwa pada poin (b), nilai fitur <code>c</code> <strong>tidak diketahui/tidak diamati</strong>. Dalam Naive Bayes, variabel fitur yang tidak diamati dimarginalisasikan keluar (<code>&sum;<sub>c&isin;{0,1}</sub> P(c|K) = 1</code>), sehingga hanya fitur yang diamati (<code>a=1</code> dan <code>b=1</code>) yang dikalikan:</p>
           <div class="math-prose-block">
 <div class="math-line">1. Skor tak ternormalisasi (hanya memakai bukti a=1 dan b=1):</div>
-<div class="math-line" style="padding-left:1.35rem">\(S(K=0 \mid a=1, b=1) = P(K=0) \times P(a=1|K=0) \times P(b=1|K=0)\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= (1/2) \times (1/2) \times (1/2)\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= 1/8 = 0,125\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>0</mn><mo>∣</mo><mi>a</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>b</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>a</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>K</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>b</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>K</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(K=0 \mid a=1, b=1) = P(K=0) \times P(a=1|K=0) \times P(b=1|K=0)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (1/2) \times (1/2) \times (1/2)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>125</mn></mrow><annotation encoding="application/x-tex">= 1/8 = 0,125</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
-<div class="math-line" style="padding-left:1.35rem">\(S(K=1 \mid a=1, b=1) = P(K=1) \times P(a=1|K=1) \times P(b=1|K=1)\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= (1/2) \times (1/2) \times (1/4)\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= 1/16 = 0,0625\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mi>a</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>b</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>a</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>K</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>b</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>K</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(K=1 \mid a=1, b=1) = P(K=1) \times P(a=1|K=1) \times P(b=1|K=1)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (1/2) \times (1/2) \times (1/4)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>16</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>0625</mn></mrow><annotation encoding="application/x-tex">= 1/16 = 0,0625</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">2. Normalisasi Posterior:</div>
-<div class="math-line" style="padding-left:1.35rem">\(P_\text{NB}(a=1, b=1) = S(K=0) + S(K=1) = 0,125 + 0,0625 = 0,1875\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext>NB</mtext></msub><mo stretchy="false">(</mo><mi>a</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>b</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mi>S</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>125</mn><mo>+</mo><mn>0</mn><mo separator="true">,</mo><mn>0625</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>1875</mn></mrow><annotation encoding="application/x-tex">P_\text{NB}(a=1, b=1) = S(K=0) + S(K=1) = 0,125 + 0,0625 = 0,1875</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
-<div class="math-line" style="padding-left:1.35rem">\(P(K=0 \mid a=1 \land b=1) = 0,125 / 0,1875\)</div>
-<div class="math-line" style="padding-left:5.40rem">\(= 2/3 \approx 0,6667 (66,67\%)\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>0</mn><mo>∣</mo><mi>a</mi><mo>=</mo><mn>1</mn><mo>∧</mo><mi>b</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>125</mn><mi mathvariant="normal">/</mi><mn>0</mn><mo separator="true">,</mo><mn>1875</mn></mrow><annotation encoding="application/x-tex">P(K=0 \mid a=1 \land b=1) = 0,125 / 0,1875</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:5.40rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>≈</mo><mn>0</mn><mo separator="true">,</mo><mn>6667</mn><mo stretchy="false">(</mo><mn>66</mn><mo separator="true">,</mo><mn>67</mn><mi mathvariant="normal">%</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 2/3 \approx 0,6667 (66,67\%)</annotation></semantics></math></div>
 </div>
           <p><strong>Interpretasi:</strong> Saat <code>c</code> tidak diketahui, <code>a=1</code> bersifat netral (0,5 di kedua kelas), sedangkan <code>b=1</code> dua kali lebih sering muncul pada <code>K=0</code> (0,50) dibanding <code>K=1</code> (0,25), sehingga kelas <code>K=0</code> unggul dengan posterior <strong>2/3 (66,67%)</strong>.</p>
         </div>
@@ -975,28 +976,28 @@ table { font-variant-numeric: tabular-nums; }
         <div class="fb-block">
           <h3>Langkah Pembuktian Bertahap</h3>
           <div class="math-prose-block">
-<div class="math-line">\(\text{Diketahui}: P(\text{XY} \mid Z) = P(X \mid Z) \cdot P(Y \mid Z)\)</div>
-<div class="math-line">\(\text{Akan} \text{dibuktikan}: P(X \mid Y, Z) = P(X \mid Z)\)</div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Diketahui</mtext><mo>:</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>XY</mtext><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{Diketahui}: P(\text{XY} \mid Z) = P(X \mid Z) \cdot P(Y \mid Z)</annotation></semantics></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Akandibuktikan</mtext><mo>:</mo><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∣</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{Akan} \text{dibuktikan}: P(X \mid Y, Z) = P(X \mid Z)</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">Bukti:</div>
-<div class="math-line">1. Mulai dari definisi probabilitas bersyarat \(P(X \mid Y, Z)\):</div>
-<div class="math-line" style="padding-left:1.35rem">\(P(X \mid Y, Z) = P(X, Y, Z) / P(Y, Z)\)</div>
+<div class="math-line">1. Mulai dari definisi probabilitas bersyarat <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∣</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(X \mid Y, Z)</annotation></semantics></math>:</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∣</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(X \mid Y, Z) = P(X, Y, Z) / P(Y, Z)</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
-<div class="math-line">2. Terapkan aturan perkalian \(P(A, B) =\)\(P(A \mid B)\) &middot; \(P(B)\) pada pembilang dan penyebut:</div>
-<div class="math-line" style="padding-left:1.35rem">&bull; Pembilang: \(P(X, Y, Z) =\)\(P(\text{XY}, Z) =\)\(P(\text{XY} \mid Z)\) &middot; \(P(Z)\)</div>
-<div class="math-line" style="padding-left:1.35rem">&bull; Penyebut : \(P(Y, Z) =\)\(P(Y \mid Z)\) &middot; \(P(Z)\)</div>
+<div class="math-line">2. Terapkan aturan perkalian <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">P(A, B) =</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \mid B)</annotation></semantics></math> &middot; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(B)</annotation></semantics></math> pada pembilang dan penyebut:</div>
+<div class="math-line" style="padding-left:1.35rem">&bull; Pembilang: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">P(X, Y, Z) =</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>XY</mtext><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">P(\text{XY}, Z) =</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>XY</mtext><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\text{XY} \mid Z)</annotation></semantics></math> &middot; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(Z)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:1.35rem">&bull; Penyebut : <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">P(Y, Z) =</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(Y \mid Z)</annotation></semantics></math> &middot; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(Z)</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line" style="padding-left:1.35rem">Sehingga:</div>
-<div class="math-line" style="padding-left:1.35rem">\(P(X \mid Y, Z) = [ P(\text{XY} \mid Z) \cdot P(Z) ] / [ P(Y \mid Z) \cdot P(Z) ]\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∣</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">[</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>XY</mtext><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>P</mi><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mo stretchy="false">[</mo><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>P</mi><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">P(X \mid Y, Z) = [ P(\text{XY} \mid Z) \cdot P(Z) ] / [ P(Y \mid Z) \cdot P(Z) ]</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
-<div class="math-line">3. Coret \(P(Z)\) pada pembilang dan penyebut (karena \(P(Z)\) &gt; 0):</div>
-<div class="math-line" style="padding-left:1.35rem">\(P(X \mid Y, Z) = P(\text{XY} \mid Z) / P(Y \mid Z)\)</div>
+<div class="math-line">3. Coret <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(Z)</annotation></semantics></math> pada pembilang dan penyebut (karena <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(Z)</annotation></semantics></math> &gt; 0):</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∣</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>XY</mtext><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(X \mid Y, Z) = P(\text{XY} \mid Z) / P(Y \mid Z)</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
-<div class="math-line">4. Substitusikan persamaan yang diketahui, \(P(\text{XY} \mid Z) =\)\(P(X \mid Z)\) &middot; \(P(Y \mid Z)\):</div>
-<div class="math-line" style="padding-left:1.35rem">\(P(X \mid Y, Z) = [ P(X \mid Z) \cdot P(Y \mid Z) ] / P(Y \mid Z)\)</div>
+<div class="math-line">4. Substitusikan persamaan yang diketahui, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>XY</mtext><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">P(\text{XY} \mid Z) =</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(X \mid Z)</annotation></semantics></math> &middot; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(Y \mid Z)</annotation></semantics></math>:</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∣</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">[</mo><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(X \mid Y, Z) = [ P(X \mid Z) \cdot P(Y \mid Z) ] / P(Y \mid Z)</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
-<div class="math-line">5. Coret \(P(Y \mid Z)\) (karena \(P(Y \mid Z)\) &gt; 0):</div>
-<div class="math-line" style="padding-left:1.35rem">\(P(X \mid Y, Z) = P(X \mid Z) (\text{Terbukti})\)</div>
+<div class="math-line">5. Coret <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(Y \mid Z)</annotation></semantics></math> (karena <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(Y \mid Z)</annotation></semantics></math> &gt; 0):</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∣</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mtext>Terbukti</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(X \mid Y, Z) = P(X \mid Z) (\text{Terbukti})</annotation></semantics></math></div>
 </div>
           <p><strong>Kesimpulan:</strong> Karena terpenuhi <code>P(X|Y, Z) = P(X|Z)</code>, maka terbukti bahwa peubah acak <code>X</code> bebas bersyarat (<em>conditionally independent</em>) terhadap <code>Y</code> apabila diberikan <code>Z</code>.</p>
         </div>
@@ -1190,31 +1191,5 @@ initTheme();
 initEssays();
 </script>
 
-  <script>
-    (function () {
-      function renderMath(target) {
-        if (typeof renderMathInElement !== "function") return;
-        const el = target || document.body;
-        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
-        renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "\\[", right: "\\]", display: true },
-            { left: "\\(", right: "\\)", display: false }
-          ],
-          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-          throwOnError: false
-        });
-        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
-      }
-      window.renderMath = renderMath;
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => renderMath(document.body));
-      } else {
-        renderMath(document.body);
-      }
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
 </body>
 </html>

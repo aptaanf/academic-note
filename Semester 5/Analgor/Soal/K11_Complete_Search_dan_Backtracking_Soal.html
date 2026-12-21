@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K11 Complete Search &amp; Backtracking | Bank Soal</title>
-  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
@@ -316,7 +313,11 @@
       .quiz-nav a, textarea, button, .choices label { transition: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
+</style>
 </head>
 <body>
   <main>
@@ -446,7 +447,7 @@
         </div>
         <div class="solution" id="uas21-19-solution" hidden>
           <p><strong>fractional knapsack</strong></p>
-          <p><em>Fractional knapsack</em> diselesaikan secara optimal dan efisien dalam \(O(n \log n)\) menggunakan algoritme <em>Greedy</em> (urutkan berdasarkan rasio nilai/bobot), sehingga tidak membutuhkan penelusuran pohon <em>backtracking</em>. Pewarnaan graf, <em>0-1 knapsack</em>, dan sudoku adalah contoh masalah <em>backtracking</em>.</p>
+          <p><em>Fractional knapsack</em> diselesaikan secara optimal dan efisien dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math> menggunakan algoritme <em>Greedy</em> (urutkan berdasarkan rasio nilai/bobot), sehingga tidak membutuhkan penelusuran pohon <em>backtracking</em>. Pewarnaan graf, <em>0-1 knapsack</em>, dan sudoku adalah contoh masalah <em>backtracking</em>.</p>
         </div>
       </article>
 
@@ -586,9 +587,9 @@
             <thead><tr><th scope="col">Tim</th><th scope="col">Konflik dgn Tim Sudah Terjadwal</th><th scope="col">Uji Saluran</th><th scope="col">Keputusan</th></tr></thead>
             <tbody>
               <tr><td><strong>A</strong></td><td>Belum ada</td><td>Coba <code>1</code> → aman</td><td><strong>A = 1</strong></td></tr>
-              <tr><td><strong>B</strong></td><td>\(A(1)\)</td><td>Coba <code>1</code> → tolak (konflik A); coba <code>2</code> → aman</td><td><strong>B = 2</strong></td></tr>
+              <tr><td><strong>B</strong></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A(1)</annotation></semantics></math></td><td>Coba <code>1</code> → tolak (konflik A); coba <code>2</code> → aman</td><td><strong>B = 2</strong></td></tr>
               <tr><td><strong>C</strong></td><td><code>A(1), B(2)</code></td><td>Coba <code>1</code> → tolak (A); <code>2</code> → tolak (B); <code>3</code> → aman</td><td><strong>C = 3</strong></td></tr>
-              <tr><td><strong>D</strong></td><td>\(B(2)\) *(tidak konflik dgn A &amp; C)*</td><td>Coba <code>1</code> → aman</td><td><strong>D = 1</strong></td></tr>
+              <tr><td><strong>D</strong></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">B(2)</annotation></semantics></math> *(tidak konflik dgn A &amp; C)*</td><td>Coba <code>1</code> → aman</td><td><strong>D = 1</strong></td></tr>
               <tr><td><strong>E</strong></td><td><code>C(3), D(1)</code> *(tidak konflik dgn A &amp; B)*</td><td>Coba <code>1</code> → tolak (konflik D); coba <code>2</code> → aman</td><td><strong>E = 2</strong></td></tr>
             </tbody>
           </table></div>
@@ -683,7 +684,7 @@
           <p>Pasangan konflik: <code>(A,B), (A,C), (A,D), (B,C), (B,D), (C,D), (D,E)</code>. Pada trace awal: <code>A = 1</code>, <code>B = 2</code>, <code>C = 3</code>. Saat masuk ke <strong>D</strong>, D konflik dengan <code>A(1), B(2), C(3)</code> sehingga seluruh saluran <code>1, 2, 3</code> ditolak → buntu dan <em>backtrack</em>.</p>
 
           <h4>b. Ketidakmungkinan K = 3 &amp; Jumlah Saluran Minimum</h4>
-          <p><strong>Tidak ada solusi untuk K = 3.</strong> Keempat tim <code>{A, B, C, D}</code> saling berkonflik satu sama lain membentuk graf lengkap <strong>\(K_{4}\)</strong> (klik berukuran 4), sehingga keempatnya wajib memiliki saluran yang semuanya berbeda. Oleh karena itu, jumlah saluran minimum adalah <strong><code>K = 4</code></strong>. Contoh jadwal valid: <code>A = 1, B = 2, C = 3, D = 4, E = 1</code> (karena E hanya konflik dengan D).</p>
+          <p><strong>Tidak ada solusi untuk K = 3.</strong> Keempat tim <code>{A, B, C, D}</code> saling berkonflik satu sama lain membentuk graf lengkap <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">K_{4}</annotation></semantics></math></strong> (klik berukuran 4), sehingga keempatnya wajib memiliki saluran yang semuanya berbeda. Oleh karena itu, jumlah saluran minimum adalah <strong><code>K = 4</code></strong>. Contoh jadwal valid: <code>A = 1, B = 2, C = 3, D = 4, E = 1</code> (karena E hanya konflik dengan D).</p>
 
           <h4>c. Pseudocode K-Coloring dengan Pruning &amp; Kompleksitas</h4>
           <pre><code>GraphColoring(v, K):
@@ -694,8 +695,8 @@
       jika GraphColoring(v + 1, K): kembalikan TRUE   // explore
       color[v] ← 0           // undo (backtrack)
   kembalikan FALSE</code></pre>
-          <p><strong>Kompleksitas kasus terburuk:</strong> \(O(K^{|V|})\) (atau \(O(|V| \cdot K^{|V|})\) jika menghitung pengecekan tetangga di tiap simpul), tetap eksponensial secara asimtotik meskipun <em>pruning</em> memangkas banyak cabang secara praktis.</p>
-          <p><strong>Rubrik 10 poin:</strong> Daftar konflik &amp; trace gagal di D (3), identifikasi klik \(K_{4}\) + K minimum = 4 + contoh jadwal sah (3), pseudocode choose–explore–undo dengan pruning (3), kompleksitas worst-case O(\(K^{|V|}\)) (1).</p>
+          <p><strong>Kompleksitas kasus terburuk:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>K</mi><mrow><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(K^{|V|})</annotation></semantics></math> (atau <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo>⋅</mo><msup><mi>K</mi><mrow><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|V| \cdot K^{|V|})</annotation></semantics></math> jika menghitung pengecekan tetangga di tiap simpul), tetap eksponensial secara asimtotik meskipun <em>pruning</em> memangkas banyak cabang secara praktis.</p>
+          <p><strong>Rubrik 10 poin:</strong> Daftar konflik &amp; trace gagal di D (3), identifikasi klik <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">K_{4}</annotation></semantics></math> + K minimum = 4 + contoh jadwal sah (3), pseudocode choose–explore–undo dengan pruning (3), kompleksitas worst-case O(<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mrow><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi></mrow></msup></mrow><annotation encoding="application/x-tex">K^{|V|}</annotation></semantics></math>) (1).</p>
         </div>
       </article>
     </section>
@@ -791,7 +792,7 @@
         </div>
         <div class="solution" id="tambahan-4-solution" hidden>
           <p><strong>B. Fungsi T()</strong></p>
-          <p>Dalam skema runut balik klasik, \(T(k)\) membangkitkan himpunan nilai kandidat bagi komponen solusi <code>x_k</code>, sedangkan <code>B(...)</code> merupakan fungsi pembatas.</p>
+          <p>Dalam skema runut balik klasik, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(k)</annotation></semantics></math> membangkitkan himpunan nilai kandidat bagi komponen solusi <code>x_k</code>, sedangkan <code>B(...)</code> merupakan fungsi pembatas.</p>
         </div>
       </article>
 
@@ -860,7 +861,7 @@
         </div>
         <div class="solution" id="tambahan-7-solution" hidden>
           <p><strong>B. Satu kemungkinan solusi</strong></p>
-          <p>Setiap lintasan penuh dari akar menuju sebuah daun mendefinisikan satu tupel keputusan lengkap X = (\(x_{1}\), &dots;, \(x_{n}\)) sebagai satu kandidat solusi.</p>
+          <p>Setiap lintasan penuh dari akar menuju sebuah daun mendefinisikan satu tupel keputusan lengkap X = (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_{1}</annotation></semantics></math>, &dots;, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">x_{n}</annotation></semantics></math>) sebagai satu kandidat solusi.</p>
         </div>
       </article>
 
@@ -975,7 +976,7 @@
         </div>
         <div class="solution" id="tambahan-12-solution" hidden>
           <p><strong>A. Diperiksa semua</strong></p>
-          <p>Tanpa pemangkasan, <em>brute force</em> (<em>Complete Search</em>) mengevaluasi seluruh \(2^{n}\) lintasan lengkap dari akar hingga daun.</p>
+          <p>Tanpa pemangkasan, <em>brute force</em> (<em>Complete Search</em>) mengevaluasi seluruh <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^{n}</annotation></semantics></math> lintasan lengkap dari akar hingga daun.</p>
         </div>
       </article>
 
@@ -997,8 +998,8 @@
           <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-13-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="tambahan-13-solution" hidden>
-          <p><strong>B. \(O(p(n)\cdot 2ⁿ)\) atau \(O(q(n)\cdot n!)\)</strong></p>
-          <p>Meskipun <em>pruning</em> efektif pada praktik, kasus terburuknya tetap eksponensial atau faktorial (bergantung bentuk ruang solusi: subset biner \(2^{n}\) atau permutasi n!), dikalikan polinomial p(n)/q(n) per simpul/daun.</p>
+          <p><strong>B. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>⋅</mo><msup><mn>2</mn><mi>n</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(p(n)\cdot 2ⁿ)</annotation></semantics></math> atau <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>n</mi><mo stretchy="false">!</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(q(n)\cdot n!)</annotation></semantics></math></strong></p>
+          <p>Meskipun <em>pruning</em> efektif pada praktik, kasus terburuknya tetap eksponensial atau faktorial (bergantung bentuk ruang solusi: subset biner <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^{n}</annotation></semantics></math> atau permutasi n!), dikalikan polinomial p(n)/q(n) per simpul/daun.</p>
         </div>
       </article>
 
@@ -1044,7 +1045,7 @@
         </div>
         <div class="solution" id="tambahan-15-solution" hidden>
           <p><strong>A. Semua nilai x[k] sudah diuji</strong></p>
-          <p>Pada <code>RunutBalikI</code>, ketika seluruh kandidat \(x[k]\) dari \(T(k)\) habis dicoba tanpa menyisakan pilihan yang valid, indeks <code>k</code> didekrementasi (<code>k = k - 1</code>) sebagai mekanisme <em>backtrack</em> iteratif ke komponen sebelumnya.</p>
+          <p>Pada <code>RunutBalikI</code>, ketika seluruh kandidat <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">x[k]</annotation></semantics></math> dari <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(k)</annotation></semantics></math> habis dicoba tanpa menyisakan pilihan yang valid, indeks <code>k</code> didekrementasi (<code>k = k - 1</code>) sebagai mekanisme <em>backtrack</em> iteratif ke komponen sebelumnya.</p>
         </div>
       </article>
 
@@ -1090,7 +1091,7 @@
         </div>
         <div class="solution" id="tambahan-17-solution" hidden>
           <p><strong>A. 8&#8312; = 16.777.216</strong></p>
-          <p>Pada taksonomi <em>brute force</em> N-Queens: metode 1 memilih 8 dari 64 petak (<sub>64</sub>\(C_{8}\)), metode 2 menempatkan 1 ratu per baris dengan memilih bebas dari 8 kolom (\(8^{8}\)), dan metode 3 mewajibkan kolom berbeda (8!).</p>
+          <p>Pada taksonomi <em>brute force</em> N-Queens: metode 1 memilih 8 dari 64 petak (<sub>64</sub><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>8</mn></msub></mrow><annotation encoding="application/x-tex">C_{8}</annotation></semantics></math>), metode 2 menempatkan 1 ratu per baris dengan memilih bebas dari 8 kolom (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>8</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">8^{8}</annotation></semantics></math>), dan metode 3 mewajibkan kolom berbeda (8!).</p>
         </div>
       </article>
 
@@ -1113,7 +1114,7 @@
         </div>
         <div class="solution" id="tambahan-18-solution" hidden>
           <p><strong>B. Kolom kedudukan ratu tiap baris</strong></p>
-          <p>Entri \(X[r]\) (atau <code>pos[r]</code>) menyimpan nomor kolom tempat ratu pada baris ke-<code>r</code> berada.</p>
+          <p>Entri <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false">[</mo><mi>r</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">X[r]</annotation></semantics></math> (atau <code>pos[r]</code>) menyimpan nomor kolom tempat ratu pada baris ke-<code>r</code> berada.</p>
         </div>
       </article>
 
@@ -1396,20 +1397,7 @@
   </main>
   <script>
     
-    function renderMath(target = document.body) {
-      if (typeof renderMathInElement !== "function" || !target) return;
-      if (target !== document.body && target.dataset?.mathRendered === "1") return;
-      renderMathInElement(target, {
-        delimiters: [
-          { left: "$$", right: "$$", display: true },
-          { left: "\\[", right: "\\]", display: true },
-          { left: "\\(", right: "\\)", display: false }
-        ],
-        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-        throwOnError: false
-      });
-      if (target !== document.body && target.dataset) target.dataset.mathRendered = "1";
-    }
+    function renderMath() {}
 
 const themeButton = document.getElementById("theme");
     const root = document.documentElement;

@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bank Soal K13 AI: Deep Learning (UAS AI 2021 &amp; UAS AI 2023)</title>
-  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
 :root {
   --bg-primary: var(--obsidian-bg, #272b34);
@@ -433,6 +430,10 @@ table { font-variant-numeric: tabular-nums; }
   html { scroll-behavior: auto; }
 }
 
+
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
 </style>
 </head>
 <body>
@@ -679,7 +680,7 @@ table { font-variant-numeric: tabular-nums; }
           <h3>a &amp; b. Perceptron pada <code>y = &not;x<sub>1</sub> &cup; x<sub>2</sub></code> dan Penentuan Bobot <code>w</code> (Prasyarat K12)</h3>
           <p><strong>a. Ya, dapat dikelompokkan dengan Perceptron.</strong> Ekspresi <code>y = &not;x<sub>1</sub> &cup; x<sub>2</sub></code> (ekuivalen dengan implikasi <code>x<sub>1</sub> &rArr; x<sub>2</sub></code>) hanya bernilai <code>0</code> di satu titik <code>(1, 0)</code> dan bernilai <code>1</code> di <code>(0, 0), (0, 1), (1, 1)</code>. Karena titik <code>(1, 0)</code> terpisah secara linier (<em>linearly separable</em>) oleh satu garis lurus pada bidang 2D, satu unit Perceptron sudah cukup.</p>
           <p style="margin-top:6px;"><strong>b. Penentuan bobot <code>w</code>:</strong> Dengan input bias <code>x<sub>0</sub> = 1</code> dan aturan aktivasi <code>z = w<sub>0</sub> + w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> &gt; 0 &rArr; 1</code> (dan <code>0</code> jika <code>z &le; 0</code>), syarat keempat baris adalah <code>w<sub>0</sub> &gt; 0</code>, <code>w<sub>0</sub> + w<sub>2</sub> &gt; 0</code>, <code>w<sub>0</sub> + w<sub>1</sub> &le; 0</code>, dan <code>w<sub>0</sub> + w<sub>1</sub> + w<sub>2</sub> &gt; 0</code>. Ambil solusi bulat <strong><code>w<sub>0</sub> = 1, w<sub>1</sub> = &minus;2, w<sub>2</sub> = 2</code></strong> (garis pemisah <code>1 &minus; 2x<sub>1</sub> + 2x<sub>2</sub> = 0</code>):</p>
-          <div class="math-block">\[\begin{aligned} (0,0): z &= 1 + (-2)(0) + 2(0) = 1 (>0) \Rightarrow \hat{y} = 1 (\text{Sesuai}) \\ (0,1): z &= 1 + (-2)(0) + 2(1) = 3 (>0) \Rightarrow \hat{y} = 1 (\text{Sesuai}) \\ (1,0): z &= 1 + (-2)(1) + 2(0) = -1 (\le 0) \Rightarrow \hat{y} = 0 (\text{Sesuai}) \\ (1,1): z &= 1 + (-2)(1) + 2(1) = 1 (>0) \Rightarrow \hat{y} = 1 (\text{Sesuai}) \end{aligned}\]</div>
+          <div class="math-block"><span class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mo>:</mo><mi>z</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo stretchy="false">(</mo><mo>&gt;</mo><mn>0</mn><mo stretchy="false">)</mo><mo>⇒</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>1</mn><mo stretchy="false">(</mo><mtext>Sesuai</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>:</mo><mi>z</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mo stretchy="false">(</mo><mo>&gt;</mo><mn>0</mn><mo stretchy="false">)</mo><mo>⇒</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>1</mn><mo stretchy="false">(</mo><mtext>Sesuai</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mo>:</mo><mi>z</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>1</mn><mo stretchy="false">(</mo><mo>≤</mo><mn>0</mn><mo stretchy="false">)</mo><mo>⇒</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>0</mn><mo stretchy="false">(</mo><mtext>Sesuai</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>:</mo><mi>z</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo stretchy="false">(</mo><mo>&gt;</mo><mn>0</mn><mo stretchy="false">)</mo><mo>⇒</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>1</mn><mo stretchy="false">(</mo><mtext>Sesuai</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned} (0,0): z &amp;= 1 + (-2)(0) + 2(0) = 1 (&gt;0) \Rightarrow \hat{y} = 1 (\text{Sesuai}) \\ (0,1): z &amp;= 1 + (-2)(0) + 2(1) = 3 (&gt;0) \Rightarrow \hat{y} = 1 (\text{Sesuai}) \\ (1,0): z &amp;= 1 + (-2)(1) + 2(0) = -1 (\le 0) \Rightarrow \hat{y} = 0 (\text{Sesuai}) \\ (1,1): z &amp;= 1 + (-2)(1) + 2(1) = 1 (&gt;0) \Rightarrow \hat{y} = 1 (\text{Sesuai}) \end{aligned}</annotation></semantics></math></span></div>
           <p><em>(Alternatif hasil Perceptron Learning Rule dari <code>w=[0,0,0]</code>, <code>&eta;=1</code> adalah <code>w=[1, &minus;1, 2]</code> untuk <code>z &gt; 0</code> atau <code>w=[0, &minus;1, 2]</code> untuk <code>z &ge; 0</code>.)</em></p>
         </div>
 
@@ -898,31 +899,5 @@ initTheme();
 initEssays();
 </script>
 
-  <script>
-    (function () {
-      function renderMath(target) {
-        if (typeof renderMathInElement !== "function") return;
-        const el = target || document.body;
-        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
-        renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "\\[", right: "\\]", display: true },
-            { left: "\\(", right: "\\)", display: false }
-          ],
-          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-          throwOnError: false
-        });
-        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
-      }
-      window.renderMath = renderMath;
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => renderMath(document.body));
-      } else {
-        renderMath(document.body);
-      }
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
 </body>
 </html>

@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K9 Dynamic Programming | Bank Soal</title>
-  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
@@ -316,7 +313,11 @@
       .quiz-nav a, textarea, button, .choices label { transition: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
+</style>
 </head>
 <body>
   <main>
@@ -360,7 +361,7 @@
           <h4>Alasan pilihan lain</h4>
           <ul>
           <li>Pilihan 2 sesuai dengan materi. DP mengeksploitasi masalah yang muncul kembali, sedangkan Quick Sort dan Merge Sort standar menghasilkan rentang terpisah.</li>
-          <li>Pilihan 3 benar. Saat menghitung \(F(5)\), \(F(3)\) muncul di jalur \(F(4)\) dan juga sebagai anak langsung dari \(F(5)\). Memoisasi menyimpan hasil \(F(3)\) pada kemunculan pertama.</li>
+          <li>Pilihan 3 benar. Saat menghitung <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(5)</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(3)</annotation></semantics></math> muncul di jalur <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(4)</annotation></semantics></math> dan juga sebagai anak langsung dari <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(5)</annotation></semantics></math>. Memoisasi menyimpan hasil <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(3)</annotation></semantics></math> pada kemunculan pertama.</li>
           <li>Pilihan 4 benar. Quick Sort mempartisi menurut pivot dan memanggil algoritme yang sama pada kedua bagian.</li>
           </ul>
         </div>
@@ -386,7 +387,7 @@
 </div>
   <div class="solution" id="uas21-6-solution" hidden>
     <p><strong>Rp. 140k</strong></p>
-    <p>Gunakan \(R(0)=0\) dan R(ℓ)=maksimum dari harga potongan pertama ditambah pendapatan optimal sisanya. Untuk panjang 0–6, tabelnya 0, 20, 40, 70, 90, 110, 140. Kandidat R(6) untuk potongan pertama 1–6 berturut-turut 130, 120, 140, 115, 100, 100. Pilih 3 meter dan pasangkan dengan potongan 3 meter lainnya. Pendapatan menjadi 70+70=140 ribu rupiah. Harga 100 ribu berlaku jika dijual utuh.</p>
+    <p>Gunakan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R(0)=0</annotation></semantics></math> dan R(ℓ)=maksimum dari harga potongan pertama ditambah pendapatan optimal sisanya. Untuk panjang 0–6, tabelnya 0, 20, 40, 70, 90, 110, 140. Kandidat R(6) untuk potongan pertama 1–6 berturut-turut 130, 120, 140, 115, 100, 100. Pilih 3 meter dan pasangkan dengan potongan 3 meter lainnya. Pendapatan menjadi 70+70=140 ribu rupiah. Harga 100 ribu berlaku jika dijual utuh.</p>
   </div>
 </article>
 <article aria-labelledby="uas21-7-title" data-storage-key="analgor-k9-uas21-7" data-correct="1">
@@ -410,7 +411,7 @@
 </div>
   <div class="solution" id="uas21-7-solution" hidden>
     <p><strong>Potong besi menjadi 1m, 1m, dan 3m</strong></p>
-    <p>Untuk panjang 5, kandidat berdasarkan potongan pertama adalah 20+R(4)=110, 30+R(3)=100, 70+\(R(2)=110\), 75+\(R(1)=95\), dan 80+\(R(0)=80\). Pada kandidat ketiga, \(R(2)=40\) diperoleh dari 1+1, sehingga komposisinya 3+1+1. Kelima opsi berturut-turut bernilai 110, 80, 100, 80, dan 95 ribu rupiah.</p>
+    <p>Untuk panjang 5, kandidat berdasarkan potongan pertama adalah 20+R(4)=110, 30+R(3)=100, 70+<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>110</mn></mrow><annotation encoding="application/x-tex">R(2)=110</annotation></semantics></math>, 75+<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>95</mn></mrow><annotation encoding="application/x-tex">R(1)=95</annotation></semantics></math>, dan 80+<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">R(0)=80</annotation></semantics></math>. Pada kandidat ketiga, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">R(2)=40</annotation></semantics></math> diperoleh dari 1+1, sehingga komposisinya 3+1+1. Kelima opsi berturut-turut bernilai 110, 80, 100, 80, dan 95 ribu rupiah.</p>
   </div>
 </article>
 <article aria-labelledby="uas21-8-title" data-storage-key="analgor-k9-uas21-8" data-correct="1">
@@ -554,7 +555,7 @@
 </div>
   <div class="solution" id="uas21-13-solution" hidden>
     <p><strong>8</strong></p>
-    <p>Ubah semua nilai ke sen. Dengan denominasi 500, 100, 25, 10, dan 1, gunakan \(C(0)=0\) dan C(x)=min{1+C(x−c)} untuk c≤x. Pada x=723, hasil DP adalah 8. Salah satu jejaknya 500+100+100+10+10+1+1+1=723. Tanpa koin 500, tujuh koin dengan nilai terbesar hanya mencapai 700 sen. Dengan koin 500, dua koin 100 menyisakan 23 sen, yang memerlukan dua koin 10 dan tiga koin 1. Mengurangi jumlah koin 100 menambah kebutuhan koin kecil.</p>
+    <p>Ubah semua nilai ke sen. Dengan denominasi 500, 100, 25, 10, dan 1, gunakan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C(0)=0</annotation></semantics></math> dan C(x)=min{1+C(x−c)} untuk c≤x. Pada x=723, hasil DP adalah 8. Salah satu jejaknya 500+100+100+10+10+1+1+1=723. Tanpa koin 500, tujuh koin dengan nilai terbesar hanya mencapai 700 sen. Dengan koin 500, dua koin 100 menyisakan 23 sen, yang memerlukan dua koin 10 dan tiga koin 1. Mengurangi jumlah koin 100 menambah kebutuhan koin kecil.</p>
   </div>
 </article>
 <article aria-labelledby="uas21-26-title" data-storage-key="analgor-k9-uas21-26" data-correct="1">
@@ -577,7 +578,7 @@
 </div>
   <div class="solution" id="uas21-26-solution" hidden>
     <p><strong>dynamic programming</strong></p>
-    <p>State menyimpan jarak i ke j dengan simpul tengah yang hanya boleh memakai k simpul pertama. Pada setiap tahap, pertahankan jarak sebelumnya atau gunakan simpul k dan jumlahkan jarak i ke k dengan jarak k ke j. Hasil tahap sebelumnya dipakai kembali untuk banyak pasangan. Tiga loop pada k, i, dan j memberi waktu \(\Theta(V^3)\), dengan V menyatakan banyak simpul.</p>
+    <p>State menyimpan jarak i ke j dengan simpul tengah yang hanya boleh memakai k simpul pertama. Pada setiap tahap, pertahankan jarak sebelumnya atau gunakan simpul k dan jumlahkan jarak i ke k dengan jarak k ke j. Hasil tahap sebelumnya dipakai kembali untuk banyak pasangan. Tiga loop pada k, i, dan j memberi waktu <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>V</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(V^3)</annotation></semantics></math>, dengan V menyatakan banyak simpul.</p>
   </div>
 </article>
 </section>
@@ -621,7 +622,7 @@
 <div class="actions">
   <button class="primary" type="button" aria-expanded="false" aria-controls="uas22-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
 </div>
-  <div class="solution" id="uas22-3-solution" hidden><p>Dalam Knut, denominasi koinnya 493, 29, dan 1. Pakai \(C(0)=0\) dan C(x)=1+min{C(x−c)} untuk c≤x. Hasil penelusuran dari C(2017) menggunakan 4 Galleon, 1 Sickle, dan 16 Knut, total 21 koin. Verifikasi nilainya 4×493+29+16=2017.</p><p>Untuk membuktikan optimalitas secara langsung, setiap 29 Knut dapat ditukar dengan 1 Sickle dan setiap 17 Sickle dengan 1 Galleon. Setiap pertukaran menurunkan jumlah koin. Dalam bentuk akhir, jumlah Knut kurang dari 29 dan Sickle kurang dari 17. Bentuk itu unik untuk nilai 2017, sehingga jumlahnya minimum.</p><p>Rubrik 10 poin. Konversi (2), perhitungan komposisi (4), alasan optimalitas (3), jumlah koin (1).</p></div>
+  <div class="solution" id="uas22-3-solution" hidden><p>Dalam Knut, denominasi koinnya 493, 29, dan 1. Pakai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C(0)=0</annotation></semantics></math> dan C(x)=1+min{C(x−c)} untuk c≤x. Hasil penelusuran dari C(2017) menggunakan 4 Galleon, 1 Sickle, dan 16 Knut, total 21 koin. Verifikasi nilainya 4×493+29+16=2017.</p><p>Untuk membuktikan optimalitas secara langsung, setiap 29 Knut dapat ditukar dengan 1 Sickle dan setiap 17 Sickle dengan 1 Galleon. Setiap pertukaran menurunkan jumlah koin. Dalam bentuk akhir, jumlah Knut kurang dari 29 dan Sickle kurang dari 17. Bentuk itu unik untuk nilai 2017, sehingga jumlahnya minimum.</p><p>Rubrik 10 poin. Konversi (2), perhitungan komposisi (4), alasan optimalitas (3), jumlah koin (1).</p></div>
 </article>
 <article aria-labelledby="uas22-4-title" data-storage-key="analgor-k9-uas22-4">
   <h3 id="uas22-4-title">Soal 4</h3>
@@ -680,21 +681,21 @@
   </div>
   <div class="solution" id="grid-esai-1-solution" hidden>
     <h4>a. State dan Relasi Rekurensi</h4>
-    <p>Definisikan \(D(i,j)\) sebagai total biaya minimum dari <code>(0,0)</code> sampai <code>(i,j)</code> termasuk kedua ujungnya. Sel penghalang diberi nilai \(+\infty\) (karena ini persoalan minimasi):</p>
-    <div class="math-block">\[D(i,j) = \begin{cases}+\infty, & \text{jika } (i,j) \text{ penghalang} \\ A[0,0], & i = 0,\; j = 0 \\ A[0,j] + D(0,j-1), & i = 0,\; j > 0 \\ A[i,0] + D(i-1,0), & j = 0,\; i > 0 \\ A[i,j] + \min\!\bigl(D(i-1,j),\, D(i,j-1)\bigr), & i > 0,\; j > 0\end{cases}\]</div>
+    <p>Definisikan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(i,j)</annotation></semantics></math> sebagai total biaya minimum dari <code>(0,0)</code> sampai <code>(i,j)</code> termasuk kedua ujungnya. Sel penghalang diberi nilai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> (karena ini persoalan minimasi):</p>
+    <div class="math-block"><span class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>+</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>jika </mtext><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo><mtext> penghalang</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>A</mi><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">]</mo><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>i</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mtext>  </mtext><mi>j</mi><mo>=</mo><mn>0</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>A</mi><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">]</mo><mo>+</mo><mi>D</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>i</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mtext>  </mtext><mi>j</mi><mo>&gt;</mo><mn>0</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>A</mi><mo stretchy="false">[</mo><mi>i</mi><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">]</mo><mo>+</mo><mi>D</mi><mo stretchy="false">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>j</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mtext>  </mtext><mi>i</mi><mo>&gt;</mo><mn>0</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>A</mi><mo stretchy="false">[</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">]</mo><mo>+</mo><mi>min</mi><mo>⁡</mo><mtext> ⁣</mtext><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>D</mi><mo stretchy="false">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mi>D</mi><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>i</mi><mo>&gt;</mo><mn>0</mn><mo separator="true">,</mo><mtext>  </mtext><mi>j</mi><mo>&gt;</mo><mn>0</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">D(i,j) = \begin{cases}+\infty, &amp; \text{jika } (i,j) \text{ penghalang} \\ A[0,0], &amp; i = 0,\; j = 0 \\ A[0,j] + D(0,j-1), &amp; i = 0,\; j &gt; 0 \\ A[i,0] + D(i-1,0), &amp; j = 0,\; i &gt; 0 \\ A[i,j] + \min\!\bigl(D(i-1,j),\, D(i,j-1)\bigr), &amp; i &gt; 0,\; j &gt; 0\end{cases}</annotation></semantics></math></span></div>
 
-    <h4>b. Tabel Tabulasi \(D(i,j)\)</h4>
+    <h4>b. Tabel Tabulasi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(i,j)</annotation></semantics></math></h4>
     <div class="table-wrap"><table class="matrix" aria-label="Tabel DP 4x4 Esai 1">
       <thead><tr><th scope="col">i \ j</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
       <tbody>
         <tr><th scope="row">0</th><td>3</td><td>10</td><td>12</td><td>18</td></tr>
-        <tr><th scope="row">1</th><td>7</td><td>\(+\infty\)</td><td>17</td><td>18</td></tr>
-        <tr><th scope="row">2</th><td>9</td><td>12</td><td>\(+\infty\)</td><td>22</td></tr>
+        <tr><th scope="row">1</th><td>7</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td><td>17</td><td>18</td></tr>
+        <tr><th scope="row">2</th><td>9</td><td>12</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td><td>22</td></tr>
         <tr><th scope="row">3</th><td>17</td><td>13</td><td>15</td><td><strong>18</strong></td></tr>
       </tbody>
     </table></div>
     <ul>
-      <li>Contoh transisi penting: \(D(1,2) = 5 + \min(12, +\infty) = 17\); \(D(2,1) = 3 + \min(+\infty, 9) = 12\); \(D(2,3) = 4 + \min(18, +\infty) = 22\); \(D(3,2) = 2 + \min(+\infty, 13) = 15\); dan \(D(3,3) = 3 + \min(22, 15) = 18\).</li>
+      <li>Contoh transisi penting: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><mo>+</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>12</mn><mo separator="true">,</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">D(1,2) = 5 + \min(12, +\infty) = 17</annotation></semantics></math>; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mo>+</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo><mn>9</mn><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">D(2,1) = 3 + \min(+\infty, 9) = 12</annotation></semantics></math>; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mo>+</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>18</mn><mo separator="true">,</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">D(2,3) = 4 + \min(18, +\infty) = 22</annotation></semantics></math>; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo><mn>13</mn><mo stretchy="false">)</mo><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">D(3,2) = 2 + \min(+\infty, 13) = 15</annotation></semantics></math>; dan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mo>+</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>22</mn><mo separator="true">,</mo><mn>15</mn><mo stretchy="false">)</mo><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">D(3,3) = 3 + \min(22, 15) = 18</annotation></semantics></math>.</li>
       <li>Total biaya minimum adalah <strong>18</strong>.</li>
     </ul>
 
@@ -703,18 +704,18 @@
     <ul>
       <li><strong>Urutan koordinat:</strong> <code>(0,0) → (1,0) → (2,0) → (2,1) → (3,1) → (3,2) → (3,3)</code></li>
       <li><strong>Urutan gerak:</strong> <code>Bawah, Bawah, Kanan, Bawah, Kanan, Kanan</code></li>
-      <li><strong>Verifikasi jumlah:</strong> \(3 + 4 + 2 + 3 + 1 + 2 + 3 = 18\).</li>
-      <li><strong>Kompleksitas:</strong> Waktu \(\Theta(NM)\) karena tiap sel dievaluasi dalam \(\Theta(1)\); ruang \(\Theta(NM)\) untuk menyimpan tabel penuh (atau \(\Theta(M)\) bila hanya mencari nilainya tanpa rekonstruksi).</li>
+      <li><strong>Verifikasi jumlah:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">3 + 4 + 2 + 3 + 1 + 2 + 3 = 18</annotation></semantics></math>.</li>
+      <li><strong>Kompleksitas:</strong> Waktu <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>N</mi><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(NM)</annotation></semantics></math> karena tiap sel dievaluasi dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math>; ruang <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>N</mi><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(NM)</annotation></semantics></math> untuk menyimpan tabel penuh (atau <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(M)</annotation></semantics></math> bila hanya mencari nilainya tanpa rekonstruksi).</li>
     </ul>
 
     <h4>Rubrik penilaian mandiri (10 poin)</h4>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
       <tbody>
-        <tr><td>Definisi state, kasus dasar, aturan \(+\infty\) untuk penghalang, dan rekurensi <code>min</code> tepat.</td><td>3</td></tr>
-        <tr><td>Pengisian seluruh sel tabel 4×4 benar sampai \(D(3,3) = 18\).</td><td>4</td></tr>
+        <tr><td>Definisi state, kasus dasar, aturan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> untuk penghalang, dan rekurensi <code>min</code> tepat.</td><td>3</td></tr>
+        <tr><td>Pengisian seluruh sel tabel 4×4 benar sampai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">D(3,3) = 18</annotation></semantics></math>.</td><td>4</td></tr>
         <tr><td>Rekonstruksi lintasan (koordinat dan/atau gerak Kanan/Bawah) benar.</td><td>2</td></tr>
-        <tr><td>Analisis kompleksitas waktu \(\Theta(NM)\) dan ruang tepat.</td><td>1</td></tr>
+        <tr><td>Analisis kompleksitas waktu <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>N</mi><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(NM)</annotation></semantics></math> dan ruang tepat.</td><td>1</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -750,38 +751,38 @@
     <button class="primary" type="button" aria-expanded="false" aria-controls="grid-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
   </div>
   <div class="solution" id="grid-esai-2-solution" hidden>
-    <h4>a. Tabel \(D(i,j)\) dan Sel Tak Terjangkau</h4>
+    <h4>a. Tabel <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(i,j)</annotation></semantics></math> dan Sel Tak Terjangkau</h4>
     <div class="table-wrap"><table class="matrix" aria-label="Tabel DP 4x5 Esai 2">
       <thead><tr><th scope="col">i \ j</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
       <tbody>
-        <tr><th scope="row">0</th><td>1</td><td>5</td><td>\(+\infty\)</td><td>\(+\infty\)</td><td>\(+\infty\)</td></tr>
-        <tr><th scope="row">1</th><td>4</td><td>6</td><td>\(+\infty\)</td><td>\(+\infty\)</td><td>\(+\infty\)</td></tr>
-        <tr><th scope="row">2</th><td>10</td><td>11</td><td>14</td><td>16</td><td>\(+\infty\)</td></tr>
+        <tr><th scope="row">0</th><td>1</td><td>5</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td></tr>
+        <tr><th scope="row">1</th><td>4</td><td>6</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td></tr>
+        <tr><th scope="row">2</th><td>10</td><td>11</td><td>14</td><td>16</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td></tr>
         <tr><th scope="row">3</th><td>12</td><td>12</td><td>16</td><td>19</td><td><strong>21</strong></td></tr>
       </tbody>
     </table></div>
-    <p>Empat sel non-penghalang yang tetap bernilai \(+\infty\) adalah <strong><code>(0,3)</code>, <code>(0,4)</code>, <code>(1,3)</code>, dan <code>(1,4)</code></strong>:</p>
+    <p>Empat sel non-penghalang yang tetap bernilai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> adalah <strong><code>(0,3)</code>, <code>(0,4)</code>, <code>(1,3)</code>, dan <code>(1,4)</code></strong>:</p>
     <ul>
-      <li>Penghalang di <code>(0,2)</code> memutus seluruh baris 0 di kanannya karena gerak tidak boleh ke atas maupun ke kiri, sehingga \(D(0,3) = +\infty\) dan \(D(0,4) = +\infty\).</li>
-      <li>Penghalang di <code>(1,2)</code> ditambah \(D(0,3) = +\infty\) membuat kedua pendahulu <code>(1,3)</code> (atas dan kiri) sama-sama \(+\infty\), lalu merambat ke <code>(1,4)</code>.</li>
+      <li>Penghalang di <code>(0,2)</code> memutus seluruh baris 0 di kanannya karena gerak tidak boleh ke atas maupun ke kiri, sehingga <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">D(0,3) = +\infty</annotation></semantics></math> dan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">D(0,4) = +\infty</annotation></semantics></math>.</li>
+      <li>Penghalang di <code>(1,2)</code> ditambah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">D(0,3) = +\infty</annotation></semantics></math> membuat kedua pendahulu <code>(1,3)</code> (atas dan kiri) sama-sama <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math>, lalu merambat ke <code>(1,4)</code>.</li>
     </ul>
 
     <h4>b. Biaya Minimum</h4>
-    <p>Biaya minimum di tujuan adalah <strong>\(D(3,4) = 21\)</strong>.</p>
+    <p>Biaya minimum di tujuan adalah <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">D(3,4) = 21</annotation></semantics></math></strong>.</p>
 
     <h4>c. Seluruh Jalur Optimal (Ada 2 Jalur)</h4>
-    <p>Pada sel <code>(3,3)</code> terjadi seri antara pendahulu atas \(D(2,3) = 16\) dan pendahulu kiri \(D(3,2) = 16\) (<code>3 + min(16, 16) = 19</code>). Akibatnya terdapat <strong>dua jalur optimal berbeda</strong> dengan total biaya sama-sama 21:</p>
+    <p>Pada sel <code>(3,3)</code> terjadi seri antara pendahulu atas <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">D(2,3) = 16</annotation></semantics></math> dan pendahulu kiri <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">D(3,2) = 16</annotation></semantics></math> (<code>3 + min(16, 16) = 19</code>). Akibatnya terdapat <strong>dua jalur optimal berbeda</strong> dengan total biaya sama-sama 21:</p>
     <ol>
-      <li><strong>Jalur 1:</strong> <code>(0,0) → (1,0) → (1,1) → (2,1) → (2,2) → (2,3) → (3,3) → (3,4)</code> (<code>B, K, B, K, K, B, K</code>) → \(1+3+2+5+3+2+3+2 = 21\).</li>
-      <li><strong>Jalur 2:</strong> <code>(0,0) → (1,0) → (1,1) → (2,1) → (3,1) → (3,2) → (3,3) → (3,4)</code> (<code>B, K, B, B, K, K, K</code>) → \(1+3+2+5+1+4+3+2 = 21\).</li>
+      <li><strong>Jalur 1:</strong> <code>(0,0) → (1,0) → (1,1) → (2,1) → (2,2) → (2,3) → (3,3) → (3,4)</code> (<code>B, K, B, K, K, B, K</code>) → <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">1+3+2+5+3+2+3+2 = 21</annotation></semantics></math>.</li>
+      <li><strong>Jalur 2:</strong> <code>(0,0) → (1,0) → (1,1) → (2,1) → (3,1) → (3,2) → (3,3) → (3,4)</code> (<code>B, K, B, B, K, K, K</code>) → <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">1+3+2+5+1+4+3+2 = 21</annotation></semantics></math>.</li>
     </ol>
 
     <h4>Rubrik penilaian mandiri (10 poin)</h4>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
       <tbody>
-        <tr><td>Tabel \(D(i,j)\) 4×5 seluruhnya benar, termasuk propagasi \(+\infty\) pada 4 sel kanan atas.</td><td>4</td></tr>
-        <tr><td>Mengidentifikasi ke-4 sel non-penghalang bernilai \(+\infty\) dan menjelaskan alasannya.</td><td>2</td></tr>
+        <tr><td>Tabel <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(i,j)</annotation></semantics></math> 4×5 seluruhnya benar, termasuk propagasi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> pada 4 sel kanan atas.</td><td>4</td></tr>
+        <tr><td>Mengidentifikasi ke-4 sel non-penghalang bernilai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> dan menjelaskan alasannya.</td><td>2</td></tr>
         <tr><td>Menyebutkan biaya minimum <code>21</code>.</td><td>1</td></tr>
         <tr><td>Menyadari adanya seri di <code>(3,3)</code> dan menuliskan kedua jalur optimal dengan benar.</td><td>3</td></tr>
       </tbody>
@@ -820,23 +821,23 @@
   </div>
   <div class="solution" id="grid-esai-3-solution" hidden>
     <h4>a. Kegagalan Greedy vs Solusi DP</h4>
-    <p><strong>Jejak Greedy:</strong> Dari \((0,0)=2\), bandingkan kanan \((0,1)=1\) vs bawah \((1,0)=3\) → pilih <code>(0,1)</code>. Dari <code>(0,1)</code>, bandingkan kanan \((0,2)=9\) vs bawah \((1,1)=2\) → pilih <code>(1,1)</code>. Di <code>(1,1)</code>, kanan <code>(1,2)=X</code> dan bawah <code>(2,1)=X</code> keduanya penghalang → <strong>Greedy terjebak buntu</strong> dan gagal mencapai tujuan!</p>
+    <p><strong>Jejak Greedy:</strong> Dari <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">(0,0)=2</annotation></semantics></math>, bandingkan kanan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(0,1)=1</annotation></semantics></math> vs bawah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">(1,0)=3</annotation></semantics></math> → pilih <code>(0,1)</code>. Dari <code>(0,1)</code>, bandingkan kanan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">(0,2)=9</annotation></semantics></math> vs bawah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">(1,1)=2</annotation></semantics></math> → pilih <code>(1,1)</code>. Di <code>(1,1)</code>, kanan <code>(1,2)=X</code> dan bawah <code>(2,1)=X</code> keduanya penghalang → <strong>Greedy terjebak buntu</strong> dan gagal mencapai tujuan!</p>
     <p><strong>Tabel DP:</strong></p>
     <div class="table-wrap"><table class="matrix" aria-label="Tabel DP 4x4 Esai 3">
       <thead><tr><th scope="col">i \ j</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
       <tbody>
         <tr><th scope="row">0</th><td>2</td><td>3</td><td>12</td><td>20</td></tr>
-        <tr><th scope="row">1</th><td>5</td><td>5</td><td>\(+\infty\)</td><td>24</td></tr>
-        <tr><th scope="row">2</th><td>6</td><td>\(+\infty\)</td><td>\(+\infty\)</td><td>26</td></tr>
+        <tr><th scope="row">1</th><td>5</td><td>5</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td><td>24</td></tr>
+        <tr><th scope="row">2</th><td>6</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td><td>26</td></tr>
         <tr><th scope="row">3</th><td>8</td><td>9</td><td>10</td><td><strong>11</strong></td></tr>
       </tbody>
     </table></div>
-    <p><em>Catatan:</em> sel <code>(2,2)</code> yang berisi angka <code>3</code> tetap menjadi \(+\infty\) karena atasnya <code>(1,2)</code> dan kirinya <code>(2,1)</code> keduanya penghalang. Hasil DP: biaya minimum <strong>11</strong> pada jalur <code>(0,0) → (1,0) → (2,0) → (3,0) → (3,1) → (3,2) → (3,3)</code> (<code>B, B, B, K, K, K</code>, jumlah \(2+3+1+2+1+1+1 = 11\)).</p>
+    <p><em>Catatan:</em> sel <code>(2,2)</code> yang berisi angka <code>3</code> tetap menjadi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> karena atasnya <code>(1,2)</code> dan kirinya <code>(2,1)</code> keduanya penghalang. Hasil DP: biaya minimum <strong>11</strong> pada jalur <code>(0,0) → (1,0) → (2,0) → (3,0) → (3,1) → (3,2) → (3,3)</code> (<code>B, B, B, K, K, K</code>, jumlah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">2+3+1+2+1+1+1 = 11</annotation></semantics></math>).</p>
 
     <h4>b. Deteksi Kondisi Tanpa Jalur</h4>
-    <p>Ketika <code>(0,3)</code> dan <code>(3,0)</code> juga menjadi <code>X</code>, terbentuk tembok anti-diagonal lengkap <code>(0,3)–(1,2)–(2,1)–(3,0)</code>. Akibatnya seluruh sel di sisi kanan bawah tembok, termasuk <code>D(1,3), D(2,3), D(3,1), D(3,2)</code>, hingga <strong>\(D(3,3) = +\infty\)</strong>. Nilai \(+\infty\) pada sel tujuan menjadi sinyal pasti bahwa tidak ada lintasan valid dari <code>(0,0)</code> ke <code>(3,3)</code>.</p>
+    <p>Ketika <code>(0,3)</code> dan <code>(3,0)</code> juga menjadi <code>X</code>, terbentuk tembok anti-diagonal lengkap <code>(0,3)–(1,2)–(2,1)–(3,0)</code>. Akibatnya seluruh sel di sisi kanan bawah tembok, termasuk <code>D(1,3), D(2,3), D(3,1), D(3,2)</code>, hingga <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">D(3,3) = +\infty</annotation></semantics></math></strong>. Nilai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> pada sel tujuan menjadi sinyal pasti bahwa tidak ada lintasan valid dari <code>(0,0)</code> ke <code>(3,3)</code>.</p>
 
-    <h4>c. Pseudocode &amp; Alasan Inisialisasi \(+\infty\)</h4>
+    <h4>c. Pseudocode &amp; Alasan Inisialisasi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></h4>
     <pre><code>MinPathWithObstacles(A, N, M):
   buat tabel D[0..N−1][0..M−1] diisi +∞
   jika A[0][0] = X: kembalikan +∞
@@ -849,16 +850,16 @@
       sebelum ← min(atas, kiri)
       jika sebelum &lt; +∞: D[i][j] ← A[i][j] + sebelum
   kembalikan D[N−1][M−1]</code></pre>
-    <p><strong>Mengapa harus \(+\infty\)?</strong> Karena operasi transisi memakai <code>min</code>. Nilai \(+\infty\) adalah elemen identitas dari operasi <code>min</code> (\(\min(x, +\infty) = x\)), sehingga cabang dari sel penghalang pasti diabaikan selama ada cabang valid lain. Jika penghalang diisi <code>0</code> atau \(-\infty\), operator <code>min</code> justru akan <em>memilih</em> melewati penghalang karena nilainya lebih kecil daripada biaya jalur sah!</p>
+    <p><strong>Mengapa harus <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math>?</strong> Karena operasi transisi memakai <code>min</code>. Nilai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> adalah elemen identitas dari operasi <code>min</code> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\min(x, +\infty) = x</annotation></semantics></math>), sehingga cabang dari sel penghalang pasti diabaikan selama ada cabang valid lain. Jika penghalang diisi <code>0</code> atau <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>, operator <code>min</code> justru akan <em>memilih</em> melewati penghalang karena nilainya lebih kecil daripada biaya jalur sah!</p>
 
     <h4>Rubrik penilaian mandiri (10 poin)</h4>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
       <tbody>
-        <tr><td>Menunjukkan jejak Greedy buntu di <code>(1,1)</code> dan mengisi tabel DP dengan benar (termasuk \(D(2,2) = +\infty\)) hingga \(D(3,3) = 11\).</td><td>4</td></tr>
-        <tr><td>Menunjukkan tembok anti-diagonal menyebabkan \(D(3,3) = +\infty\) (tidak ada jalur).</td><td>2</td></tr>
+        <tr><td>Menunjukkan jejak Greedy buntu di <code>(1,1)</code> dan mengisi tabel DP dengan benar (termasuk <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">D(2,2) = +\infty</annotation></semantics></math>) hingga <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">D(3,3) = 11</annotation></semantics></math>.</td><td>4</td></tr>
+        <tr><td>Menunjukkan tembok anti-diagonal menyebabkan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">D(3,3) = +\infty</annotation></semantics></math> (tidak ada jalur).</td><td>2</td></tr>
         <tr><td>Pseudocode tabulasi <em>bottom-up</em> benar dan menangani sel penghalang serta batas indeks.</td><td>2</td></tr>
-        <tr><td>Penjelasan mengapa penghalang harus \(+\infty\) (identitas <code>min</code>) dan bahaya memakai <code>0</code> / \(-\infty\).</td><td>2</td></tr>
+        <tr><td>Penjelasan mengapa penghalang harus <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> (identitas <code>min</code>) dan bahaya memakai <code>0</code> / <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>.</td><td>2</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -1047,8 +1048,8 @@
   <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-8-solution">Tampilkan Kunci &amp; Pembahasan</button>
 </div>
   <div class="solution" id="tambahan-8-solution" hidden>
-    <p><strong>B. \(\Omega(4ⁿ / n^3/^2)\)</strong></p>
-    <p>Banyaknya pengelompokan tanda kurung n faktor adalah bilangan Catalan \(C_{n-1}\). Orde ketatnya Θ(\(4^{n}\)/\(n^{3/2}\)), sehingga batas bawah Ω yang ditawarkan pada B benar. Ini menghitung kemungkinan tanda kurung, sedangkan algoritme tabel mencari optimum dalam waktu kubik.</p>
+    <p><strong>B. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo stretchy="false">(</mo><msup><mn>4</mn><mi>n</mi></msup><mi mathvariant="normal">/</mi><msup><mi>n</mi><mn>3</mn></msup><msup><mi mathvariant="normal">/</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Omega(4ⁿ / n^3/^2)</annotation></semantics></math></strong></p>
+    <p>Banyaknya pengelompokan tanda kurung n faktor adalah bilangan Catalan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">C_{n-1}</annotation></semantics></math>. Orde ketatnya Θ(<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">4^{n}</annotation></semantics></math>/<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">n^{3/2}</annotation></semantics></math>), sehingga batas bawah Ω yang ditawarkan pada B benar. Ini menghitung kemungkinan tanda kurung, sedangkan algoritme tabel mencari optimum dalam waktu kubik.</p>
   </div>
 </article>
 <article aria-labelledby="tambahan-9-title" data-storage-key="analgor-k9-tambahan-9" data-correct="B">
@@ -1071,7 +1072,7 @@
 </div>
   <div class="solution" id="tambahan-9-solution" hidden>
     <p><strong>B. Rangkaian perkalian matriks dari Ai hingga Aj</strong></p>
-    <p>Notasi \(A_{i..j}\) merujuk pada produk berurutan dari \(A_{i}\) sampai \(A_{j}\). Contoh \(A_{2..4}\) berarti \(A_{2}\)\(A_{3}\)\(A_{4}\), dengan dimensi \(p_{1}\)×\(p_{4}\).</p>
+    <p>Notasi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{i..j}</annotation></semantics></math> merujuk pada produk berurutan dari <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">A_{i}</annotation></semantics></math> sampai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">A_{j}</annotation></semantics></math>. Contoh <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>2..4</mn></msub></mrow><annotation encoding="application/x-tex">A_{2..4}</annotation></semantics></math> berarti <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">A_{2}</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">A_{3}</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">A_{4}</annotation></semantics></math>, dengan dimensi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">p_{1}</annotation></semantics></math>×<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">p_{4}</annotation></semantics></math>.</p>
   </div>
 </article>
 <article aria-labelledby="tambahan-10-title" data-storage-key="analgor-k9-tambahan-10" data-correct="B">
@@ -1117,7 +1118,7 @@
 </div>
   <div class="solution" id="tambahan-11-solution" hidden>
     <p><strong>B. m[i, j] = min {m[i, k] + m[k+1, j] + pi-1pkpj}</strong></p>
-    <p>Untuk setiap i≤k&lt;j, biaya kandidat adalah biaya optimal blok kiri ditambah blok kanan dan biaya perkalian akhir \(p_{i-1}\)\(p_{k}\)\(p_{j}\). Ambil minimum dari seluruh k. Kasus i=j ditangani terpisah.</p>
+    <p>Untuk setiap i≤k&lt;j, biaya kandidat adalah biaya optimal blok kiri ditambah blok kanan dan biaya perkalian akhir <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">p_{i-1}</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">p_{k}</annotation></semantics></math><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">p_{j}</annotation></semantics></math>. Ambil minimum dari seluruh k. Kasus i=j ditangani terpisah.</p>
   </div>
 </article>
 <article aria-labelledby="tambahan-12-title" data-storage-key="analgor-k9-tambahan-12" data-correct="C">
@@ -1162,8 +1163,8 @@
   <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-13-solution">Tampilkan Kunci &amp; Pembahasan</button>
 </div>
   <div class="solution" id="tambahan-13-solution" hidden>
-    <p><strong>B. \(O(n^3)\)</strong></p>
-    <p>Ada n(n+1)/2 interval, dan interval panjang q menguji q−1 pemisah. Total percobaan pemisah adalah n(n−1)(n+1)/6 dan karenanya \(\Theta(n^3)\). \(O(n^2)\) merupakan orde jumlah sel tabel.</p>
+    <p><strong>B. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^3)</annotation></semantics></math></strong></p>
+    <p>Ada n(n+1)/2 interval, dan interval panjang q menguji q−1 pemisah. Total percobaan pemisah adalah n(n−1)(n+1)/6 dan karenanya <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^3)</annotation></semantics></math>. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math> merupakan orde jumlah sel tabel.</p>
   </div>
 </article>
 <article aria-labelledby="tambahan-14-title" data-storage-key="analgor-k9-tambahan-14" data-correct="B">
@@ -1254,8 +1255,8 @@
   <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-17-solution">Tampilkan Kunci &amp; Pembahasan</button>
 </div>
   <div class="solution" id="tambahan-17-solution" hidden>
-    <p><strong>B. \(\infty\)</strong></p>
-    <p>Pseudocode memoized matrix-chain pada slide menggunakan \(+\infty\) sebagai penanda belum dihitung. Ketika solusi ditemukan, nilai berhingga menggantikannya. Nilai nol justru sah untuk m[i,i], sehingga memerlukan penanganan khusus bila dipakai sebagai penanda.</p>
+    <p><strong>B. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></strong></p>
+    <p>Pseudocode memoized matrix-chain pada slide menggunakan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> sebagai penanda belum dihitung. Ketika solusi ditemukan, nilai berhingga menggantikannya. Nilai nol justru sah untuk m[i,i], sehingga memerlukan penanganan khusus bila dipakai sebagai penanda.</p>
   </div>
 </article>
 <article aria-labelledby="tambahan-18-title" data-storage-key="analgor-k9-tambahan-18" data-correct="B C">
@@ -1347,7 +1348,7 @@
 </div>
   <div class="solution" id="tambahan-21-solution" hidden>
     <p><strong>A. c[i, j] = c[i-1, j-1] + 1</strong></p>
-    <p>Jika \(x_{i}\)=\(y_{j}\), karakter itu dapat diletakkan di belakang LCS dari dua prefiks yang masing-masing lebih pendek. Misalnya AC dan BC memiliki C di akhir, sehingga hasilnya c[1,1]+1=1.</p>
+    <p>Jika <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_{i}</annotation></semantics></math>=<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">y_{j}</annotation></semantics></math>, karakter itu dapat diletakkan di belakang LCS dari dua prefiks yang masing-masing lebih pendek. Misalnya AC dan BC memiliki C di akhir, sehingga hasilnya c[1,1]+1=1.</p>
   </div>
 </article>
 <article aria-labelledby="tambahan-22-title" data-storage-key="analgor-k9-tambahan-22" data-correct="B">
@@ -1392,8 +1393,8 @@
   <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-23-solution">Tampilkan Kunci &amp; Pembahasan</button>
 </div>
   <div class="solution" id="tambahan-23-solution" hidden>
-    <p><strong>B. \(\Theta(mn)\)</strong></p>
-    <p>Untuk panjang m dan n, tabel memiliki mn sel interior dan masing-masing dihitung dalam waktu konstan. Ini menjadi \(\Theta(n^2)\) pada kasus khusus kedua string sama panjang, sedangkan \(\Theta(mn)\) berlaku umum.</p>
+    <p><strong>B. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>m</mi><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(mn)</annotation></semantics></math></strong></p>
+    <p>Untuk panjang m dan n, tabel memiliki mn sel interior dan masing-masing dihitung dalam waktu konstan. Ini menjadi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math> pada kasus khusus kedua string sama panjang, sedangkan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>m</mi><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(mn)</annotation></semantics></math> berlaku umum.</p>
   </div>
 </article>
 <article aria-labelledby="tambahan-24-title" data-storage-key="analgor-k9-tambahan-24" data-correct="B">
@@ -1416,7 +1417,7 @@
 </div>
   <div class="solution" id="tambahan-24-solution" hidden>
     <p><strong>B. xi = yj dan huruf tersebut bagian dari LCS</strong></p>
-    <p>Panah diagonal berkaitan dengan \(x_{i}\)=\(y_{j}\) dan transisi c[i−1,j−1]+1. Ketika penelusuran melewati panah itu, ambil karakter yang cocok. Panah atas atau kiri melewatkan satu karakter.</p>
+    <p>Panah diagonal berkaitan dengan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_{i}</annotation></semantics></math>=<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">y_{j}</annotation></semantics></math> dan transisi c[i−1,j−1]+1. Ketika penelusuran melewati panah itu, ambil karakter yang cocok. Panah atas atau kiri melewatkan satu karakter.</p>
   </div>
 </article>
 <article aria-labelledby="tambahan-25-title" data-storage-key="analgor-k9-tambahan-25" data-correct="B">
@@ -1553,28 +1554,15 @@
   <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-30-solution">Tampilkan Kunci &amp; Pembahasan</button>
 </div>
   <div class="solution" id="tambahan-30-solution" hidden>
-    <p><strong>B. \(\Theta(n^3)\)</strong></p>
-    <p>Jika evaluasi pilihan berbiaya konstan, n² state dengan paling banyak n pilihan memberi batas atas \(O(n^3)\). \(\Theta(n^3)\) berlaku bila orde n pilihan benar-benar dikerjakan pada cukup banyak state. Pada MCM, jumlah tepat percobaan pemisah tumbuh kubik, sehingga B adalah pilihan yang dimaksud.</p>
+    <p><strong>B. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^3)</annotation></semantics></math></strong></p>
+    <p>Jika evaluasi pilihan berbiaya konstan, n² state dengan paling banyak n pilihan memberi batas atas <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^3)</annotation></semantics></math>. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^3)</annotation></semantics></math> berlaku bila orde n pilihan benar-benar dikerjakan pada cukup banyak state. Pada MCM, jumlah tepat percobaan pemisah tumbuh kubik, sehingga B adalah pilihan yang dimaksud.</p>
   </div>
 </article>
 </section>
   </main>
   <script>
     
-    function renderMath(target = document.body) {
-      if (typeof renderMathInElement !== "function" || !target) return;
-      if (target !== document.body && target.dataset?.mathRendered === "1") return;
-      renderMathInElement(target, {
-        delimiters: [
-          { left: "$$", right: "$$", display: true },
-          { left: "\\[", right: "\\]", display: true },
-          { left: "\\(", right: "\\)", display: false }
-        ],
-        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-        throwOnError: false
-      });
-      if (target !== document.body && target.dataset) target.dataset.mathRendered = "1";
-    }
+    function renderMath() {}
 
 const themeButton = document.getElementById("theme");
     const root = document.documentElement;

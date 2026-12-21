@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K9 Memori Virtual | Bank Soal Sistem Operasi</title>
-    <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
@@ -262,7 +259,11 @@
       .quiz-nav a, .choices label, button { transition: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
+</style>
 </head>
 <body>
   <main>
@@ -422,9 +423,9 @@
       <div class="solution" id="q3-sol" hidden>
         <p><strong>Kunci: <code>20099</code></strong></p>
         <ul>
-          <li>Samakan satuan: \(T_\text{pf} = 2 \text{ms} = 2.000.000 \text{ns}\).</li>
-          <li>\(\text{EAT} = (1 - p) \times T_\text{mem} + p \times T_\text{pf}\)</li>
-          <li>\(\text{EAT} = (0.99 \times 100) + (0.01 \times 2.000.000) = 99 + 20.000 = 20.099 \text{ns}\) &rarr; tulis <code>20099</code>.</li>
+          <li>Samakan satuan: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mtext>pf</mtext></msub><mo>=</mo><mn>2</mn><mtext>ms</mtext><mo>=</mo><mn>2.000.000</mn><mtext>ns</mtext></mrow><annotation encoding="application/x-tex">T_\text{pf} = 2 \text{ms} = 2.000.000 \text{ns}</annotation></semantics></math>.</li>
+          <li><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>EAT</mtext><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><mo>×</mo><msub><mi>T</mi><mtext>mem</mtext></msub><mo>+</mo><mi>p</mi><mo>×</mo><msub><mi>T</mi><mtext>pf</mtext></msub></mrow><annotation encoding="application/x-tex">\text{EAT} = (1 - p) \times T_\text{mem} + p \times T_\text{pf}</annotation></semantics></math></li>
+          <li><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>EAT</mtext><mo>=</mo><mo stretchy="false">(</mo><mn>0.99</mn><mo>×</mo><mn>100</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>0.01</mn><mo>×</mo><mn>2.000.000</mn><mo stretchy="false">)</mo><mo>=</mo><mn>99</mn><mo>+</mo><mn>20.000</mn><mo>=</mo><mn>20.099</mn><mtext>ns</mtext></mrow><annotation encoding="application/x-tex">\text{EAT} = (0.99 \times 100) + (0.01 \times 2.000.000) = 99 + 20.000 = 20.099 \text{ns}</annotation></semantics></math> &rarr; tulis <code>20099</code>.</li>
         </ul>
       </div>
     </article>
@@ -451,10 +452,10 @@
       <div class="solution" id="q4-sol" hidden>
         <p><strong>Kunci: <code>42</code></strong></p>
         <ul>
-          <li>Total ukuran proses: \(S = 25 + 45 + 80 = 150\).</li>
-          <li>Alokasi P<sub>A</sub>: \(\text{floor}((25 / 150) \times 80) = \lfloor 13.33 \rfloor = 13\).</li>
-          <li>Alokasi P<sub>B</sub>: \(\text{floor}((45 / 150) \times 80) = \lfloor 24.0 \rfloor = 24\).</li>
-          <li>Alokasi P<sub>C</sub>: \(\text{floor}((80 / 150) \times 80) = \lfloor 42.67 \rfloor = 42\).</li>
+          <li>Total ukuran proses: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>25</mn><mo>+</mo><mn>45</mn><mo>+</mo><mn>80</mn><mo>=</mo><mn>150</mn></mrow><annotation encoding="application/x-tex">S = 25 + 45 + 80 = 150</annotation></semantics></math>.</li>
+          <li>Alokasi P<sub>A</sub>: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>floor</mtext><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>25</mn><mi mathvariant="normal">/</mi><mn>150</mn><mo stretchy="false">)</mo><mo>×</mo><mn>80</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">⌊</mo><mn>13.33</mn><mo stretchy="false">⌋</mo><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">\text{floor}((25 / 150) \times 80) = \lfloor 13.33 \rfloor = 13</annotation></semantics></math>.</li>
+          <li>Alokasi P<sub>B</sub>: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>floor</mtext><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>45</mn><mi mathvariant="normal">/</mi><mn>150</mn><mo stretchy="false">)</mo><mo>×</mo><mn>80</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">⌊</mo><mn>24.0</mn><mo stretchy="false">⌋</mo><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">\text{floor}((45 / 150) \times 80) = \lfloor 24.0 \rfloor = 24</annotation></semantics></math>.</li>
+          <li>Alokasi P<sub>C</sub>: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>floor</mtext><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>80</mn><mi mathvariant="normal">/</mi><mn>150</mn><mo stretchy="false">)</mo><mo>×</mo><mn>80</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">⌊</mo><mn>42.67</mn><mo stretchy="false">⌋</mo><mo>=</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">\text{floor}((80 / 150) \times 80) = \lfloor 42.67 \rfloor = 42</annotation></semantics></math>.</li>
         </ul>
       </div>
     </article>
@@ -483,7 +484,7 @@
       <div class="solution" id="q5-sol" hidden>
         <p><strong>Kunci: B</strong></p>
         <ul>
-          <li>Pada <em>Buddy System</em>, permintaan dibulatkan ke atas ke pangkat dua terdekat: \(2^{6} = 64 < 70 \le 128 = 2^{7}\), sehingga 512 KB dibelah menjadi 256 KB &rarr; 128 KB (menyisakan fragmentasi internal 58 KB).</li>
+          <li>Pada <em>Buddy System</em>, permintaan dibulatkan ke atas ke pangkat dua terdekat: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>6</mn></msup><mo>=</mo><mn>64</mn><mo>&lt;</mo><mn>70</mn><mo>≤</mo><mn>128</mn><mo>=</mo><msup><mn>2</mn><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">2^{6} = 64 &lt; 70 \le 128 = 2^{7}</annotation></semantics></math>, sehingga 512 KB dibelah menjadi 256 KB &rarr; 128 KB (menyisakan fragmentasi internal 58 KB).</li>
           <li><em>Slab Allocator</em> menyiapkan <em>cache</em> berisi objek berukuran pas per tipe struktur kernel di dalam <em>slab</em>, sehingga <strong>tidak ada fragmentasi internal</strong> dan alokasi berlangsung sangat cepat.</li>
         </ul>
       </div>
@@ -910,40 +911,5 @@
     refreshGlobalProgress();
   </script>
 
-  <script>
-    (function () {
-      function renderMath(target) {
-        if (typeof renderMathInElement !== "function") return;
-        const el = target || document.body;
-        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
-        renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "\\[", right: "\\]", display: true },
-            { left: "\\(", right: "\\)", display: false }
-          ],
-          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-          throwOnError: false
-        });
-        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
-      }
-      window.renderMath = renderMath;
-      function initMath() {
-        renderMath(document.body);
-        document.querySelectorAll('button[aria-controls]').forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const target = document.getElementById(btn.getAttribute("aria-controls"));
-            if (target && !target.hidden) renderMath(target);
-          });
-        });
-      }
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initMath);
-      } else {
-        initMath();
-      }
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
 </body>
 </html>

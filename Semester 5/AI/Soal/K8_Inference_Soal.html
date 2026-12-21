@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bank Soal K8 AI: Inference (UAS AI 2021, UAS AI 2023, &amp; Latihan FC/BC)</title>
-  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
 :root {
   --bg-primary: var(--obsidian-bg, #272b34);
@@ -426,6 +423,10 @@ table { font-variant-numeric: tabular-nums; }
   html { scroll-behavior: auto; }
 }
 
+
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
 </style>
 </head>
 <body>
@@ -509,12 +510,12 @@ table { font-variant-numeric: tabular-nums; }
           <li><strong>Kaidah 4 (&ldquo;Apapun yang dimakan oleh siapa saja dan masih hidup adalah makanan&rdquo;):</strong> Membutuhkan dua variabel universal: <code>x</code> (pelaku/siapa saja) dan <code>y</code> (objek/apapun yang dimakan).</li>
         </ul>
         <div class="math-prose-block">
-<div class="math-line"><strong>1.</strong> \(\forall x (\text{Makanan}(x) \Rightarrow \text{Suka}(\text{Ani}, x))\)</div>
-<div class="math-line"><strong>2.</strong> \(\text{Makanan}(\text{Tempe}) \land \text{Makanan}(\text{Tahu})\)</div>
-<div class="math-line"><strong>3.</strong> \(\text{Makan}(\text{Ani}, \text{Coklat}) \land \text{Hidup}(\text{Ani})\)</div>
-<div class="math-line"><strong>4.</strong> \(\forall x \forall y ((\text{Makan}(x, y) \land \text{Hidup}(x)) \Rightarrow \text{Makanan}(y))\)</div>
+<div class="math-line"><strong>1.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∀</mi><mi>x</mi><mo stretchy="false">(</mo><mtext>Makanan</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>⇒</mo><mtext>Suka</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\forall x (\text{Makanan}(x) \Rightarrow \text{Suka}(\text{Ani}, x))</annotation></semantics></math></div>
+<div class="math-line"><strong>2.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Makanan</mtext><mo stretchy="false">(</mo><mtext>Tempe</mtext><mo stretchy="false">)</mo><mo>∧</mo><mtext>Makanan</mtext><mo stretchy="false">(</mo><mtext>Tahu</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{Makanan}(\text{Tempe}) \land \text{Makanan}(\text{Tahu})</annotation></semantics></math></div>
+<div class="math-line"><strong>3.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Makan</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo><mo>∧</mo><mtext>Hidup</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{Makan}(\text{Ani}, \text{Coklat}) \land \text{Hidup}(\text{Ani})</annotation></semantics></math></div>
+<div class="math-line"><strong>4.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∀</mi><mi>x</mi><mi mathvariant="normal">∀</mi><mi>y</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mtext>Makan</mtext><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>∧</mo><mtext>Hidup</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>⇒</mo><mtext>Makanan</mtext><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\forall x \forall y ((\text{Makan}(x, y) \land \text{Hidup}(x)) \Rightarrow \text{Makanan}(y))</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
-<div class="math-line">Target / Query (\(\alpha\)) yang ingin dibuktikan: Suka(Ani, Coklat)</div>
+<div class="math-line">Target / Query (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>) yang ingin dibuktikan: Suka(Ani, Coklat)</div>
 </div>
       </div>
 
@@ -534,43 +535,43 @@ table { font-variant-numeric: tabular-nums; }
             <br><code>&not;(Makan(x₂, y₂) &and; Hidup(x₂)) &or; Makanan(y₂) &equiv; &not;Makan(x₂, y₂) &or; &not;Hidup(x₂) &or; Makanan(y₂)</code> <strong>(K4)</strong>.</li>
         </ol>
         <div class="math-prose-block">
-<div class="math-line">\((K1) \neg \text{Makanan}(x_1) \lor \text{Suka}(\text{Ani}, x_1)\)</div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>K</mi><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">¬</mi><mtext>Makanan</mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>∨</mo><mtext>Suka</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(K1) \neg \text{Makanan}(x_1) \lor \text{Suka}(\text{Ani}, x_1)</annotation></semantics></math></div>
 <div class="math-line">(K2a) Makanan(Tempe)</div>
 <div class="math-line">(K2b) Makanan(Tahu)</div>
 <div class="math-line">(K3a) Makan(Ani, Coklat)</div>
 <div class="math-line">(K3b) Hidup(Ani)</div>
-<div class="math-line">\((K4) \neg \text{Makan}(x_2, y_2) \lor \neg \text{Hidup}(x_2) \lor \text{Makanan}(y_2)\)</div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>K</mi><mn>4</mn><mo stretchy="false">)</mo><mi mathvariant="normal">¬</mi><mtext>Makan</mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>∨</mo><mi mathvariant="normal">¬</mi><mtext>Hidup</mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>∨</mo><mtext>Makanan</mtext><mo stretchy="false">(</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(K4) \neg \text{Makan}(x_2, y_2) \lor \neg \text{Hidup}(x_2) \lor \text{Makanan}(y_2)</annotation></semantics></math></div>
 </div>
 
         <p><strong>Langkah 2: Negasikan Kalimat Tujuan (&not;&alpha;) untuk Proof by Contradiction:</strong></p>
         <div class="math-prose-block">
-<div class="math-line"><strong>(K5)</strong> \(\neg \text{Suka}(\text{Ani}, \text{Coklat})\)   [mengasumsikan Ani TIDAK menyukai Coklat]</div>
+<div class="math-line"><strong>(K5)</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">¬</mi><mtext>Suka</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\neg \text{Suka}(\text{Ani}, \text{Coklat})</annotation></semantics></math>   [mengasumsikan Ani TIDAK menyukai Coklat]</div>
 </div>
 
         <p><strong>Langkah 3: Resolusi Bertahap dengan Unifikasi (MGU &mdash; <em>Most General Unifier</em>):</strong></p>
         <div class="math-prose-block">
 <div class="math-line">1. Resolusi (K1) &amp; (K5) | Unifier θ₁ = {x₁ / Coklat}:</div>
-<div class="math-line" style="padding-left:2.70rem">\([\neg \text{Makanan}(x_1) \lor \text{Suka}(\text{Ani}, x_1)] + [\neg \text{Suka}(\text{Ani}, \text{Coklat})]\)</div>
+<div class="math-line" style="padding-left:2.70rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi mathvariant="normal">¬</mi><mtext>Makanan</mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>∨</mo><mtext>Suka</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>+</mo><mo stretchy="false">[</mo><mi mathvariant="normal">¬</mi><mtext>Suka</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\neg \text{Makanan}(x_1) \lor \text{Suka}(\text{Ani}, x_1)] + [\neg \text{Suka}(\text{Ani}, \text{Coklat})]</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:1.35rem">• Literal Suka(Ani, Coklat) dan ¬Suka(Ani, Coklat) saling meniadakan (komplementer).</div>
-<div class="math-line" style="padding-left:1.35rem">\(\Rightarrow (K6) \neg \text{Makanan}(\text{Coklat})\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mo stretchy="false">(</mo><mi>K</mi><mn>6</mn><mo stretchy="false">)</mo><mi mathvariant="normal">¬</mi><mtext>Makanan</mtext><mo stretchy="false">(</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Rightarrow (K6) \neg \text{Makanan}(\text{Coklat})</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:1.35rem">(Artinya: agar Ani tidak menyukai Coklat, Coklat tidak boleh berupa makanan.)</div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">2. Resolusi (K4) &amp; (K6) | Unifier θ₂ = {y₂ / Coklat}:</div>
-<div class="math-line" style="padding-left:2.70rem">\([\neg \text{Makan}(x_2, y_2) \lor \neg \text{Hidup}(x_2) \lor \text{Makanan}(y_2)] + [\neg \text{Makanan}(\text{Coklat})]\)</div>
+<div class="math-line" style="padding-left:2.70rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi mathvariant="normal">¬</mi><mtext>Makan</mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>∨</mo><mi mathvariant="normal">¬</mi><mtext>Hidup</mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>∨</mo><mtext>Makanan</mtext><mo stretchy="false">(</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>+</mo><mo stretchy="false">[</mo><mi mathvariant="normal">¬</mi><mtext>Makanan</mtext><mo stretchy="false">(</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\neg \text{Makan}(x_2, y_2) \lor \neg \text{Hidup}(x_2) \lor \text{Makanan}(y_2)] + [\neg \text{Makanan}(\text{Coklat})]</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:1.35rem">• Literal Makanan(Coklat) dan ¬Makanan(Coklat) saling meniadakan.</div>
-<div class="math-line" style="padding-left:1.35rem">\(\Rightarrow (K7) \neg \text{Makan}(x_2, \text{Coklat}) \lor \neg \text{Hidup}(x_2)\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mo stretchy="false">(</mo><mi>K</mi><mn>7</mn><mo stretchy="false">)</mo><mi mathvariant="normal">¬</mi><mtext>Makan</mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo><mo>∨</mo><mi mathvariant="normal">¬</mi><mtext>Hidup</mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Rightarrow (K7) \neg \text{Makan}(x_2, \text{Coklat}) \lor \neg \text{Hidup}(x_2)</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:1.35rem">(Artinya: tidak mungkin ada siapa pun x₂ yang memakan Coklat sekaligus hidup.)</div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">3. Resolusi (K3a) &amp; (K7) | Unifier θ₃ = {x₂ / Ani}:</div>
-<div class="math-line" style="padding-left:2.70rem">\([\text{Makan}(\text{Ani}, \text{Coklat})] + [\neg \text{Makan}(x_2, \text{Coklat}) \lor \neg \text{Hidup}(x_2)]\)</div>
+<div class="math-line" style="padding-left:2.70rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mtext>Makan</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>+</mo><mo stretchy="false">[</mo><mi mathvariant="normal">¬</mi><mtext>Makan</mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo><mo>∨</mo><mi mathvariant="normal">¬</mi><mtext>Hidup</mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\text{Makan}(\text{Ani}, \text{Coklat})] + [\neg \text{Makan}(x_2, \text{Coklat}) \lor \neg \text{Hidup}(x_2)]</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:1.35rem">• Literal Makan(Ani, Coklat) dan ¬Makan(Ani, Coklat) saling meniadakan.</div>
-<div class="math-line" style="padding-left:1.35rem">\(\Rightarrow (K8) \neg \text{Hidup}(\text{Ani})\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mo stretchy="false">(</mo><mi>K</mi><mn>8</mn><mo stretchy="false">)</mo><mi mathvariant="normal">¬</mi><mtext>Hidup</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Rightarrow (K8) \neg \text{Hidup}(\text{Ani})</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:1.35rem">(Artinya: karena Ani makan Coklat, Ani tidak mungkin masih hidup.)</div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">4. Resolusi (K3b) &amp; (K8) | Tanpa substitusi variabel { }:</div>
-<div class="math-line" style="padding-left:2.70rem">\([\text{Hidup}(\text{Ani})] + [\neg \text{Hidup}(\text{Ani})]\)</div>
+<div class="math-line" style="padding-left:2.70rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mtext>Hidup</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>+</mo><mo stretchy="false">[</mo><mi mathvariant="normal">¬</mi><mtext>Hidup</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\text{Hidup}(\text{Ani})] + [\neg \text{Hidup}(\text{Ani})]</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:1.35rem">• Kontradiksi langsung terhadap fakta K3b bahwa Ani masih hidup!</div>
-<div class="math-line" style="padding-left:1.35rem">\(\Rightarrow \square (\text{Empty} \text{Clause} / \text{Kontradiksi})\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mi mathvariant="normal">□</mi><mo stretchy="false">(</mo><mtext>EmptyClause</mtext><mi mathvariant="normal">/</mi><mtext>Kontradiksi</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Rightarrow \square (\text{Empty} \text{Clause} / \text{Kontradiksi})</annotation></semantics></math></div>
 </div>
         <p><strong>Catatan Penting:</strong> Klausa <code>(K2a) Makanan(Tempe)</code> dan <code>(K2b) Makanan(Tahu)</code> memang tidak digunakan dalam pembuktian karena tidak relevan dengan Coklat (berperan sebagai fakta pengalih di <em>KB</em>). Karena <code>KB &and; &not;Suka(Ani, Coklat)</code> menghasilkan klausa kosong (<code>&square;</code>), maka asumsi <code>&not;Suka(Ani, Coklat)</code> salah dan terbukti secara deduktif bahwa <strong>KB &models; Suka(Ani, Coklat)</strong> (Ani menyukai Coklat).</p>
       </div>
@@ -599,7 +600,7 @@ table { font-variant-numeric: tabular-nums; }
             <tr>
               <td>Bagian B2: Resolusi &amp; Unifikasi</td>
               <td>35%</td>
-              <td>Setiap langkah resolusi mencantumkan pasangan klausa, substitusi unifikasi (<code>{x₁/Coklat}</code>, <code>{y₂/Coklat}</code>, <code>{x₂/Ani}</code>), hingga mencapai klausa kosong \(\square\).</td>
+              <td>Setiap langkah resolusi mencantumkan pasangan klausa, substitusi unifikasi (<code>{x₁/Coklat}</code>, <code>{y₂/Coklat}</code>, <code>{x₂/Ani}</code>), hingga mencapai klausa kosong <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">□</mi></mrow><annotation encoding="application/x-tex">\square</annotation></semantics></math>.</td>
             </tr>
           </tbody>
         </table></div>
@@ -684,9 +685,9 @@ table { font-variant-numeric: tabular-nums; }
             <li>Fakta pengamatan agen di <code>[1,1]</code> adalah tidak ada <em>breeze</em>: <code>&not;B₁,₁</code>.</li>
           </ul>
           <div class="math-prose-block">
-<div class="math-line">\(\text{KB} = (B_1,_1 \iff (P_1,_2 \lor P_2,_1)) \land \neg B_1,_1\)</div>
-<div class="math-line">Query (\(\alpha\))        = ¬P₁,₂       (membuktikan tidak ada pit di grid [1,2])</div>
-<div class="math-line">\(\text{Negasi} \text{Query} (\neg \alpha) = \neg (\neg P_1,_2) ≡ P_1,_2 (\text{asumsi} \text{lawan}: \text{misalkan} \text{ADA} \text{pit} \text{di} [1,2])\)</div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>KB</mtext><mo>=</mo><mo stretchy="false">(</mo><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mtext>  </mtext><mo>⟺</mo><mtext>  </mtext><mo stretchy="false">(</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo>∨</mo><msub><mi>P</mi><mn>2</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∧</mo><mi mathvariant="normal">¬</mi><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\text{KB} = (B_1,_1 \iff (P_1,_2 \lor P_2,_1)) \land \neg B_1,_1</annotation></semantics></math></div>
+<div class="math-line">Query (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>)        = ¬P₁,₂       (membuktikan tidak ada pit di grid [1,2])</div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>NegasiQuery</mtext><mo stretchy="false">(</mo><mi mathvariant="normal">¬</mi><mi>α</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">¬</mi><mo stretchy="false">(</mo><mi mathvariant="normal">¬</mi><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo stretchy="false">)</mo><mo>≡</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo stretchy="false">(</mo><mtext>asumsilawan</mtext><mo>:</mo><mtext>misalkanADApitdi</mtext><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">]</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{Negasi} \text{Query} (\neg \alpha) = \neg (\neg P_1,_2) ≡ P_1,_2 (\text{asumsi} \text{lawan}: \text{misalkan} \text{ADA} \text{pit} \text{di} [1,2])</annotation></semantics></math></div>
 </div>
         </div>
 
@@ -695,24 +696,24 @@ table { font-variant-numeric: tabular-nums; }
           <p>Agar aturan resolusi dapat diterapkan, seluruh kalimat proposisional harus diubah menjadi konjungsi (<code>&and;</code>) dari klausa disjungsi (<code>&or;</code>) literal:</p>
           <ol>
             <li><strong>Eliminasi bi-implikasi</strong> menggunakan ekuivalensi <code>X &hArr; Y &equiv; (X &rArr; Y) &and; (Y &rArr; X)</code>:
-              <div class="math-block">\[(B_1,_1 \Rightarrow (P_1,_2 \lor P_2,_1)) \land ((P_1,_2 \lor P_2,_1) \Rightarrow B_1,_1)\]</div>
+              <div class="math-block"><span class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo>⇒</mo><mo stretchy="false">(</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo>∨</mo><msub><mi>P</mi><mn>2</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">(</mo><mo stretchy="false">(</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo>∨</mo><msub><mi>P</mi><mn>2</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo><mo>⇒</mo><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(B_1,_1 \Rightarrow (P_1,_2 \lor P_2,_1)) \land ((P_1,_2 \lor P_2,_1) \Rightarrow B_1,_1)</annotation></semantics></math></span></div>
             </li>
             <li><strong>Eliminasi implikasi</strong> menggunakan ekuivalensi <code>X &rArr; Y &equiv; &not;X &or; Y</code>:
-              <div class="math-block">\[(\neg B_1,_1 \lor P_1,_2 \lor P_2,_1) \land (\neg (P_1,_2 \lor P_2,_1) \lor B_1,_1)\]</div>
+              <div class="math-block"><span class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">¬</mi><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo>∨</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo>∨</mo><msub><mi>P</mi><mn>2</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">(</mo><mi mathvariant="normal">¬</mi><mo stretchy="false">(</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo>∨</mo><msub><mi>P</mi><mn>2</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo><mo>∨</mo><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\neg B_1,_1 \lor P_1,_2 \lor P_2,_1) \land (\neg (P_1,_2 \lor P_2,_1) \lor B_1,_1)</annotation></semantics></math></span></div>
             </li>
             <li><strong>Hukum De Morgan</strong> untuk mendorong negasi ke dalam kurung (<code>&not;(P₁,₂ &or; P₂,₁) &equiv; &not;P₁,₂ &and; &not;P₂,₁</code>):
-              <div class="math-block">\[(\neg B_1,_1 \lor P_1,_2 \lor P_2,_1) \land ((\neg P_1,_2 \land \neg P_2,_1) \lor B_1,_1)\]</div>
+              <div class="math-block"><span class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">¬</mi><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo>∨</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo>∨</mo><msub><mi>P</mi><mn>2</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi mathvariant="normal">¬</mi><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo>∧</mo><mi mathvariant="normal">¬</mi><msub><mi>P</mi><mn>2</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo><mo>∨</mo><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\neg B_1,_1 \lor P_1,_2 \lor P_2,_1) \land ((\neg P_1,_2 \land \neg P_2,_1) \lor B_1,_1)</annotation></semantics></math></span></div>
             </li>
             <li><strong>Hukum Distributif <code>&or;</code> atas <code>&and;</code></strong> (<code>(X &and; Y) &or; Z &equiv; (X &or; Z) &and; (Y &or; Z)</code>):
-              <div class="math-block">\[(\neg B_1,_1 \lor P_1,_2 \lor P_2,_1) \land (\neg P_1,_2 \lor B_1,_1) \land (\neg P_2,_1 \lor B_1,_1)\]</div>
+              <div class="math-block"><span class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">¬</mi><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo>∨</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo>∨</mo><msub><mi>P</mi><mn>2</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">(</mo><mi mathvariant="normal">¬</mi><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo>∨</mo><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">(</mo><mi mathvariant="normal">¬</mi><msub><mi>P</mi><mn>2</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo>∨</mo><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\neg B_1,_1 \lor P_1,_2 \lor P_2,_1) \land (\neg P_1,_2 \lor B_1,_1) \land (\neg P_2,_1 \lor B_1,_1)</annotation></semantics></math></span></div>
             </li>
             <li><strong>Himpunan Klausa CNF Lengkap untuk <code>KB &and; &not;&alpha;</code></strong> beserta makna intuitifnya:
               <div class="math-prose-block">
-<div class="math-line"><strong>(C1)</strong> \(\neg B_1,_1 \lor P_1,_2 \lor P_2,_1 [\text{Jika} \text{ada} \text{breeze} \text{di} [1,1], \text{ada} \text{pit} \text{di} [1,2] \text{atau} [2,1]]\)</div>
-<div class="math-line"><strong>(C2)</strong> \(\neg P_1,_2 \lor B_1,_1 [\text{Jika} \text{ada} \text{pit} \text{di} [1,2], \text{maka} \text{ada} \text{breeze} \text{di} [1,1]]\)</div>
-<div class="math-line"><strong>(C3)</strong> \(\neg P_2,_1 \lor B_1,_1 [\text{Jika} \text{ada} \text{pit} \text{di} [2,1], \text{maka} \text{ada} \text{breeze} \text{di} [1,1]]\)</div>
-<div class="math-line"><strong>(C4)</strong> \(\neg B_1,_1 [\text{Fakta}: \text{tidak} \text{ada} \text{breeze} \text{di} [1,1]]\)</div>
-<div class="math-line">\((C5) P_1,_2 [\text{Negasi} \text{query} \neg \alpha: \text{andaikan} \text{ada} \text{pit} \text{di} [1,2]]\)</div>
+<div class="math-line"><strong>(C1)</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">¬</mi><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo>∨</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo>∨</mo><msub><mi>P</mi><mn>2</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">[</mo><mtext>Jikaadabreezedi</mtext><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo><mo separator="true">,</mo><mtext>adapitdi</mtext><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">]</mo><mtext>atau</mtext><mo stretchy="false">[</mo><mn>2</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\neg B_1,_1 \lor P_1,_2 \lor P_2,_1 [\text{Jika} \text{ada} \text{breeze} \text{di} [1,1], \text{ada} \text{pit} \text{di} [1,2] \text{atau} [2,1]]</annotation></semantics></math></div>
+<div class="math-line"><strong>(C2)</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">¬</mi><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo>∨</mo><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">[</mo><mtext>Jikaadapitdi</mtext><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">]</mo><mo separator="true">,</mo><mtext>makaadabreezedi</mtext><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\neg P_1,_2 \lor B_1,_1 [\text{Jika} \text{ada} \text{pit} \text{di} [1,2], \text{maka} \text{ada} \text{breeze} \text{di} [1,1]]</annotation></semantics></math></div>
+<div class="math-line"><strong>(C3)</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">¬</mi><msub><mi>P</mi><mn>2</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo>∨</mo><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">[</mo><mtext>Jikaadapitdi</mtext><mo stretchy="false">[</mo><mn>2</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo><mo separator="true">,</mo><mtext>makaadabreezedi</mtext><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\neg P_2,_1 \lor B_1,_1 [\text{Jika} \text{ada} \text{pit} \text{di} [2,1], \text{maka} \text{ada} \text{breeze} \text{di} [1,1]]</annotation></semantics></math></div>
+<div class="math-line"><strong>(C4)</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">¬</mi><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">[</mo><mtext>Fakta</mtext><mo>:</mo><mtext>tidakadabreezedi</mtext><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\neg B_1,_1 [\text{Fakta}: \text{tidak} \text{ada} \text{breeze} \text{di} [1,1]]</annotation></semantics></math></div>
+<div class="math-line"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>C</mi><mn>5</mn><mo stretchy="false">)</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo stretchy="false">[</mo><mtext>Negasiquery</mtext><mi mathvariant="normal">¬</mi><mi>α</mi><mo>:</mo><mtext>andaikanadapitdi</mtext><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">]</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">(C5) P_1,_2 [\text{Negasi} \text{query} \neg \alpha: \text{andaikan} \text{ada} \text{pit} \text{di} [1,2]]</annotation></semantics></math></div>
 </div>
             </li>
           </ol>
@@ -723,13 +724,13 @@ table { font-variant-numeric: tabular-nums; }
           <p>Pilih pasangan klausa yang memiliki literal komplementer (satu positif dan satu negatif) lalu gabungkan sisa literalnya:</p>
           <div class="math-prose-block">
 <div class="math-line">1. Resolusi (C2) dan (C4) dengan pasangan komplementer B₁,₁ dan ¬B₁,₁:</div>
-<div class="math-line" style="padding-left:2.70rem">\([\neg P_1,_2 \lor B_1,_1] + [\neg B_1,_1]\)</div>
-<div class="math-line" style="padding-left:1.35rem">\(\Rightarrow (C6) \neg P_1,_2\)</div>
+<div class="math-line" style="padding-left:2.70rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi mathvariant="normal">¬</mi><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo>∨</mo><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">]</mo><mo>+</mo><mo stretchy="false">[</mo><mi mathvariant="normal">¬</mi><msub><mi>B</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>1</mn></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\neg P_1,_2 \lor B_1,_1] + [\neg B_1,_1]</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mo stretchy="false">(</mo><mi>C</mi><mn>6</mn><mo stretchy="false">)</mo><mi mathvariant="normal">¬</mi><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Rightarrow (C6) \neg P_1,_2</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:1.35rem">(Interpretasi: karena tak ada breeze di [1,1], maka tidak mungkin ada pit di [1,2].)</div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">2. Resolusi (C6) dan (C5) dengan pasangan komplementer ¬P₁,₂ dan P₁,₂:</div>
-<div class="math-line" style="padding-left:2.70rem">\([\neg P_1,_2] + [P_1,_2]\)</div>
-<div class="math-line" style="padding-left:1.35rem">\(\Rightarrow \square (\text{Empty} \text{Clause} / \text{Kontradiksi})\)</div>
+<div class="math-line" style="padding-left:2.70rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi mathvariant="normal">¬</mi><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo stretchy="false">]</mo><mo>+</mo><mo stretchy="false">[</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mo separator="true">,</mo><mn>2</mn></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\neg P_1,_2] + [P_1,_2]</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mi mathvariant="normal">□</mi><mo stretchy="false">(</mo><mtext>EmptyClause</mtext><mi mathvariant="normal">/</mi><mtext>Kontradiksi</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Rightarrow \square (\text{Empty} \text{Clause} / \text{Kontradiksi})</annotation></semantics></math></div>
 </div>
           <p><strong>Alternatif urutan yang sama validnya:</strong> Resolusi <code>(C2) [&not;P₁,₂ &or; B₁,₁]</code> dengan <code>(C5) [P₁,₂]</code> menghasilkan <code>B₁,₁</code> (jika ada <em>pit</em> di <code>[1,2]</code> pasti ada <em>breeze</em> di <code>[1,1]</code>), kemudian resolusi <code>B₁,₁</code> dengan fakta <code>(C4) [&not;B₁,₁]</code> langsung menghasilkan <code>&square;</code>.</p>
           <p style="margin-top:8px;"><strong>Kesimpulan:</strong> Karena <code>KB &and; &not;&alpha;</code> menurunkan klausa kosong (<code>&square;</code>), maka himpunan klausa tersebut bersifat <em>unsatisfiable</em> (mustahil terpenuhi bersamaan). Dengan demikian terbukti secara sahih bahwa <strong>KB &models; &not;P₁,₂</strong> (sel <code>[1,2]</code> bebas <em>pit</em> / aman dengan status <code>OK</code>).</p>
@@ -799,8 +800,8 @@ table { font-variant-numeric: tabular-nums; }
 <div class="math-line" style="padding-left:0.90rem">(F4) Hidup(Ani)</div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">&bull; Aturan Implikasi / Rules (dari kaidah 1 dan 4; variabel bebas berkuantor universal implisit):</div>
-<div class="math-line" style="padding-left:0.90rem">\((R1) \text{Makanan}(x) \Rightarrow \text{Suka}(\text{Ani}, x)\)</div>
-<div class="math-line" style="padding-left:0.90rem">\((R2) \text{Makan}(x, y) \land \text{Hidup}(x) \Rightarrow \text{Makanan}(y)\)</div>
+<div class="math-line" style="padding-left:0.90rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>R</mi><mn>1</mn><mo stretchy="false">)</mo><mtext>Makanan</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>⇒</mo><mtext>Suka</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(R1) \text{Makanan}(x) \Rightarrow \text{Suka}(\text{Ani}, x)</annotation></semantics></math></div>
+<div class="math-line" style="padding-left:0.90rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>R</mi><mn>2</mn><mo stretchy="false">)</mo><mtext>Makan</mtext><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>∧</mo><mtext>Hidup</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>⇒</mo><mtext>Makanan</mtext><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(R2) \text{Makan}(x, y) \land \text{Hidup}(x) \Rightarrow \text{Makanan}(y)</annotation></semantics></math></div>
 </div>
         </div>
 
@@ -809,24 +810,24 @@ table { font-variant-numeric: tabular-nums; }
           <p><em>Forward Chaining</em> bekerja secara <strong><em>data-driven</em> (<em>bottom-up</em>)</strong>: berangkat dari kumpulan fakta awal di <em>KB</em>, mencocokkan seluruh premis aturan yang terpenuhi, menurunkan fakta baru pada tiap iterasi, dan berhenti saat target <code>Suka(Ani, Coklat)</code> tercapai.</p>
           <div class="math-prose-block">
 <div class="math-line">Fakta Awal (Iterasi 0):</div>
-<div class="math-line" style="padding-left:0.90rem">\(\text{KB}_0 = { \text{Makanan}(\text{Tempe}), \text{Makanan}(\text{Tahu}), \text{Makan}(\text{Ani}, \text{Coklat}), \text{Hidup}(\text{Ani}) }\)</div>
+<div class="math-line" style="padding-left:0.90rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>KB</mtext><mn>0</mn></msub><mo>=</mo><mrow><mtext>Makanan</mtext><mo stretchy="false">(</mo><mtext>Tempe</mtext><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext>Makanan</mtext><mo stretchy="false">(</mo><mtext>Tahu</mtext><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext>Makan</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext>Hidup</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{KB}_0 = { \text{Makanan}(\text{Tempe}), \text{Makanan}(\text{Tahu}), \text{Makan}(\text{Ani}, \text{Coklat}), \text{Hidup}(\text{Ani}) }</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">Iterasi 1 (evaluasi semua aturan terhadap fakta yang tersedia di KB₀):</div>
 <div class="math-line" style="padding-left:0.90rem">1. Aturan (R1) Makanan(x) ⇒ Suka(Ani, x) dipicu oleh (F1) dengan substitusi {x / Tempe}:</div>
-<div class="math-line" style="padding-left:2.25rem">\(\Rightarrow \text{Fakta} \text{baru}: \text{Suka}(\text{Ani}, \text{Tempe})\)</div>
+<div class="math-line" style="padding-left:2.25rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mtext>Faktabaru</mtext><mo>:</mo><mtext>Suka</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mtext>Tempe</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Rightarrow \text{Fakta} \text{baru}: \text{Suka}(\text{Ani}, \text{Tempe})</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:0.90rem">2. Aturan (R1) Makanan(x) ⇒ Suka(Ani, x) dipicu oleh (F2) dengan substitusi {x / Tahu}:</div>
-<div class="math-line" style="padding-left:2.25rem">\(\Rightarrow \text{Fakta} \text{baru}: \text{Suka}(\text{Ani}, \text{Tahu})\)</div>
+<div class="math-line" style="padding-left:2.25rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mtext>Faktabaru</mtext><mo>:</mo><mtext>Suka</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mtext>Tahu</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Rightarrow \text{Fakta} \text{baru}: \text{Suka}(\text{Ani}, \text{Tahu})</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:0.90rem">3. Aturan (R2) Makan(x, y) ∧ Hidup(x) ⇒ Makanan(y) dipicu oleh (F3) &amp; (F4) dengan {x / Ani, y / Coklat}:</div>
-<div class="math-line" style="padding-left:2.25rem">\(\Rightarrow \text{Fakta} \text{baru}: \text{Makanan}(\text{Coklat})\)</div>
+<div class="math-line" style="padding-left:2.25rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mtext>Faktabaru</mtext><mo>:</mo><mtext>Makanan</mtext><mo stretchy="false">(</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Rightarrow \text{Fakta} \text{baru}: \text{Makanan}(\text{Coklat})</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
-<div class="math-line" style="padding-left:0.90rem">\(\text{KB}_1 = \text{KB}_0 \cup { \text{Suka}(\text{Ani}, \text{Tempe}), \text{Suka}(\text{Ani}, \text{Tahu}), \text{Makanan}(\text{Coklat}) }\)</div>
+<div class="math-line" style="padding-left:0.90rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>KB</mtext><mn>1</mn></msub><mo>=</mo><msub><mtext>KB</mtext><mn>0</mn></msub><mo>∪</mo><mrow><mtext>Suka</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mtext>Tempe</mtext><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext>Suka</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mtext>Tahu</mtext><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext>Makanan</mtext><mo stretchy="false">(</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{KB}_1 = \text{KB}_0 \cup { \text{Suka}(\text{Ani}, \text{Tempe}), \text{Suka}(\text{Ani}, \text{Tahu}), \text{Makanan}(\text{Coklat}) }</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:0.90rem">(Target Suka(Ani, Coklat) belum ditemukan → lanjut ke Iterasi 2)</div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">Iterasi 2 (evaluasi aturan terhadap fakta baru di KB₁):</div>
 <div class="math-line" style="padding-left:0.90rem">4. Aturan (R1) Makanan(x) ⇒ Suka(Ani, x) dipicu oleh fakta baru Makanan(Coklat) dengan substitusi {x / Coklat}:</div>
-<div class="math-line" style="padding-left:2.25rem">\(\Rightarrow \text{Fakta} \text{baru}: \text{Suka}(\text{Ani}, \text{Coklat})\)</div>
+<div class="math-line" style="padding-left:2.25rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mtext>Faktabaru</mtext><mo>:</mo><mtext>Suka</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Rightarrow \text{Fakta} \text{baru}: \text{Suka}(\text{Ani}, \text{Coklat})</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
-<div class="math-line" style="padding-left:0.90rem">\(\text{KB}_2 = \text{KB}_1 \cup { \text{Suka}(\text{Ani}, \text{Coklat}) }\)</div>
+<div class="math-line" style="padding-left:0.90rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>KB</mtext><mn>2</mn></msub><mo>=</mo><msub><mtext>KB</mtext><mn>1</mn></msub><mo>∪</mo><mrow><mtext>Suka</mtext><mo stretchy="false">(</mo><mtext>Ani</mtext><mo separator="true">,</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{KB}_2 = \text{KB}_1 \cup { \text{Suka}(\text{Ani}, \text{Coklat}) }</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:0.90rem">→ Goal Suka(Ani, Coklat) TERBUKTI! Pencarian berhenti.</div>
 </div>
         </div>
@@ -839,13 +840,13 @@ table { font-variant-numeric: tabular-nums; }
 <div class="math-line" style="padding-left:1.35rem">• Cek fakta langsung: tidak ada.</div>
 <div class="math-line" style="padding-left:1.35rem">• Cocokkan dengan kepala aturan (R1): Makanan(x) ⇒ Suka(Ani, x)</div>
 <div class="math-line" style="padding-left:2.25rem">Unifikasi / Substitusi: {x / Coklat}</div>
-<div class="math-line" style="padding-left:1.35rem">\(\Rightarrow \text{Turunkan} \text{Subgoal} 1: \text{Makanan}(\text{Coklat})\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mtext>TurunkanSubgoal</mtext><mn>1</mn><mo>:</mo><mtext>Makanan</mtext><mo stretchy="false">(</mo><mtext>Coklat</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Rightarrow \text{Turunkan} \text{Subgoal} 1: \text{Makanan}(\text{Coklat})</annotation></semantics></math></div>
 <div class="math-line">&nbsp;</div>
 <div class="math-line">2. Evaluasi Subgoal 1: Makanan(Coklat)</div>
 <div class="math-line" style="padding-left:1.35rem">• Cek fakta langsung: hanya ada Makanan(Tempe) dan Makanan(Tahu) (tidak cocok).</div>
 <div class="math-line" style="padding-left:1.35rem">• Cocokkan dengan kepala aturan (R2): Makan(x, y) ∧ Hidup(x) ⇒ Makanan(y)</div>
 <div class="math-line" style="padding-left:2.25rem">Unifikasi / Substitusi: {y / Coklat}</div>
-<div class="math-line" style="padding-left:1.35rem">\(\Rightarrow \text{Turunkan} 2 \text{Subgoal} \text{baru} (\text{keduanya} \text{harus} \text{terpenuhi} / \text{AND}):\)</div>
+<div class="math-line" style="padding-left:1.35rem"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo><mtext>Turunkan</mtext><mn>2</mn><mtext>Subgoalbaru</mtext><mo stretchy="false">(</mo><mtext>keduanyaharusterpenuhi</mtext><mi mathvariant="normal">/</mi><mtext>AND</mtext><mo stretchy="false">)</mo><mo>:</mo></mrow><annotation encoding="application/x-tex">\Rightarrow \text{Turunkan} 2 \text{Subgoal} \text{baru} (\text{keduanya} \text{harus} \text{terpenuhi} / \text{AND}):</annotation></semantics></math></div>
 <div class="math-line" style="padding-left:2.25rem">- Subgoal 2a: Makan(x, Coklat)</div>
 <div class="math-line" style="padding-left:2.25rem">- Subgoal 2b: Hidup(x)</div>
 <div class="math-line">&nbsp;</div>
@@ -1000,31 +1001,5 @@ initTheme();
 initEssays();
 </script>
 
-  <script>
-    (function () {
-      function renderMath(target) {
-        if (typeof renderMathInElement !== "function") return;
-        const el = target || document.body;
-        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
-        renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "\\[", right: "\\]", display: true },
-            { left: "\\(", right: "\\)", display: false }
-          ],
-          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-          throwOnError: false
-        });
-        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
-      }
-      window.renderMath = renderMath;
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => renderMath(document.body));
-      } else {
-        renderMath(document.body);
-      }
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
 </body>
 </html>

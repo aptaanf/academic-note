@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K8 Memori Utama | Bank Soal Sistem Operasi</title>
-    <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
@@ -262,7 +259,11 @@
       .quiz-nav a, .choices label, button { transition: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
+</style>
 </head>
 <body>
   <main>
@@ -323,10 +324,10 @@
       <div class="solution" id="q1-sol" hidden>
         <p><strong>Kunci: <code>5248</code></strong></p>
         <ol>
-          <li>Hitung nomor halaman: \(p = \lfloor 3200 / 1024 \rfloor = 3\).</li>
-          <li>Hitung <em>page offset</em>: \(d = 3200 \bmod 1024 = 3200 - (3 \times 1024) = 3200 - 3072 = 128\).</li>
-          <li>Entri <em>page</em> <code>3</code> bertanda <code>v</code> (<em>valid</em>) dan memetakan ke <em>frame</em> \(f = 5\).</li>
-          <li>Alamat fisik = \((5 \times 1024) + 128 = 5120 + 128 = 5248\).</li>
+          <li>Hitung nomor halaman: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy="false">⌊</mo><mn>3200</mn><mi mathvariant="normal">/</mi><mn>1024</mn><mo stretchy="false">⌋</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">p = \lfloor 3200 / 1024 \rfloor = 3</annotation></semantics></math>.</li>
+          <li>Hitung <em>page offset</em>: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>3200</mn><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mn>1024</mn><mo>=</mo><mn>3200</mn><mo>−</mo><mo stretchy="false">(</mo><mn>3</mn><mo>×</mo><mn>1024</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3200</mn><mo>−</mo><mn>3072</mn><mo>=</mo><mn>128</mn></mrow><annotation encoding="application/x-tex">d = 3200 \bmod 1024 = 3200 - (3 \times 1024) = 3200 - 3072 = 128</annotation></semantics></math>.</li>
+          <li>Entri <em>page</em> <code>3</code> bertanda <code>v</code> (<em>valid</em>) dan memetakan ke <em>frame</em> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">f = 5</annotation></semantics></math>.</li>
+          <li>Alamat fisik = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>×</mo><mn>1024</mn><mo stretchy="false">)</mo><mo>+</mo><mn>128</mn><mo>=</mo><mn>5120</mn><mo>+</mo><mn>128</mn><mo>=</mo><mn>5248</mn></mrow><annotation encoding="application/x-tex">(5 \times 1024) + 128 = 5120 + 128 = 5248</annotation></semantics></math>.</li>
         </ol>
       </div>
     </article>
@@ -357,7 +358,7 @@
         <p><strong>Kunci: C</strong></p>
         <ul>
           <li>Pada <em>base-limit</em>: alamat logis sah memenuhi <code>0 &le; logis &lt; limit</code> (<code>0..4499</code>), dan fisik sah memenuhi <code>12000 &le; fisik &lt; 16500</code>. Jadi alamat logis <code>4500</code> (tepat pada <code>limit</code>) <strong>ilegal</strong> dan memicu <em>trap</em>, sedangkan fisik <code>16499</code> dan logis <code>3800</code> (fisik <code>15800</code>) masih sah.</li>
-          <li>Pada <em>paging</em> Soal 1: \(2500 / 1024 = 2\) sisa <code>452</code>. Meskipun kolom frame tertulis <code>1</code>, bit validitasnya adalah <strong><code>i</code> (<em>invalid</em>)</strong>, sehingga datanya tidak berada dalam ruang memori sah proses.</li>
+          <li>Pada <em>paging</em> Soal 1: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2500</mn><mi mathvariant="normal">/</mi><mn>1024</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2500 / 1024 = 2</annotation></semantics></math> sisa <code>452</code>. Meskipun kolom frame tertulis <code>1</code>, bit validitasnya adalah <strong><code>i</code> (<em>invalid</em>)</strong>, sehingga datanya tidak berada dalam ruang memori sah proses.</li>
         </ul>
       </div>
     </article>
@@ -441,9 +442,9 @@
       <div class="solution" id="q4-sol" hidden>
         <p><strong>Kunci: <code>138</code></strong></p>
         <ul>
-          <li>Pada <em>TLB hit</em> (85%): waktu akses = \(1 \times 120 = 120 \text{ns}\).</li>
-          <li>Pada <em>TLB miss</em> (15%): butuh 1 akses memori tambahan untuk <em>page table</em> + 1 akses memori data = \(2 \times 120 = 240 \text{ns}\).</li>
-          <li>\(\text{EAT} = (0.85 \times 120) + (0.15 \times 240) = 102 + 36 = 138 \text{ns}\) &rarr; tulis <code>138</code>.</li>
+          <li>Pada <em>TLB hit</em> (85%): waktu akses = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><mn>120</mn><mo>=</mo><mn>120</mn><mtext>ns</mtext></mrow><annotation encoding="application/x-tex">1 \times 120 = 120 \text{ns}</annotation></semantics></math>.</li>
+          <li>Pada <em>TLB miss</em> (15%): butuh 1 akses memori tambahan untuk <em>page table</em> + 1 akses memori data = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>120</mn><mo>=</mo><mn>240</mn><mtext>ns</mtext></mrow><annotation encoding="application/x-tex">2 \times 120 = 240 \text{ns}</annotation></semantics></math>.</li>
+          <li><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>EAT</mtext><mo>=</mo><mo stretchy="false">(</mo><mn>0.85</mn><mo>×</mo><mn>120</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>0.15</mn><mo>×</mo><mn>240</mn><mo stretchy="false">)</mo><mo>=</mo><mn>102</mn><mo>+</mo><mn>36</mn><mo>=</mo><mn>138</mn><mtext>ns</mtext></mrow><annotation encoding="application/x-tex">\text{EAT} = (0.85 \times 120) + (0.15 \times 240) = 102 + 36 = 138 \text{ns}</annotation></semantics></math> &rarr; tulis <code>138</code>.</li>
         </ul>
       </div>
     </article>
@@ -477,7 +478,7 @@
       <div class="solution" id="q5-sol" hidden>
         <p><strong>Kunci: A, C, dan D</strong></p>
         <ul>
-          <li><strong>A &amp; C benar:</strong> Ukuran <em>page</em> 4 KB (\(2^{12}\)) &rarr; \(2^{32-12}\) = \(2^{20}\) entri &times; 4 B = 4 MB. Jika menjadi 8 KB (\(2^{13}\)) &rarr; \(2^{19}\) entri &times; 4 B = 2 MB.</li>
+          <li><strong>A &amp; C benar:</strong> Ukuran <em>page</em> 4 KB (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>12</mn></msup></mrow><annotation encoding="application/x-tex">2^{12}</annotation></semantics></math>) &rarr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mn>32</mn><mo>−</mo><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2^{32-12}</annotation></semantics></math> = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>20</mn></msup></mrow><annotation encoding="application/x-tex">2^{20}</annotation></semantics></math> entri &times; 4 B = 4 MB. Jika menjadi 8 KB (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>13</mn></msup></mrow><annotation encoding="application/x-tex">2^{13}</annotation></semantics></math>) &rarr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>19</mn></msup></mrow><annotation encoding="application/x-tex">2^{19}</annotation></semantics></math> entri &times; 4 B = 2 MB.</li>
           <li><strong>D benar:</strong> Setiap entri TLB kini memetakan 8 KB alih-alih 4 KB, sehingga cakupan alamat oleh TLB meningkat 2&times;.</li>
           <li><strong>B salah:</strong> Fragmentasi internal rata-rata adalah setengah ukuran <em>frame</em>; memperbesar <em>page</em> justru <strong>memperbesar</strong> fragmentasi internal (dari 2 KB menjadi 4 KB).</li>
           <li><strong>E salah:</strong> <em>Paging</em> mengeliminasi fragmentasi eksternal sepenuhnya karena <em>frame</em> tidak perlu bersebelahan.</li>
@@ -608,7 +609,7 @@
         <p><strong>Kunci: B, C, dan E</strong></p>
         <ul>
           <li><strong>B &amp; C benar:</strong> <em>Inverted page table</em> menghemat RAM secara drastis karena berukuran tetap sesuai jumlah <em>frame</em> fisik, namun tiap entri hanya menyimpan satu <code>(pid, p)</code> sehingga membatasi pemetaan ganda untuk <em>shared memory</em>.</li>
-          <li><strong>E benar:</strong> Pada 64-bit dengan <em>page</em> 4 KB dan 2-level, <em>outer table</em> masih butuh \(2^{42}\) entri sehingga perlu &ge;3–4 tingkat atau struktur lain.</li>
+          <li><strong>E benar:</strong> Pada 64-bit dengan <em>page</em> 4 KB dan 2-level, <em>outer table</em> masih butuh <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>42</mn></msup></mrow><annotation encoding="application/x-tex">2^{42}</annotation></semantics></math> entri sehingga perlu &ge;3–4 tingkat atau struktur lain.</li>
           <li><strong>A salah:</strong> <em>Two-level paging</em> justru <strong>menambah</strong> akses memori saat <em>TLB miss</em> (butuh akses <em>outer table</em> + <em>inner table</em> + data).</li>
           <li><strong>D salah:</strong> <em>Hashed</em> (dan variannya <em>clustered page table</em>) justru dirancang untuk ruang alamat &gt;32-bit yang <em>sparse</em>.</li>
         </ul>
@@ -910,40 +911,5 @@
     refreshGlobalProgress();
   </script>
 
-  <script>
-    (function () {
-      function renderMath(target) {
-        if (typeof renderMathInElement !== "function") return;
-        const el = target || document.body;
-        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
-        renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "\\[", right: "\\]", display: true },
-            { left: "\\(", right: "\\)", display: false }
-          ],
-          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-          throwOnError: false
-        });
-        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
-      }
-      window.renderMath = renderMath;
-      function initMath() {
-        renderMath(document.body);
-        document.querySelectorAll('button[aria-controls]').forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const target = document.getElementById(btn.getAttribute("aria-controls"));
-            if (target && !target.hidden) renderMath(target);
-          });
-        });
-      }
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initMath);
-      } else {
-        initMath();
-      }
-      window.addEventListener("load", () => renderMath(document.body));
-    })();
-  </script>
 </body>
 </html>

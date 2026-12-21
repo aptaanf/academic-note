@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K13 P, NP, NP-Complete, &amp; Reduksi Polinomial | Bank Soal</title>
-  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
@@ -316,7 +313,11 @@
       .quiz-nav a, textarea, button, .choices label { transition: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
+</style>
 </head>
 <body>
   <main>
@@ -545,21 +546,21 @@
             <li><strong>Simpul:</strong> setiap literal di tiap klausa menjadi 1 simpul, dikelompokkan menjadi <code>k = 3</code> klaster (<code>C<sub>1</sub>, C<sub>2</sub>, C<sub>3</sub></code>), total <code>|V| = 3k = 9</code> simpul. Target ukuran Clique adalah <strong><code>k = 3</code></strong>.</li>
             <li><strong>Dua syarat menarik garis antara simpul <code>u</code> dan <code>v</code>:</strong>
               (1) berasal dari <strong>klausa berbeda</strong> (tidak boleh ada garis di dalam klaster yang sama), dan
-              (2) <strong>tidak saling negasi</strong> (misal \(x_{1}\) tidak boleh disambung ke \(\neg x_{1}\); tetapi \(x_{1}\) boleh disambung ke \(x_{1}\) di klausa lain).
+              (2) <strong>tidak saling negasi</strong> (misal <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_{1}</annotation></semantics></math> tidak boleh disambung ke <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\neg x_{1}</annotation></semantics></math>; tetapi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_{1}</annotation></semantics></math> boleh disambung ke <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_{1}</annotation></semantics></math> di klausa lain).
             </li>
           </ul>
 
           <h4>b. Pasangan Lintas Klausa yang Dilarang &amp; Total Sisi</h4>
-          <p>Total pasangan lintas klausa ada \(3 \times (3 \times 3) = 27\) pasang. Pasangan yang saling negasi (dilarang ada garis) ada <strong>6 pasang</strong>:</p>
+          <p>Total pasangan lintas klausa ada <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mo stretchy="false">(</mo><mn>3</mn><mo>×</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">3 \times (3 \times 3) = 27</annotation></semantics></math> pasang. Pasangan yang saling negasi (dilarang ada garis) ada <strong>6 pasang</strong>:</p>
           <ul>
-            <li>Antara <code>C<sub>1</sub></code> dan <code>C<sub>2</sub></code> (3 dilarang): \((C_{1}:x_{1}, C_{2}:\neg x_{1})\), \((C_{1}:\neg x_{2}, C_{2}:x_{2})\), \((C_{1}:\neg x_{3}, C_{2}:x_{3})\) &rarr; sisa 6 sisi.</li>
-            <li>Antara <code>C<sub>1</sub></code> dan <code>C<sub>3</sub></code> (2 dilarang): \((C_{1}:\neg x_{2}, C_{3}:x_{2})\), \((C_{1}:\neg x_{3}, C_{3}:x_{3})\) &rarr; sisa 7 sisi.</li>
-            <li>Antara <code>C<sub>2</sub></code> dan <code>C<sub>3</sub></code> (1 dilarang): \((C_{2}:\neg x_{1}, C_{3}:x_{1})\) &rarr; sisa 8 sisi.</li>
+            <li>Antara <code>C<sub>1</sub></code> dan <code>C<sub>2</sub></code> (3 dilarang): <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_{1}:x_{1}, C_{2}:\neg x_{1})</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_{1}:\neg x_{2}, C_{2}:x_{2})</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_{1}:\neg x_{3}, C_{2}:x_{3})</annotation></semantics></math> &rarr; sisa 6 sisi.</li>
+            <li>Antara <code>C<sub>1</sub></code> dan <code>C<sub>3</sub></code> (2 dilarang): <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>3</mn></msub><mo>:</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_{1}:\neg x_{2}, C_{3}:x_{2})</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>3</mn></msub><mo>:</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_{1}:\neg x_{3}, C_{3}:x_{3})</annotation></semantics></math> &rarr; sisa 7 sisi.</li>
+            <li>Antara <code>C<sub>2</sub></code> dan <code>C<sub>3</sub></code> (1 dilarang): <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>3</mn></msub><mo>:</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_{2}:\neg x_{1}, C_{3}:x_{1})</annotation></semantics></math> &rarr; sisa 8 sisi.</li>
           </ul>
           <p>Jadi total sisi <code>|E| = 6 + 7 + 8 =</code> <strong>21 sisi</strong>.</p>
 
           <h4>c. Gambar Graf &amp; Satu Clique Ukuran 3 &rarr; Solusi Boolean</h4>
-          <p>Salah satu Clique ukuran 3 adalah <strong>\({C_{1}: x_{1}, C_{2}: x_{2}, C_{3}: x_{1}}\)</strong> (digambar hijau tegas; 18 sisi konsisten lain digambar tipis):</p>
+          <p>Salah satu Clique ukuran 3 adalah <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>3</mn></msub><mo>:</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">{C_{1}: x_{1}, C_{2}: x_{2}, C_{3}: x_{1}}</annotation></semantics></math></strong> (digambar hijau tegas; 18 sisi konsisten lain digambar tipis):</p>
           <div class="diagram-frame">
             <svg viewBox="0 0 470 315" width="470" role="img" aria-label="Graf reduksi 3-SAT ke CLIQUE 3 klaster C1, C2, C3 dengan Clique C1:x1, C2:x2, C3:x1 disorot">
               <!-- Kotak Klaster -->
@@ -630,7 +631,7 @@
               </g>
             </svg>
           </div>
-          <p><strong>Terjemahan ke solusi Boolean:</strong> tetapkan literal di dalam Clique bernilai <code>TRUE</code> &rarr; <strong>\(x_{1} = \text{TRUE}\), \(x_{2} = \text{TRUE}\), \(x_{3} = \text{bebas}\)</strong> (misal <code>FALSE</code>). Verifikasi: \(C_{1} = (T \lor F \lor T) = T\), \(C_{2} = (F \lor T \lor F) = T\), \(C_{3} = (T \lor T \lor F) = T\) &rarr; seluruh formula bernilai <code>TRUE</code>! <em>(Clique valid lain, misalnya \({C_{1}:\neg x_{2}, C_{2}:x_{3}, C_{3}:x_{3}}\) &rarr; \(x_{2}=F, x_{3}=T\), juga sah.)</em></p>
+          <p><strong>Terjemahan ke solusi Boolean:</strong> tetapkan literal di dalam Clique bernilai <code>TRUE</code> &rarr; <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mtext>TRUE</mtext></mrow><annotation encoding="application/x-tex">x_{1} = \text{TRUE}</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mtext>TRUE</mtext></mrow><annotation encoding="application/x-tex">x_{2} = \text{TRUE}</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mtext>bebas</mtext></mrow><annotation encoding="application/x-tex">x_{3} = \text{bebas}</annotation></semantics></math></strong> (misal <code>FALSE</code>). Verifikasi: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mi>T</mi><mo>∨</mo><mi>F</mi><mo>∨</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">C_{1} = (T \lor F \lor T) = T</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mi>F</mi><mo>∨</mo><mi>T</mi><mo>∨</mo><mi>F</mi><mo stretchy="false">)</mo><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">C_{2} = (F \lor T \lor F) = T</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mi>T</mi><mo>∨</mo><mi>T</mi><mo>∨</mo><mi>F</mi><mo stretchy="false">)</mo><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">C_{3} = (T \lor T \lor F) = T</annotation></semantics></math> &rarr; seluruh formula bernilai <code>TRUE</code>! <em>(Clique valid lain, misalnya <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><msub><mi>x</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>3</mn></msub><mo>:</mo><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">{C_{1}:\neg x_{2}, C_{2}:x_{3}, C_{3}:x_{3}}</annotation></semantics></math> &rarr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mi>F</mi><mo separator="true">,</mo><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">x_{2}=F, x_{3}=T</annotation></semantics></math>, juga sah.)</em></p>
           <p><strong>Rubrik 10 poin:</strong> Aturan 9 simpul dalam 3 klaster + 2 syarat sisi tepat (3), 6 pasangan dilarang &amp; total 21 sisi tepat (3), satu Clique ukuran 3 valid + terjemahan ke assignment Boolean + verifikasi TRUE (4).</p>
         </div>
       </article>
@@ -656,8 +657,8 @@
           <button class="primary" type="button" aria-expanded="false" aria-controls="sat-esai-2-solution">Tampilkan Kunci, Gambar Graf &amp; Rubrik</button>
         </div>
         <div class="solution" id="sat-esai-2-solution" hidden>
-          <h4>a. Konstruksi Graf \(G_{A}\) (k = 2, 6 Simpul, 6 Sisi)</h4>
-          <p>Dari \(3 \times 3 = 9\) pasangan lintas klaster, 3 pasangan horizontal saling negasi (\(x_{1}-\neg x_{1}\), \(\neg x_{2}-x_{2}\), \(x_{3}-\neg x_{3}\)) <strong>tidak dihubungkan</strong>, sehingga tersisa tepat <strong>6 sisi diagonal</strong>:</p>
+          <h4>a. Konstruksi Graf <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">G_{A}</annotation></semantics></math> (k = 2, 6 Simpul, 6 Sisi)</h4>
+          <p>Dari <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">3 \times 3 = 9</annotation></semantics></math> pasangan lintas klaster, 3 pasangan horizontal saling negasi (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_{1}-\neg x_{1}</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\neg x_{2}-x_{2}</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>−</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">x_{3}-\neg x_{3}</annotation></semantics></math>) <strong>tidak dihubungkan</strong>, sehingga tersisa tepat <strong>6 sisi diagonal</strong>:</p>
           <div class="diagram-frame">
             <svg viewBox="0 0 400 220" width="400" role="img" aria-label="Graf reduksi 2 klausa Phi_A dengan 6 sisi diagonal dan Clique C1:x1 ke C2:x2 disorot">
               <rect x="48" y="24" width="84" height="178" rx="10" fill="none" stroke="var(--border)" stroke-dasharray="5 4"/>
@@ -694,21 +695,21 @@
               </g>
             </svg>
           </div>
-          <p>6 sisinya: \((C_{1}:x_{1}, C_{2}:x_{2})\), \((C_{1}:x_{1}, C_{2}:\neg x_{3})\), \((C_{1}:\neg x_{2}, C_{2}:\neg x_{1})\), \((C_{1}:\neg x_{2}, C_{2}:\neg x_{3})\), \((C_{1}:x_{3}, C_{2}:\neg x_{1})\), \((C_{1}:x_{3}, C_{2}:x_{2})\). Contoh Clique ukuran 2: <strong>\({C_{1}:x_{1}, C_{2}:x_{2}}\)</strong> &rarr; solusi <strong>\(x_{1} = \text{TRUE}, x_{2} = \text{TRUE}, x_{3} = \text{bebas}\)</strong>.</p>
+          <p>6 sisinya: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_{1}:x_{1}, C_{2}:x_{2})</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_{1}:x_{1}, C_{2}:\neg x_{3})</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_{1}:\neg x_{2}, C_{2}:\neg x_{1})</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_{1}:\neg x_{2}, C_{2}:\neg x_{3})</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><msub><mi>x</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_{1}:x_{3}, C_{2}:\neg x_{1})</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><msub><mi>x</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C_{1}:x_{3}, C_{2}:x_{2})</annotation></semantics></math>. Contoh Clique ukuran 2: <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">{C_{1}:x_{1}, C_{2}:x_{2}}</annotation></semantics></math></strong> &rarr; solusi <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mtext>TRUE</mtext><mo separator="true">,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mtext>TRUE</mtext><mo separator="true">,</mo><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mtext>bebas</mtext></mrow><annotation encoding="application/x-tex">x_{1} = \text{TRUE}, x_{2} = \text{TRUE}, x_{3} = \text{bebas}</annotation></semantics></math></strong>.</p>
 
           <h4>b. Kasus Unsatisfiable &Phi;<sub>B</sub></h4>
-          <p>Semua 3 simpul di <code>C<sub>1</sub></code> adalah \(x_{1}\) dan semua 3 simpul di <code>C<sub>2</sub></code> adalah \(\neg x_{1}\). Karena setiap pasangan lintas klausa saling kontradiksi (\(x_{1}\) vs \(\neg x_{1}\)) dan pasangan dalam satu klausa dilarang, graf hasil reduksi memiliki <strong>0 sisi</strong>. Akibatnya mustahil ada Clique berukuran <code>k = 2</code>, selaras dengan \(\Phi_{B}\) yang tidak dapat dipenuhi.</p>
+          <p>Semua 3 simpul di <code>C<sub>1</sub></code> adalah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_{1}</annotation></semantics></math> dan semua 3 simpul di <code>C<sub>2</sub></code> adalah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\neg x_{1}</annotation></semantics></math>. Karena setiap pasangan lintas klausa saling kontradiksi (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_{1}</annotation></semantics></math> vs <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\neg x_{1}</annotation></semantics></math>) dan pasangan dalam satu klausa dilarang, graf hasil reduksi memiliki <strong>0 sisi</strong>. Akibatnya mustahil ada Clique berukuran <code>k = 2</code>, selaras dengan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">\Phi_{B}</annotation></semantics></math> yang tidak dapat dipenuhi.</p>
 
           <h4>c. Pembuktian Formal CLIQUE &isin; NP-Complete</h4>
           <ol>
-            <li><strong>CLIQUE &isin; NP:</strong> <em>certificate</em> berupa subset simpul <code>S &sube; V</code>. Verifikator memeriksa <code>|S| = k</code> dan mengecek apakah seluruh <code>k(k&minus;1)/2</code> pasangan di <code>S</code> memiliki sisi di <code>E</code> dalam waktu \(O(k^2)\) (polinomial).</li>
-            <li><strong>Konstruksi Polinomial 3-SAT &le;<sub>P</sub> CLIQUE:</strong> membuat <code>3k</code> simpul dan memeriksa maksimal \(C(3k, 2)\) pasangan berjalan dalam \(O(k^2)\) (polinomial).</li>
+            <li><strong>CLIQUE &isin; NP:</strong> <em>certificate</em> berupa subset simpul <code>S &sube; V</code>. Verifikator memeriksa <code>|S| = k</code> dan mengecek apakah seluruh <code>k(k&minus;1)/2</code> pasangan di <code>S</code> memiliki sisi di <code>E</code> dalam waktu <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(k^2)</annotation></semantics></math> (polinomial).</li>
+            <li><strong>Konstruksi Polinomial 3-SAT &le;<sub>P</sub> CLIQUE:</strong> membuat <code>3k</code> simpul dan memeriksa maksimal <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mn>3</mn><mi>k</mi><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(3k, 2)</annotation></semantics></math> pasangan berjalan dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(k^2)</annotation></semantics></math> (polinomial).</li>
             <li><strong>Ekuivalensi Dua Arah:</strong>
               (<em>&rArr;</em>) Jika <code>&Phi;</code> satisfiable, pilih 1 literal <code>TRUE</code> dari tiap klausa &rarr; didapat <code>k</code> simpul dari klausa berbeda tanpa kontradiksi &rarr; semuanya saling terhubung membentuk Clique ukuran <code>k</code>.
               (<em>&lArr;</em>) Jika <code>G</code> punya Clique ukuran <code>k</code>, karena tidak ada sisi dalam 1 klausa maka tepat 1 simpul terpilih per klausa, dan karena tidak ada sisi antar-negasi maka semua literal dalam Clique konsisten diset <code>TRUE</code> &rarr; <code>&Phi;</code> satisfiable.
             </li>
           </ol>
-          <p><strong>Rubrik 10 poin:</strong> Konstruksi 6 sisi <code>G<sub>A</sub></code> + Clique &amp; assignment Boolean (3), analisis 0 sisi pada \(\Phi_{B}\) (2), bukti <code>CLIQUE &isin; NP</code> + \(O(k^2)\) + dua arah &rArr; dan &lArr; (5).</p>
+          <p><strong>Rubrik 10 poin:</strong> Konstruksi 6 sisi <code>G<sub>A</sub></code> + Clique &amp; assignment Boolean (3), analisis 0 sisi pada <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">\Phi_{B}</annotation></semantics></math> (2), bukti <code>CLIQUE &isin; NP</code> + <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(k^2)</annotation></semantics></math> + dua arah &rArr; dan &lArr; (5).</p>
         </div>
       </article>
     </section>
@@ -768,7 +769,7 @@
           <p><strong>YES.</strong> Himpunan <strong><code>S = {A, B, C}</code></strong> membentuk Clique berukuran 3 karena ketiga pasangannya saling terhubung langsung oleh sisi <code>(A,B)</code>, <code>(A,C)</code>, dan <code>(B,C)</code>.</p>
 
           <h4>b. Graf Komplemen G&prime; = (V, E&prime;)</h4>
-          <p>Dari \(C(5,2) = 10\) kemungkinan pasangan simpul, 6 pasangan ada di <code>E</code>, sehingga 4 pasangan sisanya menjadi sisi komplemen <code>E&prime;</code>:</p>
+          <p>Dari <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mn>5</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">C(5,2) = 10</annotation></semantics></math> kemungkinan pasangan simpul, 6 pasangan ada di <code>E</code>, sehingga 4 pasangan sisanya menjadi sisi komplemen <code>E&prime;</code>:</p>
           <p><strong><code>E&prime; = {(A, E), (B, D), (B, E), (C, D)}</code></strong>.</p>
           <div class="diagram-frame">
             <svg viewBox="0 0 680 235" width="680" role="img" aria-label="Perbandingan Graf Asli G (kiri, Clique A-B-C) dan Graf Komplemen G aksen (kanan, Vertex Cover D-E)">
@@ -968,23 +969,23 @@
           <h4>a. Dua Syarat NP-Complete &amp; Arah Reduksi</h4>
           <ol>
             <li><code>VERTEX COVER &isin; NP</code> (kandidat solusi dapat diverifikasi dalam waktu polinomial).</li>
-            <li>\(\text{CLIQUE} \le _{P} \text{VERTEX COVER}\) (reduksi polinomial <strong>dari</strong> masalah yang sudah diketahui NP-Complete menuju masalah target, sehingga <code>VERTEX COVER</code> minimal sama sulitnya dengan <code>CLIQUE</code>).</li>
+            <li><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>CLIQUE</mtext><msub><mo>≤</mo><mi>P</mi></msub><mtext>VERTEX COVER</mtext></mrow><annotation encoding="application/x-tex">\text{CLIQUE} \le _{P} \text{VERTEX COVER}</annotation></semantics></math> (reduksi polinomial <strong>dari</strong> masalah yang sudah diketahui NP-Complete menuju masalah target, sehingga <code>VERTEX COVER</code> minimal sama sulitnya dengan <code>CLIQUE</code>).</li>
           </ol>
 
           <h4>b. Bukti VERTEX COVER &isin; NP</h4>
           <ul>
             <li><strong>Certificate:</strong> sebuah subset simpul <code>S &sube; V</code>.</li>
-            <li><strong>Verifikator polinomial:</strong> (1) cek apakah <code>|S| &le; k</code> dalam \(O(|V|)\); (2) tandai keanggotaan simpul <code>S</code> pada larik boolean berukuran <code>|V|</code>; (3) pindai setiap sisi <code>(u, v) &isin; E</code> dan pastikan <code>u &isin; S</code> atau <code>v &isin; S</code>. Jika seluruh sisi terpenuhi, kembalikan <code>YES</code>, selainnya <code>NO</code>.</li>
-            <li><strong>Kompleksitas verifikasi:</strong> \(O(|V| + |E|)\) — jelas polinomial, sehingga <code>VERTEX COVER &isin; NP</code>.</li>
+            <li><strong>Verifikator polinomial:</strong> (1) cek apakah <code>|S| &le; k</code> dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|V|)</annotation></semantics></math>; (2) tandai keanggotaan simpul <code>S</code> pada larik boolean berukuran <code>|V|</code>; (3) pindai setiap sisi <code>(u, v) &isin; E</code> dan pastikan <code>u &isin; S</code> atau <code>v &isin; S</code>. Jika seluruh sisi terpenuhi, kembalikan <code>YES</code>, selainnya <code>NO</code>.</li>
+            <li><strong>Kompleksitas verifikasi:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|V| + |E|)</annotation></semantics></math> — jelas polinomial, sehingga <code>VERTEX COVER &isin; NP</code>.</li>
           </ul>
 
           <h4>c. Bukti Reduksi Polinomial CLIQUE &le;<sub>P</sub> VERTEX COVER</h4>
           <ul>
-            <li><strong>Transformasi:</strong> diberikan instans <code>CLIQUE(G, k)</code> dengan <code>G = (V, E)</code>, bangun graf komplemen <code>G&prime; = (V, E&prime;)</code> di mana <code>(u, v) &isin; E&prime; &hArr; (u, v) &notin; E</code>, lalu bentuk instans <code>VERTEX COVER(G&prime;, |V| &minus; k)</code>. Memeriksa seluruh pasangan simpul memerlukan waktu <strong>\(O(|V|^2)\)</strong> (polinomial).</li>
+            <li><strong>Transformasi:</strong> diberikan instans <code>CLIQUE(G, k)</code> dengan <code>G = (V, E)</code>, bangun graf komplemen <code>G&prime; = (V, E&prime;)</code> di mana <code>(u, v) &isin; E&prime; &hArr; (u, v) &notin; E</code>, lalu bentuk instans <code>VERTEX COVER(G&prime;, |V| &minus; k)</code>. Memeriksa seluruh pasangan simpul memerlukan waktu <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|V|^2)</annotation></semantics></math></strong> (polinomial).</li>
             <li><strong>Arah (&rArr;):</strong> jika <code>S</code> adalah Clique berukuran <code>k</code> di <code>G</code>, maka setiap pasang <code>u, v &isin; S</code> memiliki sisi di <code>E</code>, sehingga <em>tidak ada</em> sisi di <code>E&prime;</code> yang menghubungkan dua simpul di <code>S</code>. Artinya setiap sisi <code>(x, y) &isin; E&prime;</code> minimal memiliki satu ujung di <code>S&prime; = V \ S</code>. Maka <code>S&prime;</code> adalah Vertex Cover di <code>G&prime;</code> berukuran <code>|V| &minus; k</code>.</li>
             <li><strong>Arah (&lArr;):</strong> jika <code>S&prime;</code> adalah Vertex Cover berukuran <code>|V| &minus; k</code> di <code>G&prime;</code>, maka untuk sembarang dua simpul <code>u, v &isin; S = V \ S&prime;</code> tidak mungkin <code>(u, v) &isin; E&prime;</code> (karena tidak tertutup <code>S&prime;</code>), sehingga pasti <code>(u, v) &isin; E</code>. Maka <code>S</code> adalah Clique di <code>G</code> berukuran <code>k</code>.</li>
           </ul>
-          <p><strong>Rubrik 10 poin:</strong> Dua syarat &amp; arah panah \(\text{CLIQUE} \le _{P} VC\) tepat (2), certificate &amp; verifikator \(O(|V|+|E|)\) tepat (3), transformasi <code>G&prime;</code> dalam \(O(|V|^2)\) (2), bukti dua arah &rArr; dan &lArr; tepat (3).</p>
+          <p><strong>Rubrik 10 poin:</strong> Dua syarat &amp; arah panah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>CLIQUE</mtext><msub><mo>≤</mo><mi>P</mi></msub><mi>V</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">\text{CLIQUE} \le _{P} VC</annotation></semantics></math> tepat (2), certificate &amp; verifikator <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|V|+|E|)</annotation></semantics></math> tepat (3), transformasi <code>G&prime;</code> dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|V|^2)</annotation></semantics></math> (2), bukti dua arah &rArr; dan &lArr; tepat (3).</p>
         </div>
       </article>
     </section>
@@ -1011,7 +1012,7 @@
         </div>
         <div class="solution" id="tambahan-1-solution" hidden>
           <p><strong>B. Masalah yang dapat diselesaikan dalam waktu polinomial</strong></p>
-          <p>Kelas P (<em>Polynomial time</em>) adalah himpunan masalah keputusan yang memiliki algoritme deterministik berwaktu O(\(n^{c}\)) untuk suatu konstanta c.</p>
+          <p>Kelas P (<em>Polynomial time</em>) adalah himpunan masalah keputusan yang memiliki algoritme deterministik berwaktu O(<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>c</mi></msup></mrow><annotation encoding="application/x-tex">n^{c}</annotation></semantics></math>) untuk suatu konstanta c.</p>
         </div>
       </article>
 
@@ -1033,8 +1034,8 @@
           <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-2-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="tambahan-2-solution" hidden>
-          <p><strong>C. \(O(nᶜ)\) untuk suatu konstanta c</strong></p>
-          <p>Kriteria standar efisiensi asimtotik (<em>tractable</em>) adalah pertumbuhan polinomial O(\(n^{c}\)) dengan c konstanta.</p>
+          <p><strong>C. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mi>c</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(nᶜ)</annotation></semantics></math> untuk suatu konstanta c</strong></p>
+          <p>Kriteria standar efisiensi asimtotik (<em>tractable</em>) adalah pertumbuhan polinomial O(<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>c</mi></msup></mrow><annotation encoding="application/x-tex">n^{c}</annotation></semantics></math>) dengan c konstanta.</p>
         </div>
       </article>
 
@@ -1057,7 +1058,7 @@
         </div>
         <div class="solution" id="tambahan-3-solution" hidden>
           <p><strong>B. Pengurutan array</strong></p>
-          <p>Pengurutan larik dapat dilakukan dalam \(O(n \log n)\) &le; \(O(n^2)\), termasuk kelas P. Sudoku, Hamiltonian Cycle, dan TSP versi keputusan tergolong NP-Complete.</p>
+          <p>Pengurutan larik dapat dilakukan dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math> &le; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math>, termasuk kelas P. Sudoku, Hamiltonian Cycle, dan TSP versi keputusan tergolong NP-Complete.</p>
         </div>
       </article>
 
@@ -1149,7 +1150,7 @@
         </div>
         <div class="solution" id="tambahan-7-solution" hidden>
           <p><strong>B. A dapat diselesaikan dengan bantuan solusi dari B</strong></p>
-          <p>Notasi \(A \le _{P} B\) berarti instans A dapat diubah dalam waktu polinomial menjadi instans B sehingga pemecah masalah B menyelesaikan A.</p>
+          <p>Notasi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mo>≤</mo><mi>P</mi></msub><mi>B</mi></mrow><annotation encoding="application/x-tex">A \le _{P} B</annotation></semantics></math> berarti instans A dapat diubah dalam waktu polinomial menjadi instans B sehingga pemecah masalah B menyelesaikan A.</p>
         </div>
       </article>
 
@@ -1218,7 +1219,7 @@
         </div>
         <div class="solution" id="tambahan-10-solution" hidden>
           <p><strong>A. Pengurutan array</strong></p>
-          <p>Sesuai contoh slide 23, elemen terkecil dapat diperoleh dengan mengurutkan larik secara menaik lalu mengambil elemen indeks pertama dalam \(O(1)\).</p>
+          <p>Sesuai contoh slide 23, elemen terkecil dapat diperoleh dengan mengurutkan larik secara menaik lalu mengambil elemen indeks pertama dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>.</p>
         </div>
       </article>
 
@@ -1241,7 +1242,7 @@
         </div>
         <div class="solution" id="tambahan-11-solution" hidden>
           <p><strong>A. PRIME &le;P COMPOSITE dan COMPOSITE &le;P PRIME</strong></p>
-          <p>Keduanya saling merupakan negasi logis sehingga saling tereduksi dalam \(O(1)\) (ekuivalen polinomial: COMPOSITE &equiv;<sub>P</sub> PRIME).</p>
+          <p>Keduanya saling merupakan negasi logis sehingga saling tereduksi dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math> (ekuivalen polinomial: COMPOSITE &equiv;<sub>P</sub> PRIME).</p>
         </div>
       </article>
 
@@ -1310,7 +1311,7 @@
         </div>
         <div class="solution" id="tambahan-14-solution" hidden>
           <p><strong>A. Vertex Cover &le;P Clique / B. Clique &le;P Vertex Cover</strong></p>
-          <p>Pada slide 29 tertulis klaim \(\text{VERTEX COVER} ≡_{P} \text{CLIQUE}\) melalui graf komplemen G&rsquo;. Karena reduksi berlaku dua arah, baik A maupun B benar secara matematis dan keduanya diterima.</p>
+          <p>Pada slide 29 tertulis klaim <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>VERTEX COVER</mtext><msub><mo>≡</mo><mi>P</mi></msub><mtext>CLIQUE</mtext></mrow><annotation encoding="application/x-tex">\text{VERTEX COVER} ≡_{P} \text{CLIQUE}</annotation></semantics></math> melalui graf komplemen G&rsquo;. Karena reduksi berlaku dua arah, baik A maupun B benar secara matematis dan keduanya diterima.</p>
         </div>
       </article>
 
@@ -1356,7 +1357,7 @@
         </div>
         <div class="solution" id="tambahan-16-solution" hidden>
           <p><strong>B. Solusinya dapat diverifikasi dalam waktu polinomial</strong></p>
-          <p>Definisi NP berbasis verifikator: jika kandidat bukti (<em>certificate</em>) diberikan, keabsahannya dapat dicek dalam waktu O(\(n^{c}\)).</p>
+          <p>Definisi NP berbasis verifikator: jika kandidat bukti (<em>certificate</em>) diberikan, keabsahannya dapat dicek dalam waktu O(<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>c</mi></msup></mrow><annotation encoding="application/x-tex">n^{c}</annotation></semantics></math>).</p>
         </div>
       </article>
 
@@ -1609,7 +1610,7 @@
         </div>
         <div class="solution" id="tambahan-27-solution" hidden>
           <p><strong>A. Semua kemungkinan penugasan nilai variabel</strong></p>
-          <p>Setiap cabang pada pohon biner SAT (slide 45) menetapkan nilai 0 atau 1 bagi tiap variabel hingga menghasilkan \(2^{n}\) daun kombinasi penugasan.</p>
+          <p>Setiap cabang pada pohon biner SAT (slide 45) menetapkan nilai 0 atau 1 bagi tiap variabel hingga menghasilkan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^{n}</annotation></semantics></math> daun kombinasi penugasan.</p>
         </div>
       </article>
 
@@ -1685,20 +1686,7 @@
   </main>
   <script>
     
-    function renderMath(target = document.body) {
-      if (typeof renderMathInElement !== "function" || !target) return;
-      if (target !== document.body && target.dataset?.mathRendered === "1") return;
-      renderMathInElement(target, {
-        delimiters: [
-          { left: "$$", right: "$$", display: true },
-          { left: "\\[", right: "\\]", display: true },
-          { left: "\\(", right: "\\)", display: false }
-        ],
-        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-        throwOnError: false
-      });
-      if (target !== document.body && target.dataset) target.dataset.mathRendered = "1";
-    }
+    function renderMath() {}
 
 const themeButton = document.getElementById("theme");
     const root = document.documentElement;

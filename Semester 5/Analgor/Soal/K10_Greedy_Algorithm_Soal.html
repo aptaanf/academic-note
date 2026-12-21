@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K10 Greedy Algorithm | Bank Soal</title>
-  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
-  <script defer src="../../assets/katex/katex.min.js"></script>
-  <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
@@ -316,7 +313,11 @@
       .quiz-nav a, textarea, button, .choices label { transition: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+math { font-size: 1.08em; color: inherit; }
+.math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
+.math-display math { font-size: 1.12em; }
+</style>
 </head>
 <body>
   <main>
@@ -444,7 +445,7 @@
         </div>
         <div class="solution" id="uas21-15-solution" hidden>
           <p><strong>29000</strong></p>
-          <p>Hitung rasio profit per kg (\(p_{i}\) / \(w_{i}\)) lalu urutkan menurun:</p>
+          <p>Hitung rasio profit per kg (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p_{i}</annotation></semantics></math> / <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_{i}</annotation></semantics></math>) lalu urutkan menurun:</p>
           <ul>
             <li>Item 4: 17000 / 5 = 3400/kg</li>
             <li>Item 2: 7500 / 6 = 1250/kg</li>
@@ -475,7 +476,7 @@
         </div>
         <div class="solution" id="uas21-19-solution" hidden>
           <p><strong>fractional knapsack</strong></p>
-          <p><em>Fractional knapsack</em> memiliki <em>greedy-choice property</em> sehingga cukup diselesaikan secara optimal dengan algoritme <em>Greedy</em> (urutkan menurut rasio nilai/bobot) dalam waktu \(O(n \log n)\) tanpa perlu penelusuran pohon keputusan <em>backtracking</em>. Sebaliknya, pewarnaan graf, <em>0-1 knapsack</em>, dan sudoku melibatkan kendala diskret tanpa pilihan lokal yang selalu aman sehingga cocok diselesaikan dengan <em>backtracking</em>.</p>
+          <p><em>Fractional knapsack</em> memiliki <em>greedy-choice property</em> sehingga cukup diselesaikan secara optimal dengan algoritme <em>Greedy</em> (urutkan menurut rasio nilai/bobot) dalam waktu <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math> tanpa perlu penelusuran pohon keputusan <em>backtracking</em>. Sebaliknya, pewarnaan graf, <em>0-1 knapsack</em>, dan sudoku melibatkan kendala diskret tanpa pilihan lokal yang selalu aman sehingga cocok diselesaikan dengan <em>backtracking</em>.</p>
         </div>
       </article>
     </section>
@@ -576,9 +577,9 @@
           </table></div>
 
           <h4>c. Total Nilai Maksimum &amp; Kompleksitas</h4>
-          <p>Total nilai maksimum = \(105 + 60 + 100 + 20 =\) <strong>285 juta Rp</strong> (komposisi: 100% D, 100% A, 100% B, dan 1/6 bagian C).</p>
-          <p><strong>Kompleksitas waktu:</strong> \(O(n \log n)\) karena didominasi satu kali pengurutan <em>n</em> barang menurut rasio \(v_{i}/w_{i}\), diikuti pemindaian linear \(O(n)\). (Jika masukan sudah terurut, cukup \(O(n)\).)</p>
-          <p><strong>Rubrik 10 poin:</strong> Perhitungan rasio &amp; urutan tepat (2), tabel pengambilan bertahap &amp; pecahan 1/6 barang C benar (5), total nilai 285 tepat (2), kompleksitas \(O(n \log n)\) benar (1).</p>
+          <p>Total nilai maksimum = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>105</mn><mo>+</mo><mn>60</mn><mo>+</mo><mn>100</mn><mo>+</mo><mn>20</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">105 + 60 + 100 + 20 =</annotation></semantics></math> <strong>285 juta Rp</strong> (komposisi: 100% D, 100% A, 100% B, dan 1/6 bagian C).</p>
+          <p><strong>Kompleksitas waktu:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math> karena didominasi satu kali pengurutan <em>n</em> barang menurut rasio <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_{i}/w_{i}</annotation></semantics></math>, diikuti pemindaian linear <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>. (Jika masukan sudah terurut, cukup <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>.)</p>
+          <p><strong>Rubrik 10 poin:</strong> Perhitungan rasio &amp; urutan tepat (2), tabel pengambilan bertahap &amp; pecahan 1/6 barang C benar (5), total nilai 285 tepat (2), kompleksitas <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math> benar (1).</p>
         </div>
       </article>
 
@@ -612,21 +613,21 @@
         </div>
         <div class="solution" id="fk-esai-2-solution" hidden>
           <h4>a. Hasil Tiga Strategi Greedy (W = 30 kg)</h4>
-          <p>Rasio \(v_{i} / w_{i}\): A = 8, B = 6, C = 5, D = 4.</p>
+          <p>Rasio <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_{i} / w_{i}</annotation></semantics></math>: A = 8, B = 6, C = 5, D = 4.</p>
           <ol>
-            <li><strong>Nilai terbesar (\(v_{i}\)) dahulu (urutan C, A, B, D):</strong>
-              ambil C penuh (20 kg, nilai 100), sisa 10 kg diisi \(10/12 = 5/6\) bagian A (nilai \((5/6) \times 96 = 80\)). Total = <strong>180</strong>.
+            <li><strong>Nilai terbesar (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_{i}</annotation></semantics></math>) dahulu (urutan C, A, B, D):</strong>
+              ambil C penuh (20 kg, nilai 100), sisa 10 kg diisi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi mathvariant="normal">/</mi><mn>12</mn><mo>=</mo><mn>5</mn><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">10/12 = 5/6</annotation></semantics></math> bagian A (nilai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo stretchy="false">)</mo><mo>×</mo><mn>96</mn><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">(5/6) \times 96 = 80</annotation></semantics></math>). Total = <strong>180</strong>.
             </li>
-            <li><strong>Berat terkecil (\(w_{i}\)) dahulu (urutan D, B, A, C):</strong>
-              ambil D penuh (8 kg, nilai 32), B penuh (10 kg, nilai 60), A penuh (12 kg, nilai 96); total berat <code>8 + 10 + 12 = 30 kg</code>. Total = \(32 + 60 + 96 =\) <strong>188</strong>.
+            <li><strong>Berat terkecil (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_{i}</annotation></semantics></math>) dahulu (urutan D, B, A, C):</strong>
+              ambil D penuh (8 kg, nilai 32), B penuh (10 kg, nilai 60), A penuh (12 kg, nilai 96); total berat <code>8 + 10 + 12 = 30 kg</code>. Total = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>+</mo><mn>60</mn><mo>+</mo><mn>96</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">32 + 60 + 96 =</annotation></semantics></math> <strong>188</strong>.
             </li>
-            <li><strong>Rasio (\(v_{i} / w_{i}\)) terbesar dahulu (urutan A, B, C, D):</strong>
-              ambil A penuh (12 kg, nilai 96), B penuh (10 kg, nilai 60), sisa 8 kg diisi \(8/20 = 0,4\) bagian C (nilai \(0,4 \times 100 = 40\)). Total = \(96 + 60 + 40 =\) <strong>196</strong>.
+            <li><strong>Rasio (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_{i} / w_{i}</annotation></semantics></math>) terbesar dahulu (urutan A, B, C, D):</strong>
+              ambil A penuh (12 kg, nilai 96), B penuh (10 kg, nilai 60), sisa 8 kg diisi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi mathvariant="normal">/</mi><mn>20</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">8/20 = 0,4</annotation></semantics></math> bagian C (nilai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo separator="true">,</mo><mn>4</mn><mo>×</mo><mn>100</mn><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">0,4 \times 100 = 40</annotation></semantics></math>). Total = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>96</mn><mo>+</mo><mn>60</mn><mo>+</mo><mn>40</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">96 + 60 + 40 =</annotation></semantics></math> <strong>196</strong>.
             </li>
           </ol>
 
           <h4>b. Strategi Optimal &amp; Exchange Argument</h4>
-          <p>Strategi <strong>rasio \(v_{i} / w_{i}\) terbesar</strong> adalah yang optimal (196). Dengan <em>exchange argument</em>: andaikan solusi optimal memuat \(\varepsilon > 0\) kg dari barang berasio lebih rendah sementara barang berasio lebih tinggi masih tersisa, menukar \(\varepsilon\) kg tersebut ke barang berasio lebih tinggi menjaga total berat tetap \(\le W\) sekaligus menaikkan total nilai sebesar \(\varepsilon \times (\text{rasio}_{\text{tinggi}} - \text{rasio}_{\text{rendah}}) > 0\). Pertukaran selalu sah karena barang boleh dipecah kontinu.</p>
+          <p>Strategi <strong>rasio <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_{i} / w_{i}</annotation></semantics></math> terbesar</strong> adalah yang optimal (196). Dengan <em>exchange argument</em>: andaikan solusi optimal memuat <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon &gt; 0</annotation></semantics></math> kg dari barang berasio lebih rendah sementara barang berasio lebih tinggi masih tersisa, menukar <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> kg tersebut ke barang berasio lebih tinggi menjaga total berat tetap <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">\le W</annotation></semantics></math> sekaligus menaikkan total nilai sebesar <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>×</mo><mo stretchy="false">(</mo><msub><mtext>rasio</mtext><mtext>tinggi</mtext></msub><mo>−</mo><msub><mtext>rasio</mtext><mtext>rendah</mtext></msub><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon \times (\text{rasio}_{\text{tinggi}} - \text{rasio}_{\text{rendah}}) &gt; 0</annotation></semantics></math>. Pertukaran selalu sah karena barang boleh dipecah kontinu.</p>
           <p><strong>Rubrik 10 poin:</strong> Hasil by Value = 180 (2), by Weight = 188 (2), by Ratio = 196 (3), penjelasan Exchange Argument tepat (3).</p>
         </div>
       </article>
@@ -653,12 +654,12 @@
         </div>
         <div class="solution" id="fk-esai-3-solution" hidden>
           <h4>a. Fractional Knapsack (Rasio: A = 6, B = 5, C = 4)</h4>
-          <p>Ambil A penuh (10 kg, nilai 60), B penuh (20 kg, nilai 100), dan sisa 20 kg dari C yaitu \(20/30 = 2/3\) bagian (nilai \((2/3) \times 120 = 80\)). Total = \(60 + 100 + 80 =\) <strong>240</strong>.</p>
+          <p>Ambil A penuh (10 kg, nilai 60), B penuh (20 kg, nilai 100), dan sisa 20 kg dari C yaitu <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi mathvariant="normal">/</mi><mn>30</mn><mo>=</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">20/30 = 2/3</annotation></semantics></math> bagian (nilai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo stretchy="false">)</mo><mo>×</mo><mn>120</mn><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">(2/3) \times 120 = 80</annotation></semantics></math>). Total = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo>+</mo><mn>100</mn><mo>+</mo><mn>80</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">60 + 100 + 80 =</annotation></semantics></math> <strong>240</strong>.</p>
 
           <h4>b. 0/1 Knapsack: Greedy Rasio vs Optimal Sejati</h4>
           <ul>
             <li><strong>Greedy Rasio pada 0/1:</strong> ambil A (10 kg, 60), ambil B (20 kg, 100) → sisa 20 kg tidak cukup untuk C (30 kg). Total = <strong>160</strong> (ada ruang sisa 20 kg terbuang).</li>
-            <li><strong>Optimal Sejati 0/1 (DP):</strong> tinggalkan A, ambil <strong>B + C</strong> (berat <code>20 + 30 = 50 kg</code> pas). Total = \(100 + 120 =\) <strong>220</strong>.</li>
+            <li><strong>Optimal Sejati 0/1 (DP):</strong> tinggalkan A, ambil <strong>B + C</strong> (berat <code>20 + 30 = 50 kg</code> pas). Total = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>+</mo><mn>120</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">100 + 120 =</annotation></semantics></math> <strong>220</strong>.</li>
           </ul>
 
           <h4>c. Alasan Perbedaan</h4>
@@ -736,7 +737,7 @@
         </div>
         <div class="solution" id="tambahan-3-solution" hidden>
           <p><strong>B. Tidak saling tumpang tindih</strong></p>
-          <p>Dua aktivitas \(a_{i}\) dan \(a_{j}\) kompatibel jika salah satunya selesai sebelum atau tepat saat yang lain mulai (\(f_{i}\) &le; \(s_{j}\) atau \(f_{j}\) &le; \(s_{i}\)), artinya interval waktunya tidak saling bertumpuk.</p>
+          <p>Dua aktivitas <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_{i}</annotation></semantics></math> dan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">a_{j}</annotation></semantics></math> kompatibel jika salah satunya selesai sebelum atau tepat saat yang lain mulai (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">f_{i}</annotation></semantics></math> &le; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">s_{j}</annotation></semantics></math> atau <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">f_{j}</annotation></semantics></math> &le; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">s_{i}</annotation></semantics></math>), artinya interval waktunya tidak saling bertumpuk.</p>
         </div>
       </article>
 
@@ -874,7 +875,7 @@
         </div>
         <div class="solution" id="tambahan-9-solution" hidden>
           <p><strong>C. Mengambil barang berdasarkan rasio nilai/bobot terbesar</strong></p>
-          <p>Setiap kilogram kapasitas yang dialokasikan ke barang berasio \(v_{i}\)/\(w_{i}\) lebih tinggi menghasilkan tambahan nilai lebih besar. Karena barang dapat diambil sebagian, urutan rasio menurun selalu optimal.</p>
+          <p>Setiap kilogram kapasitas yang dialokasikan ke barang berasio <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_{i}</annotation></semantics></math>/<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_{i}</annotation></semantics></math> lebih tinggi menghasilkan tambahan nilai lebih besar. Karena barang dapat diambil sebagian, urutan rasio menurun selalu optimal.</p>
         </div>
       </article>
 
@@ -897,7 +898,7 @@
         </div>
         <div class="solution" id="tambahan-10-solution" hidden>
           <p><strong>B. Membagi barang menjadi sebagian pecahan</strong></p>
-          <p>Berbeda dengan 0/1 knapsack (pilihan A), variabel keputusan \(x_{i}\) pada <em>fractional knapsack</em> bernilai kontinu dalam [0, 1], sehingga barang boleh diambil sebagian sesuai sisa kapasitas.</p>
+          <p>Berbeda dengan 0/1 knapsack (pilihan A), variabel keputusan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_{i}</annotation></semantics></math> pada <em>fractional knapsack</em> bernilai kontinu dalam [0, 1], sehingga barang boleh diambil sebagian sesuai sisa kapasitas.</p>
         </div>
       </article>
 
@@ -1149,8 +1150,8 @@
           <button class="primary" type="button" aria-expanded="false" aria-controls="tambahan-21-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="tambahan-21-solution" hidden>
-          <p><strong>B. \(O(n \log n)\)</strong></p>
-          <p>Biaya pengurutan berdasarkan <code>finish_time</code> adalah \(O(n \log n)\), sedangkan pemindaian linear berikutnya hanya \(O(n)\), sehingga total waktu adalah \(O(n \log n)\).</p>
+          <p><strong>B. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math></strong></p>
+          <p>Biaya pengurutan berdasarkan <code>finish_time</code> adalah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math>, sedangkan pemindaian linear berikutnya hanya <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>, sehingga total waktu adalah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math>.</p>
         </div>
       </article>
 
@@ -1364,20 +1365,7 @@
   </main>
   <script>
     
-    function renderMath(target = document.body) {
-      if (typeof renderMathInElement !== "function" || !target) return;
-      if (target !== document.body && target.dataset?.mathRendered === "1") return;
-      renderMathInElement(target, {
-        delimiters: [
-          { left: "$$", right: "$$", display: true },
-          { left: "\\[", right: "\\]", display: true },
-          { left: "\\(", right: "\\)", display: false }
-        ],
-        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-        throwOnError: false
-      });
-      if (target !== document.body && target.dataset) target.dataset.mathRendered = "1";
-    }
+    function renderMath() {}
 
 const themeButton = document.getElementById("theme");
     const root = document.documentElement;
