@@ -23,8 +23,29 @@
   --border: var(--obsidian-border, #424958);
   --btn-text: #1a1e24;
   --code-bg: #1a1e24;
-  --svg-bg: #edf0f5;
-  --svg-ink: #111827;
+  --svg-bg: #1a1e24;
+  --svg-ink: #dcddde;
+  --svg-neutral-bg: #252a33;
+  --svg-neutral-bg2: #2d3340;
+  --svg-grid: #4b5363;
+  --svg-line: #9da5b4;
+  --svg-blue-bg: #1f3045;
+  --svg-blue-bd: #61afef;
+  --svg-blue-tx: #9bd0fc;
+  --svg-teal-bg: #19363a;
+  --svg-teal-bg2: #1f454a;
+  --svg-teal-bg3: #27585e;
+  --svg-teal-bd: #56b6c2;
+  --svg-teal-tx: #88dce6;
+  --svg-green-bg: #1e3324;
+  --svg-green-bd: #98c379;
+  --svg-green-tx: #b5d99c;
+  --svg-amber-bg: #382e1c;
+  --svg-amber-bd: #e5c07b;
+  --svg-amber-tx: #f2d69b;
+  --svg-red-bg: #3b2226;
+  --svg-red-bd: #e06c75;
+  --svg-red-tx: #f39ea5;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
@@ -47,7 +68,28 @@
   --btn-text: #ffffff;
   --code-bg: #eaeaeb;
   --svg-bg: #ffffff;
-  --svg-ink: #111827;
+  --svg-ink: #1f2329;
+  --svg-neutral-bg: #f8fafc;
+  --svg-neutral-bg2: #e2e8f0;
+  --svg-grid: #cbd5e1;
+  --svg-line: #475569;
+  --svg-blue-bg: #dbeafe;
+  --svg-blue-bd: #1e40af;
+  --svg-blue-tx: #1e3a8a;
+  --svg-teal-bg: #ccfbf1;
+  --svg-teal-bg2: #99f6e4;
+  --svg-teal-bg3: #5eead4;
+  --svg-teal-bd: #0f766e;
+  --svg-teal-tx: #0f5c56;
+  --svg-green-bg: #dcfce7;
+  --svg-green-bd: #15803d;
+  --svg-green-tx: #166534;
+  --svg-amber-bg: #fef3c7;
+  --svg-amber-bd: #b45309;
+  --svg-amber-tx: #92400e;
+  --svg-red-bg: #fee2e2;
+  --svg-red-bd: #b91c1c;
+  --svg-red-tx: #991b1b;
   --shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
@@ -462,8 +504,8 @@ math { font-size: 1.08em; color: inherit; }
   </header>
 
   <div class="tab-bar" role="tablist">
-    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)" type="button" role="tab" aria-selected="true" aria-controls="panel-1">Soal 1: UAS 2021 (Inflated?)</button>
-    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)" type="button" role="tab" aria-selected="false" aria-controls="panel-2">Soal 2: UAS 2023 SHW (Root Risk Pengemudi)</button>
+    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)" type="button" role="tab" aria-selected="true" aria-controls="panel-1" tabindex="0">Soal 1: UAS 2021 (Inflated?)</button>
+    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)" type="button" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">Soal 2: UAS 2023 SHW (Root Risk Pengemudi)</button>
   </div>
 
   <div class="status-banner">
@@ -594,56 +636,56 @@ math { font-size: 1.08em; color: inherit; }
         <div class="tree-grid">
           <div class="tree-card">
             <p class="cap">Opsi 1: Akar = Act (Ekuivalen)</p>
-            <svg viewBox="0 0 300 215" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram pohon keputusan ID3">
-              <rect x="115" y="10" width="70" height="32" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
-              <text x="150" y="31" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Act</text>
-              <line x1="130" y1="42" x2="65" y2="95" stroke="#334155" stroke-width="1.6"/>
-              <line x1="170" y1="42" x2="230" y2="95" stroke="#334155" stroke-width="1.6"/>
-              <text x="72" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">STRETCH</text>
-              <text x="220" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">DIP</text>
+            <svg viewBox="0 0 300 215" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram pohon keputusan ID3" fill="var(--svg-ink)">
+              <rect x="115" y="10" width="70" height="32" rx="6" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-bd)" stroke-width="1.6"/>
+              <text x="150" y="31" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--svg-blue-tx)">Act</text>
+              <line x1="130" y1="42" x2="65" y2="95" stroke="var(--svg-line)" stroke-width="1.6"/>
+              <line x1="170" y1="42" x2="230" y2="95" stroke="var(--svg-line)" stroke-width="1.6"/>
+              <text x="72" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="var(--svg-ink)">STRETCH</text>
+              <text x="220" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="var(--svg-ink)">DIP</text>
 
-              <rect x="35" y="95" width="60" height="30" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
-              <text x="65" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">T (8)</text>
+              <rect x="35" y="95" width="60" height="30" rx="14" fill="var(--svg-green-bg)" stroke="var(--svg-green-bd)" stroke-width="1.6"/>
+              <text x="65" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--svg-green-tx)">T (8)</text>
 
-              <rect x="195" y="95" width="70" height="32" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
-              <text x="230" y="116" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Age</text>
+              <rect x="195" y="95" width="70" height="32" rx="6" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-bd)" stroke-width="1.6"/>
+              <text x="230" y="116" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--svg-blue-tx)">Age</text>
 
-              <line x1="215" y1="127" x2="170" y2="172" stroke="#334155" stroke-width="1.6"/>
-              <line x1="245" y1="127" x2="275" y2="172" stroke="#334155" stroke-width="1.6"/>
-              <text x="174" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">ADULT</text>
-              <text x="275" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">CHILD</text>
+              <line x1="215" y1="127" x2="170" y2="172" stroke="var(--svg-line)" stroke-width="1.6"/>
+              <line x1="245" y1="127" x2="275" y2="172" stroke="var(--svg-line)" stroke-width="1.6"/>
+              <text x="174" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--svg-ink)">ADULT</text>
+              <text x="275" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--svg-ink)">CHILD</text>
 
-              <rect x="140" y="172" width="56" height="30" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
-              <text x="168" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">T (4)</text>
-              <rect x="242" y="172" width="54" height="30" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
-              <text x="269" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">F (8)</text>
+              <rect x="140" y="172" width="56" height="30" rx="14" fill="var(--svg-green-bg)" stroke="var(--svg-green-bd)" stroke-width="1.6"/>
+              <text x="168" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--svg-green-tx)">T (4)</text>
+              <rect x="242" y="172" width="54" height="30" rx="14" fill="var(--svg-red-bg)" stroke="var(--svg-red-bd)" stroke-width="1.6"/>
+              <text x="269" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--svg-red-tx)">F (8)</text>
             </svg>
           </div>
           <div class="tree-card">
             <p class="cap">Opsi 2: Akar = Age (Ekuivalen)</p>
-            <svg viewBox="0 0 300 215" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram pohon keputusan ID3">
-              <rect x="115" y="10" width="70" height="32" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
-              <text x="150" y="31" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Age</text>
-              <line x1="130" y1="42" x2="65" y2="95" stroke="#334155" stroke-width="1.6"/>
-              <line x1="170" y1="42" x2="230" y2="95" stroke="#334155" stroke-width="1.6"/>
-              <text x="72" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">ADULT</text>
-              <text x="220" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">CHILD</text>
+            <svg viewBox="0 0 300 215" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram pohon keputusan ID3" fill="var(--svg-ink)">
+              <rect x="115" y="10" width="70" height="32" rx="6" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-bd)" stroke-width="1.6"/>
+              <text x="150" y="31" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--svg-blue-tx)">Age</text>
+              <line x1="130" y1="42" x2="65" y2="95" stroke="var(--svg-line)" stroke-width="1.6"/>
+              <line x1="170" y1="42" x2="230" y2="95" stroke="var(--svg-line)" stroke-width="1.6"/>
+              <text x="72" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="var(--svg-ink)">ADULT</text>
+              <text x="220" y="66" text-anchor="middle" font-size="11.5" font-weight="bold" fill="var(--svg-ink)">CHILD</text>
 
-              <rect x="35" y="95" width="60" height="30" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
-              <text x="65" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">T (8)</text>
+              <rect x="35" y="95" width="60" height="30" rx="14" fill="var(--svg-green-bg)" stroke="var(--svg-green-bd)" stroke-width="1.6"/>
+              <text x="65" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--svg-green-tx)">T (8)</text>
 
-              <rect x="195" y="95" width="70" height="32" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
-              <text x="230" y="116" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Act</text>
+              <rect x="195" y="95" width="70" height="32" rx="6" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-bd)" stroke-width="1.6"/>
+              <text x="230" y="116" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--svg-blue-tx)">Act</text>
 
-              <line x1="215" y1="127" x2="170" y2="172" stroke="#334155" stroke-width="1.6"/>
-              <line x1="245" y1="127" x2="275" y2="172" stroke="#334155" stroke-width="1.6"/>
-              <text x="166" y="150" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">STRETCH</text>
-              <text x="275" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">DIP</text>
+              <line x1="215" y1="127" x2="170" y2="172" stroke="var(--svg-line)" stroke-width="1.6"/>
+              <line x1="245" y1="127" x2="275" y2="172" stroke="var(--svg-line)" stroke-width="1.6"/>
+              <text x="166" y="150" text-anchor="middle" font-size="10.5" font-weight="bold" fill="var(--svg-ink)">STRETCH</text>
+              <text x="275" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--svg-ink)">DIP</text>
 
-              <rect x="140" y="172" width="56" height="30" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
-              <text x="168" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">T (4)</text>
-              <rect x="242" y="172" width="54" height="30" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
-              <text x="269" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">F (8)</text>
+              <rect x="140" y="172" width="56" height="30" rx="14" fill="var(--svg-green-bg)" stroke="var(--svg-green-bd)" stroke-width="1.6"/>
+              <text x="168" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--svg-green-tx)">T (4)</text>
+              <rect x="242" y="172" width="54" height="30" rx="14" fill="var(--svg-red-bg)" stroke="var(--svg-red-bd)" stroke-width="1.6"/>
+              <text x="269" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--svg-red-tx)">F (8)</text>
             </svg>
           </div>
         </div>
@@ -953,6 +995,34 @@ function initEssays() {
 
 initTheme();
 initEssays();
+
+(function initTablistKeyboard() {
+  document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+    if (!tabs.length) return;
+    const syncTabIndex = () => {
+      tabs.forEach((t) => {
+        t.tabIndex = t.getAttribute("aria-selected") === "true" ? 0 : -1;
+      });
+    };
+    syncTabIndex();
+    tablist.addEventListener("click", () => syncTabIndex());
+    tablist.addEventListener("keydown", (e) => {
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let next = -1;
+      if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next === -1) return;
+      e.preventDefault();
+      tabs[next].click();
+      syncTabIndex();
+      tabs[next].focus();
+    });
+  });
+})();
 </script>
 
 </body>

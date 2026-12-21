@@ -432,9 +432,9 @@ math { font-size: 1.08em; color: inherit; }
   </header>
 
   <div class="tab-bar" role="tablist">
-    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)" type="button" role="tab" aria-selected="true" aria-controls="panel-1">Soal 1: UAS 2021 (Heart Disease)</button>
-    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)" type="button" role="tab" aria-selected="false" aria-controls="panel-2">Soal 2: UAS 2023 KPR (Graf A&ndash;D)</button>
-    <button class="tab-btn" id="tab-q3" onclick="switchTab(3)" type="button" role="tab" aria-selected="false" aria-controls="panel-3">Soal 3: UAS 2023 YHY (d-Separation A&ndash;G)</button>
+    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)" type="button" role="tab" aria-selected="true" aria-controls="panel-1" tabindex="0">Soal 1: UAS 2021 (Heart Disease)</button>
+    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)" type="button" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">Soal 2: UAS 2023 KPR (Graf A&ndash;D)</button>
+    <button class="tab-btn" id="tab-q3" onclick="switchTab(3)" type="button" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1">Soal 3: UAS 2023 YHY (d-Separation A&ndash;G)</button>
   </div>
 
   <div class="status-banner">
@@ -1103,6 +1103,34 @@ function initEssays() {
 
 initTheme();
 initEssays();
+
+(function initTablistKeyboard() {
+  document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+    if (!tabs.length) return;
+    const syncTabIndex = () => {
+      tabs.forEach((t) => {
+        t.tabIndex = t.getAttribute("aria-selected") === "true" ? 0 : -1;
+      });
+    };
+    syncTabIndex();
+    tablist.addEventListener("click", () => syncTabIndex());
+    tablist.addEventListener("keydown", (e) => {
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let next = -1;
+      if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next === -1) return;
+      e.preventDefault();
+      tabs[next].click();
+      syncTabIndex();
+      tabs[next].focus();
+    });
+  });
+})();
 </script>
 
 </body>

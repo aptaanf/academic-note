@@ -23,8 +23,29 @@
   --border: var(--obsidian-border, #424958);
   --btn-text: #1a1e24;
   --code-bg: #1a1e24;
-  --svg-bg: #edf0f5;
-  --svg-ink: #111827;
+  --svg-bg: #1a1e24;
+  --svg-ink: #dcddde;
+  --svg-neutral-bg: #252a33;
+  --svg-neutral-bg2: #2d3340;
+  --svg-grid: #4b5363;
+  --svg-line: #9da5b4;
+  --svg-blue-bg: #1f3045;
+  --svg-blue-bd: #61afef;
+  --svg-blue-tx: #9bd0fc;
+  --svg-teal-bg: #19363a;
+  --svg-teal-bg2: #1f454a;
+  --svg-teal-bg3: #27585e;
+  --svg-teal-bd: #56b6c2;
+  --svg-teal-tx: #88dce6;
+  --svg-green-bg: #1e3324;
+  --svg-green-bd: #98c379;
+  --svg-green-tx: #b5d99c;
+  --svg-amber-bg: #382e1c;
+  --svg-amber-bd: #e5c07b;
+  --svg-amber-tx: #f2d69b;
+  --svg-red-bg: #3b2226;
+  --svg-red-bd: #e06c75;
+  --svg-red-tx: #f39ea5;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
@@ -47,7 +68,28 @@
   --btn-text: #ffffff;
   --code-bg: #eaeaeb;
   --svg-bg: #ffffff;
-  --svg-ink: #111827;
+  --svg-ink: #1f2329;
+  --svg-neutral-bg: #f8fafc;
+  --svg-neutral-bg2: #e2e8f0;
+  --svg-grid: #cbd5e1;
+  --svg-line: #475569;
+  --svg-blue-bg: #dbeafe;
+  --svg-blue-bd: #1e40af;
+  --svg-blue-tx: #1e3a8a;
+  --svg-teal-bg: #ccfbf1;
+  --svg-teal-bg2: #99f6e4;
+  --svg-teal-bg3: #5eead4;
+  --svg-teal-bd: #0f766e;
+  --svg-teal-tx: #0f5c56;
+  --svg-green-bg: #dcfce7;
+  --svg-green-bd: #15803d;
+  --svg-green-tx: #166534;
+  --svg-amber-bg: #fef3c7;
+  --svg-amber-bd: #b45309;
+  --svg-amber-tx: #92400e;
+  --svg-red-bg: #fee2e2;
+  --svg-red-bd: #b91c1c;
+  --svg-red-tx: #991b1b;
   --shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
@@ -453,8 +495,8 @@ math { font-size: 1.08em; color: inherit; }
   </header>
 
   <div class="tab-bar" role="tablist">
-    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)" type="button" role="tab" aria-selected="true" aria-controls="panel-1">Soal 1: UAS 2021 (NN vs Deep Learning)</button>
-    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)" type="button" role="tab" aria-selected="false" aria-controls="panel-2">Soal 2: UAS 2023 KPR (Overfitting &amp; ML vs DL)</button>
+    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)" type="button" role="tab" aria-selected="true" aria-controls="panel-1" tabindex="0">Soal 1: UAS 2021 (NN vs Deep Learning)</button>
+    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)" type="button" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">Soal 2: UAS 2023 KPR (Overfitting &amp; ML vs DL)</button>
   </div>
 
   <div class="status-banner">
@@ -537,56 +579,56 @@ math { font-size: 1.08em; color: inherit; }
       <div class="fb-block">
         <h3>3. Ilustrasi Perbedaan Pipeline &amp; Kedalaman Lapisan</h3>
         <div class="svg-box">
-          <svg viewBox="0 0 660 225" width="620" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram arsitektur deep learning dan CNN">
+          <svg viewBox="0 0 660 225" width="620" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram arsitektur deep learning dan CNN" fill="var(--svg-ink)">
             <defs>
               <marker id="dl-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/>
               </marker>
             </defs>
 
             <!-- Row 1: Traditional ML / Shallow NN -->
-            <text x="16" y="24" font-size="13" font-weight="bold" fill="#1e40af">Traditional ML / Simple Neural Network (1 Hidden Layer)</text>
-            <rect x="20" y="40" width="90" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="16" y="24" font-size="13" font-weight="bold" fill="var(--svg-blue-tx)">Traditional ML / Simple Neural Network (1 Hidden Layer)</text>
+            <rect x="20" y="40" width="90" height="44" rx="6" fill="var(--svg-amber-bg)" stroke="var(--svg-amber-bd)" stroke-width="1.5"/>
             <text x="65" y="67" text-anchor="middle" font-size="12" font-weight="bold">Input Data</text>
-            <line x1="110" y1="62" x2="148" y2="62" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+            <line x1="110" y1="62" x2="148" y2="62" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#dl-arr)"/>
 
-            <rect x="150" y="40" width="145" height="44" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+            <rect x="150" y="40" width="145" height="44" rx="6" fill="var(--svg-neutral-bg2)" stroke="var(--svg-line)" stroke-width="1.5"/>
             <text x="222" y="59" text-anchor="middle" font-size="11.5" font-weight="bold">Handcrafted Features</text>
-            <text x="222" y="74" text-anchor="middle" font-size="10.5" fill="#475569">(Ekstraksi Manual)</text>
-            <line x1="295" y1="62" x2="333" y2="62" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+            <text x="222" y="74" text-anchor="middle" font-size="10.5" fill="var(--svg-line)">(Ekstraksi Manual)</text>
+            <line x1="295" y1="62" x2="333" y2="62" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#dl-arr)"/>
 
-            <rect x="335" y="40" width="150" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <rect x="335" y="40" width="150" height="44" rx="6" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-bd)" stroke-width="1.5"/>
             <text x="410" y="59" text-anchor="middle" font-size="11.5" font-weight="bold">Shallow Classifier</text>
-            <text x="410" y="74" text-anchor="middle" font-size="10.5" fill="#1e3a8a">(1 Hidden Layer)</text>
-            <line x1="485" y1="62" x2="523" y2="62" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+            <text x="410" y="74" text-anchor="middle" font-size="10.5" fill="var(--svg-blue-tx)">(1 Hidden Layer)</text>
+            <line x1="485" y1="62" x2="523" y2="62" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#dl-arr)"/>
 
-            <rect x="525" y="40" width="110" height="44" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+            <rect x="525" y="40" width="110" height="44" rx="6" fill="var(--svg-red-bg)" stroke="var(--svg-red-bd)" stroke-width="1.5"/>
             <text x="580" y="67" text-anchor="middle" font-size="12" font-weight="bold">Output</text>
 
-            <line x1="16" y1="106" x2="644" y2="106" stroke="#cbd5e1" stroke-dasharray="5,4" stroke-width="1.4"/>
+            <line x1="16" y1="106" x2="644" y2="106" stroke="var(--svg-grid)" stroke-dasharray="5,4" stroke-width="1.4"/>
 
             <!-- Row 2: Deep Learning -->
-            <text x="16" y="132" font-size="13" font-weight="bold" fill="#0f766e">Deep Learning (Banyak Hidden Layers &mdash; End-to-End Learning)</text>
-            <rect x="20" y="148" width="90" height="54" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="16" y="132" font-size="13" font-weight="bold" fill="var(--svg-teal-tx)">Deep Learning (Banyak Hidden Layers &mdash; End-to-End Learning)</text>
+            <rect x="20" y="148" width="90" height="54" rx="6" fill="var(--svg-amber-bg)" stroke="var(--svg-amber-bd)" stroke-width="1.5"/>
             <text x="65" y="179" text-anchor="middle" font-size="12" font-weight="bold">Input Data</text>
-            <line x1="110" y1="175" x2="142" y2="175" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+            <line x1="110" y1="175" x2="142" y2="175" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#dl-arr)"/>
 
-            <rect x="144" y="148" width="108" height="54" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+            <rect x="144" y="148" width="108" height="54" rx="6" fill="var(--svg-teal-bg)" stroke="var(--svg-teal-bd)" stroke-width="1.5"/>
             <text x="198" y="170" text-anchor="middle" font-size="11" font-weight="bold">Low-Level</text>
             <text x="198" y="186" text-anchor="middle" font-size="10.5">(Tepi / Garis)</text>
-            <line x1="252" y1="175" x2="274" y2="175" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+            <line x1="252" y1="175" x2="274" y2="175" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#dl-arr)"/>
 
-            <rect x="276" y="148" width="108" height="54" rx="6" fill="#99f6e4" stroke="#0d9488" stroke-width="1.5"/>
+            <rect x="276" y="148" width="108" height="54" rx="6" fill="var(--svg-teal-bg2)" stroke="var(--svg-teal-bd)" stroke-width="1.5"/>
             <text x="330" y="170" text-anchor="middle" font-size="11" font-weight="bold">Mid-Level</text>
             <text x="330" y="186" text-anchor="middle" font-size="10.5">(Tekstur / Pola)</text>
-            <line x1="384" y1="175" x2="406" y2="175" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+            <line x1="384" y1="175" x2="406" y2="175" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#dl-arr)"/>
 
-            <rect x="408" y="148" width="108" height="54" rx="6" fill="#5eead4" stroke="#0f766e" stroke-width="1.5"/>
+            <rect x="408" y="148" width="108" height="54" rx="6" fill="var(--svg-teal-bg3)" stroke="var(--svg-teal-bd)" stroke-width="1.5"/>
             <text x="462" y="170" text-anchor="middle" font-size="11" font-weight="bold">High-Level</text>
             <text x="462" y="186" text-anchor="middle" font-size="10.5">(Bagian + Klasif.)</text>
-            <line x1="516" y1="175" x2="540" y2="175" stroke="#334155" stroke-width="1.8" marker-end="url(#dl-arr)"/>
+            <line x1="516" y1="175" x2="540" y2="175" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#dl-arr)"/>
 
-            <rect x="542" y="148" width="95" height="54" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+            <rect x="542" y="148" width="95" height="54" rx="6" fill="var(--svg-red-bg)" stroke="var(--svg-red-bd)" stroke-width="1.5"/>
             <text x="589" y="179" text-anchor="middle" font-size="12" font-weight="bold">Output</text>
           </svg>
         </div>
@@ -693,36 +735,36 @@ math { font-size: 1.08em; color: inherit; }
             <li><strong>Optimal Capacity:</strong> Titik keseimbangan (<em>low bias, low variance</em>) di mana kurva <em>generalization error</em> mencapai minimum global.</li>
           </ul>
           <div class="svg-box">
-            <svg viewBox="0 0 640 185" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram arsitektur deep learning dan CNN">
-              <rect x="10" y="10" width="190" height="165" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-              <text x="105" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">Underfitting (High Bias)</text>
-              <line x1="28" y1="145" x2="182" y2="145" stroke="#475569" stroke-width="1.2"/>
-              <line x1="28" y1="145" x2="28" y2="45" stroke="#475569" stroke-width="1.2"/>
-              <circle cx="45" cy="128" r="3.5" fill="#1e293b"/><circle cx="68" cy="100" r="3.5" fill="#1e293b"/>
-              <circle cx="95" cy="78" r="3.5" fill="#1e293b"/><circle cx="122" cy="70" r="3.5" fill="#1e293b"/>
-              <circle cx="148" cy="78" r="3.5" fill="#1e293b"/><circle cx="170" cy="96" r="3.5" fill="#1e293b"/>
-              <line x1="35" y1="115" x2="176" y2="80" stroke="#dc2626" stroke-width="2.2"/>
-              <text x="105" y="164" text-anchor="middle" font-size="10.5" fill="#475569">Kapasitas terlalu rendah</text>
+            <svg viewBox="0 0 640 185" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram arsitektur deep learning dan CNN" fill="var(--svg-ink)">
+              <rect x="10" y="10" width="190" height="165" rx="8" fill="var(--svg-neutral-bg)" stroke="var(--svg-grid)"/>
+              <text x="105" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--svg-amber-tx)">Underfitting (High Bias)</text>
+              <line x1="28" y1="145" x2="182" y2="145" stroke="var(--svg-line)" stroke-width="1.2"/>
+              <line x1="28" y1="145" x2="28" y2="45" stroke="var(--svg-line)" stroke-width="1.2"/>
+              <circle cx="45" cy="128" r="3.5" fill="var(--svg-ink)"/><circle cx="68" cy="100" r="3.5" fill="var(--svg-ink)"/>
+              <circle cx="95" cy="78" r="3.5" fill="var(--svg-ink)"/><circle cx="122" cy="70" r="3.5" fill="var(--svg-ink)"/>
+              <circle cx="148" cy="78" r="3.5" fill="var(--svg-ink)"/><circle cx="170" cy="96" r="3.5" fill="var(--svg-ink)"/>
+              <line x1="35" y1="115" x2="176" y2="80" stroke="var(--svg-red-bd)" stroke-width="2.2"/>
+              <text x="105" y="164" text-anchor="middle" font-size="10.5" fill="var(--svg-line)">Kapasitas terlalu rendah</text>
 
-              <rect x="225" y="10" width="190" height="165" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-              <text x="320" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">Optimal Capacity</text>
-              <line x1="243" y1="145" x2="397" y2="145" stroke="#475569" stroke-width="1.2"/>
-              <line x1="243" y1="145" x2="243" y2="45" stroke="#475569" stroke-width="1.2"/>
-              <circle cx="260" cy="128" r="3.5" fill="#1e293b"/><circle cx="283" cy="100" r="3.5" fill="#1e293b"/>
-              <circle cx="310" cy="78" r="3.5" fill="#1e293b"/><circle cx="337" cy="70" r="3.5" fill="#1e293b"/>
-              <circle cx="363" cy="78" r="3.5" fill="#1e293b"/><circle cx="385" cy="96" r="3.5" fill="#1e293b"/>
-              <path d="M 255 134 Q 325 46 390 100" fill="none" stroke="#16a34a" stroke-width="2.4"/>
-              <text x="320" y="164" text-anchor="middle" font-size="10.5" fill="#475569">Generalisasi terbaik</text>
+              <rect x="225" y="10" width="190" height="165" rx="8" fill="var(--svg-neutral-bg)" stroke="var(--svg-grid)"/>
+              <text x="320" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--svg-green-tx)">Optimal Capacity</text>
+              <line x1="243" y1="145" x2="397" y2="145" stroke="var(--svg-line)" stroke-width="1.2"/>
+              <line x1="243" y1="145" x2="243" y2="45" stroke="var(--svg-line)" stroke-width="1.2"/>
+              <circle cx="260" cy="128" r="3.5" fill="var(--svg-ink)"/><circle cx="283" cy="100" r="3.5" fill="var(--svg-ink)"/>
+              <circle cx="310" cy="78" r="3.5" fill="var(--svg-ink)"/><circle cx="337" cy="70" r="3.5" fill="var(--svg-ink)"/>
+              <circle cx="363" cy="78" r="3.5" fill="var(--svg-ink)"/><circle cx="385" cy="96" r="3.5" fill="var(--svg-ink)"/>
+              <path d="M 255 134 Q 325 46 390 100" fill="none" stroke="var(--svg-green-bd)" stroke-width="2.4"/>
+              <text x="320" y="164" text-anchor="middle" font-size="10.5" fill="var(--svg-line)">Generalisasi terbaik</text>
 
-              <rect x="440" y="10" width="190" height="165" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-              <text x="535" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">Overfitting (High Variance)</text>
-              <line x1="458" y1="145" x2="612" y2="145" stroke="#475569" stroke-width="1.2"/>
-              <line x1="458" y1="145" x2="458" y2="45" stroke="#475569" stroke-width="1.2"/>
-              <circle cx="475" cy="128" r="3.5" fill="#1e293b"/><circle cx="498" cy="100" r="3.5" fill="#1e293b"/>
-              <circle cx="525" cy="78" r="3.5" fill="#1e293b"/><circle cx="552" cy="70" r="3.5" fill="#1e293b"/>
-              <circle cx="578" cy="78" r="3.5" fill="#1e293b"/><circle cx="600" cy="96" r="3.5" fill="#1e293b"/>
-              <path d="M 470 135 L 475 128 C 485 112, 488 122, 498 100 C 508 75, 514 95, 525 78 C 536 58, 542 82, 552 70 C 562 55, 568 92, 578 78 C 588 64, 592 108, 600 96" fill="none" stroke="#dc2626" stroke-width="2"/>
-              <text x="535" y="164" text-anchor="middle" font-size="10.5" fill="#475569">Menghafal noise data latih</text>
+              <rect x="440" y="10" width="190" height="165" rx="8" fill="var(--svg-neutral-bg)" stroke="var(--svg-grid)"/>
+              <text x="535" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--svg-red-tx)">Overfitting (High Variance)</text>
+              <line x1="458" y1="145" x2="612" y2="145" stroke="var(--svg-line)" stroke-width="1.2"/>
+              <line x1="458" y1="145" x2="458" y2="45" stroke="var(--svg-line)" stroke-width="1.2"/>
+              <circle cx="475" cy="128" r="3.5" fill="var(--svg-ink)"/><circle cx="498" cy="100" r="3.5" fill="var(--svg-ink)"/>
+              <circle cx="525" cy="78" r="3.5" fill="var(--svg-ink)"/><circle cx="552" cy="70" r="3.5" fill="var(--svg-ink)"/>
+              <circle cx="578" cy="78" r="3.5" fill="var(--svg-ink)"/><circle cx="600" cy="96" r="3.5" fill="var(--svg-ink)"/>
+              <path d="M 470 135 L 475 128 C 485 112, 488 122, 498 100 C 508 75, 514 95, 525 78 C 536 58, 542 82, 552 70 C 562 55, 568 92, 578 78 C 588 64, 592 108, 600 96" fill="none" stroke="var(--svg-red-bd)" stroke-width="2"/>
+              <text x="535" y="164" text-anchor="middle" font-size="10.5" fill="var(--svg-line)">Menghafal noise data latih</text>
             </svg>
           </div>
         </div>
@@ -741,37 +783,37 @@ math { font-size: 1.08em; color: inherit; }
             </tbody>
           </table>
           <div class="svg-box">
-            <svg viewBox="0 0 640 190" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram arsitektur deep learning dan CNN">
+            <svg viewBox="0 0 640 190" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram arsitektur deep learning dan CNN" fill="var(--svg-ink)">
               <defs>
                 <marker id="ml-arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/>
                 </marker>
               </defs>
-              <text x="16" y="22" font-size="12.5" font-weight="bold" fill="#1e40af">Machine Learning (Feature Extraction Manual)</text>
-              <rect x="20" y="34" width="95" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="16" y="22" font-size="12.5" font-weight="bold" fill="var(--svg-blue-tx)">Machine Learning (Feature Extraction Manual)</text>
+              <rect x="20" y="34" width="95" height="40" rx="6" fill="var(--svg-amber-bg)" stroke="var(--svg-amber-bd)" stroke-width="1.5"/>
               <text x="67" y="58" text-anchor="middle" font-size="11.5" font-weight="bold">Input Data</text>
-              <line x1="115" y1="54" x2="155" y2="54" stroke="#334155" stroke-width="1.6" marker-end="url(#ml-arr2)"/>
-              <rect x="157" y="34" width="150" height="40" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+              <line x1="115" y1="54" x2="155" y2="54" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ml-arr2)"/>
+              <rect x="157" y="34" width="150" height="40" rx="6" fill="var(--svg-neutral-bg2)" stroke="var(--svg-line)" stroke-width="1.5"/>
               <text x="232" y="51" text-anchor="middle" font-size="11" font-weight="bold">Feature Extraction</text>
-              <text x="232" y="66" text-anchor="middle" font-size="10" fill="#475569">(Manual / Handcrafted)</text>
-              <line x1="307" y1="54" x2="347" y2="54" stroke="#334155" stroke-width="1.6" marker-end="url(#ml-arr2)"/>
-              <rect x="349" y="34" width="140" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="232" y="66" text-anchor="middle" font-size="10" fill="var(--svg-line)">(Manual / Handcrafted)</text>
+              <line x1="307" y1="54" x2="347" y2="54" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ml-arr2)"/>
+              <rect x="349" y="34" width="140" height="40" rx="6" fill="var(--svg-blue-bg)" stroke="var(--svg-blue-bd)" stroke-width="1.5"/>
               <text x="419" y="58" text-anchor="middle" font-size="11.5" font-weight="bold">Classification</text>
-              <line x1="489" y1="54" x2="529" y2="54" stroke="#334155" stroke-width="1.6" marker-end="url(#ml-arr2)"/>
-              <rect x="531" y="34" width="90" height="40" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+              <line x1="489" y1="54" x2="529" y2="54" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ml-arr2)"/>
+              <rect x="531" y="34" width="90" height="40" rx="6" fill="var(--svg-red-bg)" stroke="var(--svg-red-bd)" stroke-width="1.5"/>
               <text x="576" y="58" text-anchor="middle" font-size="11.5" font-weight="bold">Output</text>
 
-              <line x1="16" y1="94" x2="624" y2="94" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+              <line x1="16" y1="94" x2="624" y2="94" stroke="var(--svg-grid)" stroke-dasharray="5,4"/>
 
-              <text x="16" y="116" font-size="12.5" font-weight="bold" fill="#0f766e">Deep Learning (End-to-End Automatic Feature Learning + Classification)</text>
-              <rect x="20" y="128" width="95" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="16" y="116" font-size="12.5" font-weight="bold" fill="var(--svg-teal-tx)">Deep Learning (End-to-End Automatic Feature Learning + Classification)</text>
+              <rect x="20" y="128" width="95" height="44" rx="6" fill="var(--svg-amber-bg)" stroke="var(--svg-amber-bd)" stroke-width="1.5"/>
               <text x="67" y="154" text-anchor="middle" font-size="11.5" font-weight="bold">Input Data</text>
-              <line x1="115" y1="150" x2="155" y2="150" stroke="#334155" stroke-width="1.6" marker-end="url(#ml-arr2)"/>
-              <rect x="157" y="128" width="332" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+              <line x1="115" y1="150" x2="155" y2="150" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ml-arr2)"/>
+              <rect x="157" y="128" width="332" height="44" rx="6" fill="var(--svg-teal-bg)" stroke="var(--svg-teal-bd)" stroke-width="1.5"/>
               <text x="323" y="147" text-anchor="middle" font-size="11.5" font-weight="bold">Deep Neural Network (Banyak Hidden Layers)</text>
-              <text x="323" y="163" text-anchor="middle" font-size="10.5" fill="#0f766e">Feature Extraction Otomatis &amp; Hierarkis + Classification</text>
-              <line x1="489" y1="150" x2="529" y2="150" stroke="#334155" stroke-width="1.6" marker-end="url(#ml-arr2)"/>
-              <rect x="531" y="128" width="90" height="44" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+              <text x="323" y="163" text-anchor="middle" font-size="10.5" fill="var(--svg-teal-tx)">Feature Extraction Otomatis &amp; Hierarkis + Classification</text>
+              <line x1="489" y1="150" x2="529" y2="150" stroke="var(--svg-line)" stroke-width="1.6" marker-end="url(#ml-arr2)"/>
+              <rect x="531" y="128" width="90" height="44" rx="6" fill="var(--svg-red-bg)" stroke="var(--svg-red-bd)" stroke-width="1.5"/>
               <text x="576" y="154" text-anchor="middle" font-size="11.5" font-weight="bold">Output</text>
             </svg>
           </div>
@@ -897,6 +939,34 @@ function initEssays() {
 
 initTheme();
 initEssays();
+
+(function initTablistKeyboard() {
+  document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+    if (!tabs.length) return;
+    const syncTabIndex = () => {
+      tabs.forEach((t) => {
+        t.tabIndex = t.getAttribute("aria-selected") === "true" ? 0 : -1;
+      });
+    };
+    syncTabIndex();
+    tablist.addEventListener("click", () => syncTabIndex());
+    tablist.addEventListener("keydown", (e) => {
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let next = -1;
+      if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next === -1) return;
+      e.preventDefault();
+      tabs[next].click();
+      syncTabIndex();
+      tabs[next].focus();
+    });
+  });
+})();
 </script>
 
 </body>

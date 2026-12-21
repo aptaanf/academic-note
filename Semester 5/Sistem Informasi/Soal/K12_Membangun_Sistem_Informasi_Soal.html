@@ -387,10 +387,10 @@ math { font-size: 1.08em; color: inherit; }
   </section>
 
   <nav class="filter-tabs" role="tablist" aria-label="Filter Kategori Soal">
-    <button class="tab-btn active" onclick="filterQuestions('all', this)" type="button" role="tab" aria-selected="true">Semua (10)</button>
-    <button class="tab-btn" onclick="filterQuestions('konsep', this)" type="button" role="tab" aria-selected="false">Konsep &amp; Terminologi (4)</button>
-    <button class="tab-btn" onclick="filterQuestions('hitungan', this)" type="button" role="tab" aria-selected="false">Hitungan &amp; Tracing (4)</button>
-    <button class="tab-btn" onclick="filterQuestions('kasus', this)" type="button" role="tab" aria-selected="false">Studi Kasus &amp; Desain (2)</button>
+    <button class="tab-btn active" onclick="filterQuestions('all', this)" type="button" role="tab" aria-selected="true" tabindex="0">Semua (10)</button>
+    <button class="tab-btn" onclick="filterQuestions('konsep', this)" type="button" role="tab" aria-selected="false" tabindex="-1">Konsep &amp; Terminologi (4)</button>
+    <button class="tab-btn" onclick="filterQuestions('hitungan', this)" type="button" role="tab" aria-selected="false" tabindex="-1">Hitungan &amp; Tracing (4)</button>
+    <button class="tab-btn" onclick="filterQuestions('kasus', this)" type="button" role="tab" aria-selected="false" tabindex="-1">Studi Kasus &amp; Desain (2)</button>
   </nav>
 
   <main id="quiz-container"></main>
@@ -761,6 +761,34 @@ function resetQuiz() {
 
 initTheme();
 renderQuestions();
+
+(function initTablistKeyboard() {
+  document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+    if (!tabs.length) return;
+    const syncTabIndex = () => {
+      tabs.forEach((t) => {
+        t.tabIndex = t.getAttribute("aria-selected") === "true" ? 0 : -1;
+      });
+    };
+    syncTabIndex();
+    tablist.addEventListener("click", () => syncTabIndex());
+    tablist.addEventListener("keydown", (e) => {
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let next = -1;
+      if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next === -1) return;
+      e.preventDefault();
+      tabs[next].click();
+      syncTabIndex();
+      tabs[next].focus();
+    });
+  });
+})();
 </script>
 
 </body>
