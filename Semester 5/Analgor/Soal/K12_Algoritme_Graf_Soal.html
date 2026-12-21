@@ -8,40 +8,87 @@
   <script defer src="../../assets/katex/katex.min.js"></script>
   <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
-    /* Obsidian Atom Theme (synced with .obsidian/themes/Atom/theme.css) */
+    /* Obsidian Atom Theme — WCAG AA Hardened */
     :root {
-      color-scheme: light dark;
-      --obsidian-bg: light-dark(#fafafa, #272b34);
-      --obsidian-text: light-dark(#383a42, #dcddde);
-      --obsidian-border: light-dark(#dbdbdc, #424958);
-      --surface: light-dark(#ffffff, #20242b);
-      --surface-alt: light-dark(#eaeaeb, #1a1e24);
-      --accent: light-dark(#1592ff, #61afef);
-      --accent-hover: light-dark(#097add, #70bdfc);
-      --on-accent: light-dark(#ffffff, #1a1e24);
-      --muted: light-dark(#696c77, #abb2bf);
-      --interactive-hover: light-dark(#dbdbdc, #353b47);
-      --success: light-dark(#2e7d32, #98c379);
-      --error: light-dark(#c9372c, #e06c75);
-      --warning: light-dark(#986800, #e5c07b);
-      --code-bg: light-dark(#eaeaeb, #1a1e24);
-      --shadow: light-dark(0 1px 3px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .28));
-      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      color-scheme: light;
+      --theme-bg: #fafafa;
+      --theme-text: #383a42;
+      --theme-border: #d0d2d6;
+      --bg: var(--obsidian-bg, var(--theme-bg));
+      --text: var(--obsidian-text, var(--theme-text));
+      --border: var(--obsidian-border, var(--theme-border));
+      --surface: #ffffff;
+      --surface-alt: #eaeaeb;
+      --accent: #0859ac;
+      --accent-hover: #074d94;
+      --on-accent: #ffffff;
+      --muted: #555864;
+      --interactive-hover: #dbdbdc;
+      --success: #236927;
+      --error: #b52b22;
+      --warning: #7a5200;
+      --code-bg: #eaeaeb;
+      --shadow: 0 1px 3px rgba(0, 0, 0, .06);
+      --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-    :root[data-theme="light"] { color-scheme: light; }
-    :root[data-theme="dark"] { color-scheme: dark; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --theme-bg: #272b34;
+        --theme-text: #dcddde;
+        --theme-border: #424958;
+        --surface: #20242b;
+        --surface-alt: #1a1e24;
+        --accent: #61afef;
+        --accent-hover: #70bdfc;
+        --on-accent: #1a1e24;
+        --muted: #abb2bf;
+        --interactive-hover: #353b47;
+        --success: #98c379;
+        --error: #e06c75;
+        --warning: #e5c07b;
+        --code-bg: #1a1e24;
+        --shadow: 0 2px 8px rgba(0, 0, 0, .28);
+      }
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #fafafa;
+      --text: #383a42;
+      --border: #d0d2d6;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #272b34;
+      --text: #dcddde;
+      --border: #424958;
+      --surface: #20242b;
+      --surface-alt: #1a1e24;
+      --accent: #61afef;
+      --accent-hover: #70bdfc;
+      --on-accent: #1a1e24;
+      --muted: #abb2bf;
+      --interactive-hover: #353b47;
+      --success: #98c379;
+      --error: #e06c75;
+      --warning: #e5c07b;
+      --code-bg: #1a1e24;
+      --shadow: 0 2px 8px rgba(0, 0, 0, .28);
+    }
     *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--text); }
     body {
       margin: 0;
-      background: var(--obsidian-bg);
-      color: var(--obsidian-text);
+      background: var(--bg);
+      color: var(--text);
       font: 1rem/1.65 var(--font-sans);
+      caret-color: var(--accent);
       -webkit-font-smoothing: antialiased;
     }
     main { width: min(100% - 2rem, 52rem); margin: 2.25rem auto 3.5rem; }
     header {
-      border-bottom: 1px solid var(--obsidian-border);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 1.35rem;
     }
     .header-row, .actions {
@@ -51,24 +98,25 @@
       gap: .75rem;
       flex-wrap: wrap;
     }
-    h1, h2, h3, h4 { line-height: 1.25; color: var(--obsidian-text); }
-    h1 { font-size: clamp(1.85rem, 6vw, 2.75rem); margin: .6rem 0 .45rem; letter-spacing: -.03em; font-weight: 700; }
+    h1, h2, h3, h4 { line-height: 1.25; color: var(--text); text-wrap: balance; }
+    h1 { font-size: clamp(1.85rem, 5.5vw, 2.65rem); margin: .6rem 0 .45rem; letter-spacing: -.03em; font-weight: 700; }
     h2 {
-      font-size: 1.32rem;
+      font-size: 1.5rem;
       margin: 0 0 .85rem;
       padding-bottom: .4rem;
-      border-bottom: 1px solid var(--obsidian-border);
+      border-bottom: 1px solid var(--border);
     }
-    h3 { font-size: 1.06rem; margin: 1.4rem 0 .5rem; }
-    h4 { font-size: .96rem; margin: 1.15rem 0 .45rem; color: var(--accent); }
+    h3 { font-size: 1.15rem; margin: 1.4rem 0 .5rem; }
+    h4 { font-size: .98rem; margin: 1.15rem 0 .45rem; color: var(--accent); }
     p { margin: .65rem 0; }
+    article > p, .solution > p, .question-group > p, header > p.source { max-width: 70ch; }
     .course {
       margin: 0;
       display: inline-block;
-      padding: .18rem .6rem;
+      padding: .24rem .65rem;
       border-radius: .35rem;
       background: var(--surface-alt);
-      border: 1px solid var(--obsidian-border);
+      border: 1px solid var(--border);
       color: var(--warning);
       font-size: .84rem;
       font-weight: 600;
@@ -76,22 +124,25 @@
     }
     .source, #status { color: var(--muted); font-size: .9rem; }
     #status { margin: 0; }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--accent); text-decoration: none; text-underline-offset: .18em; }
     a:hover { color: var(--accent-hover); text-decoration: underline; }
     .quiz-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: .45rem .55rem;
+      gap: .5rem .6rem;
       margin-top: .85rem;
     }
     .quiz-nav a {
-      padding: .28rem .7rem;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .45rem .85rem;
       border-radius: .45rem;
       background: var(--surface);
-      border: 1px solid var(--obsidian-border);
-      font-size: .88rem;
+      border: 1px solid var(--border);
+      font-size: .9rem;
       font-weight: 500;
-      transition: background .15s ease, border-color .15s ease;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     }
     .quiz-nav a:hover {
       background: var(--interactive-hover);
@@ -102,7 +153,7 @@
       padding: clamp(1rem, 3vw, 1.5rem);
       margin-top: 1.2rem;
       background: var(--surface);
-      border: 1px solid var(--obsidian-border);
+      border: 1px solid var(--border);
       border-radius: .65rem;
       box-shadow: var(--shadow);
     }
@@ -110,12 +161,12 @@
       padding: clamp(1rem, 3vw, 1.35rem);
       margin-top: 1.15rem;
       background: color-mix(in srgb, var(--accent) 5%, var(--surface-alt));
-      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--obsidian-border));
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
       border-radius: .5rem;
     }
     .solution > :first-child { margin-top: 0; }
     .solution > :last-child { margin-bottom: 0; }
-    ol, ul { padding-inline-start: 1.45rem; margin: .6rem 0 0; }
+    ol, ul { padding-inline-start: 1.45rem; margin: .6rem 0 0; max-width: 70ch; }
     li + li { margin-top: .38rem; }
     code {
       font-family: var(--font-mono);
@@ -123,13 +174,13 @@
       padding: .12rem .34rem;
       border-radius: .3rem;
       background: var(--code-bg);
-      border: 1px solid color-mix(in srgb, var(--obsidian-border) 55%, transparent);
+      border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
     }
     pre {
       overflow-x: auto;
       padding: .9rem 1.05rem;
       background: var(--surface-alt);
-      border: 1px solid var(--obsidian-border);
+      border: 1px solid var(--border);
       border-radius: .5rem;
       font-family: var(--font-mono);
       font-size: .88rem;
@@ -148,10 +199,10 @@
       margin: .85rem 0;
       padding: .75rem 1rem;
       background: var(--surface);
-      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--obsidian-border));
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
       border-radius: .45rem;
     }
-    .katex { font-size: 1.04em; color: var(--obsidian-text); }
+    .katex { font-size: 1.04em; color: inherit; }
     .katex-display {
       margin: .55rem 0;
       overflow-x: auto;
@@ -162,7 +213,6 @@
       margin: .9rem 0;
       padding: .75rem;
       background: var(--surface-alt);
-      border: 1px solid var(--obsidian-border);
       border-radius: .5rem;
       overflow-x: auto;
     }
@@ -179,32 +229,37 @@
       width: 100%;
       min-height: 10.5rem;
       padding: .8rem 1rem;
-      border: 1px solid var(--obsidian-border);
+      border: 1px solid var(--border);
       border-radius: .5rem;
-      background: var(--obsidian-bg);
-      color: var(--obsidian-text);
+      background: var(--bg);
+      color: var(--text);
       font: inherit;
       resize: vertical;
+      transition: border-color .15s ease, box-shadow .15s ease;
     }
+    textarea::placeholder { color: var(--muted); opacity: 1; }
     textarea:focus {
-      outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
     }
     .actions { margin-top: .85rem; }
     button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
       background: var(--surface-alt);
-      color: var(--obsidian-text);
-      border: 1px solid var(--obsidian-border);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: .45rem;
       font: inherit;
       font-size: .92rem;
       font-weight: 600;
-      padding: .45rem .85rem;
+      padding: .5rem .95rem;
       cursor: pointer;
-      transition: background .15s ease, border-color .15s ease;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     }
-    button:hover { background: var(--interactive-hover); }
+    button:hover { background: var(--interactive-hover); border-color: var(--accent); }
     .primary {
       background: var(--accent);
       color: var(--on-accent);
@@ -216,13 +271,13 @@
     }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .table-wrap { overflow-x: auto; margin: .7rem 0; }
-    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
-    th, td { text-align: left; padding: .48rem .65rem; border-bottom: 1px solid var(--obsidian-border); }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: .48rem .65rem; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-weight: 600; background: color-mix(in srgb, var(--surface) 65%, transparent); }
     .matrix { width: auto; margin-block: .65rem; }
-    .matrix th, .matrix td { min-width: 2.35rem; border: 1px solid var(--obsidian-border); text-align: center; }
+    .matrix th, .matrix td { min-width: 2.35rem; border: 1px solid var(--border); text-align: center; }
     .input-values { width: auto; margin-bottom: .85rem; }
-    .input-values td, .input-values th { text-align: center; border: 1px solid var(--obsidian-border); }
+    .input-values td, .input-values th { text-align: center; border: 1px solid var(--border); }
     .question-group { margin-top: 2.25rem; }
     .question-group > h2 { margin-bottom: .35rem; }
     .question-group article { margin-top: 1rem; }
@@ -231,30 +286,35 @@
     .choices label {
       display: flex;
       gap: .65rem;
-      align-items: baseline;
+      align-items: center;
+      min-height: 44px;
       font-weight: 400;
-      padding: .4rem .55rem;
-      margin: .2rem -.55rem;
+      padding: .45rem .6rem;
+      margin: .2rem -.6rem;
       border-radius: .4rem;
       cursor: pointer;
-      transition: background .12s ease;
+      transition: background-color .12s ease;
     }
     .choices label:hover { background: var(--interactive-hover); }
-    .choices input { accent-color: var(--accent); flex: none; cursor: pointer; }
+    .choices input { accent-color: var(--accent); flex: none; cursor: pointer; width: 1.05rem; height: 1.05rem; }
     .choices .unavailable { color: var(--muted); margin: .65rem 0; font-style: italic; }
     [role="status"] { color: var(--muted); margin: 0; font-size: .92rem; }
-    article[data-result="correct"] { --feedback-color: var(--success); border-color: color-mix(in srgb, var(--success) 55%, var(--obsidian-border)); }
-    article[data-result="incorrect"] { --feedback-color: var(--error); border-color: color-mix(in srgb, var(--error) 55%, var(--obsidian-border)); }
-    article[data-result="partial"] { --feedback-color: var(--warning); border-color: color-mix(in srgb, var(--warning) 55%, var(--obsidian-border)); }
+    article[data-result="correct"] { --feedback-color: var(--success); border-color: color-mix(in srgb, var(--success) 55%, var(--border)); }
+    article[data-result="incorrect"] { --feedback-color: var(--error); border-color: color-mix(in srgb, var(--error) 55%, var(--border)); }
+    article[data-result="partial"] { --feedback-color: var(--warning); border-color: color-mix(in srgb, var(--warning) 55%, var(--border)); }
     article[data-result] [role="status"],
     article[data-result] .choices label:has(input:checked) {
       color: var(--feedback-color);
       font-weight: 650;
     }
     article[data-result] .choices input:checked { accent-color: var(--feedback-color); }
-    @media (max-width: 33rem) {
+    @media (max-width: 36rem) {
       main { margin-top: 1rem; }
       .actions button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .quiz-nav a, textarea, button, .choices label { transition: none; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -315,7 +375,7 @@ while T memiliki &lt; (n-1) edge:
         <p id="uas21-23-prompt">Berapakan jumlah bobot edge dari minimum spaning tree yang dihasilkan dari graf berikut !</p>
         <div class="diagram-frame">
           <svg viewBox="0 0 460 280" width="460" role="img" aria-label="Graf tak berarah berbobot dengan simpul A hingga H">
-            <g stroke="var(--obsidian-text)" stroke-width="1.8">
+            <g stroke="var(--text)" stroke-width="1.8">
               <line x1="165" y1="34" x2="95" y2="95"/><line x1="165" y1="34" x2="255" y2="95"/>
               <line x1="95" y1="95" x2="45" y2="165"/><line x1="95" y1="95" x2="175" y2="165"/>
               <line x1="255" y1="95" x2="175" y2="165"/><line x1="255" y1="95" x2="255" y2="230"/>
@@ -323,7 +383,7 @@ while T memiliki &lt; (n-1) edge:
               <line x1="115" y1="240" x2="175" y2="165"/><line x1="115" y1="240" x2="255" y2="230"/>
               <line x1="255" y1="230" x2="385" y2="165"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="600" text-anchor="middle">
+            <g fill="var(--text)" font-size="14" font-weight="600" text-anchor="middle">
               <text x="116" y="56">4</text><text x="222" y="56">3</text>
               <text x="55" y="122">5</text><text x="144" y="122">1</text>
               <text x="205" y="122">2</text><text x="268" y="164">4</text>
@@ -331,12 +391,12 @@ while T memiliki &lt; (n-1) edge:
               <text x="132" y="195">2</text><text x="185" y="255">3</text>
               <text x="328" y="214">7</text>
             </g>
-            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+            <g fill="var(--surface)" stroke="var(--text)" stroke-width="2">
               <circle cx="165" cy="34" r="16"/><circle cx="95" cy="95" r="16"/><circle cx="255" cy="95" r="16"/>
               <circle cx="45" cy="165" r="16"/><circle cx="175" cy="165" r="16"/><circle cx="385" cy="165" r="16"/>
               <circle cx="115" cy="240" r="16"/><circle cx="255" cy="230" r="16"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+            <g fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
               <text x="165" y="34">F</text><text x="95" y="95">B</text><text x="255" y="95">D</text>
               <text x="45" y="165">A</text><text x="175" y="165">H</text><text x="385" y="165">G</text>
               <text x="115" y="240">C</text><text x="255" y="230">E</text>
@@ -380,7 +440,7 @@ while T memiliki &lt; (n-1) edge:
         <p id="uas21-24-prompt">Dalam proses pembentukan minimum spanning tree (MST) dari graf berikut, manakah edge-edge (pasangan-pasangan node) berikut yang jika ditambahkan akan menghasilkan cycle?</p>
         <div class="diagram-frame">
           <svg viewBox="0 0 460 280" width="460" role="img" aria-label="Graf tak berarah berbobot A hingga H untuk pengecekan siklus">
-            <g stroke="var(--obsidian-text)" stroke-width="1.8">
+            <g stroke="var(--text)" stroke-width="1.8">
               <line x1="165" y1="34" x2="95" y2="95"/><line x1="165" y1="34" x2="255" y2="95"/>
               <line x1="95" y1="95" x2="45" y2="165"/><line x1="95" y1="95" x2="175" y2="165"/>
               <line x1="255" y1="95" x2="175" y2="165"/><line x1="255" y1="95" x2="255" y2="230"/>
@@ -388,7 +448,7 @@ while T memiliki &lt; (n-1) edge:
               <line x1="115" y1="240" x2="175" y2="165"/><line x1="115" y1="240" x2="255" y2="230"/>
               <line x1="255" y1="230" x2="385" y2="165"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="600" text-anchor="middle">
+            <g fill="var(--text)" font-size="14" font-weight="600" text-anchor="middle">
               <text x="116" y="56">4</text><text x="222" y="56">3</text>
               <text x="55" y="122">5</text><text x="144" y="122">1</text>
               <text x="205" y="122">2</text><text x="268" y="164">4</text>
@@ -396,12 +456,12 @@ while T memiliki &lt; (n-1) edge:
               <text x="132" y="195">2</text><text x="185" y="255">3</text>
               <text x="328" y="214">7</text>
             </g>
-            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+            <g fill="var(--surface)" stroke="var(--text)" stroke-width="2">
               <circle cx="165" cy="34" r="16"/><circle cx="95" cy="95" r="16"/><circle cx="255" cy="95" r="16"/>
               <circle cx="45" cy="165" r="16"/><circle cx="175" cy="165" r="16"/><circle cx="385" cy="165" r="16"/>
               <circle cx="115" cy="240" r="16"/><circle cx="255" cy="230" r="16"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+            <g fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
               <text x="165" y="34">F</text><text x="95" y="95">B</text><text x="255" y="95">D</text>
               <text x="45" y="165">A</text><text x="175" y="165">H</text><text x="385" y="165">G</text>
               <text x="115" y="240">C</text><text x="255" y="230">E</text>
@@ -431,7 +491,7 @@ while T memiliki &lt; (n-1) edge:
         <p id="uas21-25-prompt">Berapa jumlah edge dari minimum spanning tree (MST) yang terbentuk dari graf berikut:</p>
         <div class="diagram-frame">
           <svg viewBox="0 0 460 280" width="460" role="img" aria-label="Graf tak berarah berbobot A hingga H">
-            <g stroke="var(--obsidian-text)" stroke-width="1.8">
+            <g stroke="var(--text)" stroke-width="1.8">
               <line x1="165" y1="34" x2="95" y2="95"/><line x1="165" y1="34" x2="255" y2="95"/>
               <line x1="95" y1="95" x2="45" y2="165"/><line x1="95" y1="95" x2="175" y2="165"/>
               <line x1="255" y1="95" x2="175" y2="165"/><line x1="255" y1="95" x2="255" y2="230"/>
@@ -439,7 +499,7 @@ while T memiliki &lt; (n-1) edge:
               <line x1="115" y1="240" x2="175" y2="165"/><line x1="115" y1="240" x2="255" y2="230"/>
               <line x1="255" y1="230" x2="385" y2="165"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="600" text-anchor="middle">
+            <g fill="var(--text)" font-size="14" font-weight="600" text-anchor="middle">
               <text x="116" y="56">4</text><text x="222" y="56">3</text>
               <text x="55" y="122">5</text><text x="144" y="122">1</text>
               <text x="205" y="122">2</text><text x="268" y="164">4</text>
@@ -447,12 +507,12 @@ while T memiliki &lt; (n-1) edge:
               <text x="132" y="195">2</text><text x="185" y="255">3</text>
               <text x="328" y="214">7</text>
             </g>
-            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+            <g fill="var(--surface)" stroke="var(--text)" stroke-width="2">
               <circle cx="165" cy="34" r="16"/><circle cx="95" cy="95" r="16"/><circle cx="255" cy="95" r="16"/>
               <circle cx="45" cy="165" r="16"/><circle cx="175" cy="165" r="16"/><circle cx="385" cy="165" r="16"/>
               <circle cx="115" cy="240" r="16"/><circle cx="255" cy="230" r="16"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+            <g fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
               <text x="165" y="34">F</text><text x="95" y="95">B</text><text x="255" y="95">D</text>
               <text x="45" y="165">A</text><text x="175" y="165">H</text><text x="385" y="165">G</text>
               <text x="115" y="240">C</text><text x="255" y="230">E</text>
@@ -558,7 +618,7 @@ while T memiliki &lt; (n-1) edge:
         <p>Perhatikan graf tak berarah berbobot berikut. Tentukan jarak terpendek dari simpul asal <code>A</code> menuju seluruh simpul lainnya (khususnya <code>F</code>) menggunakan <strong>Algoritme Dijkstra</strong>:</p>
         <div class="diagram-frame">
           <svg viewBox="0 0 480 230" width="480" role="img" aria-label="Graf tak berarah berbobot 6 simpul A hingga F">
-            <g stroke="var(--obsidian-text)" stroke-width="1.8">
+            <g stroke="var(--text)" stroke-width="1.8">
               <line x1="50" y1="115" x2="155" y2="45"/>
               <line x1="50" y1="115" x2="155" y2="185"/>
               <line x1="155" y1="45" x2="155" y2="185"/>
@@ -569,7 +629,7 @@ while T memiliki &lt; (n-1) edge:
               <line x1="310" y1="45" x2="425" y2="115"/>
               <line x1="310" y1="185" x2="425" y2="115"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="600" text-anchor="middle">
+            <g fill="var(--text)" font-size="14" font-weight="600" text-anchor="middle">
               <text x="92" y="68">2</text>
               <text x="92" y="170">5</text>
               <text x="142" y="118">1</text>
@@ -580,7 +640,7 @@ while T memiliki &lt; (n-1) edge:
               <text x="378" y="68">6</text>
               <text x="378" y="170">2</text>
             </g>
-            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+            <g fill="var(--surface)" stroke="var(--text)" stroke-width="2">
               <circle cx="50" cy="115" r="16"/>
               <circle cx="155" cy="45" r="16"/>
               <circle cx="155" cy="185" r="16"/>
@@ -588,7 +648,7 @@ while T memiliki &lt; (n-1) edge:
               <circle cx="310" cy="185" r="16"/>
               <circle cx="425" cy="115" r="16"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+            <g fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
               <text x="50" y="115">A</text>
               <text x="155" y="45">B</text>
               <text x="155" y="185">C</text>
@@ -657,10 +717,10 @@ while T memiliki &lt; (n-1) edge:
           <svg viewBox="0 0 490 230" width="490" role="img" aria-label="Graf berarah berbobot 6 simpul S, A, B, C, D, T">
             <defs>
               <marker id="dijk-arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--obsidian-text)"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text)"/>
               </marker>
             </defs>
-            <g stroke="var(--obsidian-text)" stroke-width="1.8" marker-end="url(#dijk-arrow-2)">
+            <g stroke="var(--text)" stroke-width="1.8" marker-end="url(#dijk-arrow-2)">
               <line x1="64" y1="106" x2="144" y2="54"/>
               <line x1="64" y1="124" x2="144" y2="176"/>
               <line x1="160" y1="168" x2="160" y2="64"/>
@@ -671,7 +731,7 @@ while T memiliki &lt; (n-1) edge:
               <line x1="329" y1="54" x2="416" y2="106"/>
               <line x1="329" y1="176" x2="416" y2="124"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="600" text-anchor="middle">
+            <g fill="var(--text)" font-size="14" font-weight="600" text-anchor="middle">
               <text x="95" y="68">4</text>
               <text x="95" y="170">2</text>
               <text x="145" y="118">1</text>
@@ -682,7 +742,7 @@ while T memiliki &lt; (n-1) edge:
               <text x="382" y="68">7</text>
               <text x="382" y="170">3</text>
             </g>
-            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+            <g fill="var(--surface)" stroke="var(--text)" stroke-width="2">
               <circle cx="50" cy="115" r="16"/>
               <circle cx="160" cy="45" r="16"/>
               <circle cx="160" cy="185" r="16"/>
@@ -690,7 +750,7 @@ while T memiliki &lt; (n-1) edge:
               <circle cx="315" cy="185" r="16"/>
               <circle cx="430" cy="115" r="16"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+            <g fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
               <text x="50" y="115">S</text>
               <text x="160" y="45">A</text>
               <text x="160" y="185">B</text>
@@ -749,28 +809,28 @@ while T memiliki &lt; (n-1) edge:
           <svg viewBox="0 0 420 175" width="420" role="img" aria-label="Digraf 4 simpul A, B, C, D dengan sisi negatif C ke B berbobot -4">
             <defs>
               <marker id="dijk-arrow-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--obsidian-text)"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text)"/>
               </marker>
             </defs>
-            <g stroke="var(--obsidian-text)" stroke-width="1.8" marker-end="url(#dijk-arrow-3)">
+            <g stroke="var(--text)" stroke-width="1.8" marker-end="url(#dijk-arrow-3)">
               <line x1="65" y1="80" x2="178" y2="40"/>
               <line x1="65" y1="96" x2="178" y2="136"/>
               <line x1="195" y1="124" x2="195" y2="54"/>
               <line x1="212" y1="36" x2="342" y2="82"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="600" text-anchor="middle">
+            <g fill="var(--text)" font-size="14" font-weight="600" text-anchor="middle">
               <text x="115" y="48">2</text>
               <text x="115" y="132">5</text>
               <text x="214" y="92">−4</text>
               <text x="284" y="48">3</text>
             </g>
-            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+            <g fill="var(--surface)" stroke="var(--text)" stroke-width="2">
               <circle cx="50" cy="88" r="16"/>
               <circle cx="195" cy="36" r="16"/>
               <circle cx="195" cy="140" r="16"/>
               <circle cx="360" cy="88" r="16"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+            <g fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
               <text x="50" y="88">A</text>
               <text x="195" y="36">B</text>
               <text x="195" y="140">C</text>
@@ -828,7 +888,7 @@ while T memiliki &lt; (n-1) edge:
         <p>Perhatikan graf tak berarah berbobot dengan 6 simpul <code>A–F</code> berikut. Tentukan <strong>Minimum Spanning Tree (MST)</strong> menggunakan <strong>Algoritme Prim</strong> dimulai dari simpul <code>A</code>:</p>
         <div class="diagram-frame">
           <svg viewBox="0 0 490 235" width="490" role="img" aria-label="Graf tak berarah berbobot 6 simpul A hingga F untuk Algoritme Prim">
-            <g stroke="var(--obsidian-text)" stroke-width="1.8">
+            <g stroke="var(--text)" stroke-width="1.8">
               <line x1="55" y1="118" x2="170" y2="45"/>
               <line x1="55" y1="118" x2="170" y2="190"/>
               <line x1="170" y1="45" x2="170" y2="190"/>
@@ -840,7 +900,7 @@ while T memiliki &lt; (n-1) edge:
               <line x1="320" y1="45" x2="435" y2="118"/>
               <line x1="320" y1="190" x2="435" y2="118"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="600" text-anchor="middle">
+            <g fill="var(--text)" font-size="14" font-weight="600" text-anchor="middle">
               <text x="100" y="68">4</text>
               <text x="100" y="172">2</text>
               <text x="155" y="122">5</text>
@@ -852,7 +912,7 @@ while T memiliki &lt; (n-1) edge:
               <text x="388" y="68">9</text>
               <text x="388" y="172">2</text>
             </g>
-            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+            <g fill="var(--surface)" stroke="var(--text)" stroke-width="2">
               <circle cx="55" cy="118" r="16"/>
               <circle cx="170" cy="45" r="16"/>
               <circle cx="170" cy="190" r="16"/>
@@ -860,7 +920,7 @@ while T memiliki &lt; (n-1) edge:
               <circle cx="320" cy="190" r="16"/>
               <circle cx="435" cy="118" r="16"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+            <g fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
               <text x="55" y="118">A</text>
               <text x="170" y="45">B</text>
               <text x="170" y="190">C</text>
@@ -955,7 +1015,7 @@ while T memiliki &lt; (n-1) edge:
         <p>Perhatikan graf tak berarah berbobot dengan 6 simpul <code>A–F</code> dan 9 sisi berikut. Bangun <strong>Minimum Spanning Tree (MST)</strong> menggunakan <strong>Algoritme Kruskal</strong>:</p>
         <div class="diagram-frame">
           <svg viewBox="0 0 490 235" width="490" role="img" aria-label="Graf tak berarah berbobot 6 simpul A hingga F untuk Algoritme Kruskal">
-            <g stroke="var(--obsidian-text)" stroke-width="1.8">
+            <g stroke="var(--text)" stroke-width="1.8">
               <line x1="55" y1="118" x2="170" y2="45"/>
               <line x1="55" y1="118" x2="170" y2="190"/>
               <line x1="170" y1="45" x2="170" y2="190"/>
@@ -966,7 +1026,7 @@ while T memiliki &lt; (n-1) edge:
               <line x1="320" y1="45" x2="435" y2="118"/>
               <line x1="320" y1="190" x2="435" y2="118"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="600" text-anchor="middle">
+            <g fill="var(--text)" font-size="14" font-weight="600" text-anchor="middle">
               <text x="100" y="68">3</text>
               <text x="100" y="172">6</text>
               <text x="155" y="122">2</text>
@@ -977,7 +1037,7 @@ while T memiliki &lt; (n-1) edge:
               <text x="388" y="68">8</text>
               <text x="388" y="172">7</text>
             </g>
-            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+            <g fill="var(--surface)" stroke="var(--text)" stroke-width="2">
               <circle cx="55" cy="118" r="16"/>
               <circle cx="170" cy="45" r="16"/>
               <circle cx="170" cy="190" r="16"/>
@@ -985,7 +1045,7 @@ while T memiliki &lt; (n-1) edge:
               <circle cx="320" cy="190" r="16"/>
               <circle cx="435" cy="118" r="16"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+            <g fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
               <text x="55" y="118">A</text>
               <text x="170" y="45">B</text>
               <text x="170" y="190">C</text>
@@ -1082,13 +1142,13 @@ while T memiliki &lt; (n-1) edge:
           <svg viewBox="0 0 380 235" width="380" role="img" aria-label="Digraf berbobot 4 simpul 1, 2, 3, 4 dengan sisi negatif 4 ke 2 berbobot -2 untuk Floyd-Warshall">
             <defs>
               <marker id="fw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--obsidian-text)"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text)"/>
               </marker>
               <marker id="fw-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
               </marker>
             </defs>
-            <g fill="none" stroke="var(--obsidian-text)" stroke-width="1.8" marker-end="url(#fw-arrow)">
+            <g fill="none" stroke="var(--text)" stroke-width="1.8" marker-end="url(#fw-arrow)">
               <line x1="98" y1="50" x2="274" y2="50"/>
               <line x1="80" y1="68" x2="80" y2="170"/>
               <line x1="94" y1="176" x2="276" y2="60"/>
@@ -1097,7 +1157,7 @@ while T memiliki &lt; (n-1) edge:
               <path d="M 304 65 Q 332 119 304 173"/>
               <path d="M 282 173 Q 254 119 282 65"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="600" text-anchor="middle">
+            <g fill="var(--text)" font-size="14" font-weight="600" text-anchor="middle">
               <text x="186" y="38">8</text>
               <text x="64" y="122">3</text>
               <text x="148" y="152">4</text>
@@ -1106,13 +1166,13 @@ while T memiliki &lt; (n-1) edge:
               <text x="330" y="122">3</text>
               <text x="252" y="122">−2</text>
             </g>
-            <g fill="var(--surface)" stroke="var(--obsidian-text)" stroke-width="2">
+            <g fill="var(--surface)" stroke="var(--text)" stroke-width="2">
               <circle cx="80" cy="50" r="16"/>
               <circle cx="292" cy="50" r="16"/>
               <circle cx="80" cy="188" r="16"/>
               <circle cx="292" cy="188" r="16"/>
             </g>
-            <g fill="var(--obsidian-text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+            <g fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
               <text x="80" y="50">1</text>
               <text x="292" y="50">2</text>
               <text x="80" y="188">3</text>
@@ -1899,16 +1959,18 @@ while T memiliki &lt; (n-1) edge:
   <script>
     
     function renderMath(target = document.body) {
-      if (typeof renderMathInElement !== "function") return;
+      if (typeof renderMathInElement !== "function" || !target) return;
+      if (target !== document.body && target.dataset?.mathRendered === "1") return;
       renderMathInElement(target, {
         delimiters: [
           { left: "$$", right: "$$", display: true },
-          { left: "\[", right: "\]", display: true },
-          { left: "\(", right: "\)", display: false }
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false }
         ],
         ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
         throwOnError: false
       });
+      if (target !== document.body && target.dataset) target.dataset.mathRendered = "1";
     }
 
 const themeButton = document.getElementById("theme");

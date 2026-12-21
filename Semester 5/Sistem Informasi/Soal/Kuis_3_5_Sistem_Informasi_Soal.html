@@ -9,31 +9,37 @@
   <script defer src="../../assets/katex/auto-render.min.js"></script>
 <style>
   :root {
+    color-scheme: light;
     --bg: #fafafa;
     --surface: #ffffff;
     --surface-alt: #eaeaeb;
     --text: #383a42;
-    --muted: #696c77;
-    --border: #dbdbdc;
-    --primary: #1592ff;
-    --primary-soft: rgba(21, 146, 255, 0.12);
-    --success: #2e7d32;
-    --success-soft: rgba(46, 125, 50, 0.12);
-    --danger: #c9372c;
-    --danger-soft: rgba(201, 55, 44, 0.12);
-    --warn: #986800;
-    --warn-soft: rgba(152, 104, 0, 0.12);
+    --muted: #555864;
+    --border: #d0d2d6;
+    --primary: #0859ac;
+    --primary-hover: #074d94;
+    --primary-soft: rgba(9, 96, 184, 0.12);
+    --btn-text: #ffffff;
+    --success: #236927;
+    --success-soft: rgba(35, 105, 39, 0.12);
+    --danger: #b52b22;
+    --danger-soft: rgba(181, 43, 34, 0.12);
+    --warn: #7a5200;
+    --warn-soft: rgba(122, 82, 0, 0.12);
     --shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
   }
   html[data-theme="dark"] {
-    --bg: #272b34;
+    color-scheme: dark;
+    --bg: var(--obsidian-bg, #272b34);
     --surface: #20242b;
     --surface-alt: #1a1e24;
-    --text: #dcddde;
+    --text: var(--obsidian-text, #dcddde);
     --muted: #abb2bf;
-    --border: #424958;
+    --border: var(--obsidian-border, #424958);
     --primary: #61afef;
+    --primary-hover: #70bdfc;
     --primary-soft: rgba(97, 175, 239, 0.16);
+    --btn-text: #1a1e24;
     --success: #98c379;
     --success-soft: rgba(152, 195, 121, 0.15);
     --danger: #e06c75;
@@ -43,12 +49,14 @@
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
   }
   * { box-sizing: border-box; }
+  ::selection { background: color-mix(in srgb, var(--primary) 28%, transparent); color: var(--text); }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     line-height: 1.6;
+    caret-color: var(--primary);
   }
   .container {
     max-width: 960px;
@@ -94,11 +102,13 @@
     margin: 0 0 6px;
     font-size: 1.45rem;
     line-height: 1.3;
+    text-wrap: balance;
   }
   .subtitle {
     margin: 0;
     color: var(--muted);
     font-size: 0.92rem;
+    max-width: 70ch;
   }
   .note-box {
     margin-top: 12px;
@@ -106,8 +116,8 @@
     border-radius: 8px;
     background: var(--warn-soft);
     color: var(--text);
-    border: 1px solid var(--warn);
-    font-size: 0.86rem;
+    font-size: 0.88rem;
+    max-width: 70ch;
   }
   .controls {
     display: flex;
@@ -115,19 +125,26 @@
     flex-wrap: wrap;
   }
   button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
     cursor: pointer;
     border: 1px solid var(--border);
     background: var(--surface-alt);
     color: var(--text);
     padding: 8px 14px;
     border-radius: 8px;
+    font-family: inherit;
     font-size: 0.88rem;
     font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   button:hover:not(:disabled) {
     border-color: var(--primary);
     color: var(--primary);
   }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   .stats-bar {
     margin-top: 16px;
     padding-top: 14px;
@@ -144,6 +161,7 @@
     flex-wrap: wrap;
     font-size: 0.88rem;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
   .pill {
     background: var(--surface-alt);
@@ -176,12 +194,10 @@
   }
   .tab-btn.active {
     background: var(--primary);
-    color: #ffffff;
+    color: var(--btn-text);
     border-color: var(--primary);
   }
-  html[data-theme="dark"] .tab-btn.active {
-    color: #0f172a;
-  }
+  .tab-btn.active:hover { color: var(--btn-text); }
   .question-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -227,6 +243,7 @@
     font-size: 0.98rem;
     font-weight: 500;
     margin-bottom: 14px;
+    max-width: 70ch;
   }
   .options {
     display: flex;
@@ -235,6 +252,7 @@
   }
   .opt-btn {
     width: 100%;
+    justify-content: flex-start;
     text-align: left;
     padding: 10px 14px;
     background: var(--surface-alt);
@@ -268,13 +286,24 @@
     border: 1px solid var(--primary);
     background: var(--surface-alt);
     font-size: 0.9rem;
+    max-width: 70ch;
   }
   .fb-box.visible { display: block; }
-  .fb-box.ok { border-left-color: var(--success); background: var(--success-soft); }
-  .fb-box.err { border-left-color: var(--danger); background: var(--danger-soft); }
+  .fb-box.ok { border-color: var(--success); background: var(--success-soft); }
+  .fb-box.err { border-color: var(--danger); background: var(--danger-soft); }
 
-  .katex { font-size: 1.03em; }
+  .katex { font-size: 1.03em; color: inherit; }
   .katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; }
+  @media (max-width: 40rem) {
+    .container { padding: 14px 12px 48px; }
+    header.hero, .question-card { padding: 14px; }
+    .controls { width: 100%; }
+    .controls button { flex: 1 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button, .progress-fill { transition: none; }
+    html { scroll-behavior: auto; }
+  }
 </style>
 </head>
 <body>
@@ -290,7 +319,7 @@
         <p class="subtitle">Salinan langsung <strong>67 soal utuh</strong> dari arsip <code>Kuis 3 SI - K8 &amp; K9.pdf</code> (19 soal), <code>Kuis 4 SI - K10, K11, &amp; K12.pdf</code> (25 soal), dan <code>Kuis 5 SI - K11 &amp; K12.pdf</code> (23 soal).</p>
       </div>
       <div class="controls">
-        <button type="button" id="themeBtn">Mode Gelap</button>
+        <button type="button" id="themeBtn">Mode Terang</button>
         <button type="button" id="resetBtn">Reset Jawaban</button>
       </div>
     </div>
@@ -311,10 +340,10 @@
   </header>
 
   <nav class="filter-tabs" role="tablist">
-    <button type="button" class="tab-btn active" data-filter="all">Semua (67)</button>
-    <button type="button" class="tab-btn" data-filter="kuis3">Kuis 3 SI (19)</button>
-    <button type="button" class="tab-btn" data-filter="kuis4">Kuis 4 SI (25)</button>
-    <button type="button" class="tab-btn" data-filter="kuis5">Kuis 5 SI (23)</button>
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-filter="all">Semua (67)</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="kuis3">Kuis 3 SI (19)</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="kuis4">Kuis 4 SI (25)</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="kuis5">Kuis 5 SI (23)</button>
   </nav>
 
   <main id="quizRoot"></main>
@@ -1492,11 +1521,19 @@ function updateStats() {
   progFill.style.width = scope.length ? `${Math.round((answered / scope.length) * 100)}%` : "0%";
 }
 
+function applyFilter() {
+  root.querySelectorAll(".question-card").forEach(card => {
+    const show = state.filter === "all" || card.dataset.src === state.filter;
+    card.classList.toggle("hidden", !show);
+  });
+}
+
 function render() {
   root.innerHTML = "";
   QUESTIONS.forEach(q => {
     const card = document.createElement("article");
     card.className = "question-card";
+    card.dataset.src = q.src;
     if (state.filter !== "all" && q.src !== state.filter) {
       card.classList.add("hidden");
     }
@@ -1519,55 +1556,85 @@ function render() {
 
     const opts = document.createElement("div");
     opts.className = "options";
-    const ans = state.answers[q.id];
+    const fb = document.createElement("div");
+    fb.className = "fb-box";
+    fb.setAttribute("role", "status");
+    fb.setAttribute("aria-live", "polite");
+
+    const optButtons = [];
+    const applyAnswerUI = (ans) => {
+      optButtons.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove("correct", "wrong");
+        if (i === q.answerIdx) b.classList.add("correct");
+        else if (i === ans.idx && !ans.correct) b.classList.add("wrong");
+      });
+      fb.className = `fb-box visible ${ans.correct ? "ok" : "err"}`;
+      const status = ans.correct ? "<strong>Benar!</strong> " : `<strong>Kurang tepat.</strong> Kunci: <code>${q.options[q.answerIdx]}</code> &mdash; `;
+      fb.innerHTML = status + q.explanation;
+      fb.dataset.mathRendered = "0";
+      if (window.renderMath) window.renderMath(fb);
+    };
 
     q.options.forEach((optText, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "opt-btn";
       btn.textContent = optText;
-      if (ans) {
-        btn.disabled = true;
-        if (idx === q.answerIdx) btn.classList.add("correct");
-        else if (idx === ans.idx && !ans.correct) btn.classList.add("wrong");
-      }
       btn.addEventListener("click", () => {
-        state.answers[q.id] = { idx, correct: idx === q.answerIdx };
+        if (state.answers[q.id]) return;
+        const ans = { idx, correct: idx === q.answerIdx };
+        state.answers[q.id] = ans;
+        applyAnswerUI(ans);
         updateStats();
-        render();
       });
+      optButtons.push(btn);
       opts.appendChild(btn);
     });
+
+    const existing = state.answers[q.id];
+    if (existing) applyAnswerUI(existing);
+
     card.appendChild(opts);
-
-    const fb = document.createElement("div");
-    fb.className = "fb-box";
-    if (ans) {
-      fb.classList.add("visible", ans.correct ? "ok" : "err");
-      const status = ans.correct ? "<strong>Benar!</strong> " : `<strong>Kurang tepat.</strong> Kunci: <code>${q.options[q.answerIdx]}</code> &mdash; `;
-      fb.innerHTML = status + q.explanation;
-    }
     card.appendChild(fb);
-
     root.appendChild(card);
   });
+  if (window.renderMath) window.renderMath(root);
 }
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
     btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
     state.filter = btn.dataset.filter;
+    applyFilter();
     updateStats();
-    render();
   });
 });
+
+const THEME_KEY = "si-kuis35-theme";
+function syncThemeBtn() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.getElementById("themeBtn").textContent = dark ? "Mode Terang" : "Mode Gelap";
+}
+try {
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch {}
+syncThemeBtn();
 
 document.getElementById("themeBtn").addEventListener("click", () => {
   const html = document.documentElement;
   const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
   html.setAttribute("data-theme", next);
-  document.getElementById("themeBtn").textContent = next === "dark" ? "Mode Terang" : "Mode Gelap";
+  try { localStorage.setItem(THEME_KEY, next); } catch {}
+  syncThemeBtn();
 });
 
 document.getElementById("resetBtn").addEventListener("click", () => {
@@ -1582,10 +1649,11 @@ render();
 
   <script>
     (function () {
-      let mathTimer = null;
       function renderMath(target) {
         if (typeof renderMathInElement !== "function") return;
-        renderMathInElement(target || document.body, {
+        const el = target || document.body;
+        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
+        renderMathInElement(el, {
           delimiters: [
             { left: "$$", right: "$$", display: true },
             { left: "\\[", right: "\\]", display: true },
@@ -1594,30 +1662,11 @@ render();
           ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
           throwOnError: false
         });
+        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
       }
       window.renderMath = renderMath;
-      function scheduleMath() {
-        clearTimeout(mathTimer);
-        mathTimer = setTimeout(() => renderMath(document.body), 25);
-      }
-      function startObserver() {
-        renderMath(document.body);
-        const obs = new MutationObserver((muts) => {
-          for (const m of muts) {
-            if (m.addedNodes && m.addedNodes.length) {
-              for (const n of m.addedNodes) {
-                if (n.nodeType === 1 && !n.classList.contains("katex") && !n.closest?.(".katex")) {
-                  scheduleMath();
-                  return;
-                }
-              }
-            }
-          }
-        });
-        obs.observe(document.body, { childList: true, subtree: true });
-      }
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startObserver);
-      else startObserver();
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+      else renderMath(document.body);
       window.addEventListener("load", () => renderMath(document.body));
     })();
   </script>

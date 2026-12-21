@@ -35,17 +35,17 @@
   --bg-card: #ffffff;
   --bg-hover: #dbdbdc;
   --text-primary: #383a42;
-  --text-muted: #696c77;
-  --accent: #1592ff;
-  --accent-strong: #0084bc;
-  --success: #2e7d32;
+  --text-muted: #555864;
+  --accent: #0859ac;
+  --accent-strong: #006694;
+  --success: #236927;
   --success-bg: rgba(46, 125, 50, 0.10);
-  --danger: #c9372c;
+  --danger: #b52b22;
   --danger-bg: rgba(201, 55, 44, 0.10);
-  --warning: #986800;
+  --warning: #7a5200;
   --warning-bg: rgba(152, 104, 0, 0.10);
-  --mauve: #a625a4;
-  --border: #dbdbdc;
+  --mauve: #891e87;
+  --border: #d0d2d6;
   --btn-text: #ffffff;
   --shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
@@ -256,7 +256,7 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
   border-radius: 8px;
   color: var(--text-primary);
   font-size: 0.94rem;
-  outline: none;
+  outline: 2px solid var(--accent); outline-offset: 1px;
 }
 .sa-input:focus { border-color: var(--accent); }
 .sa-input.correct { border-color: var(--success); background: var(--success-bg); }
@@ -292,7 +292,7 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
   resize: vertical;
   margin-bottom: 10px;
 }
-.essay-area:focus { border-color: var(--accent); outline: none; }
+.essay-area:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .feedback-box {
   display: none;
@@ -304,9 +304,9 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
   font-size: 0.9rem;
 }
 .feedback-box.visible { display: block; }
-.feedback-box.correct { border-left-color: var(--success); }
-.feedback-box.wrong { border-left-color: var(--danger); }
-.feedback-box.rubric { border-left-color: var(--warning); }
+.feedback-box.correct { border-color: var(--success); }
+.feedback-box.wrong { border-color: var(--danger); }
+.feedback-box.rubric { border-color: var(--warning); }
 
 .fb-status { font-weight: 700; margin-bottom: 6px; font-size: 0.94rem; }
 .fb-status.correct { color: var(--success); }
@@ -325,6 +325,37 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
 
 .katex { font-size: 1.03em; }
 .katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+
+/* === Impeccable Audit Upgrades (WCAG AA, Focus, Responsive, Motion, Surfaces) === */
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--text-primary); }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; caret-color: var(--accent); }
+h1, h2, h3 { text-wrap: balance; }
+p.subtitle, .q-stem, .fb-section { max-width: 70ch; }
+a { text-underline-offset: 0.18em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea::placeholder, input::placeholder { color: var(--text-muted); opacity: 1; }
+textarea:focus, input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.theme-btn, .tab-btn, .reset-btn, .opt-btn, .primary-btn, button {
+  min-height: 44px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.score-banner { font-variant-numeric: tabular-nums; }
+.katex { font-size: 1.03em; color: inherit; }
+@media (max-width: 40rem) {
+  body { padding: 12px; }
+  .question-card { padding: 14px; }
+  .score-top .reset-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body, .theme-btn, .tab-btn, .reset-btn, .opt-btn, .primary-btn, .progress-fill, button { transition: none; }
+  html { scroll-behavior: auto; }
+}
+
 </style>
 </head>
 <body>
@@ -354,11 +385,11 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
     </div>
   </section>
 
-  <nav class="filter-tabs" aria-label="Filter Kategori Soal">
-    <button class="tab-btn active" onclick="filterQuestions('all', this)">Semua (10)</button>
-    <button class="tab-btn" onclick="filterQuestions('konsep', this)">Konsep &amp; Terminologi (4)</button>
-    <button class="tab-btn" onclick="filterQuestions('hitungan', this)">Hitungan &amp; Tracing (4)</button>
-    <button class="tab-btn" onclick="filterQuestions('kasus', this)">Studi Kasus &amp; Desain (2)</button>
+  <nav class="filter-tabs" role="tablist" aria-label="Filter Kategori Soal">
+    <button class="tab-btn active" onclick="filterQuestions('all', this)" type="button" role="tab" aria-selected="true">Semua (10)</button>
+    <button class="tab-btn" onclick="filterQuestions('konsep', this)" type="button" role="tab" aria-selected="false">Konsep &amp; Terminologi (4)</button>
+    <button class="tab-btn" onclick="filterQuestions('hitungan', this)" type="button" role="tab" aria-selected="false">Hitungan &amp; Tracing (4)</button>
+    <button class="tab-btn" onclick="filterQuestions('kasus', this)" type="button" role="tab" aria-selected="false">Studi Kasus &amp; Desain (2)</button>
   </nav>
 
   <main id="quiz-container"></main>
@@ -576,7 +607,7 @@ function renderQuestions() {
             </button>
           `).join("")}
         </div>
-        <div class="feedback-box" id="fb-${q.id}"></div>
+        <div class="feedback-box" id="fb-${q.id}" role="status" aria-live="polite"></div>
       `;
     } else if (q.type === "sa") {
       bodyHTML = `
@@ -584,7 +615,7 @@ function renderQuestions() {
           <input type="text" class="sa-input" id="input-${q.id}" placeholder="Ketik jawaban angka Anda..." onkeydown="if(event.key==='Enter') handleSA('${q.id}')">
           <button class="action-btn" onclick="handleSA('${q.id}')">Periksa Jawaban</button>
         </div>
-        <div class="feedback-box" id="fb-${q.id}"></div>
+        <div class="feedback-box" id="fb-${q.id}" role="status" aria-live="polite"></div>
       `;
     } else if (q.type === "essay") {
       bodyHTML = `
@@ -616,7 +647,9 @@ function renderQuestions() {
   });
 
   applyFilter();
+  if (typeof fb !== "undefined" && fb && window.renderMath) window.renderMath(fb);
   updateScoreUI();
+  if (window.renderMath) window.renderMath(container);
 }
 
 function handleMC(qId, selectedKey) {
@@ -637,7 +670,7 @@ function handleMC(qId, selectedKey) {
   });
 
   const fb = document.getElementById(`fb-${qId}`);
-  fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
+  fb.dataset.mathRendered = "0"; fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
   fb.innerHTML = `
     <div class="fb-status ${isCorrect ? "correct" : "wrong"}">
       ${isCorrect ? "Jawaban Benar!" : `Kurang Tepat (Kunci: ${q.answer})`}
@@ -668,7 +701,7 @@ function handleSA(qId) {
   input.classList.add(isCorrect ? "correct" : "wrong");
 
   const fb = document.getElementById(`fb-${qId}`);
-  fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
+  fb.dataset.mathRendered = "0"; fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
   fb.innerHTML = `
     <div class="fb-status ${isCorrect ? "correct" : "wrong"}">
       ${isCorrect ? `Jawaban Benar! (${q.displayAnswer})` : `Kurang Tepat (Kunci: ${q.displayAnswer})`}
@@ -704,8 +737,9 @@ function updateScoreUI() {
 
 function filterQuestions(cat, btn) {
   activeFilter = cat;
-  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
   btn.classList.add("active");
+  btn.setAttribute("aria-selected", "true");
   applyFilter();
 }
 
@@ -730,48 +764,26 @@ renderQuestions();
 
   <script>
     (function () {
-      let mathTimer = null;
       function renderMath(target) {
         if (typeof renderMathInElement !== "function") return;
-        renderMathInElement(target || document.body, {
+        const el = target || document.body;
+        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
+        renderMathInElement(el, {
           delimiters: [
             { left: "$$", right: "$$", display: true },
-            { left: "\[", right: "\]", display: true },
-            { left: "\(", right: "\)", display: false }
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false }
           ],
           ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
           throwOnError: false
         });
+        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
       }
       window.renderMath = renderMath;
-      function scheduleMath() {
-        clearTimeout(mathTimer);
-        mathTimer = setTimeout(() => renderMath(document.body), 25);
-      }
-      function startObserver() {
-        renderMath(document.body);
-        const obs = new MutationObserver((muts) => {
-          for (const m of muts) {
-            if (m.type === "attributes" && (m.attributeName === "hidden" || m.attributeName === "class")) {
-              scheduleMath();
-              return;
-            }
-            if (m.addedNodes && m.addedNodes.length) {
-              for (const n of m.addedNodes) {
-                if (n.nodeType === 1 && !n.classList.contains("katex") && !n.closest?.(".katex")) {
-                  scheduleMath();
-                  return;
-                }
-              }
-            }
-          }
-        });
-        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
-      }
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", startObserver);
+        document.addEventListener("DOMContentLoaded", () => renderMath(document.body));
       } else {
-        startObserver();
+        renderMath(document.body);
       }
       window.addEventListener("load", () => renderMath(document.body));
     })();

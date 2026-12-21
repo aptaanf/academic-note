@@ -9,35 +9,39 @@
   <script defer src="../../assets/katex/auto-render.min.js"></script>
   <style>
     :root {
+      color-scheme: light;
       --bg: #fafafa;
       --surface: #ffffff;
       --surface-alt: #eaeaeb;
       --text: #383a42;
-      --text-muted: #696c77;
-      --border: #dbdbdc;
-      --primary: #1592ff;
-      --primary-hover: #097add;
-      --primary-soft: rgba(21, 146, 255, 0.12);
-      --success: #2e7d32;
-      --success-soft: rgba(46, 125, 50, 0.12);
-      --danger: #c9372c;
-      --danger-soft: rgba(201, 55, 44, 0.12);
-      --warn: #986800;
-      --warn-soft: rgba(152, 104, 0, 0.12);
+      --text-muted: #555864;
+      --border: #d0d2d6;
+      --primary: #0859ac;
+      --primary-hover: #074d94;
+      --primary-soft: rgba(9, 96, 184, 0.12);
+      --btn-text: #ffffff;
+      --success: #236927;
+      --success-soft: rgba(35, 105, 39, 0.12);
+      --danger: #b52b22;
+      --danger-soft: rgba(181, 43, 34, 0.12);
+      --warn: #7a5200;
+      --warn-soft: rgba(122, 82, 0, 0.12);
       --shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
       --radius: 10px;
     }
 
     html[data-theme="dark"] {
-      --bg: #272b34;
+      color-scheme: dark;
+      --bg: var(--obsidian-bg, #272b34);
       --surface: #20242b;
       --surface-alt: #1a1e24;
-      --text: #dcddde;
+      --text: var(--obsidian-text, #dcddde);
       --text-muted: #abb2bf;
-      --border: #424958;
+      --border: var(--obsidian-border, #424958);
       --primary: #61afef;
       --primary-hover: #70bdfc;
       --primary-soft: rgba(97, 175, 239, 0.16);
+      --btn-text: #1a1e24;
       --success: #98c379;
       --success-soft: rgba(152, 195, 121, 0.15);
       --danger: #e06c75;
@@ -48,15 +52,17 @@
     }
 
     * { box-sizing: border-box; }
+    ::selection { background: color-mix(in srgb, var(--primary) 28%, transparent); color: var(--text); }
 
     body {
       margin: 0;
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.6;
-      transition: background 0.2s, color 0.2s;
+      caret-color: var(--primary);
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .container {
@@ -122,7 +128,7 @@
       border-radius: 8px;
       font-size: 0.88rem;
       font-weight: 600;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     button:hover {
@@ -205,13 +211,10 @@
 
     .tab-btn.active {
       background: var(--primary);
-      color: #ffffff;
+      color: var(--btn-text);
       border-color: var(--primary);
     }
-
-    html[data-theme="dark"] .tab-btn.active {
-      color: #0f172a;
-    }
+    .tab-btn.active:hover { color: var(--btn-text); }
 
     .question-card {
       background: var(--surface);
@@ -381,12 +384,12 @@
     }
 
     .feedback-box.ok {
-      border-left-color: var(--success);
+      border-color: var(--success);
       background: var(--success-soft);
     }
 
     .feedback-box.err {
-      border-left-color: var(--danger);
+      border-color: var(--danger);
       background: var(--danger-soft);
     }
 
@@ -417,8 +420,29 @@
       font-size: 0.88em;
     }
   
-.katex { font-size: 1.03em; }
+.katex { font-size: 1.03em; color: inherit; }
 .katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+h1, h2, h3 { text-wrap: balance; }
+.subtitle, .q-prompt > p, .feedback-box, .rubric-box { max-width: 70ch; }
+.table-wrap { overflow-x: auto; margin: 12px 0 16px; }
+.data-table { font-variant-numeric: tabular-nums; margin: 0; }
+.score-pills { font-variant-numeric: tabular-nums; }
+button, .option-btn, .short-input { min-height: 44px; }
+button { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+button.primary { background: var(--primary); color: var(--btn-text); border-color: var(--primary); }
+button.primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--btn-text); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1; }
+@media (max-width: 40rem) {
+  .container { padding: 14px 12px 48px; }
+  header.hero, .question-card { padding: 14px; }
+  .controls-row { width: 100%; }
+  .controls-row button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body, button, .progress-fill { transition: none; }
+  html { scroll-behavior: auto; }
+}
 </style>
 </head>
 <body>
@@ -431,7 +455,7 @@
           <p class="subtitle">Cakupan materi: Bab 14 (<em>Managing Projects</em>) &amp; Bab 15 (<em>Managing Global Systems</em>) — 4 Konsep, 4 Hitungan/Tracing, 2 Studi Kasus Desain</p>
         </div>
         <div class="controls-row">
-          <button type="button" id="themeToggle">Mode Gelap</button>
+          <button type="button" id="themeToggle">Mode Terang</button>
           <button type="button" id="resetBtn">Reset Jawaban</button>
         </div>
       </div>
@@ -451,10 +475,10 @@
     </header>
 
     <div class="filter-tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-filter="all">Semua (10)</button>
-      <button type="button" class="tab-btn" data-filter="konsep">Konsep &amp; Terminologi (4)</button>
-      <button type="button" class="tab-btn" data-filter="hitungan">Hitungan &amp; Tracing (4)</button>
-      <button type="button" class="tab-btn" data-filter="kasus">Studi Kasus Desain (2)</button>
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-filter="all">Semua (10)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="konsep">Konsep &amp; Terminologi (4)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="hitungan">Hitungan &amp; Tracing (4)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="kasus">Studi Kasus Desain (2)</button>
     </div>
 
     <main id="quizContainer"></main>
@@ -645,6 +669,13 @@
       progressFillEl.style.width = pct + "%";
     }
 
+    function applyFilter() {
+      quizEl.querySelectorAll(".question-card").forEach(card => {
+        const show = state.filter === "all" || state.filter === card.dataset.category;
+        card.classList.toggle("hidden", !show);
+      });
+    }
+
     function renderQuiz() {
       quizEl.innerHTML = "";
       const letters = ["A", "B", "C", "D"];
@@ -652,6 +683,7 @@
       QUESTIONS.forEach(q => {
         const card = document.createElement("section");
         card.className = "question-card";
+        card.dataset.category = q.category;
         if (state.filter !== "all" && state.filter !== q.category) {
           card.classList.add("hidden");
         }
@@ -669,7 +701,7 @@
 
         const prompt = document.createElement("div");
         prompt.className = "q-prompt";
-        prompt.innerHTML = q.prompt;
+        prompt.innerHTML = q.prompt.replace(/<table class="data-table">([\s\S]*?)<\/table>/g, '<div class="table-wrap"><table class="data-table">$1</table></div>');
         card.appendChild(prompt);
 
         const ans = state.answers[q.id];
@@ -677,40 +709,44 @@
         if (q.type === "mcq") {
           const list = document.createElement("div");
           list.className = "options-list";
+          const fb = document.createElement("div");
+          fb.className = "feedback-box";
+          fb.setAttribute("role", "status");
+          fb.setAttribute("aria-live", "polite");
+          const optButtons = [];
+
+          const applyMcqUI = (a) => {
+            optButtons.forEach((b, i) => {
+              b.disabled = true;
+              b.classList.remove("correct", "wrong");
+              if (i === q.answerIndex) b.classList.add("correct");
+              else if (i === a.selectedIdx && !a.isCorrect) b.classList.add("wrong");
+            });
+            fb.className = `feedback-box visible ${a.isCorrect ? "ok" : "err"}`;
+            const prefix = a.isCorrect ? "<strong>Benar!</strong> " : "<strong>Kurang tepat.</strong> ";
+            fb.innerHTML = prefix + q.explanation;
+            fb.dataset.mathRendered = "0";
+            if (window.renderMath) window.renderMath(fb);
+          };
 
           q.options.forEach((optText, idx) => {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "option-btn";
             btn.innerHTML = `<span class="opt-letter">${letters[idx]}.</span><span>${optText}</span>`;
-
-            if (ans) {
-              btn.disabled = true;
-              if (idx === q.answerIndex) btn.classList.add("correct");
-              else if (idx === ans.selectedIdx && !ans.isCorrect) btn.classList.add("wrong");
-            }
-
             btn.addEventListener("click", () => {
-              state.answers[q.id] = {
-                selectedIdx: idx,
-                isCorrect: idx === q.answerIndex
-              };
+              if (state.answers[q.id]) return;
+              const a = { selectedIdx: idx, isCorrect: idx === q.answerIndex };
+              state.answers[q.id] = a;
+              applyMcqUI(a);
               updateStats();
-              renderQuiz();
             });
-
+            optButtons.push(btn);
             list.appendChild(btn);
           });
 
+          if (ans) applyMcqUI(ans);
           card.appendChild(list);
-
-          const fb = document.createElement("div");
-          fb.className = "feedback-box";
-          if (ans) {
-            fb.classList.add("visible", ans.isCorrect ? "ok" : "err");
-            const prefix = ans.isCorrect ? "<strong>Benar!</strong> " : "<strong>Kurang tepat.</strong> ";
-            fb.innerHTML = prefix + q.explanation;
-          }
           card.appendChild(fb);
         } else if (q.type === "short") {
           const box = document.createElement("div");
@@ -720,25 +756,39 @@
           input.type = "text";
           input.className = "short-input";
           input.placeholder = q.placeholder || "Ketik jawaban...";
-          if (ans) {
-            input.value = ans.textVal;
-            input.disabled = true;
-          }
+          input.setAttribute("aria-label", `Jawaban Soal #${q.id}`);
 
           const checkBtn = document.createElement("button");
           checkBtn.type = "button";
           checkBtn.className = "primary";
           checkBtn.textContent = "Periksa Jawaban";
-          if (ans) checkBtn.disabled = true;
+
+          const fb = document.createElement("div");
+          fb.className = "feedback-box";
+          fb.setAttribute("role", "status");
+          fb.setAttribute("aria-live", "polite");
+
+          const applyShortUI = (a) => {
+            input.value = a.textVal;
+            input.disabled = true;
+            checkBtn.disabled = true;
+            fb.className = `feedback-box visible ${a.isCorrect ? "ok" : "err"}`;
+            const prefix = a.isCorrect ? "<strong>Benar!</strong> " : "<strong>Kurang tepat.</strong> ";
+            fb.innerHTML = prefix + q.explanation;
+            fb.dataset.mathRendered = "0";
+            if (window.renderMath) window.renderMath(fb);
+          };
 
           const submitShort = () => {
+            if (state.answers[q.id]) return;
             const raw = input.value.trim().toLowerCase().replace(",", ".");
             if (!raw) return;
             const normAccepted = q.acceptedAnswers.map(a => a.toLowerCase());
             const isOk = normAccepted.includes(raw);
-            state.answers[q.id] = { textVal: input.value.trim(), isCorrect: isOk };
+            const a = { textVal: input.value.trim(), isCorrect: isOk };
+            state.answers[q.id] = a;
+            applyShortUI(a);
             updateStats();
-            renderQuiz();
           };
 
           checkBtn.addEventListener("click", submitShort);
@@ -746,22 +796,16 @@
             if (e.key === "Enter") submitShort();
           });
 
+          if (ans) applyShortUI(ans);
           box.appendChild(input);
           box.appendChild(checkBtn);
           card.appendChild(box);
-
-          const fb = document.createElement("div");
-          fb.className = "feedback-box";
-          if (ans) {
-            fb.classList.add("visible", ans.isCorrect ? "ok" : "err");
-            const prefix = ans.isCorrect ? "<strong>Benar!</strong> " : "<strong>Kurang tepat.</strong> ";
-            fb.innerHTML = prefix + q.explanation;
-          }
           card.appendChild(fb);
         } else if (q.type === "essay") {
           const area = document.createElement("textarea");
           area.className = "essay-area";
           area.placeholder = "Tuliskan kerangka rancangan analisis Anda di sini sebelum membuka rubrik kunci jawaban...";
+          area.setAttribute("aria-label", `Draf Jawaban Esai Soal #${q.id}`);
           if (state.answers[q.id] && state.answers[q.id].draft) {
             area.value = state.answers[q.id].draft;
           }
@@ -770,42 +814,72 @@
           });
           card.appendChild(area);
 
+          const rubricId = `rubric-q${q.id}`;
           const toggleBtn = document.createElement("button");
           toggleBtn.type = "button";
           toggleBtn.className = "primary";
-          const isOpen = !!state.rubricsOpen[q.id];
-          toggleBtn.textContent = isOpen ? "Sembunyikan Rubrik Jawaban" : "Tampilkan Rubrik Jawaban";
-          toggleBtn.addEventListener("click", () => {
-            state.rubricsOpen[q.id] = !isOpen;
-            updateStats();
-            renderQuiz();
-          });
-          card.appendChild(toggleBtn);
+          toggleBtn.setAttribute("aria-controls", rubricId);
 
           const rubricBox = document.createElement("div");
-          rubricBox.className = "rubric-box" + (isOpen ? " visible" : "");
+          rubricBox.id = rubricId;
+          rubricBox.className = "rubric-box";
           rubricBox.innerHTML = `<strong>Rubrik Penilaian Kunci Jawaban:</strong><ul>${q.rubric.map(r => `<li>${r}</li>`).join("")}</ul>`;
+
+          const syncRubricUI = () => {
+            const isOpen = !!state.rubricsOpen[q.id];
+            toggleBtn.textContent = isOpen ? "Sembunyikan Rubrik Jawaban" : "Tampilkan Rubrik Jawaban";
+            toggleBtn.setAttribute("aria-expanded", String(isOpen));
+            rubricBox.classList.toggle("visible", isOpen);
+            if (isOpen && window.renderMath) window.renderMath(rubricBox);
+          };
+
+          syncRubricUI();
+          toggleBtn.addEventListener("click", () => {
+            state.rubricsOpen[q.id] = !state.rubricsOpen[q.id];
+            syncRubricUI();
+            updateStats();
+          });
+          card.appendChild(toggleBtn);
           card.appendChild(rubricBox);
         }
 
         quizEl.appendChild(card);
       });
+      if (window.renderMath) window.renderMath(quizEl);
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
         btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
         state.filter = btn.dataset.filter;
-        renderQuiz();
+        applyFilter();
       });
     });
+
+    const THEME_KEY = "si-k14-theme";
+    function syncThemeToggle() {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.getElementById("themeToggle").textContent = dark ? "Mode Terang" : "Mode Gelap";
+    }
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch {}
+    syncThemeToggle();
 
     document.getElementById("themeToggle").addEventListener("click", () => {
       const html = document.documentElement;
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
       html.setAttribute("data-theme", next);
-      document.getElementById("themeToggle").textContent = next === "dark" ? "Mode Terang" : "Mode Gelap";
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+      syncThemeToggle();
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
@@ -821,48 +895,26 @@
 
   <script>
     (function () {
-      let mathTimer = null;
       function renderMath(target) {
         if (typeof renderMathInElement !== "function") return;
-        renderMathInElement(target || document.body, {
+        const el = target || document.body;
+        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
+        renderMathInElement(el, {
           delimiters: [
             { left: "$$", right: "$$", display: true },
-            { left: "\[", right: "\]", display: true },
-            { left: "\(", right: "\)", display: false }
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false }
           ],
           ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
           throwOnError: false
         });
+        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
       }
       window.renderMath = renderMath;
-      function scheduleMath() {
-        clearTimeout(mathTimer);
-        mathTimer = setTimeout(() => renderMath(document.body), 25);
-      }
-      function startObserver() {
-        renderMath(document.body);
-        const obs = new MutationObserver((muts) => {
-          for (const m of muts) {
-            if (m.type === "attributes" && (m.attributeName === "hidden" || m.attributeName === "class")) {
-              scheduleMath();
-              return;
-            }
-            if (m.addedNodes && m.addedNodes.length) {
-              for (const n of m.addedNodes) {
-                if (n.nodeType === 1 && !n.classList.contains("katex") && !n.closest?.(".katex")) {
-                  scheduleMath();
-                  return;
-                }
-              }
-            }
-          }
-        });
-        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
-      }
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", startObserver);
+        document.addEventListener("DOMContentLoaded", () => renderMath(document.body));
       } else {
-        startObserver();
+        renderMath(document.body);
       }
       window.addEventListener("load", () => renderMath(document.body));
     })();

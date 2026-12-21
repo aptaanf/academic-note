@@ -26,8 +26,8 @@
   --border: var(--obsidian-border, #424958);
   --btn-text: #1a1e24;
   --code-bg: #1a1e24;
-  --svg-bg: #ffffff;
-  --svg-ink: #111827;
+  --svg-bg: #1a1e24;
+  --svg-ink: #dcddde;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
@@ -37,16 +37,16 @@
   --bg-card: #ffffff;
   --bg-hover: #dbdbdc;
   --text-primary: #383a42;
-  --text-muted: #696c77;
-  --accent: #1592ff;
-  --accent-strong: #0084bc;
-  --success: #2e7d32;
+  --text-muted: #555864;
+  --accent: #0859ac;
+  --accent-strong: #006694;
+  --success: #236927;
   --success-bg: rgba(46, 125, 50, 0.10);
-  --warning: #986800;
+  --warning: #7a5200;
   --warning-bg: rgba(152, 104, 0, 0.10);
-  --danger: #c9372c;
-  --mauve: #a625a4;
-  --border: #dbdbdc;
+  --danger: #b52b22;
+  --mauve: #891e87;
+  --border: #d0d2d6;
   --btn-text: #ffffff;
   --code-bg: #eaeaeb;
   --svg-bg: #ffffff;
@@ -106,7 +106,7 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
   cursor: pointer;
   font-size: 0.84rem;
   font-weight: 600;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .theme-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
 
@@ -126,7 +126,7 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
   font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .tab-btn:hover { color: var(--text-primary); border-color: var(--accent); }
 .tab-btn.active {
@@ -177,7 +177,7 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .reset-btn:hover { border-color: var(--danger); color: var(--danger); }
 
@@ -268,10 +268,7 @@ textarea.essay-input {
   resize: vertical;
   transition: border-color 0.2s ease;
 }
-textarea.essay-input:focus {
-  outline: none;
-  border-color: var(--accent);
-}
+textarea.essay-input:focus { border-color: var(--accent); }
 
 .action-row {
   margin-top: 14px;
@@ -353,7 +350,7 @@ table.rubric-table th {
   color: var(--accent);
 }
 
-.katex { font-size: 1.03em; color: var(--text-primary); }
+.katex { font-size: 1.03em; color: inherit; }
 .katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 .math-prose-block {
   background: var(--code-bg);
@@ -370,10 +367,55 @@ table.rubric-table th {
   border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border)) !important;
   background: color-mix(in srgb, var(--accent) 5%, var(--code-bg)) !important;
 }
+
+/* === Impeccable Audit Upgrades (WCAG AA, Focus, Responsive, Motion, Surfaces) === */
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--text-primary); }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; caret-color: var(--accent); }
+h1, h2, h3 { text-wrap: balance; }
+.q-stem p, p.subtitle, .fb-block p, .fb-block li { max-width: 70ch; }
+a { text-underline-offset: 0.18em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea.essay-input::placeholder { color: var(--text-muted); opacity: 1; }
+textarea.essay-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.theme-btn, .tab-btn, .reset-btn, .primary-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.subq-list {
+  border: 0;
+  background: var(--code-bg);
+}
+.diagram-frame, .diagram-box {
+  border: 0;
+  background: var(--svg-bg);
+  color: var(--svg-ink);
+}
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+table { font-variant-numeric: tabular-nums; }
+.katex { font-size: 1.03em; color: inherit; }
+@media (max-width: 40rem) {
+  body { padding: 12px; }
+  .question-card { padding: 14px; }
+  .status-banner { padding: 12px; }
+  .action-row .primary-btn, .status-banner .reset-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body, .theme-btn, .tab-btn, .reset-btn, .primary-btn, textarea.essay-input { transition: none; }
+  html { scroll-behavior: auto; }
+}
+
 </style>
 </head>
 <body>
-<div class="container">
+<main class="container">
   <header>
     <div>
       <div class="badge-row">
@@ -389,13 +431,13 @@ table.rubric-table th {
   </header>
 
   <div class="tab-bar" role="tablist">
-    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)">Soal 1: UAS 2021 (Heart Disease)</button>
-    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)">Soal 2: UAS 2023 KPR (Graf A&ndash;D)</button>
-    <button class="tab-btn" id="tab-q3" onclick="switchTab(3)">Soal 3: UAS 2023 YHY (d-Separation A&ndash;G)</button>
+    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)" type="button" role="tab" aria-selected="true" aria-controls="panel-1">Soal 1: UAS 2021 (Heart Disease)</button>
+    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)" type="button" role="tab" aria-selected="false" aria-controls="panel-2">Soal 2: UAS 2023 KPR (Graf A&ndash;D)</button>
+    <button class="tab-btn" id="tab-q3" onclick="switchTab(3)" type="button" role="tab" aria-selected="false" aria-controls="panel-3">Soal 3: UAS 2023 YHY (d-Separation A&ndash;G)</button>
   </div>
 
   <div class="status-banner">
-    <div class="status-left">
+    <div class="status-left" role="status" aria-live="polite">
       <span class="status-pill" id="status-pill">Status: Belum Dijawab</span>
       <span class="status-hint" id="status-hint">Hitung marginalisasi dan probabilitas bersyarat untuk poin a&ndash;d sebelum membuka kunci.</span>
     </div>
@@ -403,7 +445,7 @@ table.rubric-table th {
   </div>
 
   <!-- PANEL 1: UAS 2021 -->
-  <section class="question-panel active" id="panel-1">
+  <section class="question-panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-q1">
   <article class="question-card">
     <div class="q-meta">
       <span class="q-tag">Soal Esai 1 &bull; Utuh Poin a&ndash;d</span>
@@ -415,67 +457,67 @@ table.rubric-table th {
       <p><strong>4.</strong> Perhatikan gambar berikut ini:</p>
 
       <div class="diagram-frame" role="img" aria-label="Bayesian Network Exercise, Diet, Heart Disease, Heartburn, Blood Pressure, dan Chest Pain beserta CPT lengkap">
-        <svg viewBox="0 0 820 560" width="760" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" fill="#111827">
+        <svg viewBox="0 0 820 560" width="760" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" fill="var(--svg-ink)">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-ink)" />
             </marker>
           </defs>
 
           <!-- Top CPT: Exercise -->
-          <rect x="145" y="18" width="110" height="46" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
-          <line x1="145" y1="41" x2="255" y2="41" stroke="#111827" stroke-width="1.2" />
+          <rect x="145" y="18" width="110" height="46" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.4" />
+          <line x1="145" y1="41" x2="255" y2="41" stroke="var(--svg-ink)" stroke-width="1.2" />
           <text x="200" y="34" text-anchor="middle" font-size="14">E=Yes</text>
           <text x="200" y="59" text-anchor="middle" font-size="14">0.7</text>
 
           <!-- Top CPT: Diet -->
-          <rect x="465" y="18" width="120" height="46" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
-          <line x1="465" y1="41" x2="585" y2="41" stroke="#111827" stroke-width="1.2" />
+          <rect x="465" y="18" width="120" height="46" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.4" />
+          <line x1="465" y1="41" x2="585" y2="41" stroke="var(--svg-ink)" stroke-width="1.2" />
           <text x="525" y="34" text-anchor="middle" font-size="14">D=Healthy</text>
           <text x="525" y="59" text-anchor="middle" font-size="14">0.25</text>
 
           <!-- Node: Exercise -->
-          <ellipse cx="200" cy="105" rx="68" ry="28" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <ellipse cx="200" cy="105" rx="68" ry="28" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.8" />
           <text x="200" y="110" text-anchor="middle" font-size="16">Exercise</text>
 
           <!-- Node: Diet -->
-          <ellipse cx="525" cy="105" rx="68" ry="28" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <ellipse cx="525" cy="105" rx="68" ry="28" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.8" />
           <text x="525" y="110" text-anchor="middle" font-size="16">Diet</text>
 
           <!-- Node: Heart Disease -->
-          <ellipse cx="375" cy="245" rx="68" ry="34" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <ellipse cx="375" cy="245" rx="68" ry="34" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.8" />
           <text x="375" y="241" text-anchor="middle" font-size="16">Heart</text>
           <text x="375" y="261" text-anchor="middle" font-size="16">Disease</text>
 
           <!-- Node: Heartburn -->
-          <ellipse cx="640" cy="245" rx="74" ry="28" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <ellipse cx="640" cy="245" rx="74" ry="28" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.8" />
           <text x="640" y="250" text-anchor="middle" font-size="16">Heartburn</text>
 
           <!-- Node: Blood Pressure -->
-          <ellipse cx="235" cy="435" rx="68" ry="34" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <ellipse cx="235" cy="435" rx="68" ry="34" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.8" />
           <text x="235" y="431" text-anchor="middle" font-size="16">Blood</text>
           <text x="235" y="451" text-anchor="middle" font-size="16">Pressure</text>
 
           <!-- Node: Chest Pain -->
-          <ellipse cx="525" cy="435" rx="68" ry="34" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <ellipse cx="525" cy="435" rx="68" ry="34" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.8" />
           <text x="525" y="431" text-anchor="middle" font-size="16">Chest</text>
           <text x="525" y="451" text-anchor="middle" font-size="16">Pain</text>
 
           <!-- Directed Edges -->
-          <line x1="226" y1="131" x2="345" y2="213" stroke="#111827" stroke-width="2.4" marker-end="url(#arrow)" />
-          <line x1="498" y1="131" x2="404" y2="213" stroke="#111827" stroke-width="2.4" marker-end="url(#arrow)" />
-          <line x1="552" y1="131" x2="625" y2="216" stroke="#111827" stroke-width="2.4" marker-end="url(#arrow)" />
-          <line x1="346" y1="276" x2="255" y2="402" stroke="#111827" stroke-width="2.4" marker-end="url(#arrow)" />
-          <line x1="404" y1="276" x2="504" y2="402" stroke="#111827" stroke-width="2.4" marker-end="url(#arrow)" />
-          <line x1="628" y1="273" x2="546" y2="402" stroke="#111827" stroke-width="2.4" marker-end="url(#arrow)" />
+          <line x1="226" y1="131" x2="345" y2="213" stroke="var(--svg-ink)" stroke-width="2.4" marker-end="url(#arrow)" />
+          <line x1="498" y1="131" x2="404" y2="213" stroke="var(--svg-ink)" stroke-width="2.4" marker-end="url(#arrow)" />
+          <line x1="552" y1="131" x2="625" y2="216" stroke="var(--svg-ink)" stroke-width="2.4" marker-end="url(#arrow)" />
+          <line x1="346" y1="276" x2="255" y2="402" stroke="var(--svg-ink)" stroke-width="2.4" marker-end="url(#arrow)" />
+          <line x1="404" y1="276" x2="504" y2="402" stroke="var(--svg-ink)" stroke-width="2.4" marker-end="url(#arrow)" />
+          <line x1="628" y1="273" x2="546" y2="402" stroke="var(--svg-ink)" stroke-width="2.4" marker-end="url(#arrow)" />
 
           <!-- CPT: Heart Disease -->
-          <rect x="20" y="168" width="210" height="192" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
-          <line x1="150" y1="168" x2="150" y2="360" stroke="#111827" stroke-width="1.2" />
-          <line x1="20" y1="196" x2="230" y2="196" stroke="#111827" stroke-width="1.2" />
-          <line x1="20" y1="237" x2="230" y2="237" stroke="#111827" stroke-width="1.2" />
-          <line x1="20" y1="278" x2="230" y2="278" stroke="#111827" stroke-width="1.2" />
-          <line x1="20" y1="319" x2="230" y2="319" stroke="#111827" stroke-width="1.2" />
+          <rect x="20" y="168" width="210" height="192" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.4" />
+          <line x1="150" y1="168" x2="150" y2="360" stroke="var(--svg-ink)" stroke-width="1.2" />
+          <line x1="20" y1="196" x2="230" y2="196" stroke="var(--svg-ink)" stroke-width="1.2" />
+          <line x1="20" y1="237" x2="230" y2="237" stroke="var(--svg-ink)" stroke-width="1.2" />
+          <line x1="20" y1="278" x2="230" y2="278" stroke="var(--svg-ink)" stroke-width="1.2" />
+          <line x1="20" y1="319" x2="230" y2="319" stroke="var(--svg-ink)" stroke-width="1.2" />
           <text x="190" y="187" text-anchor="middle" font-size="13.5">HD=Yes</text>
           <text x="28" y="213" font-size="13">E=Yes</text>
           <text x="28" y="229" font-size="13">D=Healthy</text>
@@ -491,10 +533,10 @@ table.rubric-table th {
           <text x="190" y="345" text-anchor="middle" font-size="14">0.75</text>
 
           <!-- CPT: Heartburn -->
-          <rect x="598" y="120" width="204" height="72" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
-          <line x1="722" y1="120" x2="722" y2="192" stroke="#111827" stroke-width="1.2" />
-          <line x1="598" y1="144" x2="802" y2="144" stroke="#111827" stroke-width="1.2" />
-          <line x1="598" y1="168" x2="802" y2="168" stroke="#111827" stroke-width="1.2" />
+          <rect x="598" y="120" width="204" height="72" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.4" />
+          <line x1="722" y1="120" x2="722" y2="192" stroke="var(--svg-ink)" stroke-width="1.2" />
+          <line x1="598" y1="144" x2="802" y2="144" stroke="var(--svg-ink)" stroke-width="1.2" />
+          <line x1="598" y1="168" x2="802" y2="168" stroke="var(--svg-ink)" stroke-width="1.2" />
           <text x="762" y="137" text-anchor="middle" font-size="13.5">H =Yes</text>
           <text x="606" y="161" font-size="13">D=Healthy</text>
           <text x="762" y="161" text-anchor="middle" font-size="14">0.2</text>
@@ -502,10 +544,10 @@ table.rubric-table th {
           <text x="762" y="185" text-anchor="middle" font-size="14">0.85</text>
 
           <!-- CPT: Blood Pressure -->
-          <rect x="20" y="425" width="154" height="72" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
-          <line x1="100" y1="425" x2="100" y2="497" stroke="#111827" stroke-width="1.2" />
-          <line x1="20" y1="449" x2="174" y2="449" stroke="#111827" stroke-width="1.2" />
-          <line x1="20" y1="473" x2="174" y2="473" stroke="#111827" stroke-width="1.2" />
+          <rect x="20" y="425" width="154" height="72" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.4" />
+          <line x1="100" y1="425" x2="100" y2="497" stroke="var(--svg-ink)" stroke-width="1.2" />
+          <line x1="20" y1="449" x2="174" y2="449" stroke="var(--svg-ink)" stroke-width="1.2" />
+          <line x1="20" y1="473" x2="174" y2="473" stroke="var(--svg-ink)" stroke-width="1.2" />
           <text x="137" y="442" text-anchor="middle" font-size="13">BP=High</text>
           <text x="27" y="466" font-size="13">HD=Yes</text>
           <text x="137" y="466" text-anchor="middle" font-size="14">0.85</text>
@@ -513,12 +555,12 @@ table.rubric-table th {
           <text x="137" y="490" text-anchor="middle" font-size="14">0.2</text>
 
           <!-- CPT: Chest Pain -->
-          <rect x="615" y="348" width="185" height="192" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
-          <line x1="720" y1="348" x2="720" y2="540" stroke="#111827" stroke-width="1.2" />
-          <line x1="615" y1="376" x2="800" y2="376" stroke="#111827" stroke-width="1.2" />
-          <line x1="615" y1="417" x2="800" y2="417" stroke="#111827" stroke-width="1.2" />
-          <line x1="615" y1="458" x2="800" y2="458" stroke="#111827" stroke-width="1.2" />
-          <line x1="615" y1="499" x2="800" y2="499" stroke="#111827" stroke-width="1.2" />
+          <rect x="615" y="348" width="185" height="192" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.4" />
+          <line x1="720" y1="348" x2="720" y2="540" stroke="var(--svg-ink)" stroke-width="1.2" />
+          <line x1="615" y1="376" x2="800" y2="376" stroke="var(--svg-ink)" stroke-width="1.2" />
+          <line x1="615" y1="417" x2="800" y2="417" stroke="var(--svg-ink)" stroke-width="1.2" />
+          <line x1="615" y1="458" x2="800" y2="458" stroke="var(--svg-ink)" stroke-width="1.2" />
+          <line x1="615" y1="499" x2="800" y2="499" stroke="var(--svg-ink)" stroke-width="1.2" />
           <text x="760" y="367" text-anchor="middle" font-size="13.5">CP=Yes</text>
           <text x="623" y="393" font-size="13">HD=Yes</text>
           <text x="623" y="409" font-size="13">Hb=Yes</text>
@@ -547,7 +589,7 @@ table.rubric-table th {
     <textarea class="essay-input" id="essay-draft-1" placeholder="Tuliskan rumus marginalisasi, identifikasi independensi graf, dan perhitungan lengkap poin a–d di sini..."></textarea>
 
     <div class="action-row">
-      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
     </div>
 
     <div class="feedback-box" id="feedback-box-1">
@@ -625,7 +667,7 @@ table.rubric-table th {
 
       <div class="fb-block">
         <h3>Rubrik Penilaian Mandiri</h3>
-        <table class="rubric-table">
+        <div class="table-wrap"><table class="rubric-table">
           <thead>
             <tr>
               <th>Komponen Evaluasi</th>
@@ -655,14 +697,14 @@ table.rubric-table th {
               <td>Menjumlahkan keempat kombinasi kondisi <code>(HD, Hb)</code> secara lengkap hingga menghasilkan <code>0,66625</code>.</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
   </article>
   </section>
 
   <!-- PANEL 2: UAS 2023 KPR -->
-  <section class="question-panel" id="panel-2">
+  <section class="question-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-q2">
     <article class="question-card">
       <div class="q-meta">
         <span class="q-tag">Soal Esai 2 &bull; Inferensi Numerik BN (Poin a&ndash;b)</span>
@@ -674,18 +716,18 @@ table.rubric-table th {
         <p>Perhatikan gambar dibawah ini:</p>
 
         <div class="diagram-frame" role="img" aria-label="Bayesian Network A, B, C, D dengan parameter CPT">
-          <svg viewBox="0 0 480 305" width="440" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" fill="#111827">
+          <svg viewBox="0 0 480 305" width="440" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" fill="var(--svg-ink)">
             <defs>
               <marker id="arrow-kpr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-ink)" />
               </marker>
             </defs>
             <text x="165" y="42" text-anchor="end" font-size="14">P(A) = 0.3</text>
-            <circle cx="215" cy="42" r="24" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+            <circle cx="215" cy="42" r="24" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.6"/>
             <text x="215" y="48" text-anchor="middle" font-size="18">A</text>
 
-            <line x1="197" y1="60" x2="147" y2="122" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow-kpr)"/>
-            <line x1="233" y1="60" x2="283" y2="122" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow-kpr)"/>
+            <line x1="197" y1="60" x2="147" y2="122" stroke="var(--svg-ink)" stroke-width="1.8" marker-end="url(#arrow-kpr)"/>
+            <line x1="233" y1="60" x2="283" y2="122" stroke="var(--svg-ink)" stroke-width="1.8" marker-end="url(#arrow-kpr)"/>
 
             <text x="155" y="96" text-anchor="end" font-size="13.5">P(B|A) = 0.7</text>
             <text x="155" y="114" text-anchor="end" font-size="13.5">P(B|~A) = 0.5</text>
@@ -693,18 +735,18 @@ table.rubric-table th {
             <text x="275" y="96" text-anchor="start" font-size="13.5">P(C|A) = 0.2</text>
             <text x="275" y="114" text-anchor="start" font-size="13.5">P(C|~A) = 0.6</text>
 
-            <circle cx="130" cy="144" r="24" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+            <circle cx="130" cy="144" r="24" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.6"/>
             <text x="130" y="150" text-anchor="middle" font-size="18">B</text>
 
-            <circle cx="300" cy="144" r="24" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+            <circle cx="300" cy="144" r="24" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.6"/>
             <text x="300" y="150" text-anchor="middle" font-size="18">C</text>
 
-            <line x1="286" y1="164" x2="246" y2="230" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow-kpr)"/>
+            <line x1="286" y1="164" x2="246" y2="230" stroke="var(--svg-ink)" stroke-width="1.8" marker-end="url(#arrow-kpr)"/>
 
             <text x="276" y="218" text-anchor="start" font-size="13.5">P(D|C) = 0.7</text>
             <text x="276" y="236" text-anchor="start" font-size="13.5">P(D|~C) = 0.7</text>
 
-            <circle cx="233" cy="252" r="24" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+            <circle cx="233" cy="252" r="24" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.6"/>
             <text x="233" y="258" text-anchor="middle" font-size="18">D</text>
           </svg>
         </div>
@@ -719,7 +761,7 @@ table.rubric-table th {
       <textarea class="essay-input" id="essay-draft-2" placeholder="Tuliskan perhitungan P(B), P(A|B), P(D|A), P(D|~A), P(D), dan P(B|D) secara bertahap..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-2">
@@ -789,7 +831,7 @@ table.rubric-table th {
 
         <div class="fb-block">
           <h3>Rubrik Penilaian Mandiri</h3>
-          <table class="rubric-table">
+          <div class="table-wrap"><table class="rubric-table">
             <thead>
               <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
             </thead>
@@ -797,14 +839,14 @@ table.rubric-table th {
               <tr><td>Poin a: <code>P(A | B)</code></td><td>40%</td><td>Menghitung <code>P(B) = 0,56</code> dan menerapkan Teorema Bayes sehingga diperoleh <code>0,375</code>.</td></tr>
               <tr><td>Poin b: <code>P(B | D)</code></td><td>60%</td><td>Memanfaatkan <code>B &perp; D | A</code> serta marginalisasi atas <code>C</code> dan <code>A</code> hingga memperoleh <code>0,56</code>.</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
     </article>
   </section>
 
   <!-- PANEL 3: UAS 2023 YHY -->
-  <section class="question-panel" id="panel-3">
+  <section class="question-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-q3">
     <article class="question-card">
       <div class="q-meta">
         <span class="q-tag">Soal Esai 3 &bull; Conditional Independence (d-Separation)</span>
@@ -816,42 +858,42 @@ table.rubric-table th {
         <p><strong>a.</strong> Perhatikan gambar dibawah ini:</p>
 
         <div class="diagram-frame" role="img" aria-label="Bayesian Network 7 simpul A, B, C, D, E, F, G">
-          <svg viewBox="0 0 540 285" width="500" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" fill="#111827">
+          <svg viewBox="0 0 540 285" width="500" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" fill="var(--svg-ink)">
             <defs>
               <marker id="arrow-yhy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-ink)" />
               </marker>
             </defs>
             <!-- Directed Edges: B->A, B->D, A->D, C->D, C->F, F->D, C->G, D->E -->
-            <line x1="158" y1="62" x2="96" y2="108" stroke="#111827" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
-            <line x1="180" y1="68" x2="180" y2="128" stroke="#111827" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
-            <line x1="103" y1="127" x2="152" y2="147" stroke="#111827" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
-            <line x1="292" y1="65" x2="207" y2="144" stroke="#111827" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
-            <line x1="310" y1="68" x2="310" y2="148" stroke="#111827" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
-            <line x1="281" y1="168" x2="210" y2="154" stroke="#111827" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
-            <line x1="330" y1="65" x2="416" y2="148" stroke="#111827" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
-            <line x1="180" y1="173" x2="180" y2="225" stroke="#111827" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
+            <line x1="158" y1="62" x2="96" y2="108" stroke="var(--svg-ink)" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
+            <line x1="180" y1="68" x2="180" y2="128" stroke="var(--svg-ink)" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
+            <line x1="103" y1="127" x2="152" y2="147" stroke="var(--svg-ink)" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
+            <line x1="292" y1="65" x2="207" y2="144" stroke="var(--svg-ink)" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
+            <line x1="310" y1="68" x2="310" y2="148" stroke="var(--svg-ink)" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
+            <line x1="281" y1="168" x2="210" y2="154" stroke="var(--svg-ink)" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
+            <line x1="330" y1="65" x2="416" y2="148" stroke="var(--svg-ink)" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
+            <line x1="180" y1="173" x2="180" y2="225" stroke="var(--svg-ink)" stroke-width="1.7" marker-end="url(#arrow-yhy)"/>
 
             <!-- Nodes -->
-            <ellipse cx="180" cy="48" rx="30" ry="20" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+            <ellipse cx="180" cy="48" rx="30" ry="20" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.6"/>
             <text x="180" y="53" text-anchor="middle" font-size="15">B</text>
 
-            <ellipse cx="310" cy="48" rx="30" ry="20" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+            <ellipse cx="310" cy="48" rx="30" ry="20" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.6"/>
             <text x="310" y="53" text-anchor="middle" font-size="15">C</text>
 
-            <ellipse cx="75" cy="120" rx="30" ry="20" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+            <ellipse cx="75" cy="120" rx="30" ry="20" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.6"/>
             <text x="75" y="125" text-anchor="middle" font-size="15">A</text>
 
-            <ellipse cx="180" cy="152" rx="30" ry="20" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+            <ellipse cx="180" cy="152" rx="30" ry="20" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.6"/>
             <text x="180" y="157" text-anchor="middle" font-size="15">D</text>
 
-            <ellipse cx="310" cy="170" rx="30" ry="20" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+            <ellipse cx="310" cy="170" rx="30" ry="20" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.6"/>
             <text x="310" y="175" text-anchor="middle" font-size="15">F</text>
 
-            <ellipse cx="435" cy="164" rx="30" ry="20" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+            <ellipse cx="435" cy="164" rx="30" ry="20" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.6"/>
             <text x="435" y="169" text-anchor="middle" font-size="15">G</text>
 
-            <ellipse cx="180" cy="247" rx="30" ry="20" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+            <ellipse cx="180" cy="247" rx="30" ry="20" fill="var(--svg-bg)" stroke="var(--svg-ink)" stroke-width="1.6"/>
             <text x="180" y="252" text-anchor="middle" font-size="15">E</text>
           </svg>
         </div>
@@ -869,7 +911,7 @@ table.rubric-table th {
       <textarea class="essay-input" id="essay-draft-3" placeholder="Tuliskan jawaban Benar/Salah untuk poin a–d beserta analisis jalur linear, diverging, dan converging (collider)..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-3" onclick="toggleAnswerKey(3)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-3" onclick="toggleAnswerKey(3)" type="button" aria-expanded="false" aria-controls="feedback-box-3">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-3">
@@ -935,7 +977,7 @@ table.rubric-table th {
 
         <div class="fb-block">
           <h3>Rubrik Penilaian Mandiri</h3>
-          <table class="rubric-table">
+          <div class="table-wrap"><table class="rubric-table">
             <thead>
               <tr><th>Poin</th><th>Bobot</th><th>Kunci &amp; Alasan Utama</th></tr>
             </thead>
@@ -945,12 +987,12 @@ table.rubric-table th {
               <tr><td>c. <code>G &perp; F | C, D</code></td><td>25%</td><td><strong>Benar</strong> &mdash; simpul <code>C</code> memblokir seluruh jalur antara <code>G</code> dan <code>F</code>.</td></tr>
               <tr><td>d. <code>C &perp; B | A</code></td><td>25%</td><td><strong>Benar</strong> &mdash; seluruh jalur terhalang <em>collider</em> <code>D</code> yang tak diamati (beserta <code>E</code>).</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
     </article>
   </section>
-</div>
+</main>
 
 <script>
 const STORAGE_DRAFT_KEYS = {
@@ -987,6 +1029,7 @@ function switchTab(idx) {
   activeTab = idx;
   [1, 2, 3].forEach((n) => {
     document.getElementById(`tab-q${n}`).classList.toggle("active", idx === n);
+    document.getElementById(`tab-q${n}`).setAttribute("aria-selected", String(idx === n));
     document.getElementById(`panel-${n}`).classList.toggle("active", idx === n);
   });
   updateStatus();
@@ -1023,6 +1066,8 @@ function toggleAnswerKey(idx) {
   const box = document.getElementById(`feedback-box-${idx}`);
   const btn = document.getElementById(`toggle-key-btn-${idx}`);
   box.classList.toggle("visible", keyVisible[idx]);
+  btn.setAttribute("aria-expanded", String(keyVisible[idx]));
+  if (keyVisible[idx] && window.renderMath) window.renderMath(box);
   btn.textContent = keyVisible[idx]
     ? "Sembunyikan Kunci & Rubrik Pembahasan"
     : "Tampilkan Kunci & Rubrik Pembahasan";
@@ -1061,48 +1106,26 @@ initEssays();
 
   <script>
     (function () {
-      let mathTimer = null;
       function renderMath(target) {
         if (typeof renderMathInElement !== "function") return;
-        renderMathInElement(target || document.body, {
+        const el = target || document.body;
+        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
+        renderMathInElement(el, {
           delimiters: [
             { left: "$$", right: "$$", display: true },
-            { left: "\[", right: "\]", display: true },
-            { left: "\(", right: "\)", display: false }
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false }
           ],
           ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
           throwOnError: false
         });
+        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
       }
       window.renderMath = renderMath;
-      function scheduleMath() {
-        clearTimeout(mathTimer);
-        mathTimer = setTimeout(() => renderMath(document.body), 25);
-      }
-      function startObserver() {
-        renderMath(document.body);
-        const obs = new MutationObserver((muts) => {
-          for (const m of muts) {
-            if (m.type === "attributes" && (m.attributeName === "hidden" || m.attributeName === "class")) {
-              scheduleMath();
-              return;
-            }
-            if (m.addedNodes && m.addedNodes.length) {
-              for (const n of m.addedNodes) {
-                if (n.nodeType === 1 && !n.classList.contains("katex") && !n.closest?.(".katex")) {
-                  scheduleMath();
-                  return;
-                }
-              }
-            }
-          }
-        });
-        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
-      }
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", startObserver);
+        document.addEventListener("DOMContentLoaded", () => renderMath(document.body));
       } else {
-        startObserver();
+        renderMath(document.body);
       }
       window.addEventListener("load", () => renderMath(document.body));
     })();

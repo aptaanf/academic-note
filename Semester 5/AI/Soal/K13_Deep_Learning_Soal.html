@@ -26,7 +26,7 @@
   --border: var(--obsidian-border, #424958);
   --btn-text: #1a1e24;
   --code-bg: #1a1e24;
-  --svg-bg: #ffffff;
+  --svg-bg: #edf0f5;
   --svg-ink: #111827;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
@@ -37,16 +37,16 @@
   --bg-card: #ffffff;
   --bg-hover: #dbdbdc;
   --text-primary: #383a42;
-  --text-muted: #696c77;
-  --accent: #1592ff;
-  --accent-strong: #0084bc;
-  --success: #2e7d32;
+  --text-muted: #555864;
+  --accent: #0859ac;
+  --accent-strong: #006694;
+  --success: #236927;
   --success-bg: rgba(46, 125, 50, 0.10);
-  --warning: #986800;
+  --warning: #7a5200;
   --warning-bg: rgba(152, 104, 0, 0.10);
-  --danger: #c9372c;
-  --mauve: #a625a4;
-  --border: #dbdbdc;
+  --danger: #b52b22;
+  --mauve: #891e87;
+  --border: #d0d2d6;
   --btn-text: #ffffff;
   --code-bg: #eaeaeb;
   --svg-bg: #ffffff;
@@ -105,7 +105,7 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
   cursor: pointer;
   font-size: 0.84rem;
   font-weight: 600;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .theme-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
 
@@ -125,7 +125,7 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
   font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .tab-btn:hover { color: var(--text-primary); border-color: var(--accent); }
 .tab-btn.active {
@@ -224,7 +224,7 @@ pre.math-block {
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .reset-btn:hover { border-color: var(--danger); color: var(--danger); }
 
@@ -289,10 +289,7 @@ textarea.essay-input {
   resize: vertical;
   transition: border-color 0.2s ease;
 }
-textarea.essay-input:focus {
-  outline: none;
-  border-color: var(--accent);
-}
+textarea.essay-input:focus { border-color: var(--accent); }
 
 .action-row {
   margin-top: 14px;
@@ -374,7 +371,7 @@ table.comp-table th, table.rubric-table th {
 }
 .svg-box svg { max-width: 100%; height: auto; }
 
-.katex { font-size: 1.03em; color: var(--text-primary); }
+.katex { font-size: 1.03em; color: inherit; }
 .katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 .math-prose-block {
   background: var(--code-bg);
@@ -391,10 +388,55 @@ table.comp-table th, table.rubric-table th {
   border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border)) !important;
   background: color-mix(in srgb, var(--accent) 5%, var(--code-bg)) !important;
 }
+
+/* === Impeccable Audit Upgrades (WCAG AA, Focus, Responsive, Motion, Surfaces) === */
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--text-primary); }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; caret-color: var(--accent); }
+h1, h2, h3 { text-wrap: balance; }
+.q-stem p, p.subtitle, .fb-block p, .fb-block li { max-width: 70ch; }
+a { text-underline-offset: 0.18em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea.essay-input::placeholder { color: var(--text-muted); opacity: 1; }
+textarea.essay-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.theme-btn, .tab-btn, .reset-btn, .primary-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.subq-list {
+  border: 0;
+  background: var(--code-bg);
+}
+.diagram-frame, .diagram-box {
+  border: 0;
+  background: var(--svg-bg);
+  color: var(--svg-ink);
+}
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+table { font-variant-numeric: tabular-nums; }
+.katex { font-size: 1.03em; color: inherit; }
+@media (max-width: 40rem) {
+  body { padding: 12px; }
+  .question-card { padding: 14px; }
+  .status-banner { padding: 12px; }
+  .action-row .primary-btn, .status-banner .reset-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body, .theme-btn, .tab-btn, .reset-btn, .primary-btn, textarea.essay-input { transition: none; }
+  html { scroll-behavior: auto; }
+}
+
 </style>
 </head>
 <body>
-<div class="container">
+<main class="container">
   <header>
     <div>
       <div class="badge-row">
@@ -410,12 +452,12 @@ table.comp-table th, table.rubric-table th {
   </header>
 
   <div class="tab-bar" role="tablist">
-    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)">Soal 1: UAS 2021 (NN vs Deep Learning)</button>
-    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)">Soal 2: UAS 2023 KPR (Overfitting &amp; ML vs DL)</button>
+    <button class="tab-btn active" id="tab-q1" onclick="switchTab(1)" type="button" role="tab" aria-selected="true" aria-controls="panel-1">Soal 1: UAS 2021 (NN vs Deep Learning)</button>
+    <button class="tab-btn" id="tab-q2" onclick="switchTab(2)" type="button" role="tab" aria-selected="false" aria-controls="panel-2">Soal 2: UAS 2023 KPR (Overfitting &amp; ML vs DL)</button>
   </div>
 
   <div class="status-banner">
-    <div class="status-left">
+    <div class="status-left" role="status" aria-live="polite">
       <span class="status-pill" id="status-pill">Status: Belum Dijawab</span>
       <span class="status-hint" id="status-hint">Bandingkan aspek arsitektur, ekstraksi fitur, data, dan komputasi sebelum membuka kunci.</span>
     </div>
@@ -423,7 +465,7 @@ table.comp-table th, table.rubric-table th {
   </div>
 
   <!-- PANEL 1: UAS 2021 -->
-  <section class="question-panel active" id="panel-1">
+  <section class="question-panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-q1">
   <article class="question-card">
     <div class="q-meta">
       <span class="q-tag">Soal Esai 1 &bull; Utuh</span>
@@ -439,7 +481,7 @@ table.comp-table th, table.rubric-table th {
     <textarea class="essay-input" id="essay-draft-1" placeholder="Jelaskan hubungan hierarki (DL ⊂ ML ⊂ AI), jumlah hidden layers, perbedaan feature extraction (handcrafted vs end-to-end hierarchical), kebutuhan data/komputasi, serta contoh arsitektur..."></textarea>
 
     <div class="action-row">
-      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
     </div>
 
     <div class="feedback-box" id="feedback-box-1">
@@ -494,7 +536,7 @@ table.comp-table th, table.rubric-table th {
       <div class="fb-block">
         <h3>3. Ilustrasi Perbedaan Pipeline &amp; Kedalaman Lapisan</h3>
         <div class="svg-box">
-          <svg viewBox="0 0 660 225" width="620" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+          <svg viewBox="0 0 660 225" width="620" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram arsitektur deep learning dan CNN">
             <defs>
               <marker id="dl-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
@@ -583,7 +625,7 @@ table.comp-table th, table.rubric-table th {
   </section>
 
   <!-- PANEL 2: UAS 2023 KPR -->
-  <section class="question-panel" id="panel-2">
+  <section class="question-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-q2">
     <article class="question-card">
       <div class="q-meta">
         <span class="q-tag">Soal Esai 2 &bull; Utuh Poin a&ndash;d (Fokus K13: Poin c &amp; d)</span>
@@ -627,7 +669,7 @@ table.comp-table th, table.rubric-table th {
       <textarea class="essay-input" id="essay-draft-2" placeholder="Tuliskan jawaban poin a–b (Perceptron & bobot w), poin c (underfitting vs overfitting + ilustrasi), dan poin d (ML vs DL + ilustrasi)..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-2">
@@ -650,7 +692,7 @@ table.comp-table th, table.rubric-table th {
             <li><strong>Optimal Capacity:</strong> Titik keseimbangan (<em>low bias, low variance</em>) di mana kurva <em>generalization error</em> mencapai minimum global.</li>
           </ul>
           <div class="svg-box">
-            <svg viewBox="0 0 640 185" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+            <svg viewBox="0 0 640 185" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram arsitektur deep learning dan CNN">
               <rect x="10" y="10" width="190" height="165" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
               <text x="105" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">Underfitting (High Bias)</text>
               <line x1="28" y1="145" x2="182" y2="145" stroke="#475569" stroke-width="1.2"/>
@@ -698,7 +740,7 @@ table.comp-table th, table.rubric-table th {
             </tbody>
           </table>
           <div class="svg-box">
-            <svg viewBox="0 0 640 190" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+            <svg viewBox="0 0 640 190" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Diagram arsitektur deep learning dan CNN">
               <defs>
                 <marker id="ml-arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
@@ -750,7 +792,7 @@ table.comp-table th, table.rubric-table th {
       </div>
     </article>
   </section>
-</div>
+</main>
 
 <script>
 const STORAGE_DRAFT_KEYS = {
@@ -818,6 +860,8 @@ function toggleAnswerKey(idx) {
   const box = document.getElementById(`feedback-box-${idx}`);
   const btn = document.getElementById(`toggle-key-btn-${idx}`);
   box.classList.toggle("visible", keyVisible[idx]);
+  btn.setAttribute("aria-expanded", String(keyVisible[idx]));
+  if (keyVisible[idx] && window.renderMath) window.renderMath(box);
   btn.textContent = keyVisible[idx]
     ? "Sembunyikan Kunci & Rubrik Pembahasan"
     : "Tampilkan Kunci & Rubrik Pembahasan";
@@ -856,48 +900,26 @@ initEssays();
 
   <script>
     (function () {
-      let mathTimer = null;
       function renderMath(target) {
         if (typeof renderMathInElement !== "function") return;
-        renderMathInElement(target || document.body, {
+        const el = target || document.body;
+        if (el !== document.body && el.dataset && el.dataset.mathRendered === "1") return;
+        renderMathInElement(el, {
           delimiters: [
             { left: "$$", right: "$$", display: true },
-            { left: "\[", right: "\]", display: true },
-            { left: "\(", right: "\)", display: false }
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false }
           ],
           ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
           throwOnError: false
         });
+        if (el !== document.body && el.dataset) el.dataset.mathRendered = "1";
       }
       window.renderMath = renderMath;
-      function scheduleMath() {
-        clearTimeout(mathTimer);
-        mathTimer = setTimeout(() => renderMath(document.body), 25);
-      }
-      function startObserver() {
-        renderMath(document.body);
-        const obs = new MutationObserver((muts) => {
-          for (const m of muts) {
-            if (m.type === "attributes" && (m.attributeName === "hidden" || m.attributeName === "class")) {
-              scheduleMath();
-              return;
-            }
-            if (m.addedNodes && m.addedNodes.length) {
-              for (const n of m.addedNodes) {
-                if (n.nodeType === 1 && !n.classList.contains("katex") && !n.closest?.(".katex")) {
-                  scheduleMath();
-                  return;
-                }
-              }
-            }
-          }
-        });
-        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
-      }
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", startObserver);
+        document.addEventListener("DOMContentLoaded", () => renderMath(document.body));
       } else {
-        startObserver();
+        renderMath(document.body);
       }
       window.addEventListener("load", () => renderMath(document.body));
     })();
