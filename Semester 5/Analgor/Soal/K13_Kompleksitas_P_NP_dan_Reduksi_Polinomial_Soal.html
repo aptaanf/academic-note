@@ -199,13 +199,6 @@
       border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
       border-radius: .45rem;
     }
-    .katex { font-size: 1.04em; color: inherit; }
-    .katex-display {
-      margin: .55rem 0;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: .2rem 0;
-    }
     .diagram-frame {
       margin: .9rem 0;
       padding: .75rem;
@@ -538,7 +531,7 @@ math { font-size: 1.08em; color: inherit; }
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="sat-esai-1-solution">Tampilkan Kunci, Gambar Graf &amp; Rubrik</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="sat-esai-1-solution">Tampilkan Kunci &amp; Gambar Graf</button>
         </div>
         <div class="solution" id="sat-esai-1-solution" hidden>
           <h4>a. Aturan Konstruksi Graf G = (V, E)</h4>
@@ -632,7 +625,6 @@ math { font-size: 1.08em; color: inherit; }
             </svg>
           </div>
           <p><strong>Terjemahan ke solusi Boolean:</strong> tetapkan literal di dalam Clique bernilai <code>TRUE</code> &rarr; <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mtext>TRUE</mtext></mrow><annotation encoding="application/x-tex">x_{1} = \text{TRUE}</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mtext>TRUE</mtext></mrow><annotation encoding="application/x-tex">x_{2} = \text{TRUE}</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mtext>bebas</mtext></mrow><annotation encoding="application/x-tex">x_{3} = \text{bebas}</annotation></semantics></math></strong> (misal <code>FALSE</code>). Verifikasi: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mi>T</mi><mo>∨</mo><mi>F</mi><mo>∨</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">C_{1} = (T \lor F \lor T) = T</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mi>F</mi><mo>∨</mo><mi>T</mi><mo>∨</mo><mi>F</mi><mo stretchy="false">)</mo><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">C_{2} = (F \lor T \lor F) = T</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mi>T</mi><mo>∨</mo><mi>T</mi><mo>∨</mo><mi>F</mi><mo stretchy="false">)</mo><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">C_{3} = (T \lor T \lor F) = T</annotation></semantics></math> &rarr; seluruh formula bernilai <code>TRUE</code>! <em>(Clique valid lain, misalnya <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>:</mo><mi mathvariant="normal">¬</mi><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>:</mo><msub><mi>x</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>C</mi><mn>3</mn></msub><mo>:</mo><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">{C_{1}:\neg x_{2}, C_{2}:x_{3}, C_{3}:x_{3}}</annotation></semantics></math> &rarr; <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mi>F</mi><mo separator="true">,</mo><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">x_{2}=F, x_{3}=T</annotation></semantics></math>, juga sah.)</em></p>
-          <p><strong>Rubrik 10 poin:</strong> Aturan 9 simpul dalam 3 klaster + 2 syarat sisi tepat (3), 6 pasangan dilarang &amp; total 21 sisi tepat (3), satu Clique ukuran 3 valid + terjemahan ke assignment Boolean + verifikasi TRUE (4).</p>
         </div>
       </article>
 
@@ -654,7 +646,7 @@ math { font-size: 1.08em; color: inherit; }
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="sat-esai-2-solution">Tampilkan Kunci, Gambar Graf &amp; Rubrik</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="sat-esai-2-solution">Tampilkan Kunci &amp; Gambar Graf</button>
         </div>
         <div class="solution" id="sat-esai-2-solution" hidden>
           <h4>a. Konstruksi Graf <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">G_{A}</annotation></semantics></math> (k = 2, 6 Simpul, 6 Sisi)</h4>
@@ -709,7 +701,6 @@ math { font-size: 1.08em; color: inherit; }
               (<em>&lArr;</em>) Jika <code>G</code> punya Clique ukuran <code>k</code>, karena tidak ada sisi dalam 1 klausa maka tepat 1 simpul terpilih per klausa, dan karena tidak ada sisi antar-negasi maka semua literal dalam Clique konsisten diset <code>TRUE</code> &rarr; <code>&Phi;</code> satisfiable.
             </li>
           </ol>
-          <p><strong>Rubrik 10 poin:</strong> Konstruksi 6 sisi <code>G<sub>A</sub></code> + Clique &amp; assignment Boolean (3), analisis 0 sisi pada <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">\Phi_{B}</annotation></semantics></math> (2), bukti <code>CLIQUE &isin; NP</code> + <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(k^2)</annotation></semantics></math> + dua arah &rArr; dan &lArr; (5).</p>
         </div>
       </article>
     </section>
@@ -762,7 +753,7 @@ math { font-size: 1.08em; color: inherit; }
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="k13-esai-1-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="k13-esai-1-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="k13-esai-1-solution" hidden>
           <h4>a. Clique Berukuran k = 3 pada G</h4>
@@ -841,7 +832,6 @@ math { font-size: 1.08em; color: inherit; }
             <li>Sisi <code>(C, D)</code> &rarr; tersentuh oleh <code>D &isin; S&prime;</code></li>
           </ul>
           <p>Seluruh sisi di <code>G&prime;</code> tertutup tepat oleh 2 simpul <code>{D, E}</code>, sehingga terbukti ekuivalensi <em>Clique ukuran 3 di G</em> &hArr; <em>Vertex Cover ukuran 2 di G&prime;</em>.</p>
-          <p><strong>Rubrik 10 poin:</strong> Identifikasi Clique <code>{A,B,C}</code> tepat (2), daftar 4 sisi komplemen <code>E&prime;</code> tepat (4), penentuan <code>S&prime; = {D,E}</code> ukuran <code>5&minus;3=2</code> dan verifikasi seluruh sisi <code>E&prime;</code> (4).</p>
         </div>
       </article>
 
@@ -891,7 +881,7 @@ math { font-size: 1.08em; color: inherit; }
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="k13-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="k13-esai-2-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="k13-esai-2-solution" hidden>
           <h4>a. Uji Vertex Cover k = 2</h4>
@@ -941,7 +931,6 @@ math { font-size: 1.08em; color: inherit; }
               </g>
             </svg>
           </div>
-          <p><strong>Rubrik 10 poin:</strong> Bukti <code>NO</code> pada k=2 memakai 3 sisi saling lepas (3), solusi <code>YES</code> pada k=3 + verifikasi 6 sisi (3), penentuan Clique <code>V \ S</code> di <code>G&prime;</code> + penjelasan tidak ada sisi antar-anggota di <code>G</code> (4).</p>
         </div>
       </article>
 
@@ -963,7 +952,7 @@ math { font-size: 1.08em; color: inherit; }
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="k13-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="k13-esai-3-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="k13-esai-3-solution" hidden>
           <h4>a. Dua Syarat NP-Complete &amp; Arah Reduksi</h4>
@@ -985,7 +974,6 @@ math { font-size: 1.08em; color: inherit; }
             <li><strong>Arah (&rArr;):</strong> jika <code>S</code> adalah Clique berukuran <code>k</code> di <code>G</code>, maka setiap pasang <code>u, v &isin; S</code> memiliki sisi di <code>E</code>, sehingga <em>tidak ada</em> sisi di <code>E&prime;</code> yang menghubungkan dua simpul di <code>S</code>. Artinya setiap sisi <code>(x, y) &isin; E&prime;</code> minimal memiliki satu ujung di <code>S&prime; = V \ S</code>. Maka <code>S&prime;</code> adalah Vertex Cover di <code>G&prime;</code> berukuran <code>|V| &minus; k</code>.</li>
             <li><strong>Arah (&lArr;):</strong> jika <code>S&prime;</code> adalah Vertex Cover berukuran <code>|V| &minus; k</code> di <code>G&prime;</code>, maka untuk sembarang dua simpul <code>u, v &isin; S = V \ S&prime;</code> tidak mungkin <code>(u, v) &isin; E&prime;</code> (karena tidak tertutup <code>S&prime;</code>), sehingga pasti <code>(u, v) &isin; E</code>. Maka <code>S</code> adalah Clique di <code>G</code> berukuran <code>k</code>.</li>
           </ul>
-          <p><strong>Rubrik 10 poin:</strong> Dua syarat &amp; arah panah <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>CLIQUE</mtext><msub><mo>≤</mo><mi>P</mi></msub><mi>V</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">\text{CLIQUE} \le _{P} VC</annotation></semantics></math> tepat (2), certificate &amp; verifikator <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|V|+|E|)</annotation></semantics></math> tepat (3), transformasi <code>G&prime;</code> dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|V|^2)</annotation></semantics></math> (2), bukti dua arah &rArr; dan &lArr; tepat (3).</p>
         </div>
       </article>
     </section>
@@ -1686,7 +1674,6 @@ math { font-size: 1.08em; color: inherit; }
   </main>
   <script>
     
-    function renderMath() {}
 
 const themeButton = document.getElementById("theme");
     const root = document.documentElement;
@@ -1749,7 +1736,6 @@ const themeButton = document.getElementById("theme");
 
       function setSolution(open) {
         solution.hidden = !open;
-        if (open) renderMath(solution);
         keyButton.setAttribute("aria-expanded", String(open));
         keyButton.textContent = open ? hideLabel : showLabel;
         updateStatus();
@@ -1793,12 +1779,6 @@ const themeButton = document.getElementById("theme");
 
     systemTheme.addEventListener("change", updateThemeLabel);
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => renderMath());
-    } else {
-      renderMath();
-    }
-    window.addEventListener("load", () => renderMath());
   </script>
 </body>
 </html>

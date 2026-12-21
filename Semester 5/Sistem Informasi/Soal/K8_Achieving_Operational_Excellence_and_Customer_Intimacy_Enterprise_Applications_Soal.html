@@ -271,9 +271,6 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
 .fb-status.wrong { color: var(--danger); }
 .fb-section { margin-top: 6px; }
 
-.katex { font-size: 1.03em; }
-.katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
-
 /* === Impeccable Audit Upgrades (WCAG AA, Focus, Responsive, Motion, Surfaces) === */
 ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--text-primary); }
 body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; caret-color: var(--accent); }
@@ -293,7 +290,6 @@ textarea:focus, input:focus {
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .score-banner { font-variant-numeric: tabular-nums; }
-.katex { font-size: 1.03em; color: inherit; }
 @media (max-width: 40rem) {
   body { padding: 12px; }
   .question-card { padding: 14px; }
@@ -303,7 +299,6 @@ textarea:focus, input:focus {
   body, .theme-btn, .tab-btn, .reset-btn, .opt-btn, .primary-btn, .progress-fill, button { transition: none; }
   html { scroll-behavior: auto; }
 }
-
 
 math { font-size: 1.08em; color: inherit; }
 .math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
@@ -729,9 +724,7 @@ function renderQuestions() {
   });
 
   applyFilter();
-  if (typeof fb !== "undefined" && fb && window.renderMath) window.renderMath(fb);
   updateScoreUI();
-  if (window.renderMath) window.renderMath(container);
 }
 
 function handleSelect(qId, selectedKey) {
@@ -752,7 +745,7 @@ function handleSelect(qId, selectedKey) {
   });
 
   const fb = document.getElementById(`fb-${qId}`);
-  fb.dataset.mathRendered = "0"; fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
+fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
   fb.innerHTML = `
     <div class="fb-status ${isCorrect ? "correct" : "wrong"}">
       ${isCorrect ? `Benar! (${q.answer.toUpperCase()})` : `Kurang Tepat (Kunci Terverifikasi: ${q.answer})`}

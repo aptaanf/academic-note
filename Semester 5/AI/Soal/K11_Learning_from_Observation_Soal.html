@@ -403,24 +403,6 @@ pre.math-block {
 }
 .tree-card svg { max-width: 100%; height: auto; }
 
-table.rubric-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 8px;
-  font-size: 0.88rem;
-}
-table.rubric-table th, table.rubric-table td {
-  border: 1px solid var(--border);
-  padding: 7px 10px;
-  text-align: left;
-}
-table.rubric-table th {
-  background: var(--bg-card);
-  color: var(--accent);
-}
-
-.katex { font-size: 1.03em; color: inherit; }
-.katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 .math-prose-block {
   background: var(--code-bg);
   border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
@@ -469,7 +451,6 @@ textarea.essay-input:focus {
 }
 .table-wrap { overflow-x: auto; margin: 10px 0; }
 table { font-variant-numeric: tabular-nums; }
-.katex { font-size: 1.03em; color: inherit; }
 @media (max-width: 40rem) {
   body { padding: 12px; }
   .question-card { padding: 14px; }
@@ -480,7 +461,6 @@ table { font-variant-numeric: tabular-nums; }
   body, .theme-btn, .tab-btn, .reset-btn, .primary-btn, textarea.essay-input { transition: none; }
   html { scroll-behavior: auto; }
 }
-
 
 math { font-size: 1.08em; color: inherit; }
 .math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
@@ -569,7 +549,7 @@ math { font-size: 1.08em; color: inherit; }
     <textarea class="essay-input" id="essay-draft-1" placeholder="Tuliskan perhitungan Entropy(S), Gain(Color), Gain(Size), Gain(Act), Gain(Age), langkah cabang ke-2, dan struktur pohon keputusan ID3..."></textarea>
 
     <div class="action-row">
-      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Pembahasan</button>
     </div>
 
     <div class="feedback-box" id="feedback-box-1">
@@ -692,41 +672,7 @@ math { font-size: 1.08em; color: inherit; }
         <p style="margin-top:10px;"><strong>Ringkasan Aturan Keputusan:</strong> Balon mengembang (<code>Inflated? = T</code>) jika dan hanya jika <code>Act = STRETCH</code> atau <code>Age = ADULT</code>; atribut <code>Color</code> dan <code>Size</code> tidak informatif (Gain = 0) sehingga tidak muncul di pohon.</p>
       </div>
 
-      <div class="fb-block">
-        <h3>Rubrik Penilaian Mandiri</h3>
-        <table class="rubric-table">
-          <thead>
-            <tr>
-              <th>Komponen Evaluasi</th>
-              <th>Bobot</th>
-              <th>Kriteria Kunci</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Entropy Awal <code>Entropy(S)</code></td>
-              <td>20%</td>
-              <td>Menghitung proporsi <code>12/20</code> (T) dan <code>8/20</code> (F) hingga memperoleh <code>0,971 bits</code>.</td>
-            </tr>
-            <tr>
-              <td>Information Gain Level 1</td>
-              <td>35%</td>
-              <td>Menghitung Gain seluruh 4 atribut (<code>Color=0</code>, <code>Size=0</code>, <code>Act=0,420</code>, <code>Age=0,420</code>) dan memilih <code>Act</code> atau <code>Age</code> sebagai root.</td>
-            </tr>
-            <tr>
-              <td>Rekursi Cabang Level 2</td>
-              <td>25%</td>
-              <td>Menunjukkan entropi cabang murni <code>0</code> dan memecah cabang tak murni dengan Gain maksimal <code>0,918 bits</code>.</td>
-            </tr>
-            <tr>
-              <td>Gambar Pohon Keputusan Final</td>
-              <td>20%</td>
-              <td>Menggambarkan simpul akar, label cabang (<code>STRETCH/DIP</code>, <code>ADULT/CHILD</code>), dan ketiga daun murni (<code>T, T, F</code>) secara tepat.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+          </div>
   </article>
   </section>
 
@@ -798,7 +744,7 @@ math { font-size: 1.08em; color: inherit; }
       <textarea class="essay-input" id="essay-draft-2" placeholder="Tuliskan Entropy(p), Entropy tiap cabang serta GAIN untuk time, gender, dan area, lalu simpulkan atribut root..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-2">
@@ -875,20 +821,7 @@ math { font-size: 1.08em; color: inherit; }
           <p style="margin-top:6px;"><em>(Catatan tambahan untuk pemahaman: apabila pohon dilanjutkan ke level 2, cabang <code>area = urban</code> langsung selesai sebagai daun <code>low</code>, sedangkan cabang <code>area = rural</code> menyisakan 5 data dengan 4 <code>high</code> dan 1 <code>low</code> pada ID 3.)</em></p>
         </div>
 
-        <div class="fb-block">
-          <h3>Rubrik Penilaian Mandiri</h3>
-          <table class="rubric-table">
-            <thead>
-              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>Entropy(p)</code> Induk</td><td>20%</td><td>Proporsi 4 <code>high</code> &amp; 4 <code>low</code> menghasilkan <code>1,0000 bit</code>.</td></tr>
-              <tr><td><code>GAIN(time)</code> &amp; <code>GAIN(gender)</code></td><td>35%</td><td>Perhitungan berbobot tepat: <code>GAIN(time) &approx; 0,0613</code> dan <code>GAIN(gender) &approx; 0,0488</code>.</td></tr>
-              <tr><td><code>GAIN(area)</code> &amp; Simpulan Root</td><td>45%</td><td>Menghitung <code>Entropy(urban)=0</code>, <code>GAIN(area) &approx; 0,5488</code>, dan menyimpulkan <strong><code>area</code></strong> sebagai <em>root</em>.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+              </div>
     </article>
   </section>
 </main>
@@ -960,10 +893,9 @@ function toggleAnswerKey(idx) {
   const btn = document.getElementById(`toggle-key-btn-${idx}`);
   box.classList.toggle("visible", keyVisible[idx]);
   btn.setAttribute("aria-expanded", String(keyVisible[idx]));
-  if (keyVisible[idx] && window.renderMath) window.renderMath(box);
   btn.textContent = keyVisible[idx]
-    ? "Sembunyikan Kunci & Rubrik Pembahasan"
-    : "Tampilkan Kunci & Rubrik Pembahasan";
+    ? "Sembunyikan Kunci & Pembahasan"
+    : "Tampilkan Kunci & Pembahasan";
   if (idx === activeTab) updateStatus();
 }
 

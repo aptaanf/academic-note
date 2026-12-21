@@ -422,24 +422,6 @@ pre.math-block {
   font-size: 0.88rem;
 }
 
-table.rubric-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 8px;
-  font-size: 0.88rem;
-}
-table.rubric-table th, table.rubric-table td {
-  border: 1px solid var(--border);
-  padding: 7px 10px;
-  text-align: left;
-}
-table.rubric-table th {
-  background: var(--bg-card);
-  color: var(--accent);
-}
-
-.katex { font-size: 1.03em; color: inherit; }
-.katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 .math-prose-block {
   background: var(--code-bg);
   border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
@@ -488,7 +470,6 @@ textarea.essay-input:focus {
 }
 .table-wrap { overflow-x: auto; margin: 10px 0; }
 table { font-variant-numeric: tabular-nums; }
-.katex { font-size: 1.03em; color: inherit; }
 @media (max-width: 40rem) {
   body { padding: 12px; }
   .question-card { padding: 14px; }
@@ -499,7 +480,6 @@ table { font-variant-numeric: tabular-nums; }
   body, .theme-btn, .tab-btn, .reset-btn, .primary-btn, textarea.essay-input { transition: none; }
   html { scroll-behavior: auto; }
 }
-
 
 math { font-size: 1.08em; color: inherit; }
 .math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
@@ -595,7 +575,7 @@ math { font-size: 1.08em; color: inherit; }
       <textarea class="essay-input" id="essay-draft-1" placeholder="Tuliskan rumus dan perhitungan lengkap untuk poin a, b, c, dan d di sini..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-1">
@@ -667,21 +647,7 @@ math { font-size: 1.08em; color: inherit; }
 </div>
         </div>
 
-        <div class="fb-block">
-          <h3>Rubrik Penilaian Mandiri</h3>
-          <table class="rubric-table">
-            <thead>
-              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Poin a: Peluang <em>False Negative</em></td><td>25%</td><td>Sel <code>115</code> dibagi <code>1.000.000</code> (<code>0,000115</code>) atau FNR <code>115/5.000 = 0,023</code>.</td></tr>
-              <tr><td>Poin b: Posterior <code>P(HIV | test+)</code></td><td>35%</td><td><code>4.885 / 78.515 &approx; 0,0622</code> (terverifikasi Teorema Bayes).</td></tr>
-              <tr><td>Poin c: Sensitivitas <code>P(test+ | HIV)</code></td><td>20%</td><td><code>4.885 / 5.000 = 0,977</code>.</td></tr>
-              <tr><td>Poin d: Spesifisitas <code>P(test&minus; | &not;HIV)</code></td><td>20%</td><td><code>921.370 / 995.000 = 0,926</code>.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+              </div>
     </article>
   </section>
 
@@ -734,7 +700,7 @@ math { font-size: 1.08em; color: inherit; }
       <textarea class="essay-input" id="essay-draft-2" placeholder="Tuliskan P(Good), P(Poor), tabel likelihood dengan Laplace smoothing α=1 untuk Curah Hujan (K=3), pH Tanah (K=2), Suhu (K=3), serta perhitungan posterior untuk kombinasi X pilihan Anda..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-2">
@@ -819,21 +785,7 @@ math { font-size: 1.08em; color: inherit; }
           <pre class="math-block" id="sim-output"></pre>
         </div>
 
-        <div class="fb-block">
-          <h3>Rubrik Penilaian Mandiri</h3>
-          <table class="rubric-table">
-            <thead>
-              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Probabilitas Prior</td><td>15%</td><td>Menentukan <code>P(Good) = 3/6 = 0,5</code> dan <code>P(Poor) = 3/6 = 0,5</code>.</td></tr>
-              <tr><td>Tabel Likelihood Laplace (&alpha;=1)</td><td>40%</td><td>Menambahkan <code>+1</code> di pembilang dan <code>+K<sub>i</sub></code> di penyebut (<code>6</code> untuk Curah Hujan &amp; Suhu; <code>5</code> untuk pH Tanah) sehingga tidak ada nilai nol.</td></tr>
-              <tr><td>Skor &amp; Normalisasi Posterior</td><td>35%</td><td>Mengalikan <code>P(c)&prod;P(x<sub>i</sub>|c)</code> lalu menormalisasi menjadi <code>P(Good|X)</code> dan <code>P(Poor|X)</code> berjumlah <code>1</code>.</td></tr>
-              <tr><td>Keputusan Klasifikasi</td><td>10%</td><td>Memilih kelas dengan probabilitas posterior tertinggi (<code>Good</code> atau <code>Poor</code>).</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+              </div>
     </article>
   </section>
 
@@ -884,7 +836,7 @@ math { font-size: 1.08em; color: inherit; }
       <textarea class="essay-input" id="essay-draft-3" placeholder="Tuliskan P(K=1), P(K=0), nilai likelihood tiap fitur a, b, c terhadap K=1 dan K=0, serta perhitungan posterior poin a dan b..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-3" onclick="toggleAnswerKey(3)" type="button" aria-expanded="false" aria-controls="feedback-box-3">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-3" onclick="toggleAnswerKey(3)" type="button" aria-expanded="false" aria-controls="feedback-box-3">Tampilkan Kunci &amp; Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-3">
@@ -968,20 +920,7 @@ math { font-size: 1.08em; color: inherit; }
           <p><strong>Interpretasi:</strong> Saat <code>c</code> tidak diketahui, <code>a=1</code> bersifat netral (0,5 di kedua kelas), sedangkan <code>b=1</code> dua kali lebih sering muncul pada <code>K=0</code> (0,50) dibanding <code>K=1</code> (0,25), sehingga kelas <code>K=0</code> unggul dengan posterior <strong>2/3 (66,67%)</strong>.</p>
         </div>
 
-        <div class="fb-block">
-          <h3>Rubrik Penilaian Mandiri</h3>
-          <table class="rubric-table">
-            <thead>
-              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Prior &amp; Likelihood</td><td>25%</td><td>Menghitung <code>P(K=1)=P(K=0)=0,5</code> serta enam pasang likelihood <code>a, b, c</code> secara tepat.</td></tr>
-              <tr><td>Poin a: <code>P(K=1 | a=1, b=1, c=0)</code></td><td>40%</td><td>Skor masing-masing kelas <code>1/32 = 0,03125</code>, lalu dinormalisasi menghasilkan <code>0,5</code>.</td></tr>
-              <tr><td>Poin b: <code>P(K=0 | a=1, b=1)</code></td><td>35%</td><td>Hanya mengalikan fitur <code>a=1</code> dan <code>b=1</code> (<code>0,125</code> vs <code>0,0625</code>), lalu menormalisasi menjadi <code>2/3 &approx; 0,6667</code>.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+              </div>
     </article>
   </section>
 
@@ -1004,7 +943,7 @@ math { font-size: 1.08em; color: inherit; }
       <textarea class="essay-input" id="essay-draft-4" placeholder="Tuliskan langkah pembuktian aljabar peluang dari definisi P(X | Y, Z) hingga terbukti sama dengan P(X | Z)..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-4" onclick="toggleAnswerKey(4)" type="button" aria-expanded="false" aria-controls="feedback-box-4">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-4" onclick="toggleAnswerKey(4)" type="button" aria-expanded="false" aria-controls="feedback-box-4">Tampilkan Kunci &amp; Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-4">
@@ -1044,20 +983,7 @@ math { font-size: 1.08em; color: inherit; }
           <p><strong>Kesimpulan:</strong> Karena terpenuhi <code>P(X|Y, Z) = P(X|Z)</code>, maka terbukti bahwa peubah acak <code>X</code> bebas bersyarat (<em>conditionally independent</em>) terhadap <code>Y</code> apabila diberikan <code>Z</code>.</p>
         </div>
 
-        <div class="fb-block">
-          <h3>Rubrik Penilaian Mandiri</h3>
-          <table class="rubric-table">
-            <thead>
-              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Definisi Bersyarat</td><td>25%</td><td>Menuliskan <code>P(X|Y,Z) = P(X,Y,Z) / P(Y,Z)</code> dengan tepat.</td></tr>
-              <tr><td>Aturan Perkalian</td><td>35%</td><td>Mengubah pembilang &amp; penyebut menjadi <code>P(XY|Z)P(Z)</code> dan <code>P(Y|Z)P(Z)</code> lalu mencoret <code>P(Z)</code>.</td></tr>
-              <tr><td>Substitusi &amp; Kesimpulan</td><td>40%</td><td>Mensubstitusikan <code>P(XY|Z) = P(X|Z)P(Y|Z)</code>, menyederhanakan <code>P(Y|Z)</code>, dan menyimpulkan <code>P(X|Y,Z) = P(X|Z)</code>.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+              </div>
     </article>
   </section>
 </main>
@@ -1172,7 +1098,7 @@ function updateStatus() {
   if (keyVisible[activeTab]) {
     pill.textContent = `Soal ${activeTab}: Kunci Dibuka`;
     pill.classList.add("opened");
-    hint.textContent = "Bandingkan perhitungan Anda dengan kunci terverifikasi dan rubrik di bawah.";
+    hint.textContent = "Bandingkan perhitungan Anda dengan kunci terverifikasi dan pembahasan di bawah.";
   } else if (draft.length > 0) {
     pill.textContent = `Soal ${activeTab}: Draf Tersimpan`;
     pill.classList.add("saved");
@@ -1197,10 +1123,9 @@ function toggleAnswerKey(idx) {
   const btn = document.getElementById(`toggle-key-btn-${idx}`);
   box.classList.toggle("visible", keyVisible[idx]);
   btn.setAttribute("aria-expanded", String(keyVisible[idx]));
-  if (keyVisible[idx] && window.renderMath) window.renderMath(box);
   btn.textContent = keyVisible[idx]
-    ? "Sembunyikan Kunci & Rubrik Pembahasan"
-    : "Tampilkan Kunci & Rubrik Pembahasan";
+    ? "Sembunyikan Kunci & Pembahasan"
+    : "Tampilkan Kunci & Pembahasan";
   if (idx === activeTab) updateStatus();
 }
 

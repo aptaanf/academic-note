@@ -320,9 +320,6 @@ p.subtitle { color: var(--text-muted); font-size: 0.9rem; }
   border-radius: 4px;
 }
 
-.katex { font-size: 1.03em; }
-.katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
-
 /* === Impeccable Audit Upgrades (WCAG AA, Focus, Responsive, Motion, Surfaces) === */
 ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--text-primary); }
 body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; caret-color: var(--accent); }
@@ -342,7 +339,6 @@ textarea:focus, input:focus {
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .score-banner { font-variant-numeric: tabular-nums; }
-.katex { font-size: 1.03em; color: inherit; }
 @media (max-width: 40rem) {
   body { padding: 12px; }
   .question-card { padding: 14px; }
@@ -352,7 +348,6 @@ textarea:focus, input:focus {
   body, .theme-btn, .tab-btn, .reset-btn, .opt-btn, .primary-btn, .progress-fill, button { transition: none; }
   html { scroll-behavior: auto; }
 }
-
 
 math { font-size: 1.08em; color: inherit; }
 .math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
@@ -620,10 +615,10 @@ function renderQuestions() {
       `;
     } else if (q.type === "essay") {
       bodyHTML = `
-        <textarea class="essay-area" id="essay-${q.id}" placeholder="Tuliskan analisis rancangan dan trade-off Anda di sini sebelum membuka rubrik..."></textarea>
-        <button class="action-btn secondary" onclick="toggleRubric('${q.id}', this)">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <textarea class="essay-area" id="essay-${q.id}" placeholder="Tuliskan analisis rancangan dan trade-off Anda di sini sebelum membuka pembahasan..."></textarea>
+        <button class="action-btn secondary" onclick="toggleRubric('${q.id}', this)">Tampilkan Kunci &amp; Pembahasan</button>
         <div class="feedback-box rubric" id="fb-${q.id}">
-          <div class="fb-status rubric">Kunci &amp; Rubrik Pembahasan Soal ${q.number}</div>
+          <div class="fb-status rubric">Kunci &amp; Pembahasan Soal ${q.number}</div>
           <div class="fb-section">
             <ul>
               ${q.rubricPoints.map((pt) => `<li>${pt}</li>`).join("")}
@@ -648,9 +643,7 @@ function renderQuestions() {
   });
 
   applyFilter();
-  if (typeof fb !== "undefined" && fb && window.renderMath) window.renderMath(fb);
   updateScoreUI();
-  if (window.renderMath) window.renderMath(container);
 }
 
 function handleMC(qId, selectedKey) {
@@ -671,7 +664,7 @@ function handleMC(qId, selectedKey) {
   });
 
   const fb = document.getElementById(`fb-${qId}`);
-  fb.dataset.mathRendered = "0"; fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
+fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
   fb.innerHTML = `
     <div class="fb-status ${isCorrect ? "correct" : "wrong"}">
       ${isCorrect ? "Jawaban Benar!" : `Kurang Tepat (Kunci: ${q.answer})`}
@@ -702,7 +695,7 @@ function handleSA(qId) {
   input.classList.add(isCorrect ? "correct" : "wrong");
 
   const fb = document.getElementById(`fb-${qId}`);
-  fb.dataset.mathRendered = "0"; fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
+fb.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
   fb.innerHTML = `
     <div class="fb-status ${isCorrect ? "correct" : "wrong"}">
       ${isCorrect ? `Jawaban Benar! (${q.displayAnswer})` : `Kurang Tepat (Kunci: ${q.displayAnswer})`}
@@ -719,10 +712,10 @@ function toggleRubric(qId, btn) {
   const isShown = fb.classList.contains("visible");
   if (isShown) {
     fb.classList.remove("visible");
-    btn.textContent = "Tampilkan Kunci & Rubrik Pembahasan";
+    btn.textContent = "Tampilkan Kunci & Pembahasan";
   } else {
     fb.classList.add("visible");
-    btn.textContent = "Sembunyikan Kunci & Rubrik Pembahasan";
+    btn.textContent = "Sembunyikan Kunci & Pembahasan";
   }
 }
 

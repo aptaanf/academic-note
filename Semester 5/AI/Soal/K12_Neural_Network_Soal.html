@@ -384,24 +384,6 @@ pre.math-block {
   color: var(--text-primary);
 }
 
-table.rubric-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 8px;
-  font-size: 0.88rem;
-}
-table.rubric-table th, table.rubric-table td {
-  border: 1px solid var(--border);
-  padding: 7px 10px;
-  text-align: left;
-}
-table.rubric-table th {
-  background: var(--bg-card);
-  color: var(--accent);
-}
-
-.katex { font-size: 1.03em; color: inherit; }
-.katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 .math-prose-block {
   background: var(--code-bg);
   border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
@@ -450,7 +432,6 @@ textarea.essay-input:focus {
 }
 .table-wrap { overflow-x: auto; margin: 10px 0; }
 table { font-variant-numeric: tabular-nums; }
-.katex { font-size: 1.03em; color: inherit; }
 @media (max-width: 40rem) {
   body { padding: 12px; }
   .question-card { padding: 14px; }
@@ -461,7 +442,6 @@ table { font-variant-numeric: tabular-nums; }
   body, .theme-btn, .tab-btn, .reset-btn, .primary-btn, textarea.essay-input { transition: none; }
   html { scroll-behavior: auto; }
 }
-
 
 math { font-size: 1.08em; color: inherit; }
 .math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
@@ -514,7 +494,7 @@ math { font-size: 1.08em; color: inherit; }
     <textarea class="essay-input" id="essay-draft-1" placeholder="Tuliskan inspirasi biologis, formulasi neuron (bobot, bias, fungsi aktivasi), mekanisme Forward & Backward Propagation (Gradient Descent), serta lapisan-lapisan arsitektur MLP..."></textarea>
 
     <div class="action-row">
-      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Pembahasan</button>
     </div>
 
     <div class="feedback-box" id="feedback-box-1">
@@ -624,36 +604,7 @@ math { font-size: 1.08em; color: inherit; }
         </div>
       </div>
 
-      <div class="fb-block">
-        <h3>Rubrik Penilaian Mandiri</h3>
-        <table class="rubric-table">
-          <thead>
-            <tr>
-              <th>Komponen Evaluasi</th>
-              <th>Bobot</th>
-              <th>Kriteria Kunci</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Inspirasi Biologis &amp; Model Neuron</td>
-              <td>30%</td>
-              <td>Menjelaskan analogi dendrit/sinapsis/akson ke masukan, bobot <code>w</code>, bias <code>b</code>, penjumlahan linier, dan fungsi aktivasi non-linear.</td>
-            </tr>
-            <tr>
-              <td>Mekanisme Pembelajaran (Forward &amp; Backprop)</td>
-              <td>35%</td>
-              <td>Menguraikan aliran <em>Forward Propagation</em>, perhitungan <em>Loss</em>, dan pembaruan bobot via <em>Backpropagation + Gradient Descent</em>.</td>
-            </tr>
-            <tr>
-              <td>Penggambaran Arsitektur Neural Network</td>
-              <td>35%</td>
-              <td>Menggambarkan dan melabeli <em>Input Layer</em>, <em>Hidden Layer(s)</em>, <em>Output Layer</em>, serta koneksi berarah berbobot antar-neuron.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+          </div>
   </article>
   </section>
 
@@ -699,7 +650,7 @@ math { font-size: 1.08em; color: inherit; }
       <textarea class="essay-input" id="essay-draft-2" placeholder="Tuliskan analisis linear separability (a), penentuan bobot w0/w1/w2 beserta verifikasi 4 baris (b), penjelasan + sketsa underfitting/overfitting (c), serta perbedaan ML vs DL (d)..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-2">
@@ -849,21 +800,7 @@ math { font-size: 1.08em; color: inherit; }
           </div>
         </div>
 
-        <div class="fb-block">
-          <h3>Rubrik Penilaian Mandiri</h3>
-          <table class="rubric-table">
-            <thead>
-              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Poin a: Linear Separability</td><td>20%</td><td>Menyatakan <strong>dapat</strong> dan menjelaskan bahwa <code>(1,0)</code> terpisah secara linier dari tiga titik lainnya.</td></tr>
-              <tr><td>Poin b: Penentuan Bobot <code>w</code></td><td>30%</td><td>Memberikan nilai <code>(w₀, w₁, w₂)</code> valid (misal <code>1, &minus;2, 2</code>) dan membuktikan keempat baris tabel benar.</td></tr>
-              <tr><td>Poin c: Underfitting vs Overfitting</td><td>25%</td><td>Menjelaskan <em>high bias</em> vs <em>high variance</em> disertai ilustrasi kurva fitting yang jelas.</td></tr>
-              <tr><td>Poin d: ML vs Deep Learning</td><td>25%</td><td>Menjelaskan <em>handcrafted features</em> vs <em>end-to-end</em> banyak <em>hidden layers</em>, skala data/komputasi, beserta diagram alur.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+              </div>
     </article>
   </section>
 </main>
@@ -935,10 +872,9 @@ function toggleAnswerKey(idx) {
   const btn = document.getElementById(`toggle-key-btn-${idx}`);
   box.classList.toggle("visible", keyVisible[idx]);
   btn.setAttribute("aria-expanded", String(keyVisible[idx]));
-  if (keyVisible[idx] && window.renderMath) window.renderMath(box);
   btn.textContent = keyVisible[idx]
-    ? "Sembunyikan Kunci & Rubrik Pembahasan"
-    : "Tampilkan Kunci & Rubrik Pembahasan";
+    ? "Sembunyikan Kunci & Pembahasan"
+    : "Tampilkan Kunci & Pembahasan";
   if (idx === activeTab) updateStatus();
 }
 

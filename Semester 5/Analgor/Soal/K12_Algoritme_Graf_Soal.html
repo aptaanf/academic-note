@@ -199,13 +199,6 @@
       border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
       border-radius: .45rem;
     }
-    .katex { font-size: 1.04em; color: inherit; }
-    .katex-display {
-      margin: .55rem 0;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: .2rem 0;
-    }
     .diagram-frame {
       margin: .9rem 0;
       padding: .75rem;
@@ -673,7 +666,7 @@ while T memiliki &lt; (n-1) edge:
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="dijk-esai-1-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="dijk-esai-1-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="dijk-esai-1-solution" hidden>
           <h4>a. Tabel Iterasi Dijkstra (Asal = A)</h4>
@@ -706,7 +699,6 @@ while T memiliki &lt; (n-1) edge:
 
           <h4>c. Syarat &amp; Kompleksitas</h4>
           <p><strong>Syarat:</strong> seluruh bobot sisi harus <strong>nonnegatif</strong> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w(u, v) \ge 0</annotation></semantics></math>). <strong>Kompleksitas waktu:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O((|V| + |E|) \log |V|)</annotation></semantics></math> menggunakan <em>adjacency list</em> dan <em>min-heap</em> (atau <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|V|^2)</annotation></semantics></math> menggunakan <em>array</em> biasa).</p>
-          <p><strong>Rubrik 10 poin:</strong> Tabel iterasi &amp; 4 kali pembaruan relaxation benar (5), urutan finalisasi &amp; semua jarak/rute A→F = 10 benar (3), syarat bobot nonnegatif &amp; kompleksitas benar (2).</p>
         </div>
       </article>
 
@@ -775,7 +767,7 @@ while T memiliki &lt; (n-1) edge:
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="dijk-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="dijk-esai-2-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="dijk-esai-2-solution" hidden>
           <h4>a. Tabel Iterasi Dijkstra pada Digraf (Asal = S)</h4>
@@ -798,7 +790,6 @@ while T memiliki &lt; (n-1) edge:
 
           <h4>c. Jarak &amp; Rute Terpendek S → T</h4>
           <p>Jarak terpendek <strong><code>S → T = 11</code></strong> melalui rute <strong><code>S → B → A → C → D → T</code></strong> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">2 + 1 + 3 + 2 + 3 = 11</annotation></semantics></math>).</p>
-          <p><strong>Rubrik 10 poin:</strong> Tabel iterasi &amp; relaxation arah panah benar (5), urutan finalisasi S,B,A,C,D,T dan penjelasan B sebelum A (2), jarak 11 &amp; rute S→B→A→C→D→T tepat (3).</p>
         </div>
       </article>
 
@@ -852,7 +843,7 @@ while T memiliki &lt; (n-1) edge:
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="dijk-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="dijk-esai-3-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="dijk-esai-3-solution" hidden>
           <h4>a. Kegagalan Dijkstra pada Bobot Negatif</h4>
@@ -874,7 +865,6 @@ while T memiliki &lt; (n-1) edge:
             <li><strong>MST (Prim/Kruskal):</strong> memilih sisi <code>B–C (3)</code> dan salah satu dari <code>A–B (4)</code> atau <code>A–C (4)</code> → total bobot pohon minimum <strong>7</strong>. Namun jarak <code>A → C</code> di MST menjadi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">4 + 3 = 7</annotation></semantics></math> (bukan terpendek).</li>
             <li><strong>SPT (Dijkstra dari A):</strong> memilih sisi <code>A–B (4)</code> dan <code>A–C (4)</code> → jarak <code>A → B = 4</code> dan <code>A → C = 4</code> (keduanya terpendek), meskipun total bobot pohonnya <strong>8</strong> (bukan MST).</li>
           </ul>
-          <p><strong>Rubrik 10 poin:</strong> Jejak Dijkstra salah (B=2, D=5) vs asli (B=1, D=4) (4), alasan runtuhnya invarian greedy pada bobot negatif (2), contoh graf 3 simpul lengkap dengan perbandingan MST vs SPT (4).</p>
         </div>
       </article>
     </section>
@@ -945,7 +935,7 @@ while T memiliki &lt; (n-1) edge:
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="prim-esai-solution">Tampilkan Kunci, Gambar Tree &amp; Rubrik</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="prim-esai-solution">Tampilkan Kunci &amp; Gambar Tree</button>
         </div>
         <div class="solution" id="prim-esai-solution" hidden>
           <h4>a. Trace Algoritme Prim (Mulai dari A)</h4>
@@ -1006,7 +996,6 @@ while T memiliki &lt; (n-1) edge:
 
           <h4>c. Kompleksitas Algoritme Prim</h4>
           <p>Menggunakan <em>adjacency list</em> + <em>min-heap</em>: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O((|V| + |E|) \log |V|)</annotation></semantics></math> (atau <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|E| \log |V|)</annotation></semantics></math> untuk graf terhubung). Menggunakan <em>adjacency matrix</em> + pencarian linear: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|V|^2)</annotation></semantics></math>.</p>
-          <p><strong>Rubrik 10 poin:</strong> Urutan 5 sisi Prim tepat (A–C, A–B, B–D, D–E, E–F) beserta cut-nya (5), gambar/daftar pohon MST &amp; total bobot 12 tepat (3), kompleksitas waktu tepat (2).</p>
         </div>
       </article>
 
@@ -1070,7 +1059,7 @@ while T memiliki &lt; (n-1) edge:
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="kruskal-esai-solution">Tampilkan Kunci, Gambar Tree &amp; Rubrik</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="kruskal-esai-solution">Tampilkan Kunci &amp; Gambar Tree</button>
         </div>
         <div class="solution" id="kruskal-esai-solution" hidden>
           <h4>a &amp; b. Pengurutan Sisi &amp; Trace Seleksi Kruskal</h4>
@@ -1131,7 +1120,6 @@ while T memiliki &lt; (n-1) edge:
             </svg>
           </div>
           <p><strong>Kompleksitas waktu:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|E| \log |E|)</annotation></semantics></math> (setara <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|E| \log |V|)</annotation></semantics></math>) karena didominasi pengurutan sisi, sedangkan operasi DSU (<em>union-by-rank + path compression</em>) berjalan hampir konstan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>α</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\alpha(|V|))</annotation></semantics></math> per sisi.</p>
-          <p><strong>Rubrik 10 poin:</strong> Urutan 9 sisi menaik benar (2), seleksi 5 sisi MST + penolakan siklus B–D dan A–C benar (5), total bobot 17 &amp; gambar/daftar pohon MST tepat (2), kompleksitas <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><mi>E</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(|E| \log |E|)</annotation></semantics></math> benar (1).</p>
         </div>
       </article>
 
@@ -1195,7 +1183,7 @@ while T memiliki &lt; (n-1) edge:
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="fw-esai-solution">Tampilkan Kunci, Gambar Tree &amp; Rubrik</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="fw-esai-solution">Tampilkan Kunci &amp; Gambar Tree</button>
         </div>
         <div class="solution" id="fw-esai-solution" hidden>
           <h4>a. Progresi Matriks <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(0)}</annotation></semantics></math> sampai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(4)}</annotation></semantics></math></h4>
@@ -1258,7 +1246,6 @@ while T memiliki &lt; (n-1) edge:
 
           <h4>c. Validitas Bobot Negatif &amp; Kompleksitas</h4>
           <p>Floyd–Warshall berbasis <em>Dynamic Programming</em> (tidak mengunci simpul secara serakah seperti Dijkstra) dan memeriksa seluruh kombinasi perantara <code>k = 1..|V|</code>, sehingga tetap valid selama <strong>tidak ada siklus negatif</strong> (terbukti seluruh diagonal <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">[</mo><mi>i</mi><mo separator="true">,</mo><mi>i</mi><mo stretchy="false">]</mo><mo>=</mo><mn>0</mn><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D^{(4)}[i,i] = 0 \ge 0</annotation></semantics></math>; siklus <code>2→4→2</code> bernilai <code>3+(−2) = +1 &gt; 0</code>). <strong>Kompleksitas:</strong> waktu <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(|V|^3)</annotation></semantics></math> (3 loop bersarang) dan ruang <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(|V|^2)</annotation></semantics></math>.</p>
-          <p><strong>Rubrik 10 poin:</strong> Matriks <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(0)}</annotation></semantics></math> hingga <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">D^{(4)}</annotation></semantics></math> tepat termasuk 5 pembaruan pada k=4 (5), rute <code>1→2=2</code>, <code>3→2=−1</code>, dan gambar SPT dari simpul 1 tepat (3), alasan validitas bobot negatif (tanpa negative cycle) &amp; kompleksitas <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(|V|^3)</annotation></semantics></math>/<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>V</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(|V|^2)</annotation></semantics></math> tepat (2).</p>
         </div>
       </article>
     </section>
@@ -1959,7 +1946,6 @@ while T memiliki &lt; (n-1) edge:
   </main>
   <script>
     
-    function renderMath() {}
 
 const themeButton = document.getElementById("theme");
     const root = document.documentElement;
@@ -2022,7 +2008,6 @@ const themeButton = document.getElementById("theme");
 
       function setSolution(open) {
         solution.hidden = !open;
-        if (open) renderMath(solution);
         keyButton.setAttribute("aria-expanded", String(open));
         keyButton.textContent = open ? hideLabel : showLabel;
         updateStatus();
@@ -2066,12 +2051,6 @@ const themeButton = document.getElementById("theme");
 
     systemTheme.addEventListener("change", updateThemeLabel);
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => renderMath());
-    } else {
-      renderMath();
-    }
-    window.addEventListener("load", () => renderMath());
   </script>
 </body>
 </html>

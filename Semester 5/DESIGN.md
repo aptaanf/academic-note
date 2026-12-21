@@ -142,7 +142,7 @@ Seluruh permukaan dan kontrol mengutamakan keterbacaan rumus, kejelasan soal, da
 Palet ini berakar pada tema Obsidian **Atom One Dark** dan **Atom One Light** yang telah dikeraskan agar seluruh peran semantik dan kontrol interaktif melampaui ambang kontras WCAG AA di kedua mode.
 
 ### Primary
-- **Atom Sky** (`#61afef` di Mode Gelap; hover **Atom Sky Bright** `#70bdfc`): Aksen utama untuk tombol primer (*Tampilkan Kunci & Rubrik*), tab aktif, tautan navigasi, cincin `:focus-visible`, dan kursor teks (`caret-color`). Dipasangkan dengan teks **Deep Well** (`#1a1e24`, kontras 7.08:1).
+- **Atom Sky** (`#61afef` di Mode Gelap; hover **Atom Sky Bright** `#70bdfc`): Aksen utama untuk tombol primer (*Tampilkan Kunci & Pembahasan*), tab aktif, tautan navigasi, cincin `:focus-visible`, dan kursor teks (`caret-color`). Dipasangkan dengan teks **Deep Well** (`#1a1e24`, kontras 7.08:1).
 - **Cobalt Ink** (`#0859ac` di Mode Terang; hover **Cobalt Deep** `#074d94`): Varian Mode Terang yang digelapkan dari biru Atom agar lolos kontras ≥ 5.0:1 di atas **Pure Sheet**, **Paper Canvas**, **Cool Vellum**, dan **Vellum Hover**, serta ≥ 6.6:1 dengan teks putih **Pure Sheet**.
 
 ### Secondary (Semantic Feedback & Diagram Roles)
@@ -221,7 +221,7 @@ Semua komponen interaktif mengikuti lantai tinggi sentuh minimum **`44px`**, tra
 ### Buttons
 - **Character:** Presisi, mudah dipindai, dan tidak bersaing untuk perhatian.
 - **Shape:** Sudut membulat ringkas (`7px–8px`), `min-height: 44px`, padding `8px 16px`, `font-weight: 600`.
-- **Primary:** Latar `--accent`, teks `--on-accent`, border `--accent`. Digunakan eksklusif untuk aksi membuka kunci/rubrik atau memeriksa jawaban.
+- **Primary:** Latar `--accent`, teks `--on-accent`, border `--accent`. Digunakan eksklusif untuk aksi membuka kunci/pembahasan atau memeriksa jawaban.
 - **Secondary / Utility:** Latar `--surface-alt`, teks `--text`, border `--border` (tombol alih tema, reset jawaban).
 - **Hover / Focus:** Primer bergeser ke `--accent-hover`; sekunder menyorot `border-color: var(--accent)` (atau `--error` untuk tombol reset). Fokus keyboard selalu memunculkan cincin `:focus-visible`.
 

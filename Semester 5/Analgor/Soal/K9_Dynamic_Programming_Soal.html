@@ -199,13 +199,6 @@
       border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
       border-radius: .45rem;
     }
-    .katex { font-size: 1.04em; color: inherit; }
-    .katex-display {
-      margin: .55rem 0;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: .2rem 0;
-    }
     .diagram-frame {
       margin: .9rem 0;
       padding: .75rem;
@@ -600,9 +593,9 @@ math { font-size: 1.08em; color: inherit; }
   <button class="reset" type="button">Reset Jawaban</button>
 </div>
 <div class="actions">
-  <button class="primary" type="button" aria-expanded="false" aria-controls="uas22-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+  <button class="primary" type="button" aria-expanded="false" aria-controls="uas22-2-solution">Tampilkan Kunci &amp; Pembahasan</button>
 </div>
-  <div class="solution" id="uas22-2-solution" hidden><h4>State dan transisi</h4><p>V(i,w) adalah profit terbesar dari i item pertama dengan kapasitas w. Jika item i terlalu berat, salin nilai atas V(i−1,w). Jika muat, bandingkan nilai atas dengan profit item ditambah V(i−1,w−bobot item). Kedua pilihan membaca baris sebelumnya sehingga tiap item dapat dipilih sekali.</p><div class="table-wrap"><table class="matrix" aria-label="Profit maksimum pada setiap kapasitas"><thead><tr><th scope="col">i \ w</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row">0</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">1</th><td>0</td><td>0</td><td>0</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td></tr><tr><th scope="row">2</th><td>0</td><td>0</td><td>12</td><td>12</td><td>12</td><td>22</td><td>22</td><td>22</td><td>22</td><td>22</td></tr><tr><th scope="row">3</th><td>0</td><td>0</td><td>12</td><td>12</td><td>12</td><td>22</td><td>22</td><td>22</td><td>22</td><td>22</td></tr></tbody></table></div><p>Pada kapasitas 9 setelah item 3, kandidat melewatkan item 3 adalah V(2,9)=22. Kandidat mengambil item 3 adalah 8+V(2,4)=8+12=20. Pilih 22. Item 2 menambah 12 ke V(1,7)=10, kemudian item 1 memberi profit 10. Hasilnya item 1 dan 2 dengan bobot total 5 kg dan profit maksimum 22.</p><p>Rubrik 10 poin. State dan basis (2), transisi (3), tabel atau kandidat yang konsisten (3), item dan profit akhir (2).</p></div>
+  <div class="solution" id="uas22-2-solution" hidden><h4>State dan transisi</h4><p>V(i,w) adalah profit terbesar dari i item pertama dengan kapasitas w. Jika item i terlalu berat, salin nilai atas V(i−1,w). Jika muat, bandingkan nilai atas dengan profit item ditambah V(i−1,w−bobot item). Kedua pilihan membaca baris sebelumnya sehingga tiap item dapat dipilih sekali.</p><div class="table-wrap"><table class="matrix" aria-label="Profit maksimum pada setiap kapasitas"><thead><tr><th scope="col">i \ w</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row">0</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">1</th><td>0</td><td>0</td><td>0</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td></tr><tr><th scope="row">2</th><td>0</td><td>0</td><td>12</td><td>12</td><td>12</td><td>22</td><td>22</td><td>22</td><td>22</td><td>22</td></tr><tr><th scope="row">3</th><td>0</td><td>0</td><td>12</td><td>12</td><td>12</td><td>22</td><td>22</td><td>22</td><td>22</td><td>22</td></tr></tbody></table></div><p>Pada kapasitas 9 setelah item 3, kandidat melewatkan item 3 adalah V(2,9)=22. Kandidat mengambil item 3 adalah 8+V(2,4)=8+12=20. Pilih 22. Item 2 menambah 12 ke V(1,7)=10, kemudian item 1 memberi profit 10. Hasilnya item 1 dan 2 dengan bobot total 5 kg dan profit maksimum 22.</p></div>
 </article>
 <article aria-labelledby="uas22-3-title" data-storage-key="analgor-k9-uas22-3">
   <h3 id="uas22-3-title">Soal 3</h3>
@@ -620,9 +613,9 @@ math { font-size: 1.08em; color: inherit; }
   <button class="reset" type="button">Reset Jawaban</button>
 </div>
 <div class="actions">
-  <button class="primary" type="button" aria-expanded="false" aria-controls="uas22-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+  <button class="primary" type="button" aria-expanded="false" aria-controls="uas22-3-solution">Tampilkan Kunci &amp; Pembahasan</button>
 </div>
-  <div class="solution" id="uas22-3-solution" hidden><p>Dalam Knut, denominasi koinnya 493, 29, dan 1. Pakai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C(0)=0</annotation></semantics></math> dan C(x)=1+min{C(x−c)} untuk c≤x. Hasil penelusuran dari C(2017) menggunakan 4 Galleon, 1 Sickle, dan 16 Knut, total 21 koin. Verifikasi nilainya 4×493+29+16=2017.</p><p>Untuk membuktikan optimalitas secara langsung, setiap 29 Knut dapat ditukar dengan 1 Sickle dan setiap 17 Sickle dengan 1 Galleon. Setiap pertukaran menurunkan jumlah koin. Dalam bentuk akhir, jumlah Knut kurang dari 29 dan Sickle kurang dari 17. Bentuk itu unik untuk nilai 2017, sehingga jumlahnya minimum.</p><p>Rubrik 10 poin. Konversi (2), perhitungan komposisi (4), alasan optimalitas (3), jumlah koin (1).</p></div>
+  <div class="solution" id="uas22-3-solution" hidden><p>Dalam Knut, denominasi koinnya 493, 29, dan 1. Pakai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C(0)=0</annotation></semantics></math> dan C(x)=1+min{C(x−c)} untuk c≤x. Hasil penelusuran dari C(2017) menggunakan 4 Galleon, 1 Sickle, dan 16 Knut, total 21 koin. Verifikasi nilainya 4×493+29+16=2017.</p><p>Untuk membuktikan optimalitas secara langsung, setiap 29 Knut dapat ditukar dengan 1 Sickle dan setiap 17 Sickle dengan 1 Galleon. Setiap pertukaran menurunkan jumlah koin. Dalam bentuk akhir, jumlah Knut kurang dari 29 dan Sickle kurang dari 17. Bentuk itu unik untuk nilai 2017, sehingga jumlahnya minimum.</p></div>
 </article>
 <article aria-labelledby="uas22-4-title" data-storage-key="analgor-k9-uas22-4">
   <h3 id="uas22-4-title">Soal 4</h3>
@@ -640,9 +633,9 @@ math { font-size: 1.08em; color: inherit; }
   <button class="reset" type="button">Reset Jawaban</button>
 </div>
 <div class="actions">
-  <button class="primary" type="button" aria-expanded="false" aria-controls="uas22-4-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+  <button class="primary" type="button" aria-expanded="false" aria-controls="uas22-4-solution">Tampilkan Kunci &amp; Pembahasan</button>
 </div>
-  <div class="solution" id="uas22-4-solution" hidden><p>Vektor dimensinya p=(10,5,8,2,4). Tetapkan biaya satu matriks nol, lalu hitung m[1,2]=10×5×8=400, m[2,3]=5×8×2=80, dan m[3,4]=8×2×4=64.</p><p>Untuk m[1,3], pemisah k=1 memberi 0+80+10×5×2=180 dan k=2 memberi 400+0+10×8×2=560. Jadi m[1,3]=180 dengan A1(A2A3).</p><p>Untuk m[2,4], k=2 memberi 0+64+5×8×4=224 dan k=3 memberi 80+0+5×2×4=120. Jadi m[2,4]=120 dengan (A2A3)A4.</p><p>Rubrik 10 poin. Vektor dimensi dan kasus dasar (2), ketiga biaya pasangan (2), dua kandidat m[1,3] serta hasilnya (3), dua kandidat m[2,4] serta hasilnya (3).</p></div>
+  <div class="solution" id="uas22-4-solution" hidden><p>Vektor dimensinya p=(10,5,8,2,4). Tetapkan biaya satu matriks nol, lalu hitung m[1,2]=10×5×8=400, m[2,3]=5×8×2=80, dan m[3,4]=8×2×4=64.</p><p>Untuk m[1,3], pemisah k=1 memberi 0+80+10×5×2=180 dan k=2 memberi 400+0+10×8×2=560. Jadi m[1,3]=180 dengan A1(A2A3).</p><p>Untuk m[2,4], k=2 memberi 0+64+5×8×4=224 dan k=3 memberi 80+0+5×2×4=120. Jadi m[2,4]=120 dengan (A2A3)A4.</p></div>
 </article>
 </section>
 
@@ -677,7 +670,7 @@ math { font-size: 1.08em; color: inherit; }
     <button class="reset" type="button">Reset Jawaban</button>
   </div>
   <div class="actions">
-    <button class="primary" type="button" aria-expanded="false" aria-controls="grid-esai-1-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+    <button class="primary" type="button" aria-expanded="false" aria-controls="grid-esai-1-solution">Tampilkan Kunci &amp; Pembahasan</button>
   </div>
   <div class="solution" id="grid-esai-1-solution" hidden>
     <h4>a. State dan Relasi Rekurensi</h4>
@@ -708,16 +701,6 @@ math { font-size: 1.08em; color: inherit; }
       <li><strong>Kompleksitas:</strong> Waktu <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>N</mi><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(NM)</annotation></semantics></math> karena tiap sel dievaluasi dalam <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math>; ruang <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>N</mi><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(NM)</annotation></semantics></math> untuk menyimpan tabel penuh (atau <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(M)</annotation></semantics></math> bila hanya mencari nilainya tanpa rekonstruksi).</li>
     </ul>
 
-    <h4>Rubrik penilaian mandiri (10 poin)</h4>
-    <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
-      <tbody>
-        <tr><td>Definisi state, kasus dasar, aturan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> untuk penghalang, dan rekurensi <code>min</code> tepat.</td><td>3</td></tr>
-        <tr><td>Pengisian seluruh sel tabel 4×4 benar sampai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">D(3,3) = 18</annotation></semantics></math>.</td><td>4</td></tr>
-        <tr><td>Rekonstruksi lintasan (koordinat dan/atau gerak Kanan/Bawah) benar.</td><td>2</td></tr>
-        <tr><td>Analisis kompleksitas waktu <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>N</mi><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(NM)</annotation></semantics></math> dan ruang tepat.</td><td>1</td></tr>
-      </tbody>
-    </table></div>
   </div>
 </article>
 
@@ -748,7 +731,7 @@ math { font-size: 1.08em; color: inherit; }
     <button class="reset" type="button">Reset Jawaban</button>
   </div>
   <div class="actions">
-    <button class="primary" type="button" aria-expanded="false" aria-controls="grid-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+    <button class="primary" type="button" aria-expanded="false" aria-controls="grid-esai-2-solution">Tampilkan Kunci &amp; Pembahasan</button>
   </div>
   <div class="solution" id="grid-esai-2-solution" hidden>
     <h4>a. Tabel <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(i,j)</annotation></semantics></math> dan Sel Tak Terjangkau</h4>
@@ -777,16 +760,6 @@ math { font-size: 1.08em; color: inherit; }
       <li><strong>Jalur 2:</strong> <code>(0,0) → (1,0) → (1,1) → (2,1) → (3,1) → (3,2) → (3,3) → (3,4)</code> (<code>B, K, B, B, K, K, K</code>) → <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">1+3+2+5+1+4+3+2 = 21</annotation></semantics></math>.</li>
     </ol>
 
-    <h4>Rubrik penilaian mandiri (10 poin)</h4>
-    <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
-      <tbody>
-        <tr><td>Tabel <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(i,j)</annotation></semantics></math> 4×5 seluruhnya benar, termasuk propagasi <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> pada 4 sel kanan atas.</td><td>4</td></tr>
-        <tr><td>Mengidentifikasi ke-4 sel non-penghalang bernilai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> dan menjelaskan alasannya.</td><td>2</td></tr>
-        <tr><td>Menyebutkan biaya minimum <code>21</code>.</td><td>1</td></tr>
-        <tr><td>Menyadari adanya seri di <code>(3,3)</code> dan menuliskan kedua jalur optimal dengan benar.</td><td>3</td></tr>
-      </tbody>
-    </table></div>
   </div>
 </article>
 
@@ -817,7 +790,7 @@ math { font-size: 1.08em; color: inherit; }
     <button class="reset" type="button">Reset Jawaban</button>
   </div>
   <div class="actions">
-    <button class="primary" type="button" aria-expanded="false" aria-controls="grid-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+    <button class="primary" type="button" aria-expanded="false" aria-controls="grid-esai-3-solution">Tampilkan Kunci &amp; Pembahasan</button>
   </div>
   <div class="solution" id="grid-esai-3-solution" hidden>
     <h4>a. Kegagalan Greedy vs Solusi DP</h4>
@@ -852,16 +825,6 @@ math { font-size: 1.08em; color: inherit; }
   kembalikan D[N−1][M−1]</code></pre>
     <p><strong>Mengapa harus <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math>?</strong> Karena operasi transisi memakai <code>min</code>. Nilai <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> adalah elemen identitas dari operasi <code>min</code> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\min(x, +\infty) = x</annotation></semantics></math>), sehingga cabang dari sel penghalang pasti diabaikan selama ada cabang valid lain. Jika penghalang diisi <code>0</code> atau <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>, operator <code>min</code> justru akan <em>memilih</em> melewati penghalang karena nilainya lebih kecil daripada biaya jalur sah!</p>
 
-    <h4>Rubrik penilaian mandiri (10 poin)</h4>
-    <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Kriteria</th><th scope="col">Poin</th></tr></thead>
-      <tbody>
-        <tr><td>Menunjukkan jejak Greedy buntu di <code>(1,1)</code> dan mengisi tabel DP dengan benar (termasuk <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">D(2,2) = +\infty</annotation></semantics></math>) hingga <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">D(3,3) = 11</annotation></semantics></math>.</td><td>4</td></tr>
-        <tr><td>Menunjukkan tembok anti-diagonal menyebabkan <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">D(3,3) = +\infty</annotation></semantics></math> (tidak ada jalur).</td><td>2</td></tr>
-        <tr><td>Pseudocode tabulasi <em>bottom-up</em> benar dan menangani sel penghalang serta batas indeks.</td><td>2</td></tr>
-        <tr><td>Penjelasan mengapa penghalang harus <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> (identitas <code>min</code>) dan bahaya memakai <code>0</code> / <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>.</td><td>2</td></tr>
-      </tbody>
-    </table></div>
   </div>
 </article>
 </section>
@@ -1562,7 +1525,6 @@ math { font-size: 1.08em; color: inherit; }
   </main>
   <script>
     
-    function renderMath() {}
 
 const themeButton = document.getElementById("theme");
     const root = document.documentElement;
@@ -1633,7 +1595,6 @@ const themeButton = document.getElementById("theme");
 
       function setSolution(open) {
         solution.hidden = !open;
-        if (open) renderMath(solution);
         keyButton.setAttribute("aria-expanded", String(open));
         keyButton.textContent = open ? hideLabel : showLabel;
         updateStatus();
@@ -1677,12 +1638,6 @@ const themeButton = document.getElementById("theme");
 
     systemTheme.addEventListener("change", updateThemeLabel);
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => renderMath());
-    } else {
-      renderMath();
-    }
-    window.addEventListener("load", () => renderMath());
   </script>
 </body>
 </html>

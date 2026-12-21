@@ -289,8 +289,6 @@
   .fb-box.ok { border-color: var(--success); background: var(--success-soft); }
   .fb-box.err { border-color: var(--danger); background: var(--danger-soft); }
 
-  .katex { font-size: 1.03em; color: inherit; }
-  .katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; }
   @media (max-width: 40rem) {
     .container { padding: 14px 12px 48px; }
     header.hero, .question-card { padding: 14px; }
@@ -1573,9 +1571,7 @@ function render() {
       fb.className = `fb-box visible ${ans.correct ? "ok" : "err"}`;
       const status = ans.correct ? "<strong>Benar!</strong> " : `<strong>Kurang tepat.</strong> Kunci: <code>${q.options[q.answerIdx]}</code> &mdash; `;
       fb.innerHTML = status + q.explanation;
-      fb.dataset.mathRendered = "0";
-      if (window.renderMath) window.renderMath(fb);
-    };
+};
 
     q.options.forEach((optText, idx) => {
       const btn = document.createElement("button");
@@ -1600,7 +1596,6 @@ function render() {
     card.appendChild(fb);
     root.appendChild(card);
   });
-  if (window.renderMath) window.renderMath(root);
 }
 
 document.querySelectorAll(".tab-btn").forEach(btn => {

@@ -417,8 +417,6 @@
       font-size: 0.88em;
     }
   
-.katex { font-size: 1.03em; color: inherit; }
-.katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 h1, h2, h3 { text-wrap: balance; }
 .subtitle, .q-prompt > p, .feedback-box, .rubric-box { max-width: 70ch; }
 .table-wrap { overflow-x: auto; margin: 12px 0 16px; }
@@ -465,7 +463,7 @@ math { font-size: 1.08em; color: inherit; }
         <div class="score-pills">
           <div class="pill">Skor Objektif (PG &amp; Isian): <span id="scoreVal">0</span> / 8</div>
           <div class="pill">Terjawab: <span id="answeredVal">0</span> / 8</div>
-          <div class="pill">Rubrik Esai Dibuka: <span id="essayVal">0</span> / 2</div>
+          <div class="pill">Pembahasan Esai Dibuka: <span id="essayVal">0</span> / 2</div>
         </div>
         <div class="progress-wrap">
           <div class="progress-track">
@@ -726,9 +724,7 @@ math { font-size: 1.08em; color: inherit; }
             fb.className = `feedback-box visible ${a.isCorrect ? "ok" : "err"}`;
             const prefix = a.isCorrect ? "<strong>Benar!</strong> " : "<strong>Kurang tepat.</strong> ";
             fb.innerHTML = prefix + q.explanation;
-            fb.dataset.mathRendered = "0";
-            if (window.renderMath) window.renderMath(fb);
-          };
+};
 
           q.options.forEach((optText, idx) => {
             const btn = document.createElement("button");
@@ -776,9 +772,7 @@ math { font-size: 1.08em; color: inherit; }
             fb.className = `feedback-box visible ${a.isCorrect ? "ok" : "err"}`;
             const prefix = a.isCorrect ? "<strong>Benar!</strong> " : "<strong>Kurang tepat.</strong> ";
             fb.innerHTML = prefix + q.explanation;
-            fb.dataset.mathRendered = "0";
-            if (window.renderMath) window.renderMath(fb);
-          };
+};
 
           const submitShort = () => {
             if (state.answers[q.id]) return;
@@ -805,7 +799,7 @@ math { font-size: 1.08em; color: inherit; }
         } else if (q.type === "essay") {
           const area = document.createElement("textarea");
           area.className = "essay-area";
-          area.placeholder = "Tuliskan kerangka rancangan analisis Anda di sini sebelum membuka rubrik kunci jawaban...";
+          area.placeholder = "Tuliskan kerangka rancangan analisis Anda di sini sebelum membuka kunci pembahasan...";
           area.setAttribute("aria-label", `Draf Jawaban Esai Soal #${q.id}`);
           if (state.answers[q.id] && state.answers[q.id].draft) {
             area.value = state.answers[q.id].draft;
@@ -824,14 +818,13 @@ math { font-size: 1.08em; color: inherit; }
           const rubricBox = document.createElement("div");
           rubricBox.id = rubricId;
           rubricBox.className = "rubric-box";
-          rubricBox.innerHTML = `<strong>Rubrik Penilaian Kunci Jawaban:</strong><ul>${q.rubric.map(r => `<li>${r}</li>`).join("")}</ul>`;
+          rubricBox.innerHTML = `<strong>Kunci &amp; Poin Pembahasan:</strong><ul>${q.rubric.map(r => `<li>${r}</li>`).join("")}</ul>`;
 
           const syncRubricUI = () => {
             const isOpen = !!state.rubricsOpen[q.id];
-            toggleBtn.textContent = isOpen ? "Sembunyikan Rubrik Jawaban" : "Tampilkan Rubrik Jawaban";
+            toggleBtn.textContent = isOpen ? "Sembunyikan Kunci & Pembahasan" : "Tampilkan Kunci & Pembahasan";
             toggleBtn.setAttribute("aria-expanded", String(isOpen));
             rubricBox.classList.toggle("visible", isOpen);
-            if (isOpen && window.renderMath) window.renderMath(rubricBox);
           };
 
           syncRubricUI();
@@ -846,7 +839,6 @@ math { font-size: 1.08em; color: inherit; }
 
         quizEl.appendChild(card);
       });
-      if (window.renderMath) window.renderMath(quizEl);
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {

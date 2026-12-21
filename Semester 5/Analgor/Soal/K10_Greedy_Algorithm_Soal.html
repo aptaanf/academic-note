@@ -199,13 +199,6 @@
       border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
       border-radius: .45rem;
     }
-    .katex { font-size: 1.04em; color: inherit; }
-    .katex-display {
-      margin: .55rem 0;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: .2rem 0;
-    }
     .diagram-frame {
       margin: .9rem 0;
       padding: .75rem;
@@ -497,7 +490,7 @@ math { font-size: 1.08em; color: inherit; }
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="uas22-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="uas22-3-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="uas22-3-solution" hidden>
           <h4>Langkah Penyelesaian Greedy</h4>
@@ -514,7 +507,6 @@ math { font-size: 1.08em; color: inherit; }
           </ol>
           <h4>Alasan Mengapa Greedy Optimal</h4>
           <p>Setiap koin lebih besar merupakan kelipatan bulat dari koin tepat di bawahnya (493 = 17 &times; 29 dan 29 = 29 &times; 1). Setiap himpunan 29 Knut dapat ditukar menjadi 1 Sickle (mengurangi 28 koin) dan setiap 17 Sickle menjadi 1 Galleon (mengurangi 16 koin). Karena itu solusi optimal pasti memiliki kurang dari 29 Knut dan kurang dari 17 Sickle. Representasi berbasis basis campuran tersebut unik untuk 2017, sehingga pilihan Greedy pasti optimal.</p>
-          <p><strong>Rubrik 10 poin:</strong> Konversi denominasi (2), perhitungan komposisi Greedy (4), alasan optimalitas sistem kelipatan (3), total jumlah koin (1).</p>
         </div>
       </article>
     </section>
@@ -551,7 +543,7 @@ math { font-size: 1.08em; color: inherit; }
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="fk-esai-1-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="fk-esai-1-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="fk-esai-1-solution" hidden>
           <h4>a. Rasio Nilai per Bobot &amp; Pengurutan Menurun</h4>
@@ -579,7 +571,6 @@ math { font-size: 1.08em; color: inherit; }
           <h4>c. Total Nilai Maksimum &amp; Kompleksitas</h4>
           <p>Total nilai maksimum = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>105</mn><mo>+</mo><mn>60</mn><mo>+</mo><mn>100</mn><mo>+</mo><mn>20</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">105 + 60 + 100 + 20 =</annotation></semantics></math> <strong>285 juta Rp</strong> (komposisi: 100% D, 100% A, 100% B, dan 1/6 bagian C).</p>
           <p><strong>Kompleksitas waktu:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math> karena didominasi satu kali pengurutan <em>n</em> barang menurut rasio <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_{i}/w_{i}</annotation></semantics></math>, diikuti pemindaian linear <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>. (Jika masukan sudah terurut, cukup <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>.)</p>
-          <p><strong>Rubrik 10 poin:</strong> Perhitungan rasio &amp; urutan tepat (2), tabel pengambilan bertahap &amp; pecahan 1/6 barang C benar (5), total nilai 285 tepat (2), kompleksitas <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math> benar (1).</p>
         </div>
       </article>
 
@@ -609,7 +600,7 @@ math { font-size: 1.08em; color: inherit; }
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="fk-esai-2-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="fk-esai-2-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="fk-esai-2-solution" hidden>
           <h4>a. Hasil Tiga Strategi Greedy (W = 30 kg)</h4>
@@ -628,7 +619,6 @@ math { font-size: 1.08em; color: inherit; }
 
           <h4>b. Strategi Optimal &amp; Exchange Argument</h4>
           <p>Strategi <strong>rasio <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_{i} / w_{i}</annotation></semantics></math> terbesar</strong> adalah yang optimal (196). Dengan <em>exchange argument</em>: andaikan solusi optimal memuat <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon &gt; 0</annotation></semantics></math> kg dari barang berasio lebih rendah sementara barang berasio lebih tinggi masih tersisa, menukar <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> kg tersebut ke barang berasio lebih tinggi menjaga total berat tetap <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">\le W</annotation></semantics></math> sekaligus menaikkan total nilai sebesar <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>×</mo><mo stretchy="false">(</mo><msub><mtext>rasio</mtext><mtext>tinggi</mtext></msub><mo>−</mo><msub><mtext>rasio</mtext><mtext>rendah</mtext></msub><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon \times (\text{rasio}_{\text{tinggi}} - \text{rasio}_{\text{rendah}}) &gt; 0</annotation></semantics></math>. Pertukaran selalu sah karena barang boleh dipecah kontinu.</p>
-          <p><strong>Rubrik 10 poin:</strong> Hasil by Value = 180 (2), by Weight = 188 (2), by Ratio = 196 (3), penjelasan Exchange Argument tepat (3).</p>
         </div>
       </article>
 
@@ -650,7 +640,7 @@ math { font-size: 1.08em; color: inherit; }
           <button class="reset" type="button">Reset Jawaban</button>
         </div>
         <div class="actions">
-          <button class="primary" type="button" aria-expanded="false" aria-controls="fk-esai-3-solution">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+          <button class="primary" type="button" aria-expanded="false" aria-controls="fk-esai-3-solution">Tampilkan Kunci &amp; Pembahasan</button>
         </div>
         <div class="solution" id="fk-esai-3-solution" hidden>
           <h4>a. Fractional Knapsack (Rasio: A = 6, B = 5, C = 4)</h4>
@@ -664,7 +654,6 @@ math { font-size: 1.08em; color: inherit; }
 
           <h4>c. Alasan Perbedaan</h4>
           <p>Pada Fractional Knapsack, setiap kilogram kapasitas sisa selalu bisa diisi penuh oleh barang berasio tertinggi berikutnya sehingga tidak ada kapasitas terbuang. Pada 0/1 Knapsack, barang tidak dapat dipecah sehingga memilih barang berasio tertinggi (A) dapat meninggalkan sisa kapasitas (<em>slack</em>) yang gagal menampung kombinasi barang utuh bernilai total lebih tinggi (B + C). Karena itu 0/1 Knapsack memerlukan <em>Dynamic Programming</em> atau <em>Branch &amp; Bound</em>.</p>
-          <p><strong>Rubrik 10 poin:</strong> Fractional Knapsack = 240 (3), Greedy 0/1 = 160 (2), Optimal 0/1 = 220 dengan B+C (2), penjelasan slack/tidak bisa dipecah (3).</p>
         </div>
       </article>
     </section>
@@ -1365,7 +1354,6 @@ math { font-size: 1.08em; color: inherit; }
   </main>
   <script>
     
-    function renderMath() {}
 
 const themeButton = document.getElementById("theme");
     const root = document.documentElement;
@@ -1428,7 +1416,6 @@ const themeButton = document.getElementById("theme");
 
       function setSolution(open) {
         solution.hidden = !open;
-        if (open) renderMath(solution);
         keyButton.setAttribute("aria-expanded", String(open));
         keyButton.textContent = open ? hideLabel : showLabel;
         updateStatus();
@@ -1472,12 +1459,6 @@ const themeButton = document.getElementById("theme");
 
     systemTheme.addEventListener("change", updateThemeLabel);
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => renderMath());
-    } else {
-      renderMath();
-    }
-    window.addEventListener("load", () => renderMath());
   </script>
 </body>
 </html>

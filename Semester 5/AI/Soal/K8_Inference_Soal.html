@@ -345,24 +345,6 @@ pre.math-block {
   color: var(--text-primary);
 }
 
-table.rubric-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 8px;
-  font-size: 0.88rem;
-}
-table.rubric-table th, table.rubric-table td {
-  border: 1px solid var(--border);
-  padding: 7px 10px;
-  text-align: left;
-}
-table.rubric-table th {
-  background: var(--bg-card);
-  color: var(--accent);
-}
-
-.katex { font-size: 1.03em; color: inherit; }
-.katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 .math-prose-block {
   background: var(--code-bg);
   border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
@@ -411,7 +393,6 @@ textarea.essay-input:focus {
 }
 .table-wrap { overflow-x: auto; margin: 10px 0; }
 table { font-variant-numeric: tabular-nums; }
-.katex { font-size: 1.03em; color: inherit; }
 @media (max-width: 40rem) {
   body { padding: 12px; }
   .question-card { padding: 14px; }
@@ -422,7 +403,6 @@ table { font-variant-numeric: tabular-nums; }
   body, .theme-btn, .tab-btn, .reset-btn, .primary-btn, textarea.essay-input { transition: none; }
   html { scroll-behavior: auto; }
 }
-
 
 math { font-size: 1.08em; color: inherit; }
 .math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
@@ -486,7 +466,7 @@ math { font-size: 1.08em; color: inherit; }
     <textarea class="essay-input" id="essay-draft-1" placeholder="Tuliskan definisi predikat, kalimat FOPL (A), bentuk CNF + negasi goal, dan langkah resolusi hingga klausa kosong □ (B)..."></textarea>
 
     <div class="action-row">
-      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Pembahasan</button>
     </div>
 
     <div class="feedback-box" id="feedback-box-1">
@@ -576,36 +556,7 @@ math { font-size: 1.08em; color: inherit; }
         <p><strong>Catatan Penting:</strong> Klausa <code>(K2a) Makanan(Tempe)</code> dan <code>(K2b) Makanan(Tahu)</code> memang tidak digunakan dalam pembuktian karena tidak relevan dengan Coklat (berperan sebagai fakta pengalih di <em>KB</em>). Karena <code>KB &and; &not;Suka(Ani, Coklat)</code> menghasilkan klausa kosong (<code>&square;</code>), maka asumsi <code>&not;Suka(Ani, Coklat)</code> salah dan terbukti secara deduktif bahwa <strong>KB &models; Suka(Ani, Coklat)</strong> (Ani menyukai Coklat).</p>
       </div>
 
-      <div class="fb-block">
-        <h3>Rubrik Penilaian Mandiri</h3>
-        <div class="table-wrap"><table class="rubric-table">
-          <thead>
-            <tr>
-              <th>Komponen Evaluasi</th>
-              <th>Bobot</th>
-              <th>Kriteria Kunci</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Bagian A: Translasi ke FOPL</td>
-              <td>40%</td>
-              <td>Predikat &amp; konstanta konsisten; kuantor universal <code>∀</code> dan implikasi <code>⇒</code> tepat pada kaidah 1 dan 4.</td>
-            </tr>
-            <tr>
-              <td>Bagian B1: Konversi CNF &amp; Negasi Goal</td>
-              <td>25%</td>
-              <td>Semua implikasi diubah ke disjungsi literal (<code>K1–K4</code>), variabel distandardisasi, dan <code>¬Suka(Ani, Coklat)</code> ditambahkan.</td>
-            </tr>
-            <tr>
-              <td>Bagian B2: Resolusi &amp; Unifikasi</td>
-              <td>35%</td>
-              <td>Setiap langkah resolusi mencantumkan pasangan klausa, substitusi unifikasi (<code>{x₁/Coklat}</code>, <code>{y₂/Coklat}</code>, <code>{x₂/Ani}</code>), hingga mencapai klausa kosong <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">□</mi></mrow><annotation encoding="application/x-tex">\square</annotation></semantics></math>.</td>
-            </tr>
-          </tbody>
-        </table></div>
-      </div>
-    </div>
+          </div>
   </article>
   </section>
 
@@ -669,7 +620,7 @@ math { font-size: 1.08em; color: inherit; }
       <textarea class="essay-input" id="essay-draft-2" placeholder="Tuliskan konversi bi-implikasi ke CNF, negasi goal ¬α = P_{1,2}, serta pasangan klausa yang diresolusi hingga klausa kosong □..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-2">
@@ -736,20 +687,7 @@ math { font-size: 1.08em; color: inherit; }
           <p style="margin-top:8px;"><strong>Kesimpulan:</strong> Karena <code>KB &and; &not;&alpha;</code> menurunkan klausa kosong (<code>&square;</code>), maka himpunan klausa tersebut bersifat <em>unsatisfiable</em> (mustahil terpenuhi bersamaan). Dengan demikian terbukti secara sahih bahwa <strong>KB &models; &not;P₁,₂</strong> (sel <code>[1,2]</code> bebas <em>pit</em> / aman dengan status <code>OK</code>).</p>
         </div>
 
-        <div class="fb-block">
-          <h3>Rubrik Penilaian Mandiri</h3>
-          <div class="table-wrap"><table class="rubric-table">
-            <thead>
-              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Formulasi <code>KB</code> &amp; Negasi Goal <code>&not;&alpha;</code></td><td>20%</td><td>Menuliskan <code>KB</code> serta menegasi target <code>&alpha; = &not;P₁,₂</code> menjadi <code>&not;&alpha; = P₁,₂</code>.</td></tr>
-              <tr><td>Konversi ke CNF (C1&ndash;C5)</td><td>45%</td><td>Menguraikan bi-implikasi, implikasi, De Morgan, dan distributif hingga menjadi klausa <code>(C1)&ndash;(C4)</code> plus <code>(C5)</code>.</td></tr>
-              <tr><td>Langkah Resolusi hingga Kontradiksi</td><td>35%</td><td>Memasangkan literal komplementer (<code>B₁,₁/&not;B₁,₁</code> dan <code>P₁,₂/&not;P₁,₂</code>) sampai muncul klausa kosong <code>&square;</code>.</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-      </div>
+              </div>
     </article>
   </section>
 
@@ -782,7 +720,7 @@ math { font-size: 1.08em; color: inherit; }
       <textarea class="essay-input" id="essay-draft-3" placeholder="Tuliskan definite clauses (A), iterasi fakta baru Forward Chaining (B), pohon goal/subgoal Backward Chaining (C), dan perbandingan keduanya (D)..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-3" onclick="toggleAnswerKey(3)" type="button" aria-expanded="false" aria-controls="feedback-box-3">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-3" onclick="toggleAnswerKey(3)" type="button" aria-expanded="false" aria-controls="feedback-box-3">Tampilkan Kunci &amp; Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-3">
@@ -872,21 +810,7 @@ math { font-size: 1.08em; color: inherit; }
           </ul>
         </div>
 
-        <div class="fb-block">
-          <h3>Rubrik Penilaian Mandiri</h3>
-          <div class="table-wrap"><table class="rubric-table">
-            <thead>
-              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Bagian A: <em>Definite Clause</em></td><td>25%</td><td>Menulis 4 fakta atomik terpisah (<code>Tempe, Tahu, Makan, Hidup</code>) dan 2 aturan implikasi <code>Premis &rArr; Kesimpulan</code> tanpa negasi/disjungsi.</td></tr>
-              <tr><td>Bagian B: <em>Forward Chaining</em></td><td>30%</td><td>Mencatat iterasi 1 (<code>Suka(Ani,Tempe)</code>, <code>Suka(Ani,Tahu)</code>, <code>Makanan(Coklat)</code>) dan iterasi 2 (<code>Suka(Ani,Coklat)</code>) beserta substitusinya.</td></tr>
-              <tr><td>Bagian C: <em>Backward Chaining</em></td><td>30%</td><td>Menuliskan alur <em>Goal &rarr; Subgoal 1 &rarr; Subgoal 2a &amp; 2b</em> hingga cocok dengan fakta <code>F3</code> &amp; <code>F4</code> beserta binding <code>{x/Ani, y/Coklat}</code>.</td></tr>
-              <tr><td>Bagian D: Perbedaan Kerja</td><td>15%</td><td>Menjelaskan <em>data-driven</em> (menurunkan fakta tak relevan <code>Tempe/Tahu</code>) vs <em>goal-driven</em> (fokus hanya ke <code>Coklat</code>).</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-      </div>
+              </div>
     </article>
   </section>
 </main>
@@ -941,7 +865,7 @@ function updateStatus() {
   if (keyVisible[activeTab]) {
     pill.textContent = `Soal ${activeTab}: Kunci Dibuka`;
     pill.classList.add("opened");
-    hint.textContent = "Bandingkan jawaban Anda dengan kunci terverifikasi dan rubrik di bawah.";
+    hint.textContent = "Bandingkan jawaban Anda dengan kunci terverifikasi dan pembahasan di bawah.";
   } else if (draft.length > 0) {
     pill.textContent = `Soal ${activeTab}: Draf Tersimpan`;
     pill.classList.add("saved");
@@ -964,10 +888,9 @@ function toggleAnswerKey(idx) {
   const btn = document.getElementById(`toggle-key-btn-${idx}`);
   box.classList.toggle("visible", keyVisible[idx]);
   btn.setAttribute("aria-expanded", String(keyVisible[idx]));
-  if (keyVisible[idx] && window.renderMath) window.renderMath(box);
   btn.textContent = keyVisible[idx]
-    ? "Sembunyikan Kunci & Rubrik Pembahasan"
-    : "Tampilkan Kunci & Rubrik Pembahasan";
+    ? "Sembunyikan Kunci & Pembahasan"
+    : "Tampilkan Kunci & Pembahasan";
   if (idx === activeTab) updateStatus();
 }
 

@@ -46,9 +46,9 @@ Buat satu berkas HTML interaktif per bab. Salin persis **semua soal yang relevan
 |---|---|---|
 | Pilihan ganda | Gunakan tombol radio untuk satu pilihan, atau kotak centang jika instruksi asli mengizinkan beberapa pilihan. | Tampilkan pilihan yang benar beserta alasan. |
 | Isian singkat | Sediakan kolom jawaban pada setiap posisi isian sesuai naskah. | Tampilkan jawaban yang benar, bentuk ekuivalen yang diterima jika ada, dan langkah perhitungan bila relevan. |
-| Esai | Gunakan `<textarea>` agar pengguna dapat menulis draf jawaban. | Tampilkan contoh jawaban, langkah penyelesaian, dan rubrik penilaian. |
+| Esai | Gunakan `<textarea>` agar pengguna dapat menulis draf jawaban. | Tampilkan contoh jawaban dan langkah penyelesaian. |
 
-Verifikasi kunci setiap soal. Sembunyikan kunci dan pembahasan saat halaman dibuka, lalu sediakan tombol untuk menampilkan atau menyembunyikannya. Untuk esai, gunakan label tombol **Tampilkan Kunci & Rubrik Pembahasan**.
+Verifikasi kunci setiap soal. Sembunyikan kunci dan pembahasan saat halaman dibuka, lalu sediakan tombol untuk menampilkan atau menyembunyikannya. Untuk esai, gunakan label tombol **Tampilkan Kunci & Pembahasan** (tanpa rubrik penilaian mandiri).
 
 ---
 

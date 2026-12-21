@@ -381,23 +381,8 @@ textarea.essay-input:focus { border-color: var(--accent); }
 .fb-block ul, .fb-block ol { margin-left: 20px; margin-top: 6px; }
 .fb-block li { margin-bottom: 6px; }
 
-table.comp-table, table.rubric-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 8px;
-  font-size: 0.88rem;
-}
-table.comp-table th, table.comp-table td,
-table.rubric-table th, table.rubric-table td {
-  border: 1px solid var(--border);
-  padding: 7px 10px;
-  text-align: left;
-}
-table.comp-table th, table.rubric-table th {
-  background: var(--bg-card);
-  color: var(--accent);
-}
-
+table.comp-table,table.comp-table th, table.comp-table td,
+table.comp-table th,
 .svg-box {
   background: #ffffff;
   color: #111827;
@@ -410,8 +395,6 @@ table.comp-table th, table.rubric-table th {
 }
 .svg-box svg { max-width: 100%; height: auto; }
 
-.katex { font-size: 1.03em; color: inherit; }
-.katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 .math-prose-block {
   background: var(--code-bg);
   border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
@@ -460,7 +443,6 @@ textarea.essay-input:focus {
 }
 .table-wrap { overflow-x: auto; margin: 10px 0; }
 table { font-variant-numeric: tabular-nums; }
-.katex { font-size: 1.03em; color: inherit; }
 @media (max-width: 40rem) {
   body { padding: 12px; }
   .question-card { padding: 14px; }
@@ -471,7 +453,6 @@ table { font-variant-numeric: tabular-nums; }
   body, .theme-btn, .tab-btn, .reset-btn, .primary-btn, textarea.essay-input { transition: none; }
   html { scroll-behavior: auto; }
 }
-
 
 math { font-size: 1.08em; color: inherit; }
 .math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
@@ -524,7 +505,7 @@ math { font-size: 1.08em; color: inherit; }
     <textarea class="essay-input" id="essay-draft-1" placeholder="Jelaskan hubungan hierarki (DL ⊂ ML ⊂ AI), jumlah hidden layers, perbedaan feature extraction (handcrafted vs end-to-end hierarchical), kebutuhan data/komputasi, serta contoh arsitektur..."></textarea>
 
     <div class="action-row">
-      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Pembahasan</button>
     </div>
 
     <div class="feedback-box" id="feedback-box-1">
@@ -634,36 +615,7 @@ math { font-size: 1.08em; color: inherit; }
         </div>
       </div>
 
-      <div class="fb-block">
-        <h3>Rubrik Penilaian Mandiri</h3>
-        <table class="rubric-table">
-          <thead>
-            <tr>
-              <th>Komponen Evaluasi</th>
-              <th>Bobot</th>
-              <th>Kriteria Kunci</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Hubungan Hierarki &amp; Kedalaman Lapisan</td>
-              <td>30%</td>
-              <td>Menjelaskan bahwa DL merupakan sub-bidang ANN dengan banyak <em>hidden layers</em> dibanding Simple NN yang hanya 1 <em>hidden layer</em>.</td>
-            </tr>
-            <tr>
-              <td>Perbedaan Ekstraksi Fitur</td>
-              <td>35%</td>
-              <td>Membedakan fitur manual (<em>handcrafted</em>) pada NN tradisional vs pembelajaran fitur hierarkis <em>end-to-end</em> otomatis pada DL.</td>
-            </tr>
-            <tr>
-              <td>Kebutuhan Data, Komputasi, &amp; Contoh Arsitektur</td>
-              <td>35%</td>
-              <td>Menyebutkan perbedaan skala data/komputasi (GPU) serta contoh arsitektur DL (CNN, RNN/LSTM, GAN, VAE, DRL).</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+          </div>
   </article>
   </section>
 
@@ -712,7 +664,7 @@ math { font-size: 1.08em; color: inherit; }
       <textarea class="essay-input" id="essay-draft-2" placeholder="Tuliskan jawaban poin a–b (Perceptron & bobot w), poin c (underfitting vs overfitting + ilustrasi), dan poin d (ML vs DL + ilustrasi)..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-2">
@@ -819,20 +771,7 @@ math { font-size: 1.08em; color: inherit; }
           </div>
         </div>
 
-        <div class="fb-block">
-          <h3>Rubrik Penilaian Mandiri</h3>
-          <table class="rubric-table">
-            <thead>
-              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Poin a &amp; b: Perceptron &amp; Bobot <code>w</code></td><td>40%</td><td>Menunjukkan pemisahan linier serta bobot <code>(w₀, w₁, w₂)</code> valid (misal <code>1, &minus;2, 2</code>).</td></tr>
-              <tr><td>Poin c: Underfitting vs Overfitting</td><td>30%</td><td>Menjelaskan <em>high bias</em> vs <em>high variance</em> disertai ilustrasi kurva fitting.</td></tr>
-              <tr><td>Poin d: ML vs Deep Learning</td><td>30%</td><td>Membedakan ekstraksi fitur manual vs <em>end-to-end</em> hierarkis beserta diagram pipeline.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+              </div>
     </article>
   </section>
 </main>
@@ -904,10 +843,9 @@ function toggleAnswerKey(idx) {
   const btn = document.getElementById(`toggle-key-btn-${idx}`);
   box.classList.toggle("visible", keyVisible[idx]);
   btn.setAttribute("aria-expanded", String(keyVisible[idx]));
-  if (keyVisible[idx] && window.renderMath) window.renderMath(box);
   btn.textContent = keyVisible[idx]
-    ? "Sembunyikan Kunci & Rubrik Pembahasan"
-    : "Tampilkan Kunci & Rubrik Pembahasan";
+    ? "Sembunyikan Kunci & Pembahasan"
+    : "Tampilkan Kunci & Pembahasan";
   if (idx === activeTab) updateStatus();
 }
 

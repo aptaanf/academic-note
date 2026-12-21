@@ -331,24 +331,6 @@ pre.math-block {
   color: var(--text-primary);
 }
 
-table.rubric-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 8px;
-  font-size: 0.88rem;
-}
-table.rubric-table th, table.rubric-table td {
-  border: 1px solid var(--border);
-  padding: 7px 10px;
-  text-align: left;
-}
-table.rubric-table th {
-  background: var(--bg-card);
-  color: var(--accent);
-}
-
-.katex { font-size: 1.03em; color: inherit; }
-.katex-display { margin: .5rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 .math-prose-block {
   background: var(--code-bg);
   border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
@@ -397,7 +379,6 @@ textarea.essay-input:focus {
 }
 .table-wrap { overflow-x: auto; margin: 10px 0; }
 table { font-variant-numeric: tabular-nums; }
-.katex { font-size: 1.03em; color: inherit; }
 @media (max-width: 40rem) {
   body { padding: 12px; }
   .question-card { padding: 14px; }
@@ -408,7 +389,6 @@ table { font-variant-numeric: tabular-nums; }
   body, .theme-btn, .tab-btn, .reset-btn, .primary-btn, textarea.essay-input { transition: none; }
   html { scroll-behavior: auto; }
 }
-
 
 math { font-size: 1.08em; color: inherit; }
 .math-display { display: block; margin: .55rem 0; overflow-x: auto; overflow-y: hidden; padding: .2rem 0; text-align: center; }
@@ -590,7 +570,7 @@ math { font-size: 1.08em; color: inherit; }
     <textarea class="essay-input" id="essay-draft-1" placeholder="Tuliskan rumus marginalisasi, identifikasi independensi graf, dan perhitungan lengkap poin a–d di sini..."></textarea>
 
     <div class="action-row">
-      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+      <button class="primary-btn" id="toggle-key-btn-1" onclick="toggleAnswerKey(1)" type="button" aria-expanded="false" aria-controls="feedback-box-1">Tampilkan Kunci &amp; Pembahasan</button>
     </div>
 
     <div class="feedback-box" id="feedback-box-1">
@@ -666,41 +646,7 @@ math { font-size: 1.08em; color: inherit; }
 </div>
       </div>
 
-      <div class="fb-block">
-        <h3>Rubrik Penilaian Mandiri</h3>
-        <div class="table-wrap"><table class="rubric-table">
-          <thead>
-            <tr>
-              <th>Komponen Evaluasi</th>
-              <th>Bobot</th>
-              <th>Kriteria Kunci</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Poin a: <code>P(HD=Yes | D=Healthy)</code></td>
-              <td>25%</td>
-              <td>Melakukan marginalisasi atas <code>E=Yes</code> (0,7) dan <code>E=No</code> (0,3) sehingga diperoleh <code>0,34</code>.</td>
-            </tr>
-            <tr>
-              <td>Poin b: <code>P(E=Yes | D=Healthy)</code></td>
-              <td>20%</td>
-              <td>Mengidentifikasi independensi marjinal (kolider <code>HD</code> tak diamati) sehingga nilainya tetap <code>0,7</code>.</td>
-            </tr>
-            <tr>
-              <td>Poin c: <code>P(BP=High | D=Healthy, E=Yes)</code></td>
-              <td>25%</td>
-              <td>Menggunakan distribusi <code>HD</code> pada kondisi <code>(E=Yes, D=Healthy)</code> (0,25 vs 0,75) untuk menghasilkan <code>0,3625</code>.</td>
-            </tr>
-            <tr>
-              <td>Poin d: <code>P(CP=Yes | E=No, D=Unhealthy)</code></td>
-              <td>30%</td>
-              <td>Menjumlahkan keempat kombinasi kondisi <code>(HD, Hb)</code> secara lengkap hingga menghasilkan <code>0,66625</code>.</td>
-            </tr>
-          </tbody>
-        </table></div>
-      </div>
-    </div>
+          </div>
   </article>
   </section>
 
@@ -762,7 +708,7 @@ math { font-size: 1.08em; color: inherit; }
       <textarea class="essay-input" id="essay-draft-2" placeholder="Tuliskan perhitungan P(B), P(A|B), P(D|A), P(D|~A), P(D), dan P(B|D) secara bertahap..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-2" onclick="toggleAnswerKey(2)" type="button" aria-expanded="false" aria-controls="feedback-box-2">Tampilkan Kunci &amp; Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-2">
@@ -830,19 +776,7 @@ math { font-size: 1.08em; color: inherit; }
           <p><strong>Analisis Khusus Parameter Naskah Asli:</strong> Pada kertas ujian tercetak <code>P(D|C) = 0,7</code> dan <code>P(D|~C) = 0,7</code> (keduanya sama persis). Secara matematis, hal ini berarti peluang terjadinya <code>D</code> bernilai konstan <code>0,7</code> apa pun status <code>C</code>—sehingga <code>D</code> tak membawa informasi baru tentang <code>C</code>, <code>A</code>, maupun <code>B</code>. Akibatnya, <code>P(A | D) = P(A) = 0,3</code> dan <strong><code>P(B | D) = P(B) = 0,56</code></strong>.</p>
         </div>
 
-        <div class="fb-block">
-          <h3>Rubrik Penilaian Mandiri</h3>
-          <div class="table-wrap"><table class="rubric-table">
-            <thead>
-              <tr><th>Komponen Evaluasi</th><th>Bobot</th><th>Kriteria Kunci</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Poin a: <code>P(A | B)</code></td><td>40%</td><td>Menghitung <code>P(B) = 0,56</code> dan menerapkan Teorema Bayes sehingga diperoleh <code>0,375</code>.</td></tr>
-              <tr><td>Poin b: <code>P(B | D)</code></td><td>60%</td><td>Memanfaatkan <code>B &perp; D | A</code> serta marginalisasi atas <code>C</code> dan <code>A</code> hingga memperoleh <code>0,56</code>.</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-      </div>
+              </div>
     </article>
   </section>
 
@@ -912,7 +846,7 @@ math { font-size: 1.08em; color: inherit; }
       <textarea class="essay-input" id="essay-draft-3" placeholder="Tuliskan jawaban Benar/Salah untuk poin a–d beserta analisis jalur linear, diverging, dan converging (collider)..."></textarea>
 
       <div class="action-row">
-        <button class="primary-btn" id="toggle-key-btn-3" onclick="toggleAnswerKey(3)" type="button" aria-expanded="false" aria-controls="feedback-box-3">Tampilkan Kunci &amp; Rubrik Pembahasan</button>
+        <button class="primary-btn" id="toggle-key-btn-3" onclick="toggleAnswerKey(3)" type="button" aria-expanded="false" aria-controls="feedback-box-3">Tampilkan Kunci &amp; Pembahasan</button>
       </div>
 
       <div class="feedback-box" id="feedback-box-3">
@@ -976,21 +910,7 @@ math { font-size: 1.08em; color: inherit; }
           <p>Karena seluruh jalur tertutup di <em>collider</em> <code>D</code>, maka <code>C &perp; B | A</code> bernilai <strong>Benar</strong>.</p>
         </div>
 
-        <div class="fb-block">
-          <h3>Rubrik Penilaian Mandiri</h3>
-          <div class="table-wrap"><table class="rubric-table">
-            <thead>
-              <tr><th>Poin</th><th>Bobot</th><th>Kunci &amp; Alasan Utama</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>a. <code>C &perp; A | E</code></td><td>25%</td><td><strong>Salah</strong> &mdash; <code>E</code> turunan <em>collider</em> <code>D</code> sehingga membuka jalur <code>C &rarr; D &larr; A</code>.</td></tr>
-              <tr><td>b. <code>A &perp; G | C, D</code></td><td>25%</td><td><strong>Benar</strong> &mdash; simpul <code>C</code> yang diamati memblokir koneksi <em>diverging</em> ke <code>G</code>.</td></tr>
-              <tr><td>c. <code>G &perp; F | C, D</code></td><td>25%</td><td><strong>Benar</strong> &mdash; simpul <code>C</code> memblokir seluruh jalur antara <code>G</code> dan <code>F</code>.</td></tr>
-              <tr><td>d. <code>C &perp; B | A</code></td><td>25%</td><td><strong>Benar</strong> &mdash; seluruh jalur terhalang <em>collider</em> <code>D</code> yang tak diamati (beserta <code>E</code>).</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-      </div>
+              </div>
     </article>
   </section>
 </main>
@@ -1045,7 +965,7 @@ function updateStatus() {
   if (keyVisible[activeTab]) {
     pill.textContent = `Soal ${activeTab}: Kunci Dibuka`;
     pill.classList.add("opened");
-    hint.textContent = "Bandingkan jawaban Anda dengan kunci terverifikasi dan rubrik di bawah.";
+    hint.textContent = "Bandingkan jawaban Anda dengan kunci terverifikasi dan pembahasan di bawah.";
   } else if (draft.length > 0) {
     pill.textContent = `Soal ${activeTab}: Draf Tersimpan`;
     pill.classList.add("saved");
@@ -1068,10 +988,9 @@ function toggleAnswerKey(idx) {
   const btn = document.getElementById(`toggle-key-btn-${idx}`);
   box.classList.toggle("visible", keyVisible[idx]);
   btn.setAttribute("aria-expanded", String(keyVisible[idx]));
-  if (keyVisible[idx] && window.renderMath) window.renderMath(box);
   btn.textContent = keyVisible[idx]
-    ? "Sembunyikan Kunci & Rubrik Pembahasan"
-    : "Tampilkan Kunci & Rubrik Pembahasan";
+    ? "Sembunyikan Kunci & Pembahasan"
+    : "Tampilkan Kunci & Pembahasan";
   if (idx === activeTab) updateStatus();
 }
 
